@@ -19,6 +19,35 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public final class AtomizerCycleTests {
     @GameTest(template="empty")
+    public static void customRecipesKeepIndependentIdentityAndParameters(GameTestHelper h){
+        var manager=h.getLevel().getRecipeManager();
+        var original=java.util.List.copyOf(manager.getRecipes());
+        try{
+            var ingredient=net.neoforged.neoforge.fluids.crafting.FluidIngredient.of(Fluids.WATER);
+            var item=new dev.ccd.atomizing.AtomizingRecipe.ItemRule(net.minecraft.world.item.crafting.Ingredient.of(Items.COBBLESTONE),
+                java.util.List.of(new dev.ccd.atomizing.AtomizingRecipe.Output(new ItemStack(Items.DIAMOND),1)),37,"");
+            var first=new dev.ccd.atomizing.AtomizingRecipe(ingredient,"",new dev.ccd.atomizing.AtomizingRecipe.Consumption(17,23),900,16,
+                java.util.List.of(item),java.util.List.of(),2,java.util.List.of(),"test_entity",19,true);
+            var second=new dev.ccd.atomizing.AtomizingRecipe(ingredient,"",new dev.ccd.atomizing.AtomizingRecipe.Consumption(31,41),800,32,
+                java.util.List.of(item),java.util.List.of(),4,java.util.List.of(),"test_other",29,true);
+            var all=new java.util.ArrayList<net.minecraft.world.item.crafting.RecipeHolder<?>>(original);
+            all.add(new net.minecraft.world.item.crafting.RecipeHolder<>(net.minecraft.resources.ResourceLocation.parse("ccd:test_custom_a"),first));
+            all.add(new net.minecraft.world.item.crafting.RecipeHolder<>(net.minecraft.resources.ResourceLocation.parse("ccd:test_custom_b"),second));
+            manager.replaceRecipes(all);dev.ccd.atomizing.AtomizingRules.invalidate();
+            var options=dev.ccd.atomizing.AtomizingRules.candidates(h.getLevel(),new FluidStack(Fluids.WATER,1000));
+            h.assertTrue(options.get(0).recipe()==first && options.get(1).recipe()==second,"Custom recipe priority or identity lost");
+            h.assertTrue(!options.get(0).key().equals(options.get(1).key()),"Shared adapter collapsed distinct recipes");
+            h.assertTrue(options.get(1).amount()==31 && options.get(1).interval()==41 && options.get(1).recipe().minimumRpm()==32,"Custom parameters lost");
+            var pos=new BlockPos(2,1,2);h.setBlock(pos,CopperDynamics.FLUID_ATOMIZER.get());
+            var be=(FluidAtomizerBlockEntity)h.getBlockEntity(pos);
+            h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,h.absolutePos(pos),null).fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);
+            be.cycleProcessing();h.assertTrue(be.selectedProcessing().equals("ccd:test_custom_b"),"Custom recipe not selectable");
+            var saved=be.saveWithFullMetadata(h.getLevel().registryAccess());be.loadWithComponents(saved,h.getLevel().registryAccess());
+            h.assertTrue(be.selectedProcessing().equals("ccd:test_custom_b"),"Custom selection not persisted");
+        }finally{manager.replaceRecipes(original);dev.ccd.atomizing.AtomizingRules.invalidate();}
+        h.succeed();
+    }
+    @GameTest(template="empty")
     public static void compatibleSnowAndSandCandidatesAreAvailable(GameTestHelper h){
         var snow=dev.ccd.atomizing.AtomizingRules.candidates(h.getLevel(),new FluidStack(dev.ccd.CCDFluids.powderSnow(),1000));
         var sand=dev.ccd.atomizing.AtomizingRules.candidates(h.getLevel(),new FluidStack(dev.ccd.CCDFluids.QUICKSAND.get(),1000));

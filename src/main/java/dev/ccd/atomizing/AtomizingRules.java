@@ -22,19 +22,33 @@ public final class AtomizingRules {
     private record Cached(long revision, List<RecipeHolder<AtomizingRecipe>> recipes) {}
     private static final Map<RecipeManager, Cached> CACHES = new WeakHashMap<>();
     public record Selection(String id, AtomizingRecipe recipe, FanProcessingType type, int amount, int interval, boolean potion) {
+        public String key() {
+            return recipe!=null ? id : type==null ? id : typeKey(type);
+        }
         public boolean hasAction() { return type != null || potion || recipe != null
             && (!recipe.effects().isEmpty() || recipe.damage() > 0 || !recipe.entityScript().isEmpty()); }
     }
     public static long revision() { return REVISION.get(); }
     public static List<Selection> candidates(Level level,FluidStack fluid) {
-        var first=select(level,fluid);
-        if(first==null)return List.of();
-        // Explicit atomizing recipes retain their consumption, effects and script contracts.
-        if(first.recipe()!=null || first.potion())return List.of(first);
+        if(fluid.isEmpty() || !dev.ccd.CCDFeatures.enabled(fluid.getFluid()))return List.of();
         var result=new java.util.LinkedHashMap<String,Selection>();
-        result.put(first.id()+":"+typeKey(first.type()),first);
+        for(var holder:recipes(level))if(holder.value().fluid().test(fluid)){
+            var recipe=holder.value();
+            // A highest-priority disabled definition remains an explicit medium veto.
+            if(!recipe.enabled()){if(result.isEmpty())return List.of();continue;}
+            var type=recipe.items().isEmpty()?parseType(recipe.processingType()):CopperDynamics.ATOMIZING_FAN_TYPE.get();
+            if(recipe.items().isEmpty() && type==CopperDynamics.ATOMIZING_FAN_TYPE.get())type=null;
+            var option=new Selection(holder.id().toString(),recipe,type,recipe.consumption().amount(),recipe.consumption().interval(),false);
+            if(option.hasAction())result.put(option.key(),option);
+        }
+        var first=fallback(level,fluid);
+        if(first!=null)result.putIfAbsent(first.key(),first);
+        if(AllFluids.POTION.is(fluid.getFluid())){
+            var potion=new Selection("ccd:potions",null,null,CCDConfig.ATOMIZER_POTION_COST.get(),20,true);
+            result.putIfAbsent(potion.key(),potion);
+        }
         var types=new java.util.LinkedHashSet<FanProcessingType>();
-        types.add(first.type());
+        if(first!=null)types.add(first.type());
         types.addAll(dev.ccd.api.FluidProcessingMappings.candidates(fluid));
         types.addAll(dev.ccd.compat.FanCompat.candidates(fluid));
         if(AllFluidTags.FAN_PROCESSING_CATALYSTS_BLASTING.matches(fluid.getFluid()))types.add(AllFanProcessingTypes.BLASTING);
@@ -42,9 +56,10 @@ public final class AtomizingRules {
         if(AllFluidTags.FAN_PROCESSING_CATALYSTS_HAUNTING.matches(fluid.getFluid()))types.add(AllFanProcessingTypes.HAUNTING);
         if(AllFluidTags.FAN_PROCESSING_CATALYSTS_SPLASHING.matches(fluid.getFluid()))types.add(AllFanProcessingTypes.SPLASHING);
         for(var type:types){
-            if(type==null || type==first.type())continue;
+            if(type==null)continue;
             var id="ccd:alternative/"+typeKey(type);
-            result.put(id,new Selection(id,null,type,CCDConfig.ATOMIZER_NORMAL_COST.get(),20,false));
+            var option=new Selection(id,null,type,CCDConfig.ATOMIZER_NORMAL_COST.get(),20,false);
+            result.putIfAbsent(option.key(),option);
         }
         return List.copyOf(result.values());
     }
@@ -54,6 +69,9 @@ public final class AtomizingRules {
     public static void invalidate() { REVISION.incrementAndGet(); }
     public static synchronized Selection select(Level level, FluidStack fluid) {
         if (fluid.isEmpty() || !dev.ccd.CCDFeatures.enabled(fluid.getFluid())) return null;
+        return candidates(level,fluid).stream().findFirst().orElse(null);
+    }
+    private static synchronized List<RecipeHolder<AtomizingRecipe>> recipes(Level level){
         var manager = level.getRecipeManager();
         Cached cached = CACHES.get(manager);
         if (cached == null || cached.revision != revision()) {
@@ -62,14 +80,9 @@ public final class AtomizingRules {
                     .thenComparing(h -> h.id().toString())).toList();
             CACHES.put(manager, cached = new Cached(revision(), recipes));
         }
-        for (var holder : cached.recipes) if (holder.value().fluid().test(fluid)) {
-            var recipe = holder.value();
-            if (!recipe.enabled()) return null;
-            FanProcessingType type = recipe.items().isEmpty() ? parseType(recipe.processingType()) : CopperDynamics.ATOMIZING_FAN_TYPE.get();
-            // The shared adapter is selected by item rules, never by referring back to itself.
-            if (recipe.items().isEmpty() && type == CopperDynamics.ATOMIZING_FAN_TYPE.get()) type = null;
-            return new Selection(holder.id().toString(), recipe, type, recipe.consumption().amount(), recipe.consumption().interval(), false);
-        }
+        return cached.recipes;
+    }
+    private static Selection fallback(Level level,FluidStack fluid){
         var mapped=dev.ccd.api.FluidProcessingMappings.select(fluid);
         if(mapped!=null)return new Selection("ccd:mapped/"+com.simibubi.create.api.registry.CreateBuiltInRegistries.FAN_PROCESSING_TYPE.getKey(mapped),null,mapped,CCDConfig.ATOMIZER_NORMAL_COST.get(),20,false);
         if (AllFluids.POTION.is(fluid.getFluid()))

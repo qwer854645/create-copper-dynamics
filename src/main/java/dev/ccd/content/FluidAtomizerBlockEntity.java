@@ -53,8 +53,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
             .orElse(options.isEmpty()?null:options.getFirst());
     }
     private static String processingId(AtomizingRules.Selection option){
-        var key=option.type()==null?null:CreateBuiltInRegistries.FAN_PROCESSING_TYPE.getKey(option.type());
-        return key==null?option.id():key.toString();
+        return option.key();
     }
     public void cycleProcessing(){
         if(level==null || level.isClientSide() || hasOutputFilter() || !dev.ccd.CCDFeatures.enabled(getBlockState()))return;
