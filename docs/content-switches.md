@@ -9,7 +9,7 @@
 - `seething_reagent`：超级熔岩，默认开启，包括桶、燃料与超热加工。
 - `powder_snow`：细雪流体支持，默认开启，不关闭原版细雪桶/方块。
 - `quicksand`：流沙，默认开启，包括桶、喷砂和接触效果。
-- `base_fluids`：史莱姆流体、灵魂液、熏烤液，默认关闭。
+- `base_fluids`：史莱姆流体、灵魂液、熏烤液，默认开启。
 - `nuclear_fluids`：Create Nuclear 富集介质，默认 `"AUTO"`，检测 `createnuclear`。
 - `nether_industry_fluids`：Create Nether Industry 剥魂液，默认 `"AUTO"`，检测 `createnetherindustry`。
 - `more_catalysts_fluids`：爆破浆液、共鸣溶液、幽匿悬液、净化液、凋零液、潮涌能量液、苔藓悬浊液、催泪溶液、腐化液，默认 `"AUTO"`，检测 `create_more_catalysts`。

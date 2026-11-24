@@ -792,7 +792,7 @@
   "ccd.configuration.content.quicksand": "流沙",
   "ccd.configuration.content.quicksand.tooltip": "默认开启。统一控制流沙、流动流沙、流沙桶及喷砂和接触效果。",
   "ccd.configuration.content.base_fluids": "基础加工流体",
-  "ccd.configuration.content.base_fluids.tooltip": "默认关闭。史莱姆流体、灵魂液、熏烤液及其桶和效果。",
+  "ccd.configuration.content.base_fluids.tooltip": "默认开启。史莱姆流体、灵魂液、熏烤液及其桶和效果。",
   "ccd.configuration.content.nuclear_fluids": "Create Nuclear 加工流体",
   "ccd.configuration.content.nuclear_fluids.tooltip": "默认 AUTO：加载对应加工模组时启用；ENABLED 强制开启，DISABLED 强制关闭。富集介质及其桶、辐射效果；加工需要安装 Create Nuclear。",
   "ccd.configuration.content.nether_industry_fluids": "Create Nether Industry 加工流体",

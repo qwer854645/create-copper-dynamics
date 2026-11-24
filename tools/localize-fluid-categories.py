@@ -18,7 +18,9 @@ for index,loc in enumerate(['zh_cn','en_us']):
  for name,values in groups.items():
   d['ccd.configuration.content.'+name]=values[index]
   d['ccd.configuration.content.'+name+'.tooltip']=values[index+2]
-  if name not in ['seething_reagent','powder_snow','quicksand']:
+  if name=='base_fluids':
+   d['ccd.configuration.content.'+name+'.tooltip']=('默认开启。' if index==0 else 'On by default. ')+values[index+2]
+  elif name not in ['seething_reagent','powder_snow','quicksand']:
    d['ccd.configuration.content.'+name+'.tooltip']=('默认关闭。' if index==0 else 'Off by default. ')+values[index+2]
  for suffix in ['', '.tooltip']:d.pop('ccd.configuration.content.dndesires_fluids'+suffix,None)
  d['ccd.configuration.contentSection.fluids']=['按来源分类的流体','Fluids by Origin'][index]
