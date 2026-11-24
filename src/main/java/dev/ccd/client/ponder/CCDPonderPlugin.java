@@ -10,16 +10,22 @@ public final class CCDPonderPlugin implements PonderPlugin {
     @Override public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         scene(helper,"tanks",CCDPonderScenes::tankBurner,"tank_blaze_burner");
         scene(helper,"packaging",CCDPonderScenes::packaging,"fluid_packager");
-        scene(helper,"hatches",CCDPonderScenes::hatches,"fluid_hatch","smart_fluid_hatch");
-        scene(helper,"access",CCDPonderScenes::access,"fluid_access_port","fluid_bridge");
-        scene(helper,"tanks",CCDPonderScenes::tanks,"smart_fluid_tank","horizontal_smart_fluid_tank");
-        scene(helper,"faucets",CCDPonderScenes::faucets,"faucet","smart_faucet");
+        scene(helper,"hatches",CCDPonderScenes::hatches,"fluid_hatch");
+        scene(helper,"hatches",CCDPonderScenes::smartHatch,"smart_fluid_hatch");
+        scene(helper,"access",CCDPonderScenes::access,"fluid_access_port");
+        scene(helper,"access",CCDPonderScenes::bridge,"fluid_bridge");
+        scene(helper,"tanks",CCDPonderScenes::tanks,"smart_fluid_tank");
+        scene(helper,"tanks",CCDPonderScenes::horizontalTanks,"horizontal_smart_fluid_tank");
+        scene(helper,"faucets",CCDPonderScenes::faucets,"faucet");
+        scene(helper,"faucets",CCDPonderScenes::smartFaucet,"smart_faucet");
         scene(helper,"atomizing",CCDPonderScenes::atomizing,"fluid_atomizer");
         scene(helper,"atomizing",CCDPonderScenes::outputFiltering,"fluid_atomizer");
         scene(helper,"hatches",CCDPonderScenes::fluidArm,"fluid_arm");
+        scene(helper,"hatches",CCDPonderScenes::armFilling,"fluid_arm");
         scene(helper,"packaging",CCDPonderScenes::repackaging,"fluid_repackager");
         scene(helper,"valves",CCDPonderScenes::valves,"three_way_valve");
-        scene(helper,"collection",CCDPonderScenes::collection,"copper_collection_grate","smart_collection_grate");
+        scene(helper,"collection",CCDPonderScenes::collection,"copper_collection_grate");
+        scene(helper,"collection",CCDPonderScenes::smartCollection,"smart_collection_grate");
         scene(helper,"collection",CCDPonderScenes::waterSupply,"copper_water_supply");
         scene(helper,"collection",CCDPonderScenes::waterBasin,"copper_water_basin");
         scene(helper,"transfer",CCDPonderScenes::transfer,"fluid_transmitter");

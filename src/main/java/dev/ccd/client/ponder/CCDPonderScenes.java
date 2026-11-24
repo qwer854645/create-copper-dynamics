@@ -1,507 +1,332 @@
 package dev.ccd.client.ponder;
 
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.content.logistics.packager.PackagerBlock;
-import com.simibubi.create.content.logistics.packager.PackagerBlockEntity;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.logistics.packager.*;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import dev.ccd.CopperDynamics;
 import dev.ccd.content.*;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
-import net.createmod.ponder.api.scene.SceneBuilder;
-import net.createmod.ponder.api.scene.SceneBuildingUtil;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
+import net.createmod.ponder.api.scene.*;
+import net.minecraft.core.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
-/** Short, deterministic storyboards. State changes are staged, not dependent on live simulation. */
+/** Authored demonstrations: each operation is followed by its visible result. */
 public final class CCDPonderScenes {
-    public static void tankBurner(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"tank_burner","Supplying a Tank Blaze Burner");
-        show(s,util,B,CopperDynamics.TANK_BURNER.get().defaultBlockState());
-        show(s,util,A,AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.X));
-        text(s,util,B,"The lower tank stores 4000 mB of one liquid fuel supplied by pipes or Fluid Arms");
-        s.world().modifyBlockEntity(B,TankBlazeBurnerBlockEntity.class,be->be.tank.fill(new FluidStack(Fluids.LAVA,2000),FluidAction.EXECUTE));
-        s.world().modifyBlock(B,state->state.setValue(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL,
-            com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED),true);
-        text(s,util,B,"Normally burns 1000 mB as bucket fuel; Liquid Fuel recipes use their own consumption and burn time");
-        text(s,util,B,"Fluid Arms may select the Burner directly without a Fluid Hatch; solid fuels still work normally");s.markAsFinished();
+    private static final BlockPos SOURCE=new BlockPos(1,1,2), MACHINE=new BlockPos(2,1,2), SINK=new BlockPos(3,1,2);
+    private static CreateSceneBuilder start(SceneBuilder builder,String id,String title){
+        var s=new CreateSceneBuilder(builder);s.title(id,title);s.configureBasePlate(0,0,5);s.showBasePlate();s.idle(10);return s;
     }
-    public static void outputFiltering(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"atomizer_output_filter","Selecting Atomizer Outputs");
-        show(s,util,B,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));
-        water(s,B,3000);s.world().setKineticSpeed(util.select().position(B),64);
-        s.overlay().showFilterSlotInput(util.vector().of(3.01,1.5,2.25),Direction.EAST,60);
-        s.world().setFilterData(util.select().position(B),FluidAtomizerBlockEntity.class,new ItemStack(Items.IRON_NUGGET));
-        text(s,util,B,"Set a target item or an Item Filter on a side of the Atomizer");
-        var depot=B.south(2);show(s,util,depot,AllBlocks.DEPOT.getDefaultState());
-        s.world().createItemOnBeltLike(depot,Direction.NORTH,com.simibubi.create.AllItems.CRUSHED_IRON.asStack());
-        text(s,util,depot,"Only recipes with a possible matching output are allowed; rejected inputs stay unchanged");
-        s.world().modifyBlockEntity(depot,com.simibubi.create.content.logistics.depot.DepotBlockEntity.class,be->be.getBehaviour(com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TYPE)
-            .handleProcessingOnAllItems(item->{var result=item.copy();result.stack=new ItemStack(Items.IRON_NUGGET,9);return com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TransportedResult.convertToAndLeaveHeld(java.util.List.of(result),null);}));
-        text(s,util,depot,"Accepted recipes keep all byproducts and their original output chances");
-        s.world().setFilterData(util.select().position(B),FluidAtomizerBlockEntity.class,new ItemStack(Items.DIAMOND));
-        s.world().createItemOnBeltLike(depot,Direction.NORTH,com.simibubi.create.AllItems.CRUSHED_IRON.asStack());
-        s.overlay().showOutline(PonderPalette.RED,"rejected_input",util.select().position(depot),60);
-        s.idle(40);
-        s.world().setFilterData(util.select().position(B),FluidAtomizerBlockEntity.class,ItemStack.EMPTY);
-        text(s,util,B,"An empty filter allows all outputs; changing it restarts processing without switching the processing type");
-        text(s,util,B,"Output filters do not restrict potion or entity effects");s.markAsFinished();
+    private static void place(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,BlockState state){
+        s.world().setBlock(p,state,false);s.world().showSection(u.select().position(p),Direction.DOWN);s.idle(8);
     }
-    public static void fluidArm(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"fluid_arm_setup","Setting Up a Mechanical Fluid Arm");
-        show(s,util,A,AllBlocks.FLUID_TANK.getDefaultState());water(s,A,3000);
-        show(s,util,C,AllBlocks.FLUID_TANK.getDefaultState());
-        var input=A.south();var output=C.south();
-        show(s,util,input,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.NORTH));
-        show(s,util,output,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.NORTH));
-        show(s,util,B.south(2),CopperDynamics.FLUID_ARM.get().defaultBlockState());
-        s.overlay().showControls(util.vector().blockSurface(input,Direction.SOUTH),Pointing.DOWN,50).rightClick().withItem(new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));
-        s.overlay().showOutline(PonderPalette.BLUE,"arm_input",util.select().position(input),70);
-        text(s,util,input,"While holding the Fluid Arm, select accessible fluid endpoints before placing it");
-        s.overlay().showOutline(PonderPalette.GREEN,"arm_output",util.select().position(C),70);
-        text(s,util,output,"R-Click a Fluid Hatch to select an input; click it again to switch between input and output");
-        s.world().setKineticSpeed(util.select().position(B.south(2)),32);
-        s.world().modifyBlockEntity(B.south(2),FluidArmBlockEntity.class,be->{
+    private static void say(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,String text){
+        int duration=Math.max(65,Math.min(110,text.length()));
+        s.addKeyframe();s.overlay().showText(duration).text(text).pointAt(u.vector().centerOf(p)).placeNearTarget();s.idle(duration+8);
+    }
+    private static void click(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,ItemStack item){
+        s.overlay().showControls(u.vector().topOf(p),Pointing.DOWN,40).rightClick().withItem(item);
+    }
+    private static void tank(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,int amount){
+        place(s,u,p,AllBlocks.FLUID_TANK.getDefaultState());liquid(s,p,new FluidStack(Fluids.WATER,amount));
+    }
+    private static void liquid(CreateSceneBuilder s,BlockPos p,FluidStack fluid){
+        s.world().modifyBlockEntity(p,net.minecraft.world.level.block.entity.BlockEntity.class,be->{
+            var h=be.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,p,null);
+            if(h!=null){h.drain(Integer.MAX_VALUE,FluidAction.EXECUTE);if(!fluid.isEmpty())h.fill(fluid.copy(),FluidAction.EXECUTE);}
+        });
+    }
+    private static void water(CreateSceneBuilder s,BlockPos p,int amount){liquid(s,p,new FluidStack(Fluids.WATER,amount));}
+    private static void signal(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,boolean on){
+        if(on)place(s,u,p,Blocks.REDSTONE_BLOCK.defaultBlockState());else s.world().setBlock(p,Blocks.AIR.defaultBlockState(),true);
+    }
+    private static void route(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos a,BlockPos b){
+        s.overlay().showOutline(PonderPalette.GREEN,"active_route",u.select().fromTo(a,b),55);
+    }
+    private static void depot(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,ItemStack item){
+        place(s,u,p,AllBlocks.DEPOT.getDefaultState());s.world().createItemOnBeltLike(p,Direction.NORTH,item);
+    }
+    private static void convert(CreateSceneBuilder s,BlockPos p,ItemStack result){
+        s.world().modifyBlockEntity(p,com.simibubi.create.content.logistics.depot.DepotBlockEntity.class,be->
+            be.getBehaviour(com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TYPE)
+            .handleProcessingOnAllItems(item->{var out=item.copy();out.stack=result.copy();return com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TransportedResult.convertToAndLeaveHeld(java.util.List.of(out),null);}));
+    }
+    private static void washedIron(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p){
+        convert(s,p,new ItemStack(Items.IRON_NUGGET,9));
+        s.world().createItemEntity(u.vector().topOf(p).add(.3,.2,0),u.vector().of(.02,.05,0),new ItemStack(Items.REDSTONE));
+    }
+    private static void drive(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,float speed){
+        s.world().setKineticSpeed(u.select().position(p),speed);
+        s.world().modifyBlockEntity(p,FluidAtomizerBlockEntity.class,be->{
+            var tag=be.saveWithFullMetadata(be.getLevel().registryAccess());
+            tag.putBoolean("MistActive",true);tag.put("MistFluid",new FluidStack(Fluids.WATER,1).saveOptional(be.getLevel().registryAccess()));
+            tag.putString("MistType","create:splashing");be.readClient(tag,be.getLevel().registryAccess());
+        });
+    }
+    private static void armPoints(CreateSceneBuilder s,BlockPos arm,BlockPos input,BlockPos output){
+        s.world().modifyBlockEntity(arm,FluidArmBlockEntity.class,be->{
             var world=be.getLevel();
             be.configure(java.util.List.of(
                 new dev.ccd.logistics.FluidArmPoint(world,input,world.getBlockState(input),Direction.SOUTH,com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.TAKE),
-                new dev.ccd.logistics.FluidArmPoint(world,output,world.getBlockState(output),Direction.SOUTH,com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.DEPOSIT)));
-            ((dev.ccd.mixin.FluidArmAccessor)(Object)be).ccd$held(FluidArmCargoItem.containing(new FluidStack(Fluids.WATER,1000)));
-        });
-        water(s,A,2000);s.idle(30);
-        s.world().modifyBlockEntity(B.south(2),FluidArmBlockEntity.class,be->((dev.ccd.mixin.FluidArmAccessor)(Object)be).ccd$held(ItemStack.EMPTY));
-        water(s,C,1000);
-        text(s,util,B.south(2),"Place the configured Arm and supply rotational power to transfer fluid between the selected locations");
-        text(s,util,C,"Fluid Hatches can provide controlled access to the containers behind them");s.markAsFinished();
-    }
-    public static void repackaging(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"fluid_repackaging","Repacking Fluid Orders");
-        show(s,util,B,CopperDynamics.FLUID_REPACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.SOUTH));
-        var inventory=B.north();show(s,util,inventory,Blocks.BARREL.defaultBlockState());
-        var items=new net.neoforged.neoforge.items.ItemStackHandler(9);
-        items.setStackInSlot(0,new ItemStack(Items.IRON_INGOT,4));
-        var itemBox=com.simibubi.create.content.logistics.box.PackageItem.containing(items);
-        var fluidBox=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,1000));
-        com.simibubi.create.content.logistics.box.PackageItem.setOrder(itemBox,42,0,true,0,false,null);
-        com.simibubi.create.content.logistics.box.PackageItem.setOrder(fluidBox,42,0,true,1,true,null);
-        for(var box:java.util.List.of(itemBox,fluidBox))com.simibubi.create.content.logistics.box.PackageItem.addAddress(box,"Workshop");
-        s.world().modifyBlockEntity(inventory,net.minecraft.world.level.block.entity.BarrelBlockEntity.class,be->{be.setItem(0,itemBox.copy());be.setItem(1,fluidBox.copy());});
-        var depot=B.south();show(s,util,depot,AllBlocks.DEPOT.getDefaultState());
-        s.world().createItemOnBeltLike(depot,Direction.NORTH,FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,1000)));
-        text(s,util,depot,"Fluid orders travel in Copper Packages; item packages can travel alongside them");
-        var output=CompositePackageItem.containing(items,java.util.List.of(new FluidStack(Fluids.WATER,1000)));
-        com.simibubi.create.content.logistics.box.PackageItem.addAddress(output,"Workshop");
-        s.world().modifyBlockEntity(inventory,net.minecraft.world.level.block.entity.BarrelBlockEntity.class,be->be.clearContent());
-        s.world().modifyBlockEntity(B,PackagerBlockEntity.class,be->{be.heldBox=output.copy();be.animationInward=false;be.animationTicks=PackagerBlockEntity.CYCLE;});
-        text(s,util,B,"The Fluid Repackager combines items and fluids belonging to the same order into Brass Packages");
-        text(s,util,B,"Preserve the logistics order and address information when routing packages to the Repackager");
-        text(s,util,B,"Collect all packages of the same order in the item container behind the Repackager");s.markAsFinished();
-    }
-    private static final BlockPos A=new BlockPos(1,1,2),B=new BlockPos(2,1,2),C=new BlockPos(3,1,2);
-    private static CreateSceneBuilder begin(SceneBuilder builder,String id,String title) {
-        var scene=new CreateSceneBuilder(builder);
-        scene.title(id,title); scene.configureBasePlate(0,0,5); scene.showBasePlate(); scene.idle(10);
-        return scene;
-    }
-    private static void show(CreateSceneBuilder scene,SceneBuildingUtil util,BlockPos pos,net.minecraft.world.level.block.state.BlockState state) {
-        scene.world().setBlock(pos,state,false);
-        scene.world().showSection(util.select().position(pos),Direction.DOWN); scene.idle(10);
-    }
-    private static void text(CreateSceneBuilder scene,SceneBuildingUtil util,BlockPos pos,String message) {
-        int duration=Math.max(60,Math.min(140,message.length()));
-        scene.addKeyframe();
-        scene.overlay().showText(duration).text(message).pointAt(util.vector().centerOf(pos)).placeNearTarget(); scene.idle(duration+10);
-    }
-    private static void water(CreateSceneBuilder scene,BlockPos pos,int amount) {
-        scene.world().modifyBlockEntity(pos,net.minecraft.world.level.block.entity.BlockEntity.class,entity->{
-            var handler=entity.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,pos,null);
-            if(handler!=null) { handler.drain(Integer.MAX_VALUE,FluidAction.EXECUTE); if(amount>0) handler.fill(new FluidStack(Fluids.WATER,amount),FluidAction.EXECUTE); }
+                new dev.ccd.logistics.FluidArmPoint(world,output,world.getBlockState(output),Direction.UP,com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.DEPOSIT)));
         });
     }
-    public static void packaging(SceneBuilder builder,SceneBuildingUtil util) {
-        var s=begin(builder,"fluid_packaging","Packaging and Unpacking Fluids");
-        show(s,util,A,AllBlocks.FLUID_TANK.getDefaultState()); water(s,A,4000);
-        show(s,util,B,CopperDynamics.FLUID_PACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.EAST));
-        text(s,util,A,"Attach fluid packagers to the fluid container they should target");
-        s.overlay().showOutline(PonderPalette.BLUE,"source",util.select().position(A),45);
-        text(s,util,B,"Given redstone power, it will pack fluids from the container into a package");
-        s.world().modifyBlockEntity(B,FluidPackagerBlockEntity.class,be->{be.heldBox=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,4000));}); water(s,A,0);
-        text(s,util,B,"Copper Packages can travel on Belts and package logistics");
-        s.world().modifyBlockEntity(B,FluidPackagerBlockEntity.class,be->{be.heldBox=ItemStack.EMPTY;}); water(s,A,4000);
-        text(s,util,A,"Packages inserted will be destroyed, unpacking the fluids into the container");
-        s.overlay().showControls(util.vector().centerOf(B),Pointing.DOWN,45).rightClick().withItem(new ItemStack(Items.WATER_BUCKET));
-        text(s,util,B,"R-Click with a filled container to filter Redstone-triggered packaging");
-        s.world().setBlock(A,net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState(),true);
-        var contents=new net.neoforged.neoforge.items.ItemStackHandler(9);
-        contents.setStackInSlot(0,new ItemStack(Items.IRON_INGOT,4));
-        var brass=CompositePackageItem.containing(contents,java.util.List.of(new FluidStack(Fluids.WATER,1000)));
-        s.world().modifyBlockEntity(B,FluidPackagerBlockEntity.class,be->{be.previouslyUnwrapped=brass.copy();be.animationInward=true;be.animationTicks=PackagerBlockEntity.CYCLE;});
-        s.idle(20);
-        s.world().modifyBlockEntity(A,net.minecraft.world.level.block.entity.BarrelBlockEntity.class,be->be.setItem(0,new ItemStack(Items.IRON_INGOT,4)));
-        s.world().modifyBlockEntity(B,FluidPackagerBlockEntity.class,be->{be.heldBox=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,1000));be.animationInward=false;be.animationTicks=PackagerBlockEntity.CYCLE;});
-        text(s,util,B,"Brass Packages deposit their items into the rear item container and output their fluids in Copper Packages"); s.markAsFinished();
+    private static void armMove(CreateSceneBuilder s,BlockPos arm,boolean output,ItemStack cargo){
+        s.world().instructArm(arm,output?com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity.Phase.MOVE_TO_OUTPUT:com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity.Phase.MOVE_TO_INPUT,cargo,0);
+        s.idle(40);
     }
-    public static void hatches(SceneBuilder builder,SceneBuildingUtil util) {
-        var s=begin(builder,"fluid_hatches","Accessing Fluids using Fluid Hatches");
-        show(s,util,A,CopperDynamics.SMART_FLUID_TANK.get().defaultBlockState()); water(s,A,3000);
-        show(s,util,B,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST));
-        text(s,util,B,"Fluid Hatches provide access to fluids in the container behind them");
-        s.overlay().showControls(util.vector().centerOf(B),Pointing.DOWN,45).rightClick().withItem(new ItemStack(Items.BUCKET));
-        text(s,util,B,"R-Click the front with a fluid container to empty or fill it");
-        s.world().setBlock(B,CopperDynamics.SMART_FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST),true);
-        s.overlay().showFilterSlotInput(util.vector().centerOf(B),Direction.EAST,45);
-        text(s,util,B,"Smart Fluid Hatches can restrict which fluids may pass");
-        s.world().setFilterData(util.select().position(B),SmartFluidHatchBlockEntity.class,new ItemStack(Items.WATER_BUCKET));
-        s.markAsFinished();
+
+    public static void tankBurner(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"tank_burner","Feeding a Tank Blaze Burner");
+        tank(s,u,SOURCE,0);liquid(s,SOURCE,new FluidStack(Fluids.LAVA,4000));
+        place(s,u,MACHINE,AllBlocks.MECHANICAL_PUMP.getDefaultState().setValue(BlockStateProperties.FACING,Direction.EAST));s.world().setKineticSpeed(u.select().position(MACHINE),32);
+        place(s,u,SINK,AllBlocks.BLAZE_BURNER.getDefaultState());
+        say(s,u,SINK,"A Blaze Burner normally needs its fuel delivered by hand");
+        s.world().setBlock(SINK,CopperDynamics.TANK_BURNER.get().defaultBlockState(),true);
+        s.world().modifyBlockEntity(SINK,TankBlazeBurnerBlockEntity.class,be->be.tank.fill(new FluidStack(Fluids.LAVA,2000),FluidAction.EXECUTE));liquid(s,SOURCE,new FluidStack(Fluids.LAVA,2000));
+        say(s,u,SINK,"The tank below lets this Blaze Burner drink its fuel instead");
+        s.world().modifyBlock(SINK,state->state.setValue(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL,com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED),true);
+        say(s,u,SINK,"Pump liquid fuel into the tank; the burner lights up as it uses the fuel");
+        click(s,u,SINK,new ItemStack(Items.COAL));say(s,u,SINK,"Solid fuel still works, and a Fluid Arm can fill the tank too");s.markAsFinished();
     }
-    public static void access(SceneBuilder builder,SceneBuildingUtil util) {
-        var s=begin(builder,"fluid_access","Extending Fluid Container Connections");
-        show(s,util,A,AllBlocks.FLUID_TANK.getDefaultState()); water(s,A,2000);
-        show(s,util,B,CopperDynamics.FLUID_ACCESS_PORT.get().defaultBlockState().setValue(FluidAccessBlock.FACING,Direction.EAST));
-        text(s,util,B,"All faces of a Fluid Access Port share access to its attached container");
-        s.overlay().showOutline(PonderPalette.RED,"blocked",util.select().position(C),45);
-        text(s,util,C,"Fluid Access Ports and Fluid Bridges cannot extend each other");
-        s.world().setBlock(B,CopperDynamics.FLUID_BRIDGE.get().defaultBlockState().setValue(FluidAccessBlock.FACING,Direction.EAST),true);
-        show(s,util,C,AllBlocks.FLUID_TANK.getDefaultState()); water(s,C,2000);
-        text(s,util,B,"A Fluid Bridge provides access to both end containers through one interface");
-        show(s,util,B.south(),AllBlocks.FLUID_PIPE.getDefaultState());
-        s.overlay().showFilterSlotInput(util.vector().centerOf(B),Direction.EAST,45);
-        text(s,util,B,"Use filters to assign different fluids to each container"); s.markAsFinished();
+    public static void redstonePump(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"redstone_pump","Using a Redstone Pump");
+        tank(s,u,SOURCE,6000);tank(s,u,SINK,0);
+        place(s,u,MACHINE,CopperDynamics.REDSTONE_FLUID_PUMP.get().defaultBlockState().setValue(RedstoneFluidPumpBlock.FACING,Direction.EAST));drive(s,u,MACHINE,32);
+        say(s,u,MACHINE,"This pump uses a Redstone Signal to choose which way the fluid goes");
+        route(s,u,SOURCE,SINK);water(s,SOURCE,3000);water(s,SINK,3000);
+        say(s,u,MACHINE,"Without a signal, fluid travels towards the green mark on the dial");
+        signal(s,u,MACHINE.north(),true);s.world().modifyBlock(MACHINE,state->state.setValue(RedstoneFluidPumpBlock.POWERED,true),true);
+        water(s,SOURCE,6000);water(s,SINK,0);say(s,u,MACHINE,"With a signal, fluid travels towards the red mark instead");s.markAsFinished();
     }
-    public static void tanks(SceneBuilder builder,SceneBuildingUtil util) {
-        var s=begin(builder,"smart_tanks","Dimensions of a Smart Fluid Tank");
-        var origin=new BlockPos(1,1,1);
-        tankStructure(s,util,origin,false);
-        text(s,util,B,"Smart Fluid Tanks can be combined to increase the total capacity");
-        text(s,util,B.above(),"Their cross-section can be 1×1, 2×2 or 3×3 blocks");
-        s.world().hideSection(util.select().fromTo(origin,origin.offset(1,2,1)),Direction.UP); s.idle(20);
-        for(var p:BlockPos.betweenClosed(origin,origin.offset(1,2,1)))
-            s.world().setBlock(p.immutable(),Blocks.AIR.defaultBlockState(),false);
-        tankStructure(s,util,origin,true);
-        text(s,util,B,"Horizontal Smart Fluid Tanks can be extended horizontally");
-        s.world().modifyBlockEntity(origin,SmartFluidTankBlockEntity.class,tank->{
-            tank.inventory.fill(new FluidStack(Fluids.WATER,24000),FluidAction.EXECUTE);
-            tank.inventory.fill(new FluidStack(Fluids.LAVA,16000),FluidAction.EXECUTE);
-        });
-        text(s,util,A,"A single tank structure can store multiple fluids");
-        s.overlay().showControls(util.vector().centerOf(B),Pointing.DOWN,45).rightClick().withItem(com.simibubi.create.AllItems.WRENCH.asStack());
-        text(s,util,B,"Using a Wrench, a tanks' window can be toggled"); s.markAsFinished();
+    public static void pumping(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"booster_pumping","Moving Fluid Further");tank(s,u,SOURCE,6000);tank(s,u,SINK,0);
+        place(s,u,MACHINE,CopperDynamics.BOOSTER_PUMP.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING,Direction.EAST));drive(s,u,MACHINE,32);
+        say(s,u,MACHINE,"An operating Booster Pump pushes fluid along its arrow");water(s,SOURCE,3000);water(s,SINK,3000);
+        say(s,u,MACHINE,"Its greater pressure and reach come with a higher Stress Impact");click(s,u,MACHINE,AllItems.WRENCH.asStack());
+        s.world().modifyBlock(MACHINE,state->state.setValue(BlockStateProperties.FACING,Direction.WEST),true);water(s,SOURCE,6000);water(s,SINK,0);
+        say(s,u,MACHINE,"Use a Wrench to send the fluid back the other way");s.markAsFinished();
     }
-    /** Ponder does not run server connectivity: stage complete controller/member data explicitly. */
-    private static void tankStructure(CreateSceneBuilder s,SceneBuildingUtil util,BlockPos origin,boolean horizontal) {
+    public static void bidirectionalPump(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"bidirectional_pump","Following the Drive Direction");tank(s,u,SOURCE,6000);tank(s,u,SINK,0);
+        place(s,u,MACHINE,CopperDynamics.BIDIRECTIONAL_FLUID_PUMP.get().defaultBlockState().setValue(BlockStateProperties.FACING,Direction.EAST));drive(s,u,MACHINE,32);
+        water(s,SOURCE,3000);water(s,SINK,3000);say(s,u,MACHINE,"Fluid follows the rotation driving this pump");
+        drive(s,u,MACHINE,-32);s.world().modifyBlock(MACHINE,state->state.setValue(BidirectionalFluidPumpBlock.REVERSED,true),true);
+        water(s,SOURCE,6000);water(s,SINK,0);say(s,u,MACHINE,"Reverse the rotation, and the fluid returns the other way");s.markAsFinished();
+    }
+    private static void corner(SceneBuilder b,SceneBuildingUtil u,boolean vertical){
+        var s=start(b,vertical?"vertical_turning_pump":"turning_pump",vertical?"Driving a Turning Pump from the Side":"Turning a Fluid Connection");
+        var block=vertical?CopperDynamics.VERTICAL_TURNING_BOOSTER_PUMP.get():CopperDynamics.TURNING_BOOSTER_PUMP.get();
+        var state=block.defaultBlockState().setValue(BlockStateProperties.FACING,Direction.EAST);var inlet=MACHINE.relative(TurningBoosterPumpBlock.branch(state));
+        tank(s,u,inlet,6000);tank(s,u,SINK,0);place(s,u,MACHINE,state);drive(s,u,MACHINE,32);
+        say(s,u,MACHINE,"The two adjacent mouths let fluid turn a corner");water(s,inlet,3000);water(s,SINK,3000);
+        say(s,u,MACHINE,vertical?"The through-shaft crosses the plane of the pipe mouths":"The shaft connections sit in the same plane as the pipe mouths");
+        click(s,u,MACHINE,AllItems.WRENCH.asStack());s.rotateCameraY(90);say(s,u,MACHINE,"Turn the pump with a Wrench to line up its mouths and shafts");s.markAsFinished();
+    }
+    public static void turningPump(SceneBuilder b,SceneBuildingUtil u){corner(b,u,false);}
+    public static void verticalTurningPump(SceneBuilder b,SceneBuildingUtil u){corner(b,u,true);}
+    public static void portablePump(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"portable_pump","Pumping by Hand");tank(s,u,SOURCE,3000);tank(s,u,SINK,0);
+        place(s,u,MACHINE,CopperDynamics.PORTABLE_PUMP.get().defaultBlockState().setValue(BlockStateProperties.FACING,Direction.EAST));click(s,u,MACHINE,ItemStack.EMPTY);drive(s,u,MACHINE,32);
+        say(s,u,MACHINE,"R-Click to give the pump a short turn by hand");water(s,SOURCE,2000);water(s,SINK,1000);
+        drive(s,u,MACHINE,-32);water(s,SOURCE,3000);water(s,SINK,0);say(s,u,MACHINE,"Sneak while operating it to turn in the opposite direction");
+        say(s,u,MACHINE,"Connect a shaft when the pump needs to run continuously");s.markAsFinished();
+    }
+    public static void buffering(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"buffered_delivery","Emptying a Buffer Pump");place(s,u,MACHINE,CopperDynamics.BUFFER_PUMP.get().defaultBlockState().setValue(BlockStateProperties.FACING,Direction.EAST));tank(s,u,SINK,0);
+        click(s,u,MACHINE,new ItemStack(Items.WATER_BUCKET));liquid(s,MACHINE,new FluidStack(Fluids.WATER,2000));say(s,u,MACHINE,"Fill the buffer by hand or through a Fluid Pipe");
+        drive(s,u,MACHINE,32);liquid(s,MACHINE,new FluidStack(Fluids.WATER,1000));water(s,SINK,1000);say(s,u,SINK,"Rotation sends the stored fluid out through the outlet");
+        say(s,u,MACHINE,"The pump holds two buckets; it needs another supply to fill it again");s.markAsFinished();
+    }
+    public static void creativeSupply(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"creative_supply","Choosing an Unlimited Supply");place(s,u,MACHINE,CopperDynamics.CREATIVE_DELIVERY_TANK.get().defaultBlockState().setValue(BlockStateProperties.FACING,Direction.EAST));tank(s,u,SINK,0);
+        click(s,u,MACHINE,new ItemStack(Items.WATER_BUCKET));s.world().modifyBlockEntity(MACHINE,CreativeDeliveryTankBlockEntity.class,be->be.select(new FluidStack(Fluids.WATER,1000)));
+        water(s,SINK,8000);say(s,u,MACHINE,"Choose a fluid with a filled container, and the tank keeps supplying it");
+        s.world().modifyBlockEntity(MACHINE,CreativeDeliveryTankBlockEntity.class,be->be.worldOutput.setValue(1));say(s,u,MACHINE,"The side control can also allow fluid to spill into the world");
+        click(s,u,MACHINE,AllItems.WRENCH.asStack());say(s,u,MACHINE,"Use a Wrench to point the outlet where it is needed");s.markAsFinished();
+    }
+    public static void valves(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_switching","Choosing a Pipe Branch");place(s,u,MACHINE,CopperDynamics.THREE_WAY_VALVE.get().defaultBlockState().setValue(BlockStateProperties.FACING,Direction.SOUTH));
+        for(var d:java.util.List.of(Direction.NORTH,Direction.SOUTH,Direction.UP))place(s,u,MACHINE.relative(d),AllBlocks.FLUID_PIPE.get().getAxisState(d.getAxis()));
+        s.overlay().showOutline(PonderPalette.BLUE,"common",u.select().position(MACHINE.north()),55);say(s,u,MACHINE.north(),"The silver mouth is shared by the two routes");
+        route(s,u,MACHINE.north(),MACHINE.south());say(s,u,MACHINE,"Without a signal, fluid can take the straight route");
+        signal(s,u,MACHINE.east(),true);s.world().modifyBlock(MACHINE,state->state.setValue(ThreeWayValveBlock.POWERED,true),true);route(s,u,MACHINE,MACHINE.above());
+        say(s,u,MACHINE.above(),"A Redstone Signal switches the common mouth to the side branch");s.markAsFinished();
+    }
+    public static void redstoneValve(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"redstone_valving","Closing a Fluid Connection");place(s,u,MACHINE,CopperDynamics.REDSTONE_FLUID_VALVE.get().defaultBlockState());
+        for(var d:java.util.List.of(Direction.NORTH,Direction.SOUTH))place(s,u,MACHINE.relative(d),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
+        say(s,u,MACHINE,"Fluid can pass through while the valve has no signal");signal(s,u,MACHINE.east(),true);
+        s.world().modifyBlock(MACHINE,state->state.setValue(RedstoneFluidValveBlock.POWERED,true).setValue(RedstoneFluidValveBlock.ENABLED,false),true);say(s,u,MACHINE,"Power the valve to close the connection");
+        signal(s,u,MACHINE.east(),false);s.world().modifyBlock(MACHINE,state->state.setValue(RedstoneFluidValveBlock.POWERED,false).setValue(RedstoneFluidValveBlock.ENABLED,true),true);say(s,u,MACHINE,"Remove the signal to open it again; a pump still moves the fluid");s.markAsFinished();
+    }
+    public static void omniPumping(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"omni_pumping","Giving Each Face a Job");place(s,u,MACHINE,CopperDynamics.OMNI_PUMP.get().defaultBlockState());click(s,u,MACHINE,AllItems.WRENCH.asStack());
+        say(s,u,MACHINE,"Use a Wrench on a face to choose its job");
+        s.world().modifyBlock(MACHINE,state->state.setValue(OmniPumpBlock.PORTS.get(Direction.WEST),OmniPumpBlock.INPUT).setValue(OmniPumpBlock.PORTS.get(Direction.EAST),OmniPumpBlock.OUTPUT).setValue(OmniPumpBlock.PORTS.get(Direction.UP),OmniPumpBlock.SHAFT),true);
+        tank(s,u,SOURCE,6000);tank(s,u,SINK,0);drive(s,u,MACHINE,32);route(s,u,SOURCE,SINK);
+        say(s,u,MACHINE,"Connect rotation to a Shaft port, then fluid travels from inputs to outputs");water(s,SOURCE,3000);water(s,SINK,3000);
+        s.world().modifyBlock(MACHINE,state->state.setValue(OmniPumpBlock.PORTS.get(Direction.EAST),OmniPumpBlock.CLOSED),true);say(s,u,SINK,"Close the output, and the pump stops taking fluid from the source");s.markAsFinished();
+    }
+    public static void metering(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"flow_metering","Watching Fluid Flow");place(s,u,MACHINE,CopperDynamics.FLOW_METER.get().getAxisState(Direction.Axis.Z).setValue(FlowMeterBlock.FACING,Direction.EAST));
+        for(var d:java.util.List.of(Direction.NORTH,Direction.SOUTH))place(s,u,MACHINE.relative(d),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
+        say(s,u,MACHINE,"Place the meter in a pipe run to watch its flow");s.world().modifyBlockEntity(MACHINE,FlowMeterBlockEntity.class,be->be.flowRate=500);
+        say(s,u,MACHINE,"The needle rises as more fluid passes through; Goggles show the exact rate");s.world().modifyBlockEntity(MACHINE,FlowMeterBlockEntity.class,be->be.flowRate=0);
+        say(s,u,MACHINE,"When the fluid stops, the needle returns to zero");click(s,u,MACHINE,AllItems.WRENCH.asStack());s.world().modifyBlock(MACHINE,state->state.setValue(FlowMeterBlock.FACING,Direction.WEST),true);s.rotateCameraY(180);s.markAsFinished();
+    }
+    public static void transfer(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_transfer","Passing Fluid Between Containers");tank(s,u,SOURCE,4000);tank(s,u,SINK,0);
+        place(s,u,MACHINE,CopperDynamics.FLUID_TRANSMITTER.get().defaultBlockState().setValue(FluidTransmitterBlock.FACING,Direction.EAST));
+        say(s,u,MACHINE,"Point the transmitter from one container towards another");water(s,SOURCE,3000);water(s,SINK,1000);say(s,u,SINK,"It moves fluid in small batches without rotational power");
+        signal(s,u,MACHINE.north(),true);s.world().modifyBlock(MACHINE,state->state.setValue(FluidTransmitterBlock.POWERED,true),true);say(s,u,MACHINE,"A Redstone Signal pauses the transfer");s.markAsFinished();
+    }
+    public static void hatches(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_hatches","Reaching into a Fluid Container");tank(s,u,SOURCE,3000);
+        place(s,u,MACHINE,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST));
+        click(s,u,MACHINE,new ItemStack(Items.BUCKET));say(s,u,MACHINE,"A Fluid Hatch gives access to the container behind it");water(s,SOURCE,2000);
+        say(s,u,MACHINE,"Use a handheld container on the front to take fluid out or put it back");s.markAsFinished();
+    }
+    public static void smartHatch(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"smart_hatch","Choosing What Passes Through a Hatch");tank(s,u,SOURCE,3000);
+        place(s,u,MACHINE,CopperDynamics.SMART_FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST));
+        s.world().setFilterData(u.select().position(MACHINE),SmartFluidHatchBlockEntity.class,new ItemStack(Items.WATER_BUCKET));
+        say(s,u,MACHINE,"Set a fluid sample or Fluid Filter on the Smart Hatch");click(s,u,MACHINE,new ItemStack(Items.BUCKET));water(s,SOURCE,2000);
+        say(s,u,MACHINE,"Only matching fluids can pass through this entrance");s.markAsFinished();
+    }
+    public static void access(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_access","Adding Another Fluid Entrance");tank(s,u,SOURCE,4000);
+        place(s,u,MACHINE,CopperDynamics.FLUID_ACCESS_PORT.get().defaultBlockState().setValue(FluidAccessBlock.FACING,Direction.EAST));
+        place(s,u,MACHINE.south(),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
+        say(s,u,MACHINE,"Attach the port to a container to give it more fluid connections");route(s,u,SOURCE,MACHINE.south());say(s,u,MACHINE.south(),"The other faces reach the same stored fluid");
+        signal(s,u,MACHINE.above(),true);s.world().modifyBlock(MACHINE,state->state.setValue(FluidAccessBlock.POWERED,true),true);say(s,u,MACHINE,"Power the port to disconnect these connections");s.markAsFinished();
+    }
+    public static void bridge(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_bridge","Sharing an Entrance Between Two Containers");tank(s,u,SOURCE,4000);tank(s,u,SINK,0);liquid(s,SINK,new FluidStack(Fluids.LAVA,2000));
+        place(s,u,MACHINE,CopperDynamics.FLUID_BRIDGE.get().defaultBlockState().setValue(FluidAccessBlock.FACING,Direction.EAST).setValue(FluidAccessBlock.ATTACHED_NEGATIVE,true).setValue(FluidAccessBlock.ATTACHED_POSITIVE,true));place(s,u,MACHINE.south(),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
+        say(s,u,MACHINE,"A Fluid Bridge reaches the containers at both ends");s.overlay().showFilterSlotInput(u.vector().blockSurface(MACHINE,Direction.EAST),Direction.EAST,50);
+        s.world().modifyBlockEntity(MACHINE,FluidAccessBlockEntity.class,be->be.filters.get(Direction.WEST).setFilter(new ItemStack(Items.WATER_BUCKET)));
+        say(s,u,MACHINE,"Give each end a filter when different fluids should use different containers");say(s,u,MACHINE,"Connect directly to containers; ports and bridges cannot extend one another");s.markAsFinished();
+    }
+    public static void tanks(SceneBuilder b,SceneBuildingUtil u){storage(b,u,false);}
+    public static void horizontalTanks(SceneBuilder b,SceneBuildingUtil u){storage(b,u,true);}
+    private static void storage(SceneBuilder b,SceneBuildingUtil u,boolean horizontal){
+        var s=start(b,horizontal?"horizontal_tanks":"smart_tanks",horizontal?"Building a Horizontal Tank":"Sharing a Tank Between Fluids");
         var block=horizontal?CopperDynamics.HORIZONTAL_SMART_TANK.get():CopperDynamics.SMART_FLUID_TANK.get();
-        for(int layer=0;layer<3;layer++) {
-            for(int x=0;x<2;x++) for(int z=0;z<2;z++) {
-                var pos=origin.offset(horizontal?layer:x,horizontal?x:layer,z);
-                int localX=horizontal?z:x,localZ=horizontal?1-x:z;
-                var shape=localX==0
-                    ?(localZ==0?com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_NW:com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_SW)
-                    :(localZ==0?com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_NE:com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_SE);
-                var state=block.defaultBlockState()
-                    .setValue(com.simibubi.create.content.fluids.tank.FluidTankBlock.BOTTOM,layer==0)
-                    .setValue(com.simibubi.create.content.fluids.tank.FluidTankBlock.TOP,layer==2)
-                    .setValue(com.simibubi.create.content.fluids.tank.FluidTankBlock.SHAPE,shape);
-                if(horizontal) state=state.setValue(HorizontalSmartTankBlock.AXIS,Direction.Axis.X);
-                s.world().setBlock(pos,state,false);
-                s.world().modifyBlockEntity(pos,SmartFluidTankBlockEntity.class,tank->{
-                    tank.preventConnectivityUpdate();
-                    tank.setController(origin);
-                    tank.setWidth(2); tank.setHeight(3); tank.setWindows(true);
-                });
-            }
-            var from=origin.offset(horizontal?layer:0,horizontal?0:layer,0);
-            var to=from.offset(horizontal?0:1,horizontal?1:0,1);
-            s.world().showSection(util.select().fromTo(from,to),Direction.DOWN); s.idle(15);
+        var origin=SOURCE;int length=3;
+        for(int i=0;i<length;i++){
+            var pos=horizontal?origin.east(i):origin.above(i);
+            var state=block.defaultBlockState().setValue(com.simibubi.create.content.fluids.tank.FluidTankBlock.BOTTOM,i==0).setValue(com.simibubi.create.content.fluids.tank.FluidTankBlock.TOP,i==length-1);
+            if(horizontal)state=state.setValue(HorizontalSmartTankBlock.AXIS,Direction.Axis.X);
+            place(s,u,pos,state);
+            s.world().modifyBlockEntity(pos,SmartFluidTankBlockEntity.class,be->{be.preventConnectivityUpdate();be.setController(origin);be.setWidth(1);be.setHeight(length);});
         }
+        say(s,u,origin,horizontal?"Build along the horizontal axis to extend this tank":"Stack the tanks to join their storage space");
+        s.world().modifyBlockEntity(origin,SmartFluidTankBlockEntity.class,be->{be.inventory.fill(new FluidStack(Fluids.WATER,4000),FluidAction.EXECUTE);be.inventory.fill(new FluidStack(Fluids.LAVA,2000),FluidAction.EXECUTE);});
+        say(s,u,origin,"Different fluids can share the same tank; their combined amount uses its capacity");click(s,u,origin,AllItems.WRENCH.asStack());
+        s.world().modifyBlockEntity(origin,SmartFluidTankBlockEntity.class,be->be.setWindows(false));say(s,u,origin,"Use a Wrench to open or close the viewing windows");s.markAsFinished();
     }
-    public static void faucets(SceneBuilder builder,SceneBuildingUtil util) {
-        var s=begin(builder,"fluid_faucets","Pouring Fluids using Faucets");
-        var source=new BlockPos(2,3,1); var faucet=new BlockPos(2,3,2); var target=faucet.below();
-        show(s,util,source,AllBlocks.FLUID_TANK.getDefaultState()); water(s,source,4000);
-        show(s,util,faucet,CopperDynamics.FAUCET.get().defaultBlockState().setValue(FaucetBlock.FACING,Direction.SOUTH));
-        show(s,util,target,Blocks.CAULDRON.defaultBlockState());
-        text(s,util,faucet,"Faucets attach to the side of a fluid container");
-        s.overlay().showControls(util.vector().centerOf(faucet),Pointing.DOWN,45).rightClick();
-        s.world().modifyBlock(faucet,state->state.setValue(FaucetBlock.OPEN,true),false);
-        s.world().setBlock(target,Blocks.WATER_CAULDRON.defaultBlockState().setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL,3),true);
-        text(s,util,target,"Open the Faucet to fill a container directly below");
-        s.world().setBlock(faucet,CopperDynamics.SMART_FAUCET.get().defaultBlockState().setValue(FaucetBlock.FACING,Direction.SOUTH),true);
-        s.world().modifyBlock(faucet,state->state.setValue(FaucetBlock.OPEN,true),false);
-        s.world().setBlock(target,Blocks.AIR.defaultBlockState(),false);
-        show(s,util,faucet.below(2),AllBlocks.DEPOT.getDefaultState());
-        s.world().createItemOnBeltLike(faucet.below(2),Direction.NORTH,new ItemStack(Items.GLASS_BOTTLE));
-        s.idle(25);water(s,source,3750);
-        s.world().modifyBlockEntity(faucet.below(2),com.simibubi.create.content.logistics.depot.DepotBlockEntity.class,be->be.getBehaviour(com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TYPE)
-            .handleProcessingOnAllItems(item->{var result=item.copy();result.stack=net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,net.minecraft.world.item.alchemy.Potions.WATER);return com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TransportedResult.convertToAndLeaveHeld(java.util.List.of(result),null);}));
-        text(s,util,faucet.below(2),"Smart Faucets can also fill items on Belts or Depots two blocks below"); s.markAsFinished();
-    }
-    public static void atomizing(SceneBuilder builder,SceneBuildingUtil util) {
-        var s=begin(builder,"fluid_atomizing","Bulk Processing using Fluid Atomizers");
-        show(s,util,B,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));
-        text(s,util,B,"Supply rotation at the rear and connect Fluid Pipes at the sides");
-        s.overlay().showControls(util.vector().centerOf(B),Pointing.DOWN,45).rightClick().withItem(new ItemStack(Items.WATER_BUCKET));
-        water(s,B,3000); s.world().setKineticSpeed(util.select().position(B),32);
-        text(s,util,B,"Handheld fluid containers can also be emptied or filled by R-Clicking");
-        var depot=new BlockPos(2,1,4); show(s,util,depot,AllBlocks.DEPOT.getDefaultState());
-        s.world().createItemOnBeltLike(depot,Direction.NORTH,com.simibubi.create.AllItems.CRUSHED_IRON.asStack());
-        text(s,util,depot,"Air currents passing through the Atomizer can process items in bulk");
-        s.world().modifyBlockEntity(depot,com.simibubi.create.content.logistics.depot.DepotBlockEntity.class,be->be.getBehaviour(com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TYPE)
-            .handleProcessingOnAllItems(item->{var result=item.copy();result.stack=new ItemStack(Items.IRON_NUGGET,9);return com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour.TransportedResult.convertToAndLeaveHeld(java.util.List.of(result),null);}));
-        s.idle(25);
-        s.world().modifyBlock(B,state->state.setValue(FluidAtomizerBlock.POWERED,true),false);
-        text(s,util,B,"A Redstone Signal stops atomizing without stopping the air current"); s.markAsFinished();
-    }
-    public static void valves(SceneBuilder builder,SceneBuildingUtil util) {
-        var s=begin(builder,"fluid_switching","Switching Fluid Pipe Connections");
-        show(s,util,B,CopperDynamics.THREE_WAY_VALVE.get().defaultBlockState());
-        show(s,util,B.north(),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
-        show(s,util,B.south(),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
-        show(s,util,B.above(),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Y));
-        s.overlay().showOutline(PonderPalette.BLUE,"common",util.select().position(B.north()),55);
-        text(s,util,B,"The silver connector is shared by both connections");
-        text(s,util,B,"Without a Redstone Signal, it connects to the opposite end");
-        s.overlay().showOutline(PonderPalette.GREEN,"route",util.select().fromTo(B,B.south()),55);
-        s.world().modifyBlock(B,state->state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED,true),false);
-        show(s,util,B.east(),Blocks.REDSTONE_BLOCK.defaultBlockState());
-        text(s,util,B,"A Redstone Signal switches it to the side connection");
-        s.overlay().showOutline(PonderPalette.GREEN,"route",util.select().fromTo(B,B.above()),55);
-        text(s,util,B,"Mechanical Pumps still determine the direction of flow"); s.markAsFinished();
-    }
-    public static void collection(SceneBuilder builder,SceneBuildingUtil util) {
-        var s=begin(builder,"fluid_collection","Collecting Fluids");
-        show(s,util,B,AllBlocks.FLUID_TANK.getDefaultState());
-        var grate=B.above();
-        show(s,util,grate,CopperDynamics.COPPER_COLLECTION_GRATE.get().defaultBlockState());
-        show(s,util,grate.above(),Blocks.WATER.defaultBlockState());
-        text(s,util,grate,"Collection Grates collect fluids touching their top face");
-        s.world().setBlock(grate.above(),Blocks.AIR.defaultBlockState(),false); water(s,B,1000);
-        text(s,util,B,"Collected fluids drain into a container directly below");
-        s.world().setBlock(grate,CopperDynamics.SMART_COLLECTION_GRATE.get().defaultBlockState(),true);
-        text(s,util,grate,"Smart Collection Grates can filter fluids; Redstone pauses collection and draining");
-        s.overlay().showFilterSlotInput(util.vector().centerOf(grate),Direction.SOUTH,45);
-        s.world().setFilterData(util.select().position(grate),SmartCollectionGrateBlockEntity.class,new ItemStack(Items.WATER_BUCKET));
-        text(s,util,grate,"Use a filled container or Fluid Filter in the filter slot; lit red indicators mean a Redstone signal is pausing the grate");
-        s.world().modifyBlock(grate,state->state.setValue(SmartCollectionGrateBlock.POWERED,true),true);
-        show(s,util,grate.east(),Blocks.REDSTONE_BLOCK.defaultBlockState());
-        s.idle(25);s.markAsFinished();
-    }
-    public static void waterSupply(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"water_supply","Supplying Adjacent Containers");
-        show(s,util,B,CopperDynamics.COPPER_WATER_SUPPLY.get().defaultBlockState());
-        show(s,util,C,AllBlocks.FLUID_TANK.getDefaultState());
-        text(s,util,B,"Water Supply Boxes automatically supply water to adjacent containers on all six sides");
-        water(s,C,4000);
-        s.world().modifyBlock(B,state->state.setValue(CopperWaterSupplyBlock.POWERED,true),true);
+    public static void faucets(SceneBuilder b,SceneBuildingUtil u){faucetScene(b,u,false);}
+    public static void smartFaucet(SceneBuilder b,SceneBuildingUtil u){faucetScene(b,u,true);}
+    private static void faucetScene(SceneBuilder b,SceneBuildingUtil u,boolean smart){
+        var s=start(b,smart?"smart_faucet":"fluid_faucets",smart?"Filling Items with a Smart Faucet":"Pouring from a Faucet");
+        var source=new BlockPos(2,3,1);var faucet=source.south();tank(s,u,source,4000);
+        place(s,u,faucet,(smart?CopperDynamics.SMART_FAUCET.get():CopperDynamics.FAUCET.get()).defaultBlockState().setValue(FaucetBlock.FACING,Direction.SOUTH).setValue(FaucetBlock.OPEN,true));
+        if(!smart){place(s,u,faucet.below(),Blocks.CAULDRON.defaultBlockState());click(s,u,faucet,ItemStack.EMPTY);s.world().setBlock(faucet.below(),Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,3),true);say(s,u,faucet,"Open the Faucet to pour from the rear container into the container below");signal(s,u,faucet.east(),true);s.world().modifyBlock(faucet,state->state.setValue(FaucetBlock.POWERED,true),true);say(s,u,faucet,"Close it by hand, or pause it with a Redstone Signal");}
+        else{var p=faucet.below(2);depot(s,u,p,new ItemStack(Items.GLASS_BOTTLE));say(s,u,faucet,"Place the Smart Faucet two blocks above a Depot or Belt");
+            s.world().modifyBlockEntity(faucet,SmartFaucetBlockEntity.class,be->be.setOutputMode(true));s.world().setFilterData(u.select().position(faucet),SmartFaucetBlockEntity.class,new ItemStack(Items.POTION));say(s,u,faucet,"Hold R-Click on the filter slot to choose Fluid Filter or Output Filter");
+            convert(s,p,net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,net.minecraft.world.item.alchemy.Potions.WATER));water(s,source,3750);say(s,u,p,"A matching filling recipe turns the bottle into its filled result");}
         s.markAsFinished();
     }
-    public static void waterBasin(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"water_basin","Drawing Unlimited Water");
-        show(s,util,B,CopperDynamics.COPPER_WATER_BASIN.get().defaultBlockState());
-        s.overlay().showControls(util.vector().topOf(B),Pointing.DOWN,45).rightClick().withItem(new ItemStack(Items.BUCKET));
-        text(s,util,B,"Copper Water Basins supply handheld containers and pipes, but do not fill adjacent containers automatically"); s.markAsFinished();
+    public static void atomizing(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_atomizing","Washing with an Atomizer");place(s,u,MACHINE,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));click(s,u,MACHINE,new ItemStack(Items.WATER_BUCKET));water(s,MACHINE,3000);drive(s,u,MACHINE,32);
+        var p=MACHINE.south(2);depot(s,u,p,AllItems.CRUSHED_IRON.asStack());say(s,u,MACHINE,"Give the Atomizer water and rotation, and its air current can wash items");
+        washedIron(s,u,p);say(s,u,p,"Washing Crushed Iron yields Iron Nuggets, with a chance of Redstone as well");signal(s,u,MACHINE.east(),true);s.world().modifyBlock(MACHINE,state->state.setValue(FluidAtomizerBlock.POWERED,true),true);
+        s.world().modifyBlockEntity(MACHINE,FluidAtomizerBlockEntity.class,be->{var tag=be.saveWithFullMetadata(be.getLevel().registryAccess());tag.putBoolean("MistActive",false);be.readClient(tag,be.getLevel().registryAccess());});
+        say(s,u,MACHINE,"A Redstone Signal stops the mist while the fan keeps turning");s.markAsFinished();
     }
-    public static void transfer(SceneBuilder builder,SceneBuildingUtil util) {
-        var s=begin(builder,"fluid_transfer","Fluid Transportation using Fluid Transmitters");
-        var source=new BlockPos(2,1,1); var target=new BlockPos(2,1,3);
-        show(s,util,source,AllBlocks.FLUID_TANK.getDefaultState()); water(s,source,3000);
-        show(s,util,B,CopperDynamics.FLUID_TRANSMITTER.get().defaultBlockState().setValue(FluidTransmitterBlock.FACING,Direction.SOUTH));
-        show(s,util,target,AllBlocks.FLUID_TANK.getDefaultState());
-        text(s,util,B,"Fluid Transmitters move fluids between end containers without rotational power");
-        s.overlay().showOutline(PonderPalette.BLUE,"input",util.select().position(source),55);
-        s.overlay().showOutline(PonderPalette.GREEN,"output",util.select().position(target),55);
-        water(s,source,2000); water(s,target,1000);
-        text(s,util,B,"The arrow indicates the direction of flow");
-        s.overlay().showControls(util.vector().centerOf(B),Pointing.DOWN,45).rightClick().withItem(com.simibubi.create.AllItems.WRENCH.asStack());
-        s.world().modifyBlock(B,state->state.setValue(FluidTransmitterBlock.FACING,Direction.NORTH),false);
-        text(s,util,B,"A Wrench can be used to reverse the direction");
-        s.world().modifyBlock(B,state->state.setValue(FluidTransmitterBlock.POWERED,true),false);
-        text(s,util,B,"A Redstone Signal pauses the transfer"); s.markAsFinished();
+    public static void outputFiltering(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"atomizer_output_filter","Choosing the Atomizer's Products");place(s,u,MACHINE,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));water(s,MACHINE,3000);drive(s,u,MACHINE,32);
+        var p=MACHINE.south(2);depot(s,u,p,AllItems.CRUSHED_IRON.asStack());s.overlay().showFilterSlotInput(u.vector().of(3.01,1.5,2.25),Direction.EAST,50);
+        s.world().setFilterData(u.select().position(MACHINE),FluidAtomizerBlockEntity.class,new ItemStack(Items.DIAMOND));say(s,u,p,"If the recipe cannot make the selected product, the input stays where it is");
+        s.world().setFilterData(u.select().position(MACHINE),FluidAtomizerBlockEntity.class,new ItemStack(Items.IRON_NUGGET));washedIron(s,u,p);say(s,u,MACHINE,"Choose Iron Nuggets to allow washing; Redstone can still appear as a byproduct");
+        say(s,u,MACHINE,"The filter chooses products within the current process; the fluid still chooses the process");s.markAsFinished();
     }
-    public static void ordering(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"fluid_ordering","Monitoring and Ordering Fluids");
-        var tank=new BlockPos(2,1,1);var packager=new BlockPos(2,1,2);
-        var gauge=packager.south();var link=packager.above();
-        var network=java.util.UUID.fromString("ccd00000-0000-0000-0000-000000000001");
-        show(s,util,tank,AllBlocks.FLUID_TANK.getDefaultState());water(s,tank,1000);
-        show(s,util,packager,CopperDynamics.FLUID_PACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.SOUTH));
-        show(s,util,link,AllBlocks.STOCK_LINK.getDefaultState()
-            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE,
-                net.minecraft.world.level.block.state.properties.AttachFace.FLOOR));
-        s.overlay().showControls(util.vector().topOf(link),Pointing.DOWN,50).rightClick()
-            .withItem(new ItemStack(CopperDynamics.FLUID_GAUGE_ITEM.get()));
-        text(s,util,link,"Use a Fluid Factory Gauge on a Stock Link to select its logistics network");
-        show(s,util,gauge,CopperDynamics.FLUID_GAUGE.get().defaultBlockState()
-            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE,
-                net.minecraft.world.level.block.state.properties.AttachFace.WALL)
-            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH));
-        s.world().modifyBlockEntity(gauge,FluidGaugeBlockEntity.class,be->{
-            be.addPanel(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.PanelSlot.TOP_LEFT,network);
-            be.restocker=true;
-        });
-        text(s,util,gauge,"Place the Gauge on a receiving Fluid Packager to maintain stock in its rear container");
-        s.overlay().showControls(util.vector().blockSurface(gauge,Direction.SOUTH),Pointing.RIGHT,50)
-            .rightClick().withItem(new ItemStack(Items.WATER_BUCKET));
-        s.world().modifyBlockEntity(gauge,FluidGaugeBlockEntity.class,be->{
-            var panel=be.panels.get(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.PanelSlot.TOP_LEFT);
-            panel.setFilter(new ItemStack(Items.WATER_BUCKET));panel.count=4000;panel.upTo=true;
-        });
-        text(s,util,gauge,"Select a fluid with a filled container and set the target amount in mB");
-        s.world().modifyBlockEntity(packager,FluidPackagerBlockEntity.class,be->{
-            be.previouslyUnwrapped=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,3000));
-            be.animationInward=true;be.animationTicks=PackagerBlockEntity.CYCLE;
-        });
-        water(s,tank,4000);
-        s.world().modifyBlockEntity(gauge,FluidGaugeBlockEntity.class,be->{
-            be.panels.get(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.PanelSlot.TOP_LEFT).satisfied=true;
-        });
-        text(s,util,tank,"Deliveries arrive as Copper Packages and replenish the selected fluid");
-        s.world().modifyBlockEntity(gauge,FluidGaugeBlockEntity.class,be->{
-            be.panels.get(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.PanelSlot.TOP_LEFT).count=0;
-        });
-        text(s,util,gauge,"Set the target to zero to monitor stock without requesting deliveries");
+    public static void collection(SceneBuilder b,SceneBuildingUtil u){collect(b,u,false);}
+    public static void smartCollection(SceneBuilder b,SceneBuildingUtil u){collect(b,u,true);}
+    private static void collect(SceneBuilder b,SceneBuildingUtil u,boolean smart){
+        var s=start(b,smart?"smart_collection":"fluid_collection",smart?"Filtering Collected Fluid":"Catching Fluid from Above");tank(s,u,MACHINE,0);var grate=MACHINE.above();place(s,u,grate,(smart?CopperDynamics.SMART_COLLECTION_GRATE.get():CopperDynamics.COPPER_COLLECTION_GRATE.get()).defaultBlockState());place(s,u,grate.above(),Blocks.WATER.defaultBlockState());
+        say(s,u,grate,"Fluid touching the grate is collected and sent into the container below");s.world().setBlock(grate.above(),Blocks.AIR.defaultBlockState(),true);water(s,MACHINE,1000);
+        if(smart){s.world().setFilterData(u.select().position(grate),SmartCollectionGrateBlockEntity.class,new ItemStack(Items.WATER_BUCKET));say(s,u,grate,"Set a sample or Fluid Filter to choose what the grate collects");signal(s,u,grate.east(),true);s.world().modifyBlock(grate,state->state.setValue(SmartCollectionGrateBlock.POWERED,true),true);say(s,u,grate,"Lit red marks mean a signal has paused collection and draining");}
         s.markAsFinished();
     }
-    public static void turningPump(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"turning_pump","Turning Fluid Flow");
-        var state=CopperDynamics.TURNING_BOOSTER_PUMP.get().defaultBlockState().setValue(TurningBoosterPumpBlock.FACING,Direction.SOUTH);
-        show(s,util,B,state);show(s,util,B.south(),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
-        var branch=TurningBoosterPumpBlock.branch(state);show(s,util,B.relative(branch),AllBlocks.FLUID_PIPE.get().getAxisState(branch.getAxis()));
-        s.world().setKineticSpeed(util.select().position(B),32);
-        text(s,util,B,"Transfers fluid between adjacent mouths; the shafts lie in the same plane as the mouths");s.markAsFinished();
+    public static void waterSupply(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"water_supply","Letting Water Come to You");place(s,u,MACHINE,CopperDynamics.COPPER_WATER_SUPPLY.get().defaultBlockState());tank(s,u,SINK,0);water(s,SINK,8000);say(s,u,MACHINE,"The Water Supply Box fills adjacent containers with an unlimited supply of water");signal(s,u,MACHINE.north(),true);s.world().modifyBlock(MACHINE,state->state.setValue(CopperWaterSupplyBlock.POWERED,true),true);say(s,u,MACHINE,"Power the box to pause automatic supply; buckets and pipes can still draw water");s.markAsFinished();
     }
-    public static void verticalTurningPump(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"vertical_turning_pump","Connecting Perpendicular Shafts");
-        show(s,util,B,CopperDynamics.VERTICAL_TURNING_BOOSTER_PUMP.get().defaultBlockState());
-        s.world().setKineticSpeed(util.select().position(B),32);
-        text(s,util,B,"The through-shaft is perpendicular to the plane of the two adjacent pipe mouths");s.markAsFinished();
+    public static void waterBasin(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"water_basin","Taking Water from a Basin");place(s,u,MACHINE,CopperDynamics.COPPER_WATER_BASIN.get().defaultBlockState());click(s,u,MACHINE,new ItemStack(Items.BUCKET));say(s,u,MACHINE,"This basin never runs out of water; fill containers at its surface");place(s,u,SINK,AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.X));say(s,u,SINK,"A pump can draw water through a pipe as well");say(s,u,MACHINE,"Sneak while emptying a container into the basin to discard its fluid");s.markAsFinished();
     }
-    public static void redstonePump(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"redstone_pump","Reversing Flow with Redstone");
-        show(s,util,B,CopperDynamics.REDSTONE_FLUID_PUMP.get().defaultBlockState().setValue(RedstoneFluidPumpBlock.FACING,Direction.SOUTH));
-        s.world().setKineticSpeed(util.select().position(B),32);
-        text(s,util,B,"Supply rotational power to pump fluid");
-        show(s,util,B.east(),Blocks.REDSTONE_BLOCK.defaultBlockState());
-        s.world().modifyBlock(B,state->state.setValue(RedstoneFluidPumpBlock.POWERED,true),true);
-        text(s,util,B,"A Redstone Signal reverses flow without reversing the drive");s.markAsFinished();
+    public static void packaging(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_packaging","Putting Fluid in a Package");tank(s,u,SOURCE,4000);place(s,u,MACHINE,CopperDynamics.FLUID_PACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.EAST));
+        say(s,u,MACHINE,"Place the Fluid Packager against the container it should empty");signal(s,u,MACHINE.north(),true);s.world().modifyBlock(MACHINE,state->state.setValue(PackagerBlock.POWERED,true),true);
+        s.world().modifyBlockEntity(MACHINE,FluidPackagerBlockEntity.class,be->{be.heldBox=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,4000));be.animationInward=false;be.animationTicks=PackagerBlockEntity.CYCLE;});water(s,SOURCE,0);
+        say(s,u,MACHINE,"A Redstone Signal packs the fluid into a Copper Package");
+        s.world().modifyBlockEntity(MACHINE,FluidPackagerBlockEntity.class,be->{be.previouslyUnwrapped=be.heldBox.copy();be.heldBox=ItemStack.EMPTY;be.animationInward=true;be.animationTicks=PackagerBlockEntity.CYCLE;});water(s,SOURCE,4000);say(s,u,SOURCE,"Send a Copper Package back to a Fluid Packager to empty it into the container");
+        s.world().setBlock(SOURCE,Blocks.BARREL.defaultBlockState(),true);var items=new net.neoforged.neoforge.items.ItemStackHandler(9);items.setStackInSlot(0,new ItemStack(Items.IRON_INGOT,4));var mixed=CompositePackageItem.containing(items,java.util.List.of(new FluidStack(Fluids.WATER,1000)));
+        s.world().modifyBlockEntity(MACHINE,FluidPackagerBlockEntity.class,be->{be.previouslyUnwrapped=mixed;be.animationInward=true;be.animationTicks=PackagerBlockEntity.CYCLE;});s.idle(20);
+        s.world().modifyBlockEntity(SOURCE,net.minecraft.world.level.block.entity.BarrelBlockEntity.class,be->be.setItem(0,new ItemStack(Items.IRON_INGOT,4)));
+        s.world().modifyBlockEntity(MACHINE,FluidPackagerBlockEntity.class,be->{be.heldBox=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,1000));be.animationInward=false;be.animationTicks=PackagerBlockEntity.CYCLE;});say(s,u,MACHINE,"With an item container behind it, a Brass Package leaves its items there and sends its fluid out in Copper Packages");s.markAsFinished();
     }
-    public static void bidirectionalPump(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"bidirectional_pump","Reversing Flow with Rotation");
-        show(s,util,B,CopperDynamics.BIDIRECTIONAL_FLUID_PUMP.get().defaultBlockState());
-        s.world().setKineticSpeed(util.select().position(B),32);
-        text(s,util,B,"The drive direction determines the fluid direction");
-        s.world().setKineticSpeed(util.select().position(B),-32);
-        s.world().modifyBlock(B,state->state.setValue(BidirectionalFluidPumpBlock.REVERSED,true),true);
-        text(s,util,B,"Reverse the rotation to reverse fluid flow");s.markAsFinished();
+    public static void repackaging(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_repackaging","Bringing an Order Together");place(s,u,SOURCE,Blocks.BARREL.defaultBlockState());place(s,u,MACHINE,CopperDynamics.FLUID_REPACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.EAST));
+        var items=new net.neoforged.neoforge.items.ItemStackHandler(9);items.setStackInSlot(0,new ItemStack(Items.IRON_INGOT,4));var a=com.simibubi.create.content.logistics.box.PackageItem.containing(items);var f=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,1000));
+        com.simibubi.create.content.logistics.box.PackageItem.setOrder(a,42,0,true,0,false,null);com.simibubi.create.content.logistics.box.PackageItem.setOrder(f,42,0,true,1,true,null);
+        com.simibubi.create.content.logistics.box.PackageItem.addAddress(a,"Workshop");com.simibubi.create.content.logistics.box.PackageItem.addAddress(f,"Workshop");
+        s.world().modifyBlockEntity(SOURCE,net.minecraft.world.level.block.entity.BarrelBlockEntity.class,be->{be.setItem(0,a.copy());be.setItem(1,f.copy());});say(s,u,SOURCE,"Collect the packages of one order in the container behind the Repackager");
+        s.world().modifyBlockEntity(SOURCE,net.minecraft.world.level.block.entity.BarrelBlockEntity.class,be->be.clearContent());var output=CompositePackageItem.containing(items,java.util.List.of(new FluidStack(Fluids.WATER,1000)));com.simibubi.create.content.logistics.box.PackageItem.addAddress(output,"Workshop");
+        s.world().modifyBlockEntity(MACHINE,PackagerBlockEntity.class,be->{be.heldBox=output;be.animationTicks=PackagerBlockEntity.CYCLE;be.animationInward=false;});say(s,u,MACHINE,"Once the order is complete, its items and fluids can travel together in Brass Packages");say(s,u,MACHINE,"The packages keep their delivery address for the rest of the journey");s.markAsFinished();
     }
-    public static void portablePump(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"portable_pump","Operating a Portable Pump");
-        show(s,util,B,CopperDynamics.PORTABLE_PUMP.get().defaultBlockState());
-        s.overlay().showControls(util.vector().topOf(B),Pointing.DOWN,45).rightClick();
-        s.world().modifyBlockEntity(B,PortableFluidPumpBlockEntity.class,be->be.setSpeed(32));
-        text(s,util,B,"R-Click to pump manually; Sneak-R-Click to reverse manual rotation");
-        s.world().setKineticSpeed(util.select().position(B),-32);
-        text(s,util,B,"A shaft can also drive the pump continuously");s.markAsFinished();
+    public static void fluidArm(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_arm_setup","Teaching a Fluid Arm Where to Go");tank(s,u,SOURCE,3000);tank(s,u,SINK,0);var in=SOURCE.south();var out=SINK.south();var arm=MACHINE.south(2);
+        for(var p:java.util.List.of(in,out))place(s,u,p,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.NORTH));
+        click(s,u,in,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,in,"Hold the Fluid Arm and select the entrance it should take fluid from");click(s,u,out,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,out,"Click the other Hatch again to make it an output");
+        place(s,u,arm,CopperDynamics.FLUID_ARM.get().defaultBlockState());drive(s,u,arm,32);
+        s.world().modifyBlockEntity(arm,FluidArmBlockEntity.class,be->{var w=be.getLevel();be.configure(java.util.List.of(new dev.ccd.logistics.FluidArmPoint(w,in,w.getBlockState(in),Direction.SOUTH,com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.TAKE),new dev.ccd.logistics.FluidArmPoint(w,out,w.getBlockState(out),Direction.SOUTH,com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.DEPOSIT)));});
+        armMove(s,arm,false,ItemStack.EMPTY);water(s,SOURCE,2000);armMove(s,arm,true,FluidArmCargoItem.containing(new FluidStack(Fluids.WATER,1000)));water(s,SINK,1000);
+        s.world().modifyBlockEntity(arm,FluidArmBlockEntity.class,be->((dev.ccd.mixin.FluidArmAccessor)(Object)be).ccd$held(ItemStack.EMPTY));say(s,u,arm,"Place the Arm and supply rotation; it carries fluid between the selected points");say(s,u,arm,"The north and south controls choose scheduling; the east and west slots choose filtering and item filling");s.markAsFinished();
     }
-    public static void buffering(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"buffered_delivery","Supplying Stored Fluids");
-        show(s,util,B,CopperDynamics.BUFFER_PUMP.get().defaultBlockState().setValue(BufferPumpBlock.FACING,Direction.SOUTH));
-        text(s,util,B,"Buffer Pumps hold 2000 mB supplied by pipes or handheld containers");
-        text(s,util,B,"Rotational power delivers stored fluid through the outlet without extracting from other containers");
-        show(s,util,B.south(),AllBlocks.FLUID_TANK.getDefaultState());
-        s.world().modifyBlockEntity(B,BufferPumpBlockEntity.class,be->be.buffer.fill(new FluidStack(Fluids.WATER,2000),FluidAction.EXECUTE));
-        s.world().setKineticSpeed(util.select().position(B),32);s.idle(25);
-        s.world().modifyBlockEntity(B,BufferPumpBlockEntity.class,be->be.buffer.drain(1000,FluidAction.EXECUTE));water(s,B.south(),1000);
-        s.markAsFinished();
+    public static void armFilling(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"arm_filling","Filling Items with a Fluid Arm");tank(s,u,SOURCE,3000);var hatch=SOURCE.south();place(s,u,hatch,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.NORTH));
+        var arm=MACHINE.south(2);var p=SINK.south();depot(s,u,p,new ItemStack(Items.GLASS_BOTTLE));place(s,u,arm,CopperDynamics.FLUID_ARM.get().defaultBlockState());
+        click(s,u,p,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,p,"Select a Depot or Belt as the Arm's output");s.world().modifyBlockEntity(arm,FluidArmBlockEntity.class,be->be.setFillingMode(true));s.world().setFilterData(u.select().position(arm),FluidArmBlockEntity.class,new ItemStack(Items.POTION));say(s,u,arm,"Hold R-Click on a filter slot to choose Fill Items; the same slot now filters products");
+        armPoints(s,arm,hatch,p);drive(s,u,arm,32);armMove(s,arm,false,ItemStack.EMPTY);water(s,SOURCE,2000);
+        armMove(s,arm,true,FluidArmCargoItem.containing(new FluidStack(Fluids.WATER,1000)));
+        convert(s,p,net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,net.minecraft.world.item.alchemy.Potions.WATER));
+        s.world().modifyBlockEntity(arm,FluidArmBlockEntity.class,be->((dev.ccd.mixin.FluidArmAccessor)(Object)be).ccd$held(FluidArmCargoItem.containing(new FluidStack(Fluids.WATER,750))));
+        say(s,u,p,"The filling recipe uses only the fluid it needs; the Arm keeps the rest");s.markAsFinished();
     }
-    public static void creativeSupply(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"creative_supply","Supplying Unlimited Fluid");
-        show(s,util,B,CopperDynamics.CREATIVE_DELIVERY_TANK.get().defaultBlockState().setValue(CreativeDeliveryTankBlock.FACING,Direction.SOUTH));
-        s.overlay().showControls(util.vector().centerOf(B),Pointing.DOWN,45).rightClick().withItem(new ItemStack(Items.WATER_BUCKET));
-        s.world().modifyBlockEntity(B,CreativeDeliveryTankBlockEntity.class,be->be.select(new FluidStack(Fluids.WATER,1000)));
-        show(s,util,B.south(),AllBlocks.FLUID_TANK.getDefaultState());water(s,B.south(),4000);
-        text(s,util,B,"R-Click with a filled container to select the fluid supplied by a Creative Delivery Tank");
-        s.world().modifyBlockEntity(B,CreativeDeliveryTankBlockEntity.class,be->be.worldOutput.setValue(1));
-        text(s,util,B,"Use a Wrench to rotate the outlet; upper side controls switch between container delivery and world output");s.markAsFinished();
+    public static void ordering(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_ordering","Keeping a Fluid Container Supplied");var tank=new BlockPos(2,1,1);var pack=MACHINE;var gauge=pack.south();var link=pack.above();tank(s,u,tank,1000);place(s,u,pack,CopperDynamics.FLUID_PACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.SOUTH));
+        place(s,u,link,AllBlocks.STOCK_LINK.getDefaultState().setValue(BlockStateProperties.ATTACH_FACE,AttachFace.FLOOR));click(s,u,link,new ItemStack(CopperDynamics.FLUID_GAUGE_ITEM.get()));say(s,u,link,"Use the Gauge on a Stock Link to choose its logistics network");
+        place(s,u,gauge,CopperDynamics.FLUID_GAUGE.get().defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE,AttachFace.WALL).setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH));
+        s.world().modifyBlockEntity(gauge,FluidGaugeBlockEntity.class,be->{be.addPanel(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.PanelSlot.TOP_LEFT,java.util.UUID.fromString("ccd00000-0000-0000-0000-000000000001"));be.restocker=true;});click(s,u,gauge,new ItemStack(Items.WATER_BUCKET));
+        s.world().modifyBlockEntity(gauge,FluidGaugeBlockEntity.class,be->{var p=be.panels.get(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.PanelSlot.TOP_LEFT);p.setFilter(new ItemStack(Items.WATER_BUCKET));p.count=4000;p.upTo=true;});say(s,u,gauge,"On a receiving Packager, select the fluid and set the amount to keep in stock");
+        water(s,tank,4000);say(s,u,tank,"Deliveries make up the missing amount; packages already on the way count too");s.world().modifyBlockEntity(gauge,FluidGaugeBlockEntity.class,be->be.panels.get(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.PanelSlot.TOP_LEFT).count=0);say(s,u,gauge,"Set the target to zero when you only want to watch the stock");s.markAsFinished();
     }
-    public static void omniPumping(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"omni_pumping","Configuring Pump Faces");
-        show(s,util,B,CopperDynamics.OMNI_PUMP.get().defaultBlockState());
-        text(s,util,B,"All six faces of an Omnidirectional Pump start closed");
-        s.overlay().showControls(util.vector().centerOf(B),Pointing.DOWN,45).rightClick().withItem(com.simibubi.create.AllItems.WRENCH.asStack());
-        s.world().modifyBlock(B,state->state.setValue(OmniPumpBlock.PORTS.get(Direction.NORTH),OmniPumpBlock.INPUT),false);
-        text(s,util,B,"R-Click a face with a Wrench to cycle Input, Output, Shaft and Closed");
-        s.world().modifyBlock(B,state->state.setValue(OmniPumpBlock.PORTS.get(Direction.SOUTH),OmniPumpBlock.OUTPUT).setValue(OmniPumpBlock.PORTS.get(Direction.UP),OmniPumpBlock.SHAFT),false);
-        show(s,util,B.north(),AllBlocks.FLUID_TANK.getDefaultState());water(s,B.north(),4000);
-        show(s,util,B.south(),AllBlocks.FLUID_TANK.getDefaultState());
-        s.world().setKineticSpeed(util.select().position(B),32);
-        text(s,util,B,"Supply rotational power at a Shaft port to draw from inputs and deliver to outputs");
-        water(s,B.north(),3000);water(s,B.south(),1000);
-        text(s,util,B,"The pipe network distributes fluid without storing it in the pump; unavailable outputs stop extraction, and rotation reversal does not swap port modes");s.markAsFinished();
+    public static void filtering(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_filtering","Choosing Fluids with a Filter");tank(s,u,SOURCE,4000);place(s,u,MACHINE,CopperDynamics.SMART_FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST));click(s,u,MACHINE,new ItemStack(CopperDynamics.FLUID_FILTER.get()));
+        say(s,u,MACHINE,"Open a Fluid Filter in your hand and copy samples from filled containers");s.world().setFilterData(u.select().position(MACHINE),SmartFluidHatchBlockEntity.class,new ItemStack(Items.WATER_BUCKET));say(s,u,MACHINE,"Choose Allow or Deny, then put the filter in the machine's slot");
+        say(s,u,MACHINE,"An Attribute Filter can match properties instead, such as a fluid's tags or source mod");s.markAsFinished();
     }
-    public static void metering(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"flow_metering","Measuring Fluid Flow");show(s,util,B,CopperDynamics.FLOW_METER.get().getAxisState(Direction.Axis.Z));
-        for(var pos:java.util.List.of(B.north(),B.south()))show(s,util,pos,AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
-        text(s,util,B,"Install a Flow Meter between two Fluid Pipes");
-        s.world().modifyBlockEntity(B,FlowMeterBlockEntity.class,be->be.flowRate=500);
-        text(s,util,B,"The needle responds to transferred fluid and returns to zero when flow stops");
-        s.idle(20);s.world().modifyBlockEntity(B,FlowMeterBlockEntity.class,be->be.flowRate=0);
-        text(s,util,B,"Engineer’s Goggles display the current flow in mB per tick");
-        s.overlay().showControls(util.vector().blockSurface(B,Direction.EAST),Pointing.DOWN,45).rightClick().withItem(com.simibubi.create.AllItems.WRENCH.asStack());
-        s.world().modifyBlock(B,state->state.setValue(FlowMeterBlock.FACING,Direction.WEST),true);
-        s.rotateCameraY(180);
-        text(s,util,B,"Use a Wrench to change the dial orientation");s.markAsFinished();
-    }
-    public static void redstoneValve(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"redstone_valving","Controlling Fluid Connections");show(s,util,B,CopperDynamics.REDSTONE_FLUID_VALVE.get().defaultBlockState());
-        for(var pos:java.util.List.of(B.north(),B.south()))show(s,util,pos,AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
-        text(s,util,B,"Redstone Fluid Valves allow flow while unpowered");
-        show(s,util,B.east(),Blocks.REDSTONE_BLOCK.defaultBlockState());
-        s.world().modifyBlock(B,state->state.setValue(RedstoneFluidValveBlock.POWERED,true).setValue(RedstoneFluidValveBlock.ENABLED,false),true);
-        text(s,util,B,"A Redstone Signal closes the connection; removing the signal opens it again");
-        s.world().setBlock(B.east(),Blocks.AIR.defaultBlockState(),true);
-        s.world().modifyBlock(B,state->state.setValue(RedstoneFluidValveBlock.POWERED,false).setValue(RedstoneFluidValveBlock.ENABLED,true),true);
-        text(s,util,B,"A Mechanical Pump is still required to move fluid through the pipe");s.markAsFinished();
-    }
-    public static void filtering(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"fluid_filtering","Filtering Fluids");show(s,util,B,CopperDynamics.SMART_FLUID_TANK.get().defaultBlockState());
-        s.overlay().showControls(util.vector().centerOf(B),Pointing.DOWN,45).rightClick().withItem(new ItemStack(CopperDynamics.FLUID_FILTER.get()));
-        text(s,util,B,"R-Click a Fluid Filter in hand to configure its fluid samples");
-        text(s,util,B,"Copy fluids from handheld containers or drag fluid entries from a recipe browser; samples are not consumed");
-        show(s,util,C,CopperDynamics.SMART_FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST));
-        s.world().setFilterData(util.select().position(C),SmartFluidHatchBlockEntity.class,new ItemStack(Items.WATER_BUCKET));
-        s.overlay().showOutline(PonderPalette.GREEN,"filter_example",util.select().position(C),60);
-        text(s,util,B,"Fluid Attribute Filters use a reference fluid to select properties; Add or Add Inverted saves the selected rule");
-        text(s,util,B,"Choose Any, All or Deny to combine attributes, then place the filter in a component's filter slot");s.markAsFinished();
-    }
-    public static void buckets(SceneBuilder builder,SceneBuildingUtil util){
-        var s=begin(builder,"metal_buckets","Using High-Capacity Buckets");show(s,util,B,AllBlocks.FLUID_TANK.getDefaultState());water(s,B,4000);
-        s.overlay().showControls(util.vector().centerOf(B),Pointing.DOWN,45).rightClick().withItem(new ItemStack(CopperDynamics.COPPER_BUCKET.get()));
-        text(s,util,B,"Copper and Brass Buckets can hold several buckets of a single fluid");
-        text(s,util,B,"R-Click containers to draw fluid; Sneak and R-Click to pour");
-        text(s,util,B,"World interactions transfer one bucket at a time; Brass Buckets hold more than Copper Buckets");s.markAsFinished();
-    }
-    public static void pumping(SceneBuilder builder,SceneBuildingUtil util) {
-        var s=begin(builder,"booster_pumping","Fluid Transportation using Booster Pumps");
-        var source=new BlockPos(2,1,0); var target=new BlockPos(2,1,4);
-        show(s,util,source,AllBlocks.FLUID_TANK.getDefaultState()); water(s,source,4000);
-        show(s,util,new BlockPos(2,1,1),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
-        show(s,util,B,CopperDynamics.BOOSTER_PUMP.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING,Direction.SOUTH));
-        show(s,util,new BlockPos(2,1,3),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
-        show(s,util,target,AllBlocks.FLUID_TANK.getDefaultState());
-        s.world().setKineticSpeed(util.select().position(B),32);
-        text(s,util,B,"Booster Pumps govern the flow of their attached pipe networks");
-        water(s,source,2000); water(s,target,2000);
-        text(s,util,B,"Their arrow indicates the direction of flow");
-        s.overlay().showControls(util.vector().centerOf(B),Pointing.DOWN,45).rightClick().withItem(com.simibubi.create.AllItems.WRENCH.asStack());
-        s.world().modifyBlock(B,state->state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING,Direction.NORTH),false);
-        text(s,util,B,"A Wrench can be used to reverse the direction");
-        text(s,util,B,"Greater pumping pressure and range come with a higher Stress Impact"); s.markAsFinished();
+    public static void buckets(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"metal_buckets","Carrying More than One Bucket");tank(s,u,MACHINE,6000);click(s,u,MACHINE,new ItemStack(CopperDynamics.COPPER_BUCKET.get()));water(s,MACHINE,5000);say(s,u,MACHINE,"Use the bucket on a container to draw fluid");click(s,u,MACHINE,new ItemStack(CopperDynamics.BRASS_BUCKET.get()));say(s,u,MACHINE,"Copper and Brass Buckets hold several buckets of the same fluid");water(s,MACHINE,6000);say(s,u,MACHINE,"Sneak-R-Click to pour it back; world blocks are placed one bucket at a time");s.markAsFinished();
     }
 }
