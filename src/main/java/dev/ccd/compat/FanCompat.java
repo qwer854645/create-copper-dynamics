@@ -68,7 +68,7 @@ public final class FanCompat {
     }
     public static FanProcessingType select(FluidStack fluid) {
         if(!dev.ccd.CCDFeatures.enabled(fluid.getFluid()))return null;
-        if(fluid.getFluid().getFluidType()==CCDFluids.POWDER_SNOW_TYPE.get()) return freezing();
+        if(CCDFluids.isPowderSnow(fluid.getFluid())) return freezing();
         for(var rule:RULES) if(tagged(fluid,rule.mod(),rule.fluidTag())) {
             var type=find(rule.mod(),rule.type()); if(type!=null) return type;
         }
@@ -91,7 +91,7 @@ public final class FanCompat {
     }
     public static String catalyst(FluidStack fluid) {
         if(fluid.getFluid().getFluidType()==CCDFluids.QUICKSAND_TYPE.get()) return "fan_sanding_catalyst";
-        if(fluid.getFluid().getFluidType()==CCDFluids.POWDER_SNOW_TYPE.get() && freezing()!=null) return "fan_freezing_catalyst";
+        if(CCDFluids.isPowderSnow(fluid.getFluid()) && freezing()!=null) return "fan_freezing_catalyst";
         for(var rule:RULES) if(tagged(fluid,rule.mod(),rule.fluidTag()) && find(rule.mod(),rule.type())!=null) return rule.catalyst();
         for(var color:DyeColor.values()) if((tagged(fluid,"c","dyes/"+color.getName()) || tagged(fluid,"garnished","fan_processing_catalysts/dye/"+color.getName())) && coloring(color)!=null)
             return color.getName()+"_fan_dyeing_catalyst";

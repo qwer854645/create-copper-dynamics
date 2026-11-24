@@ -141,7 +141,7 @@ public final class CopperBucketItem extends Item {
         var state = level.getBlockState(pos);
         var fluidState = state.getFluidState();
         var handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
-        FluidStack sample = new FluidStack(state.is(Blocks.POWDER_SNOW) ? CCDFluids.POWDER_SNOW.get()
+        FluidStack sample = new FluidStack(state.is(Blocks.POWDER_SNOW) ? CCDFluids.powderSnow()
             : FluidHelper.convertToStill(fluidState.getType()), WORLD_AMOUNT);
         if (!(state.getBlock() instanceof LiquidBlock || state.getBlock() instanceof BucketPickup)
             || !canUse(level, player, stack, hit, pos) || handler == null || handler.fill(sample, FluidAction.SIMULATE) != WORLD_AMOUNT)

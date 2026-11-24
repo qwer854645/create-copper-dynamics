@@ -62,16 +62,25 @@ public final class CCDFluids {
         return new BaseFlowingFluid.Properties(POWDER_SNOW_TYPE, POWDER_SNOW, FLOWING_POWDER_SNOW);
     }
     public static void register(IEventBus bus) { TYPES.register(bus); FLUIDS.register(bus); }
+    /** Prefer Crafted Beginning's existing snow fluid when available. */
+    public static Fluid powderSnow() {
+        var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("createcraftedbeginning","slush");
+        return net.minecraft.core.registries.BuiltInRegistries.FLUID.containsKey(id)
+            ? net.minecraft.core.registries.BuiltInRegistries.FLUID.get(id) : POWDER_SNOW.get();
+    }
+    public static boolean isPowderSnow(Fluid fluid) {
+        return fluid.getFluidType()==POWDER_SNOW_TYPE.get() || fluid.isSame(powderSnow());
+    }
     public static void setup() {
         // A full cauldron and vanilla bucket both represent exactly 1000 mB; no rounded one-third spout recipe.
-        CauldronSpoutingBehavior.CAULDRON_INFO.register(POWDER_SNOW.get(), new CauldronSpoutingBehavior.CauldronInfo(
+        CauldronSpoutingBehavior.CAULDRON_INFO.register(powderSnow(), new CauldronSpoutingBehavior.CauldronInfo(
             FluidType.BUCKET_VOLUME, Blocks.POWDER_SNOW_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3)));
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void cauldrons(RegisterCauldronFluidContentEvent event) {
         // Do not duplicate a registration if another mod has already attached a fluid to the vanilla snow cauldron.
         if (CauldronFluidContent.getForBlock(Blocks.POWDER_SNOW_CAULDRON) == null)
-            event.register(Blocks.POWDER_SNOW_CAULDRON, POWDER_SNOW.get(), FluidType.BUCKET_VOLUME, LayeredCauldronBlock.LEVEL);
+            event.register(Blocks.POWDER_SNOW_CAULDRON, powderSnow(), FluidType.BUCKET_VOLUME, LayeredCauldronBlock.LEVEL);
     }
     @SubscribeEvent public static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> CCDFeatures.enabled("powder_snow") ? new SnowBucketWrapper(stack) : null, Items.POWDER_SNOW_BUCKET);
@@ -80,7 +89,7 @@ public final class CCDFluids {
     private static final class SnowBucketWrapper extends FluidBucketWrapper {
         private SnowBucketWrapper(ItemStack stack) { super(stack); }
         @Override public FluidStack getFluid() {
-            return container.is(Items.POWDER_SNOW_BUCKET) ? new FluidStack(POWDER_SNOW.get(), FluidType.BUCKET_VOLUME) : super.getFluid();
+            return container.is(Items.POWDER_SNOW_BUCKET) ? new FluidStack(powderSnow(), FluidType.BUCKET_VOLUME) : super.getFluid();
         }
     }
 }

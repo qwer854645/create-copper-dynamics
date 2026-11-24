@@ -54,7 +54,7 @@ public class CopperCollectionGrateBlock extends CauldronBlock implements IBE<Cop
         if (level.isClientSide() || !shouldHandlePrecipitation(level, precipitation)) return;
         if (precipitation == Biome.Precipitation.RAIN) collectDrip(level, pos, Fluids.WATER);
         else if (precipitation == Biome.Precipitation.SNOW && level.getBlockEntity(pos) instanceof CopperCollectionGrateBlockEntity grate)
-            grate.collectEnvironmental(CCDFluids.POWDER_SNOW.get(), 1000 / 3);
+            grate.collectEnvironmental(CCDFluids.powderSnow(), 1000 / 3);
     }
     @Override protected boolean canReceiveStalactiteDrip(Fluid fluid) { return fluid == Fluids.WATER || fluid == Fluids.LAVA; }
     @Override protected void receiveStalactiteDrip(BlockState state, Level level, BlockPos pos, Fluid fluid) {

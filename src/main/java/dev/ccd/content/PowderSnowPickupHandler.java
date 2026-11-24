@@ -18,7 +18,7 @@ public final class PowderSnowPickupHandler implements IFluidHandler {
     @Override public int getTanks() { return 1; }
     @Override public FluidStack getFluidInTank(int tank) {
         return tank == 0 && level.getBlockState(pos).is(Blocks.POWDER_SNOW)
-            ? new FluidStack(CCDFluids.POWDER_SNOW.get(), FluidType.BUCKET_VOLUME) : FluidStack.EMPTY;
+            ? new FluidStack(CCDFluids.powderSnow(), FluidType.BUCKET_VOLUME) : FluidStack.EMPTY;
     }
     @Override public int getTankCapacity(int tank) { return tank == 0 ? FluidType.BUCKET_VOLUME : 0; }
     @Override public boolean isFluidValid(int tank, FluidStack stack) { return false; }
