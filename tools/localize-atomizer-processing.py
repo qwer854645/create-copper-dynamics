@@ -17,17 +17,11 @@ types={
     'create':{'splashing':('批量洗涤','Bulk Washing'),'smoking':('批量烟熏','Bulk Smoking'),'blasting':('批量冶炼','Bulk Blasting'),'haunting':('批量缠魂','Bulk Haunting')},
     'ccd':{'bulk_gluing':('批量粘接','Bulk Gluing'),'sandblasting':('批量打磨','Bulk Polishing'),'atomizing':('自定义雾化','Custom Atomizing'),'potions':('药水喷雾','Potion Mist')},
 }
-for mod in ['create_dragons_plus','dndesires','garnished']:
-    types[mod]={'freezing':('批量冷冻','Bulk Freezing'),'sanding':('批量砂磨','Bulk Sanding'),
-        'ending':('批量末地加工','Bulk Ending'),'dragon_breathing':('批量龙息加工','Bulk Dragon Breathing'),
-        'seething':('批量炽热加工','Bulk Seething')}
-types['create_aquatic_ambitions']={'channeling':('批量潮涌','Bulk Channeling')}
-types['create_more_catalysts']={key:(zh,en) for key,zh,en in [
-    ('snow_flow','批量雪流','Bulk Snow Flow'),('sand_blow','批量砂吹','Bulk Sand Blowing'),
-    ('breathed_wind','批量龙息风','Bulk Breathed Wind'),('tidal','批量潮涌','Bulk Tidal Processing')]}
+types={mod:entries for mod,entries in types.items() if mod=='ccd'}
 for i,locale in enumerate(['zh_cn','en_us']):
     path=root/f'src/main/resources/assets/ccd/lang/{locale}.json'
     data=json.loads(path.read_text(encoding='utf-8'))
+    data={key:value for key,value in data.items() if not key.startswith('ccd.processing.') or key.startswith('ccd.processing.ccd.')}
     data.update({
         'ccd.atomizer.processing':('当前加工方式：','Current Process:')[i],
         'ccd.atomizer.processing.none':('无可用加工方式','No Available Process')[i],

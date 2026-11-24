@@ -17,12 +17,24 @@ public final class ProcessingNames {
         String modFallback=net.neoforged.fml.ModList.get().getModContainerById(namespace)
             .map(container->container.getModInfo().getDisplayName()).orElse(humanize(namespace));
         var mod=Component.translatableWithFallback(modKey,modFallback);
-        String[] keys={"recipe."+namespace+"."+path,
+        String exact=switch(namespace){
+            case "create" -> "create.recipe.fan_"+(path.equals("splashing")?"washing":path);
+            case "dndesires" -> "create.recipe.fan_"+path;
+            case "createnuclear" -> "createnuclear."+path+".fan.recipe";
+            case "create_shimmer" -> "createshimmer.recipe.fan_"+path;
+            case "create_dragons_plus" -> "recipe.create_dragons_plus.fan_"+(path.startsWith("coloring_")?"coloring":path);
+            default -> "recipe."+namespace+"."+path;
+        };
+        String[] keys={exact,"recipe."+namespace+"."+path,
             "recipe."+namespace+".fan_"+path,namespace+".recipe.fan_"+path,
-            namespace+".recipe."+path,"ccd.processing."+namespace+"."+path};
+            namespace+".recipe."+path,
+            namespace+".recipe.mekanism.fan_"+path,
+            namespace+".recipe.immersiveengineering.fan_"+path,
+            namespace+".recipe.anvilcraft.fan_"+path,
+            namespace.equals("ccd")?"ccd.processing.ccd."+path:exact};
         Component name=null;
         for(String key:keys)if(Language.getInstance().has(key)){name=Component.translatable(key);break;}
-        if(name==null)name=Component.literal(humanize(path));
+        if(name==null)name=Component.translatable("ccd.atomizer.processing.custom");
         return Component.translatable("ccd.atomizer.processing.name",mod,name);
     }
     private static String humanize(String path){
