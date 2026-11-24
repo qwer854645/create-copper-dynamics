@@ -10,9 +10,9 @@
 - `powder_snow`：细雪流体支持，默认开启，不关闭原版细雪桶/方块。
 - `quicksand`：流沙，默认开启，包括桶、喷砂和接触效果。
 - `base_fluids`：史莱姆流体、灵魂液、熏烤液，默认开启。
-- `nuclear_fluids`：Create Nuclear 富集介质，默认 `"AUTO"`，检测 `createnuclear`。
-- `nether_industry_fluids`：Create Nether Industry 剥魂液，默认 `"AUTO"`，检测 `createnetherindustry`。
-- `more_catalysts_fluids`：爆破浆液、共鸣溶液、幽匿悬液、净化液、凋零液、潮涌能量液、苔藓悬浊液、催泪溶液、腐化液，默认 `"AUTO"`，检测 `create_more_catalysts`。
+- `nuclear_fluids`：Create Nuclear 富集介质，默认 `"ENABLED"`，检测 `createnuclear`。
+- `nether_industry_fluids`：Create Nether Industry 剥魂液，默认 `"ENABLED"`，检测 `createnetherindustry`。
+- `more_catalysts_fluids`：爆破浆液、共鸣溶液、幽匿悬液、净化液、凋零液、潮涌能量液、苔藓悬浊液、催泪溶液、腐化液，默认 `"ENABLED"`，检测 `create_more_catalysts`。
 
 兼容类别在每次启动时通过 `AUTO` 跟随模组加载情况。可填写 `"ENABLED"` 或 `"DISABLED"` 显式覆盖；开启不代表补造缺失的上游加工配方。腐化配方的额外模组条件仍保留。旧类别布尔值改为上述字符串，不提供布尔值迁移；既有万向泵 `false` 不会因默认值改变而覆盖。
 

@@ -33,7 +33,7 @@ public final class CCDFeatures {
     static {
         var builder = new ModConfigSpec.Builder();
         builder.comment("All machines, tools and base processing fluids are enabled by default.",
-            "Addon fluid categories default to AUTO: enabled when their processing addon is loaded.",
+            "Addon fluid categories default to ENABLED. Their upstream processing recipes still require the corresponding addon.",
             "Super Lava, Powder Snow fluid support and Quicksand have separate switches enabled by default. Other devices remain enabled.",
             "Restart the game/server after editing. Multiplayer uses the server's content settings.",
             "Disabled content keeps its registry IDs and saved contents; acquisition and normal operation stop.",
@@ -68,7 +68,7 @@ public final class CCDFeatures {
             if(COMPAT_FLUID_MODS.containsKey(id)){
                 COMPAT_FLUID_MODES.put(id,builder.comment(description(id),
                     "AUTO: enable when "+COMPAT_FLUID_MODS.get(id)+" is loaded. ENABLED/DISABLED: explicit override.")
-                    .translation("ccd.configuration.content."+id).gameRestart().defineEnum(id,CompatFluidMode.AUTO));
+                    .translation("ccd.configuration.content."+id).gameRestart().defineEnum(id,CompatFluidMode.ENABLED));
             }else CONTENT.put(id,builder.comment(description(id))
                 .translation("ccd.configuration.content."+id).gameRestart().define(id,!DEFAULT_DISABLED.contains(id)));
         }
@@ -120,7 +120,7 @@ public final class CCDFeatures {
         var mode=COMPAT_FLUID_MODES.get(key);
         if(mode!=null){
             CompatFluidMode selected;
-            try{selected=mode.get();}catch(IllegalStateException beforeConfigLoad){selected=CompatFluidMode.AUTO;}
+            try{selected=mode.get();}catch(IllegalStateException beforeConfigLoad){selected=CompatFluidMode.ENABLED;}
             return selected==CompatFluidMode.ENABLED || selected==CompatFluidMode.AUTO
                 && net.neoforged.fml.ModList.get().isLoaded(COMPAT_FLUID_MODS.get(key));
         }

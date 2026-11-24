@@ -48,7 +48,7 @@ public class ContentSwitchTests {
         h.assertTrue(!CCDFeatures.REBIRTH_NAME.getDefault(),"Easter egg must be off by default");
         h.assertTrue(CCDFeatures.CONTENT.size()+CCDFeatures.COMPAT_FLUID_MODES.size()==44,"Content switch coverage changed");
         h.assertTrue(CCDFeatures.CONTENT.get("omni_pump").getDefault(),"Omni pump must default to enabled");
-        for(var mode:CCDFeatures.COMPAT_FLUID_MODES.values())h.assertTrue(mode.getDefault()==CCDFeatures.CompatFluidMode.AUTO,"Compat fluids must default to AUTO");
+        for(var mode:CCDFeatures.COMPAT_FLUID_MODES.values())h.assertTrue(mode.getDefault()==CCDFeatures.CompatFluidMode.ENABLED,"Compat fluids must default to ENABLED");
         for(String standalone:java.util.List.of("seething_reagent","powder_snow","quicksand"))
             h.assertTrue(CCDFeatures.feature(standalone).equals(standalone)&&CCDFeatures.CONTENT.containsKey(standalone),"Standalone fluid lost its switch");
         for(var entry:CCDFeatures.CONTENT.entrySet())h.assertTrue(entry.getValue().getDefault()==!CCDFeatures.DEFAULT_DISABLED.contains(entry.getKey()),"Incorrect content default: "+entry.getKey());
