@@ -95,8 +95,7 @@ public final class FluidWorldEffects {
             switch(medium.id){
                 case "withering_fluid" -> mistEffect(entity,MobEffects.WITHER,80,0,mist);
                 case "conduit_energy_fluid" -> {
-                    mistEffect(entity,MobEffects.WATER_BREATHING,100,0,mist);
-                    mistEffect(entity,MobEffects.DIG_SPEED,100,0,mist);
+                    mistEffect(entity,MobEffects.CONDUIT_POWER,100,0,mist);
                 }
                 case "moss_suspension" -> mistEffect(entity,CopperDynamics.MOSSIFICATION,80,0,mist);
                 case "tear_solution" -> {
