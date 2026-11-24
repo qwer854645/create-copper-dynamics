@@ -1,0 +1,8 @@
+{
+  "values": [
+    "ccd:slime",
+    "ccd:flowing_slime",
+    {"id": "create_biotech:liquid_living_slime", "required": false},
+    {"id": "create_biotech:liquid_living_slime_flowing", "required": false}
+  ]
+}

@@ -13,6 +13,7 @@ public final class ThirdPartyOutputFilters {
     private ThirdPartyOutputFilters(){}
     private static boolean coloringUnavailable;
     private static final java.util.Set<String> STANDARD=java.util.Set.of(
+        "net.davio.aquaticambitions.content.kinetics.fan.processing.ChannelingFanProcessingType",
         "dev.lopyluna.dndesires.content.fan_types.DragonBreathingType",
         "dev.lopyluna.dndesires.content.fan_types.FreezingType",
         "dev.lopyluna.dndesires.content.fan_types.SandingType",
