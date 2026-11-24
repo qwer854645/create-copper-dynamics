@@ -18,6 +18,8 @@ public final class CCDJeiPlugin implements IModPlugin {
             catalyst(registration,"fluid_atomizer","create",category);
         catalyst(registration,"smart_faucet","create","spout_filling");
         catalyst(registration,"fluid_arm","create","spout_filling");
+        for(String category:java.util.List.of("fan_snow_flow","fan_sand_blow","fan_breathed_wind"))
+            catalyst(registration,"fluid_atomizer","create_more_catalysts",category);
 
         // JEI category IDs are upstream contracts, not always the fan processing type IDs.
         for(var rule:dev.ccd.compat.FanCompat.RULES) {

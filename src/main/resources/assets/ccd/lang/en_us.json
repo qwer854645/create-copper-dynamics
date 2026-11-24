@@ -772,7 +772,7 @@
   "ccd.ponder.fluid_atomizing.header": "Washing with an Atomizer",
   "ccd.ponder.fluid_atomizing.text_1": "Give the Atomizer water and rotation, and its air current can wash items",
   "ccd.ponder.fluid_atomizing.text_2": "Washing Crushed Iron yields Iron Nuggets, with a chance of Redstone as well",
-  "ccd.ponder.fluid_atomizing.text_3": "A Redstone Signal stops the mist while the fan keeps turning",
+  "ccd.ponder.fluid_atomizing.text_3": "With an empty filter slot, each Redstone pulse cycles through the fluid's available processes",
   "ccd.ponder.atomizer_output_filter.header": "Choosing the Atomizer's Products",
   "ccd.ponder.atomizer_output_filter.text_1": "If the recipe cannot make the selected product, the input stays where it is",
   "ccd.ponder.atomizer_output_filter.text_2": "Choose Iron Nuggets to allow washing; Redstone can still appear as a byproduct",

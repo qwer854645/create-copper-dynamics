@@ -47,7 +47,11 @@ public final class FluidProcessingMappings {
         data=List.copyOf(next);rebuild();
     }
     public static FanProcessingType select(FluidStack stack){
-        if(stack.isEmpty())return null;
+        return candidates(stack).stream().findFirst().orElse(null);
+    }
+    public static List<FanProcessingType> candidates(FluidStack stack){
+        var result=new LinkedHashSet<FanProcessingType>();
+        if(stack.isEmpty())return List.of();
         for(var rule:ordered){
             var type=type(rule.type());if(type==null)continue;
             boolean matches;
@@ -56,9 +60,9 @@ public final class FluidProcessingMappings {
                 var id=ResourceLocation.parse(rule.fluid());
                 matches=net.minecraft.core.registries.BuiltInRegistries.FLUID.containsKey(id)&&stack.getFluid().isSame(net.minecraft.core.registries.BuiltInRegistries.FLUID.get(id));
             }
-            if(matches)return type;
+            if(matches)result.add(type);
         }
-        return null;
+        return List.copyOf(result);
     }
     public static FanProcessingType discover(FluidStack stack){
         if(stack.isEmpty())return null;

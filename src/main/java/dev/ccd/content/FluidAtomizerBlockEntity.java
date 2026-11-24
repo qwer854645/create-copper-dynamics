@@ -45,6 +45,26 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     private String processingContext = "";
     private com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour outputFilter;
     private long filterRevision;
+    private String selectedProcessing="";
+    public String selectedProcessing(){return selectedProcessing;}
+    private AtomizingRules.Selection chooseProcessing(FluidStack fluid){
+        var options=AtomizingRules.candidates(level,fluid);
+        return options.stream().filter(option->processingId(option).equals(selectedProcessing)).findFirst()
+            .orElse(options.isEmpty()?null:options.getFirst());
+    }
+    private static String processingId(AtomizingRules.Selection option){
+        var key=option.type()==null?null:CreateBuiltInRegistries.FAN_PROCESSING_TYPE.getKey(option.type());
+        return key==null?option.id():key.toString();
+    }
+    public void cycleProcessing(){
+        if(level==null || level.isClientSide() || hasOutputFilter() || !dev.ccd.CCDFeatures.enabled(getBlockState()))return;
+        var fluid=tank.getPrimaryHandler().getFluid();
+        var options=AtomizingRules.candidates(level,fluid);
+        if(options.size()<2)return;
+        var current=chooseProcessing(fluid);
+        selectedProcessing=processingId(options.get((options.indexOf(current)+1)%options.size()));
+        lookupRevision=-1;paidUntil=0;stopMist();setChanged();sendData();
+    }
 
     public FluidAtomizerBlockEntity(BlockPos pos, BlockState state) {
         super(CopperDynamics.FLUID_ATOMIZER_BE.get(), pos, state);
@@ -109,7 +129,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         }
     }
     private void prepareMist() {
-        if (getSpeed() == 0 || getBlockState().getValue(FluidAtomizerBlock.POWERED)) { stopMist(); return; }
+        if (getSpeed() == 0) { stopMist(); return; }
         if (activeRevision == AtomizingRules.revision() && active != null && active.recipe() != null && Math.abs(getSpeed()) < active.recipe().minimumRpm()) { stopMist(); return; }
         FluidStack available = tank.getPrimaryHandler().getFluid();
         if (dev.ccd.CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER.get() == 0 && available.isEmpty()) { stopMist(); return; }
@@ -118,7 +138,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         if (lookupRevision != AtomizingRules.revision() || !FluidStack.isSameFluidSameComponents(available, lookupFluid)) {
             lookupFluid = available.copy();
             lookupRevision = AtomizingRules.revision();
-            selected = AtomizingRules.select(level, available);
+            selected = chooseProcessing(available);
         }
         int consumption = selected == null ? 0 : consumptionAmount(selected.amount());
         if (available.isEmpty() || selected == null || !selected.hasAction()
@@ -186,6 +206,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     @Override public void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
         tag.putBoolean("MistActive", mistActive);
+        tag.putString("SelectedProcessing",selectedProcessing);
         tag.put("MistFluid", activeFluid.saveOptional(registries));
         var type = activeType();
         var id = type == null ? null : CreateBuiltInRegistries.FAN_PROCESSING_TYPE.getKey(type);
@@ -193,6 +214,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     }
     @Override protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
+        selectedProcessing=tag.getString("SelectedProcessing");
         mistActive = clientPacket && tag.getBoolean("MistActive");
         activeFluid = mistActive ? FluidStack.parseOptional(registries, tag.getCompound("MistFluid")) : FluidStack.EMPTY;
         clientType = tag.getString("MistType").isEmpty() ? null : FanProcessingType.parse(tag.getString("MistType"));
@@ -205,6 +227,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         CCDTooltip.heading(tooltip, "ccd.gui.goggles.atomizer");
         CCDTooltip.line(tooltip, mistActive ? ChatFormatting.AQUA : ChatFormatting.GRAY,
             mistActive ? "ccd.atomizer.active" : "ccd.atomizer.idle");
+        if(!selectedProcessing.isEmpty())tooltip.add(Component.literal("  "+selectedProcessing).withStyle(ChatFormatting.GRAY));
         return true;
     }
     private static final class MistAirCurrent extends AirCurrent {

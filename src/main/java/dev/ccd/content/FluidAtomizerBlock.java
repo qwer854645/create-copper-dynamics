@@ -51,7 +51,10 @@ public final class FluidAtomizerBlock extends EncasedFanBlock {
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof FluidAtomizerBlock)) return;
         boolean powered = level.hasNeighborSignal(pos);
-        if (state.getValue(POWERED) != powered) level.setBlockAndUpdate(pos, state.setValue(POWERED, powered));
+        if (state.getValue(POWERED) != powered) {
+            level.setBlockAndUpdate(pos, state.setValue(POWERED, powered));
+            if(powered && level.getBlockEntity(pos) instanceof FluidAtomizerBlockEntity atomizer)atomizer.cycleProcessing();
+        }
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, InteractionHand hand, BlockHitResult hit) {

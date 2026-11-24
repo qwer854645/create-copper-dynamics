@@ -250,8 +250,7 @@ public final class CCDPonderScenes {
         var s=start(b,"fluid_atomizing","Washing with an Atomizer");place(s,u,MACHINE,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));click(s,u,MACHINE,new ItemStack(Items.WATER_BUCKET));water(s,MACHINE,3000);drive(s,u,MACHINE,32);
         var p=MACHINE.south(2);depot(s,u,p,AllItems.CRUSHED_IRON.asStack());say(s,u,MACHINE,"Give the Atomizer water and rotation, and its air current can wash items");
         washedIron(s,u,p);say(s,u,p,"Washing Crushed Iron yields Iron Nuggets, with a chance of Redstone as well");signal(s,u,MACHINE.east(),true);s.world().modifyBlock(MACHINE,state->state.setValue(FluidAtomizerBlock.POWERED,true),true);
-        s.world().modifyBlockEntity(MACHINE,FluidAtomizerBlockEntity.class,be->{var tag=be.saveWithFullMetadata(be.getLevel().registryAccess());tag.putBoolean("MistActive",false);be.readClient(tag,be.getLevel().registryAccess());});
-        say(s,u,MACHINE,"A Redstone Signal stops the mist while the fan keeps turning");s.markAsFinished();
+        say(s,u,MACHINE,"With an empty filter slot, each Redstone pulse cycles through the fluid's available processes");s.markAsFinished();
     }
     public static void outputFiltering(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"atomizer_output_filter","Choosing the Atomizer's Products");place(s,u,MACHINE,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));water(s,MACHINE,3000);drive(s,u,MACHINE,32);

@@ -772,7 +772,7 @@
   "ccd.ponder.fluid_atomizing.header": "使用雾化器洗涤物品",
   "ccd.ponder.fluid_atomizing.text_1": "为雾化器装入水并接入动力，吹出的气流就能洗涤物品",
   "ccd.ponder.fluid_atomizing.text_2": "粉碎铁矿石洗涤后会得到铁粒，也有机会洗出红石",
-  "ccd.ponder.fluid_atomizing.text_3": "接入红石信号，可以停止喷雾，风扇仍会继续转动",
+  "ccd.ponder.fluid_atomizing.text_3": "过滤槽为空时，每次红石脉冲都会循环切换该流体可用的加工方式",
   "ccd.ponder.atomizer_output_filter.header": "选择雾化器的加工产物",
   "ccd.ponder.atomizer_output_filter.text_1": "如果配方不能产出选中的物品，原料就会留在原处",
   "ccd.ponder.atomizer_output_filter.text_2": "选中铁粒后就能继续洗涤，红石仍有机会作为副产物出现",

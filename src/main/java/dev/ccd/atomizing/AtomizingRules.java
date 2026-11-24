@@ -26,6 +26,31 @@ public final class AtomizingRules {
             && (!recipe.effects().isEmpty() || recipe.damage() > 0 || !recipe.entityScript().isEmpty()); }
     }
     public static long revision() { return REVISION.get(); }
+    public static List<Selection> candidates(Level level,FluidStack fluid) {
+        var first=select(level,fluid);
+        if(first==null)return List.of();
+        // Explicit atomizing recipes retain their consumption, effects and script contracts.
+        if(first.recipe()!=null || first.potion())return List.of(first);
+        var result=new java.util.LinkedHashMap<String,Selection>();
+        result.put(first.id()+":"+typeKey(first.type()),first);
+        var types=new java.util.LinkedHashSet<FanProcessingType>();
+        types.add(first.type());
+        types.addAll(dev.ccd.api.FluidProcessingMappings.candidates(fluid));
+        types.addAll(dev.ccd.compat.FanCompat.candidates(fluid));
+        if(AllFluidTags.FAN_PROCESSING_CATALYSTS_BLASTING.matches(fluid.getFluid()))types.add(AllFanProcessingTypes.BLASTING);
+        if(AllFluidTags.FAN_PROCESSING_CATALYSTS_SMOKING.matches(fluid.getFluid()))types.add(AllFanProcessingTypes.SMOKING);
+        if(AllFluidTags.FAN_PROCESSING_CATALYSTS_HAUNTING.matches(fluid.getFluid()))types.add(AllFanProcessingTypes.HAUNTING);
+        if(AllFluidTags.FAN_PROCESSING_CATALYSTS_SPLASHING.matches(fluid.getFluid()))types.add(AllFanProcessingTypes.SPLASHING);
+        for(var type:types){
+            if(type==null || type==first.type())continue;
+            var id="ccd:alternative/"+typeKey(type);
+            result.put(id,new Selection(id,null,type,CCDConfig.ATOMIZER_NORMAL_COST.get(),20,false));
+        }
+        return List.copyOf(result.values());
+    }
+    private static String typeKey(FanProcessingType type){
+        return String.valueOf(com.simibubi.create.api.registry.CreateBuiltInRegistries.FAN_PROCESSING_TYPE.getKey(type));
+    }
     public static void invalidate() { REVISION.incrementAndGet(); }
     public static synchronized Selection select(Level level, FluidStack fluid) {
         if (fluid.isEmpty() || !dev.ccd.CCDFeatures.enabled(fluid.getFluid())) return null;

@@ -85,6 +85,24 @@ public final class FanCompat {
         }
         return null;
     }
+    public static List<FanProcessingType> candidates(FluidStack fluid) {
+        if(fluid.isEmpty() || !dev.ccd.CCDFeatures.enabled(fluid.getFluid()))return List.of();
+        var result=new java.util.LinkedHashSet<FanProcessingType>();
+        var first=select(fluid);if(first!=null)result.add(first);
+        for(var rule:RULES)if(tagged(fluid,rule.mod(),rule.fluidTag())){
+            var type=find(rule.mod(),rule.type());if(type!=null)result.add(type);
+        }
+        for(var color:DyeColor.values())if(tagged(fluid,"c","dyes/"+color.getName()) || tagged(fluid,"garnished","fan_processing_catalysts/dye/"+color.getName())){
+            var dragon=find("create_dragons_plus","coloring_"+color.getName());if(dragon!=null)result.add(dragon);
+            var garnished=find("garnished",color.getName()+"_dye_blowing");if(garnished!=null)result.add(garnished);
+        }
+        // The same documented tag convention also supports types from future addons.
+        fluid.getFluid().builtInRegistryHolder().tags().map(TagKey::location).sorted()
+            .filter(id->id.getPath().startsWith("fan_processing_catalysts/"))
+            .map(id->find(id.getNamespace(),id.getPath().substring("fan_processing_catalysts/".length())))
+            .filter(java.util.Objects::nonNull).forEach(result::add);
+        return List.copyOf(result);
+    }
     private static FanProcessingType coloring(DyeColor color) {
         var type=find("create_dragons_plus","coloring_"+color.getName());
         return type!=null?type:find("garnished",color.getName()+"_dye_blowing");
