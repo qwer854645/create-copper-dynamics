@@ -502,7 +502,8 @@ public final class CopperDynamics {
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,TANK_BURNER_BE.get(),(be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.tank : null);
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,com.simibubi.create.AllBlockEntityTypes.HEATER.get(),(be,side)->new dev.ccd.compat.SuperLavaFuel(be));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,com.simibubi.create.AllBlockEntityTypes.HEATER.get(),
+            (be,side)->CCDFeatures.enabled("vanilla_burner_pipe_fueling")?new dev.ccd.compat.SuperLavaFuel(be):null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,BUFFER_PUMP_BE.get(),(be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.handler(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,CREATIVE_DELIVERY_TANK_BE.get(),(be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? side==null||side==be.getBlockState().getValue(dev.ccd.content.CreativeDeliveryTankBlock.FACING)?be.handler:null : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HORIZONTAL_SMART_TANK_BE.get(), (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.inventory : null);

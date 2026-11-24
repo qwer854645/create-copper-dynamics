@@ -11,6 +11,7 @@ public final class CCDFeatures {
     private CCDFeatures() {}
     public static final Map<String, ModConfigSpec.BooleanValue> CONTENT = new LinkedHashMap<>();
     public static final java.util.Set<String> DEFAULT_DISABLED = java.util.Set.of(
+        "vanilla_burner_pipe_fueling",
         "nuclear_fluids", "nether_industry_fluids", "more_catalysts_fluids");
     private static volatile Map<String, Boolean> remote = Map.of();
     public enum CompatFluidMode { AUTO, ENABLED, DISABLED }
@@ -32,7 +33,7 @@ public final class CCDFeatures {
         Map.entry("corrupting_fluid","more_catalysts_fluids"));
     static {
         var builder = new ModConfigSpec.Builder();
-        builder.comment("All machines, tools and base processing fluids are enabled by default.",
+        builder.comment("All machines, tools and base processing fluids are enabled by default; vanilla burner pipe fueling is disabled.",
             "Addon fluid categories default to ENABLED. Their upstream processing recipes still require the corresponding addon.",
             "Super Lava, Powder Snow fluid support and Quicksand have separate switches enabled by default. Other devices remain enabled.",
             "Restart the game/server after editing. Multiplayer uses the server's content settings.",
@@ -51,7 +52,7 @@ public final class CCDFeatures {
             "fluid_arm", "fluid_packager", "fluid_repackager", "fluid_gauge", "fluid_package", "composite_package"});
         section(builder,"tools","Handheld fluid containers and filter configuration.",new String[]{
             "fluid_filter", "fluid_attribute_filter", "copper_bucket", "brass_bucket"});
-        section(builder,"processing","Burner and atomizer devices; fluid media are configured separately by origin.",new String[]{"tank_blaze_burner","fluid_atomizer"});
+        section(builder,"processing","Burner and atomizer devices; fluid media are configured separately by origin.",new String[]{"tank_blaze_burner","fluid_atomizer","vanilla_burner_pipe_fueling"});
         section(builder,"fluids","Processing origin categories. Each switch controls all listed source/flowing fluids, blocks, buckets, CCD recipes and effects. Does not disable the upstream mod.",new String[]{
             "seething_reagent","powder_snow","quicksand","base_fluids","nuclear_fluids","nether_industry_fluids","more_catalysts_fluids"});
         builder.pop();
@@ -76,6 +77,7 @@ public final class CCDFeatures {
     }
     private static String description(String id){
         return switch(id){
+            case "vanilla_burner_pipe_fueling" -> "Allow CCD to expose a pipe fluid-fuel interface on the original Create Blaze Burner. Off by default. Does not disable other mods' interfaces, Fluid Arm fueling or the Tank Blaze Burner.";
             case "base_fluids" -> "CCD/base Create media: Slime Fluid, Soul Fluid and Smoking Fluid, including their buckets and effects.";
             case "seething_reagent" -> "Super Lava and its bucket. Controls fuel, seething processing and exposure effects, including standalone fuel use without Dungeons & Desires.";
             case "nuclear_fluids" -> "Create Nuclear medium: Enriching Reagent, its bucket and radiation exposure. Processing still requires Create Nuclear.";

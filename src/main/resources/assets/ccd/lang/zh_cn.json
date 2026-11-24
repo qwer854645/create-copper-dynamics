@@ -806,5 +806,7 @@
   "block.ccd.fluid_arm.tooltip.control3": "长按基座过滤槽时",
   "block.ccd.fluid_arm.tooltip.action3": "选择_搬运流体_或_物品注液_。短按在同一槽位设置过滤。",
   "block.ccd.fluid_arm.tooltip.condition3": "选择物品注液模式时",
-  "block.ccd.fluid_arm.tooltip.behaviour3": "将置物台或传送带选为_输出点_，执行注液配方。槽位筛选_产物_；搬液模式筛选流体。"
+  "block.ccd.fluid_arm.tooltip.behaviour3": "将置物台或传送带选为_输出点_，执行注液配方。槽位筛选_产物_；搬液模式筛选流体。",
+  "ccd.configuration.content.vanilla_burner_pipe_fueling": "原版燃烧室管道供液",
+  "ccd.configuration.content.vanilla_burner_pipe_fueling.tooltip": "默认关闭。允许 CCD 为原版烈焰人燃烧室提供管道液体燃料接口。不影响其他模组的接口、移液臂供料或储罐燃烧室。重启游戏或服务器后生效。"
 }

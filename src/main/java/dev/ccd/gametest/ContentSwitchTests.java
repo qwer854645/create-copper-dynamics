@@ -7,6 +7,20 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ContentSwitchTests {
+    @GameTest(template="empty") public static void originalBurnerPipeSwitchKeepsArmFallback(GameTestHelper h){
+        var pos=new BlockPos(2,1,2);h.setBlock(pos,com.simibubi.create.AllBlocks.BLAZE_BURNER.getDefaultState()
+            .setValue(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL,
+                com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.SMOULDERING));
+        var setting=CCDFeatures.CONTENT.get("vanilla_burner_pipe_fueling");boolean previous=setting.get();
+        try{
+            setting.set(false);setting.clearCache();h.getLevel().invalidateCapabilities(h.absolutePos(pos));
+            h.assertTrue(h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.absolutePos(pos),net.minecraft.core.Direction.UP)==null,"Disabled original burner exposed CCD pipe interface");
+            h.assertTrue(dev.ccd.logistics.FluidArmPoint.interactionHandler(h.getLevel(),h.absolutePos(pos),net.minecraft.core.Direction.UP)!=null,"Pipe switch disabled arm fallback");
+            setting.set(true);setting.clearCache();h.getLevel().invalidateCapabilities(h.absolutePos(pos));
+            h.assertTrue(h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.absolutePos(pos),net.minecraft.core.Direction.UP)!=null,"Enabled original burner lost pipe interface");
+        }finally{setting.set(previous);setting.clearCache();h.getLevel().invalidateCapabilities(h.absolutePos(pos));}
+        h.succeed();
+    }
     @GameTest(template="empty") public static void compatFluidAutomaticAndOverrideModes(GameTestHelper h){
         for(var entry:CCDFeatures.COMPAT_FLUID_MODES.entrySet()){
             var setting=entry.getValue();var previous=setting.get();
@@ -46,7 +60,8 @@ public class ContentSwitchTests {
     }
     @GameTest(template="empty") public static void defaultFeatureMappings(GameTestHelper h) {
         h.assertTrue(!CCDFeatures.REBIRTH_NAME.getDefault(),"Easter egg must be off by default");
-        h.assertTrue(CCDFeatures.CONTENT.size()+CCDFeatures.COMPAT_FLUID_MODES.size()==44,"Content switch coverage changed");
+        h.assertTrue(CCDFeatures.CONTENT.size()+CCDFeatures.COMPAT_FLUID_MODES.size()==45,"Content switch coverage changed");
+        h.assertTrue(!CCDFeatures.CONTENT.get("vanilla_burner_pipe_fueling").getDefault(),"Vanilla burner pipe fueling must default off");
         h.assertTrue(CCDFeatures.CONTENT.get("omni_pump").getDefault(),"Omni pump must default to enabled");
         for(var mode:CCDFeatures.COMPAT_FLUID_MODES.values())h.assertTrue(mode.getDefault()==CCDFeatures.CompatFluidMode.ENABLED,"Compat fluids must default to ENABLED");
         for(String standalone:java.util.List.of("seething_reagent","powder_snow","quicksand"))

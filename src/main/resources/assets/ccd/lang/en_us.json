@@ -806,5 +806,7 @@
   "block.ccd.fluid_arm.tooltip.control3": "When Holding R-Click on an East/West Base Filter Slot",
   "block.ccd.fluid_arm.tooltip.action3": "Selects _Transfer Fluid_ or _Fill Items_. Short-click the same slot to set its filter.",
   "block.ccd.fluid_arm.tooltip.condition3": "When Fill Items Is Selected",
-  "block.ccd.fluid_arm.tooltip.behaviour3": "Selects Depots or Belts as _outputs_ for filling recipes. The slot filters _outputs_; in transfer mode it filters fluids."
+  "block.ccd.fluid_arm.tooltip.behaviour3": "Selects Depots or Belts as _outputs_ for filling recipes. The slot filters _outputs_; in transfer mode it filters fluids.",
+  "ccd.configuration.content.vanilla_burner_pipe_fueling": "Original Blaze Burner Pipe Fueling",
+  "ccd.configuration.content.vanilla_burner_pipe_fueling.tooltip": "Off by default. Adds CCD pipe fluid-fuel access to the original Blaze Burner. Other mods’ interfaces, Fluid Arm fueling and the Tank Blaze Burner are unaffected. Restart the game or server to apply."
 }
