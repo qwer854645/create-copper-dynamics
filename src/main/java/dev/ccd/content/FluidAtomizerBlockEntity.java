@@ -69,6 +69,9 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         super(CopperDynamics.FLUID_ATOMIZER_BE.get(), pos, state);
         airCurrent = new MistAirCurrent(this);
     }
+    @Override public Direction getAirFlowDirection() {
+        return getSpeed()==0 ? null : getAirflowOriginSide();
+    }
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
         behaviours.add(tank = SmartFluidTankBehaviour.single(this, CAPACITY));
