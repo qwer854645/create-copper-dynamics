@@ -35,6 +35,9 @@ public final class CCDPonderScenes {
     private static void click(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,ItemStack item){
         s.overlay().showControls(u.vector().topOf(p),Pointing.DOWN,40).rightClick().withItem(item);
     }
+    private static void clickFace(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,Direction face,ItemStack item){
+        s.overlay().showControls(u.vector().blockSurface(p,face),Pointing.DOWN,40).rightClick().withItem(item);
+    }
     private static void tank(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,int amount){
         place(s,u,p,AllBlocks.FLUID_TANK.getDefaultState());liquid(s,p,new FluidStack(Fluids.WATER,amount));
     }
@@ -192,14 +195,14 @@ public final class CCDPonderScenes {
     public static void hatches(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"fluid_hatches","Reaching into a Fluid Container");tank(s,u,SOURCE,3000);
         place(s,u,MACHINE,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST));
-        click(s,u,MACHINE,new ItemStack(Items.BUCKET));say(s,u,MACHINE,"A Fluid Hatch gives access to the container behind it");water(s,SOURCE,2000);
+        clickFace(s,u,MACHINE,Direction.EAST,new ItemStack(Items.BUCKET));say(s,u,MACHINE,"A Fluid Hatch gives access to the container behind it");water(s,SOURCE,2000);
         say(s,u,MACHINE,"Use a handheld container on the front to take fluid out or put it back");s.markAsFinished();
     }
     public static void smartHatch(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"smart_hatch","Choosing What Passes Through a Hatch");tank(s,u,SOURCE,3000);
         place(s,u,MACHINE,CopperDynamics.SMART_FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST));
         s.world().setFilterData(u.select().position(MACHINE),SmartFluidHatchBlockEntity.class,new ItemStack(Items.WATER_BUCKET));
-        say(s,u,MACHINE,"Set a fluid sample or Fluid Filter on the Smart Hatch");click(s,u,MACHINE,new ItemStack(Items.BUCKET));water(s,SOURCE,2000);
+        say(s,u,MACHINE,"Set a fluid sample or Fluid Filter on the Smart Hatch");clickFace(s,u,MACHINE,Direction.EAST,new ItemStack(Items.BUCKET));water(s,SOURCE,2000);
         say(s,u,MACHINE,"Only matching fluids can pass through this entrance");s.markAsFinished();
     }
     public static void access(SceneBuilder b,SceneBuildingUtil u){
@@ -212,7 +215,7 @@ public final class CCDPonderScenes {
     public static void bridge(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"fluid_bridge","Sharing an Entrance Between Two Containers");tank(s,u,SOURCE,4000);tank(s,u,SINK,0);liquid(s,SINK,new FluidStack(Fluids.LAVA,2000));
         place(s,u,MACHINE,CopperDynamics.FLUID_BRIDGE.get().defaultBlockState().setValue(FluidAccessBlock.FACING,Direction.EAST).setValue(FluidAccessBlock.ATTACHED_NEGATIVE,true).setValue(FluidAccessBlock.ATTACHED_POSITIVE,true));place(s,u,MACHINE.south(),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
-        say(s,u,MACHINE,"A Fluid Bridge reaches the containers at both ends");s.overlay().showFilterSlotInput(u.vector().blockSurface(MACHINE,Direction.EAST),Direction.EAST,50);
+        say(s,u,MACHINE,"A Fluid Bridge reaches the containers at both ends");s.overlay().showFilterSlotInput(u.vector().blockSurface(MACHINE,Direction.WEST),Direction.WEST,50);
         s.world().modifyBlockEntity(MACHINE,FluidAccessBlockEntity.class,be->be.filters.get(Direction.WEST).setFilter(new ItemStack(Items.WATER_BUCKET)));
         say(s,u,MACHINE,"Give each end a filter when different fluids should use different containers");say(s,u,MACHINE,"Connect directly to containers; ports and bridges cannot extend one another");s.markAsFinished();
     }
@@ -247,13 +250,13 @@ public final class CCDPonderScenes {
         s.markAsFinished();
     }
     public static void atomizing(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"fluid_atomizing","Washing with an Atomizer");place(s,u,MACHINE,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));click(s,u,MACHINE,new ItemStack(Items.WATER_BUCKET));water(s,MACHINE,3000);drive(s,u,MACHINE,32);
+        var s=start(b,"fluid_atomizing","Washing with an Atomizer");s.rotateCameraY(180);s.idle(20);place(s,u,MACHINE,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));click(s,u,MACHINE,new ItemStack(Items.WATER_BUCKET));water(s,MACHINE,3000);drive(s,u,MACHINE,32);
         var p=MACHINE.south(2);depot(s,u,p,AllItems.CRUSHED_IRON.asStack());say(s,u,MACHINE,"Give the Atomizer water and rotation, and its air current can wash items");
         washedIron(s,u,p);say(s,u,p,"Washing Crushed Iron yields Iron Nuggets, with a chance of Redstone as well");signal(s,u,MACHINE.east(),true);s.world().modifyBlock(MACHINE,state->state.setValue(FluidAtomizerBlock.POWERED,true),true);
         say(s,u,MACHINE,"With an empty filter slot, each Redstone pulse cycles through the fluid's available processes");s.markAsFinished();
     }
     public static void outputFiltering(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"atomizer_output_filter","Choosing the Atomizer's Products");place(s,u,MACHINE,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));water(s,MACHINE,3000);drive(s,u,MACHINE,32);
+        var s=start(b,"atomizer_output_filter","Choosing the Atomizer's Products");s.rotateCameraY(180);s.idle(20);place(s,u,MACHINE,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));water(s,MACHINE,3000);drive(s,u,MACHINE,32);
         var p=MACHINE.south(2);depot(s,u,p,AllItems.CRUSHED_IRON.asStack());s.overlay().showFilterSlotInput(u.vector().of(3.01,1.5,2.25),Direction.EAST,50);
         s.world().setFilterData(u.select().position(MACHINE),FluidAtomizerBlockEntity.class,new ItemStack(Items.DIAMOND));say(s,u,p,"If the recipe cannot make the selected product, the input stays where it is");
         s.world().setFilterData(u.select().position(MACHINE),FluidAtomizerBlockEntity.class,new ItemStack(Items.IRON_NUGGET));washedIron(s,u,p);say(s,u,MACHINE,"Choose Iron Nuggets to allow washing; Redstone can still appear as a byproduct");
@@ -296,7 +299,7 @@ public final class CCDPonderScenes {
     public static void fluidArm(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"fluid_arm_setup","Teaching a Fluid Arm Where to Go");tank(s,u,SOURCE,3000);tank(s,u,SINK,0);var in=SOURCE.south();var out=SINK.south();var arm=MACHINE.south(2);
         for(var p:java.util.List.of(in,out))place(s,u,p,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.NORTH));
-        click(s,u,in,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,in,"Hold the Fluid Arm and select the entrance it should take fluid from");click(s,u,out,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,out,"Click the other Hatch again to make it an output");
+        clickFace(s,u,in,Direction.SOUTH,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,in,"Hold the Fluid Arm and select the entrance it should take fluid from");clickFace(s,u,out,Direction.SOUTH,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,out,"Click the other Hatch again to make it an output");
         place(s,u,arm,CopperDynamics.FLUID_ARM.get().defaultBlockState());drive(s,u,arm,32);
         s.world().modifyBlockEntity(arm,FluidArmBlockEntity.class,be->{var w=be.getLevel();be.configure(java.util.List.of(new dev.ccd.logistics.FluidArmPoint(w,in,w.getBlockState(in),Direction.SOUTH,com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.TAKE),new dev.ccd.logistics.FluidArmPoint(w,out,w.getBlockState(out),Direction.SOUTH,com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.DEPOSIT)));});
         armMove(s,arm,false,ItemStack.EMPTY);water(s,SOURCE,2000);armMove(s,arm,true,FluidArmCargoItem.containing(new FluidStack(Fluids.WATER,1000)));water(s,SINK,1000);
@@ -321,7 +324,7 @@ public final class CCDPonderScenes {
         water(s,tank,4000);say(s,u,tank,"Deliveries make up the missing amount; packages already on the way count too");s.world().modifyBlockEntity(gauge,FluidGaugeBlockEntity.class,be->be.panels.get(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.PanelSlot.TOP_LEFT).count=0);say(s,u,gauge,"Set the target to zero when you only want to watch the stock");s.markAsFinished();
     }
     public static void filtering(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"fluid_filtering","Choosing Fluids with a Filter");tank(s,u,SOURCE,4000);place(s,u,MACHINE,CopperDynamics.SMART_FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST));click(s,u,MACHINE,new ItemStack(CopperDynamics.FLUID_FILTER.get()));
+        var s=start(b,"fluid_filtering","Choosing Fluids with a Filter");tank(s,u,SOURCE,4000);place(s,u,MACHINE,CopperDynamics.SMART_FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST));clickFace(s,u,MACHINE,Direction.EAST,new ItemStack(CopperDynamics.FLUID_FILTER.get()));
         say(s,u,MACHINE,"Open a Fluid Filter in your hand and copy samples from filled containers");s.world().setFilterData(u.select().position(MACHINE),SmartFluidHatchBlockEntity.class,new ItemStack(Items.WATER_BUCKET));say(s,u,MACHINE,"Choose Allow or Deny, then put the filter in the machine's slot");
         say(s,u,MACHINE,"An Attribute Filter can match properties instead, such as a fluid's tags or source mod");s.markAsFinished();
     }
