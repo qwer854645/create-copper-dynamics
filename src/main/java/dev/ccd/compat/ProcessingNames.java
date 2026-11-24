@@ -14,9 +14,7 @@ public final class ProcessingNames {
         if(id==null)return Component.translatable("ccd.atomizer.processing.custom");
         String namespace=id.getNamespace(),path=id.getPath().replace('/','.');
         String modKey="ccd.mod_name."+namespace;
-        String modFallback=net.neoforged.fml.ModList.get().getModContainerById(namespace)
-            .map(container->container.getModInfo().getDisplayName()).orElse(humanize(namespace));
-        var mod=Component.translatableWithFallback(modKey,modFallback);
+        var mod=Component.translatableWithFallback(modKey,namespace);
         String exact=switch(namespace){
             case "create" -> "create.recipe.fan_"+(path.equals("splashing")?"washing":path);
             case "dndesires" -> "create.recipe.fan_"+path;
@@ -34,12 +32,7 @@ public final class ProcessingNames {
             namespace.equals("ccd")?"ccd.processing.ccd."+path:exact};
         Component name=null;
         for(String key:keys)if(Language.getInstance().has(key)){name=Component.translatable(key);break;}
-        if(name==null)name=Component.translatable("ccd.atomizer.processing.custom");
+        if(name==null)name=Component.literal(id.getPath());
         return Component.translatable("ccd.atomizer.processing.name",mod,name);
-    }
-    private static String humanize(String path){
-        return java.util.Arrays.stream(path.split("[_.]+"))
-            .filter(part->!part.isEmpty()).map(part->Character.toUpperCase(part.charAt(0))+part.substring(1))
-            .collect(java.util.stream.Collectors.joining(" "));
     }
 }
