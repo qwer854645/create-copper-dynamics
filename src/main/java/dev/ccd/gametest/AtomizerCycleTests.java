@@ -19,6 +19,13 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public final class AtomizerCycleTests {
     @GameTest(template="empty")
+    public static void gogglesAlwaysShowCurrentProcessWhileIdle(GameTestHelper h){
+        h.assertTrue(dev.ccd.compat.ProcessingNames.describe(null).getString().contains("No Available Process"),"Empty atomizer lacks process status");
+        var current=dev.ccd.atomizing.AtomizingRules.candidates(h.getLevel(),new FluidStack(Fluids.WATER,1000)).getFirst();
+        h.assertTrue(dev.ccd.compat.ProcessingNames.describe(current).getString().contains("Create: Bulk Washing"),"Default process missing or unformatted");
+        h.succeed();
+    }
+    @GameTest(template="empty")
     public static void customRecipesKeepIndependentIdentityAndParameters(GameTestHelper h){
         var manager=h.getLevel().getRecipeManager();
         var original=java.util.List.copyOf(manager.getRecipes());
