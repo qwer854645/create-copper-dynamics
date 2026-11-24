@@ -13,6 +13,38 @@ import java.util.ArrayList;
 
 @JeiPlugin
 public final class CCDJeiPlugin implements IModPlugin {
+    @Override public void registerRecipeCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration registration) {
+        for(String category:java.util.List.of("fan_washing","fan_smoking","fan_blasting","fan_haunting","sandpaper_polishing"))
+            catalyst(registration,"fluid_atomizer","create",category);
+        catalyst(registration,"smart_faucet","create","spout_filling");
+        catalyst(registration,"fluid_arm","create","spout_filling");
+
+        // JEI category IDs are upstream contracts, not always the fan processing type IDs.
+        for(var rule:dev.ccd.compat.FanCompat.RULES) {
+            if(dev.ccd.compat.FanCompat.find(rule.mod(),rule.type())==null)continue;
+            String category=switch(rule.mod()) {
+                case "createnetherindustry" -> "soul_stripping";
+                case "garnished" -> "freezing";
+                default -> "fan_"+rule.type();
+            };
+            catalyst(registration,"fluid_atomizer",rule.mod(),category);
+        }
+        for(String mod:java.util.List.of("create_dragons_plus","dndesires"))
+            if(dev.ccd.compat.FanCompat.find(mod,"sanding")!=null)
+                catalyst(registration,"fluid_atomizer",mod,"fan_sanding");
+        if(dev.ccd.compat.FanCompat.find("create_dragons_plus","coloring_red")!=null)
+            catalyst(registration,"fluid_atomizer","create_dragons_plus","fan_coloring");
+        for(var color:net.minecraft.world.item.DyeColor.values())
+            if(dev.ccd.compat.FanCompat.find("garnished",color.getName()+"_dye_blowing")!=null)
+                catalyst(registration,"fluid_atomizer","garnished",color.getName()+"_dye_blowing");
+    }
+    private static void catalyst(mezz.jei.api.registration.IRecipeCatalystRegistration registration,
+        String machine,String namespace,String category) {
+        if(!dev.ccd.CCDFeatures.enabled(machine))return;
+        var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("ccd",machine));
+        registration.getJeiHelpers().getRecipeType(ResourceLocation.fromNamespaceAndPath(namespace,category))
+            .ifPresent(type->registration.addRecipeCatalyst(new ItemStack(item),type));
+    }
     @Override public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration registration) {
         registration.addGhostIngredientHandler(dev.ccd.client.FluidFilterScreen.class, new mezz.jei.api.gui.handlers.IGhostIngredientHandler<dev.ccd.client.FluidFilterScreen>() {
             @Override public <I> java.util.List<Target<I>> getTargetsTyped(dev.ccd.client.FluidFilterScreen screen,
