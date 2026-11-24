@@ -1,0 +1,22 @@
+{
+  "source": "Existing CCD processing_medium animation sheets",
+  "operation": "Original RGBA multiplied by the previous runtime ARGB tint; dimensions and animation metadata preserved.",
+  "editing": "Edit each fluid/<name>/still.png and flow.png directly. This importer skips existing files.",
+  "colors": {
+    "haunting": "ff59c8c5",
+    "slime": "ff82c66a",
+    "seething_reagent": "ff518fe8",
+    "enriching_reagent": "ff126568",
+    "soul_stripping_reagent": "ffafeeee",
+    "explosive_slurry": "ffa64e36",
+    "resonant_solution": "ffb774c9",
+    "sculk_suspension": "ff1a8b7e",
+    "purifying_solution": "ffffedb0",
+    "withering_fluid": "ff423448",
+    "conduit_energy_fluid": "ff46cabb",
+    "moss_suspension": "ff668b36",
+    "tear_solution": "ff985de0",
+    "corrupting_fluid": "ff8d294e",
+    "smoking_fluid": "ff9b7049"
+  }
+}

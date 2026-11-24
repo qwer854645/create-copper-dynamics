@@ -100,19 +100,16 @@ public final class CCDClient {
     }
     @SubscribeEvent public static void fluidExtensions(RegisterClientExtensionsEvent event) {
         event.registerFluidType(new IClientFluidTypeExtensions(){
-            @Override public ResourceLocation getStillTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/processing_medium_still");}
-            @Override public ResourceLocation getFlowingTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/processing_medium_flow");}
-            @Override public int getTintColor(){return 0xff59c8c5;}
+            @Override public ResourceLocation getStillTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/haunting/still");}
+            @Override public ResourceLocation getFlowingTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/haunting/flow");}
         },CCDFluids.HAUNTING_TYPE.get());
         event.registerFluidType(new IClientFluidTypeExtensions(){
-            @Override public ResourceLocation getStillTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/processing_medium_still");}
-            @Override public ResourceLocation getFlowingTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/processing_medium_flow");}
-            @Override public int getTintColor(){return 0xff82c66a;}
+            @Override public ResourceLocation getStillTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/slime/still");}
+            @Override public ResourceLocation getFlowingTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/slime/flow");}
         },CCDFluids.SLIME_TYPE.get());
         for(var medium:dev.ccd.compat.ProcessingMedia.ALL) event.registerFluidType(new IClientFluidTypeExtensions() {
-            @Override public ResourceLocation getStillTexture() { return ResourceLocation.fromNamespaceAndPath("ccd","block/processing_medium_still"); }
-            @Override public ResourceLocation getFlowingTexture() { return ResourceLocation.fromNamespaceAndPath("ccd","block/processing_medium_flow"); }
-            @Override public int getTintColor() { return medium.color; }
+            @Override public ResourceLocation getStillTexture() { return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/"+medium.id+"/still"); }
+            @Override public ResourceLocation getFlowingTexture() { return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/"+medium.id+"/flow"); }
         },medium.type.get());
         event.registerFluidType(new IClientFluidTypeExtensions() {
             @Override public ResourceLocation getStillTexture() { return ResourceLocation.fromNamespaceAndPath("ccd","block/quicksand_still"); }
