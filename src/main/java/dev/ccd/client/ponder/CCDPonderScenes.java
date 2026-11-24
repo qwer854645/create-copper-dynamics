@@ -49,7 +49,18 @@ public final class CCDPonderScenes {
     }
     private static void water(CreateSceneBuilder s,BlockPos p,int amount){liquid(s,p,new FluidStack(Fluids.WATER,amount));}
     private static void signal(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,boolean on){
-        if(on)place(s,u,p,Blocks.REDSTONE_BLOCK.defaultBlockState());else s.world().setBlock(p,Blocks.AIR.defaultBlockState(),true);
+        signal(s,u,p,MACHINE,on);
+    }
+    private static void signal(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,BlockPos attached,boolean on){
+        if(on){
+            var face=p.getY()>attached.getY()?AttachFace.FLOOR:AttachFace.WALL;
+            var facing=face==AttachFace.FLOOR?Direction.SOUTH:Direction.fromDelta(p.getX()-attached.getX(),0,p.getZ()-attached.getZ());
+            place(s,u,p,Blocks.LEVER.defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE,face)
+                .setValue(BlockStateProperties.HORIZONTAL_FACING,facing).setValue(BlockStateProperties.POWERED,false));
+        }
+        click(s,u,p,ItemStack.EMPTY);
+        s.world().modifyBlock(p,state->state.setValue(BlockStateProperties.POWERED,on),true);
+        s.idle(10);
     }
     private static void route(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos a,BlockPos b){
         s.overlay().showOutline(PonderPalette.GREEN,"active_route",u.select().fromTo(a,b),55);
@@ -243,7 +254,7 @@ public final class CCDPonderScenes {
         var s=start(b,smart?"smart_faucet":"fluid_faucets",smart?"Filling Items with a Smart Faucet":"Pouring from a Faucet");
         var source=new BlockPos(2,3,1);var faucet=source.south();tank(s,u,source,4000);
         place(s,u,faucet,(smart?CopperDynamics.SMART_FAUCET.get():CopperDynamics.FAUCET.get()).defaultBlockState().setValue(FaucetBlock.FACING,Direction.SOUTH).setValue(FaucetBlock.OPEN,true));
-        if(!smart){place(s,u,faucet.below(),Blocks.CAULDRON.defaultBlockState());click(s,u,faucet,ItemStack.EMPTY);s.world().setBlock(faucet.below(),Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,3),true);say(s,u,faucet,"Open the Faucet to pour from the rear container into the container below");signal(s,u,faucet.east(),true);s.world().modifyBlock(faucet,state->state.setValue(FaucetBlock.POWERED,true),true);say(s,u,faucet,"Close it by hand, or pause it with a Redstone Signal");}
+        if(!smart){place(s,u,faucet.below(),Blocks.CAULDRON.defaultBlockState());click(s,u,faucet,ItemStack.EMPTY);s.world().setBlock(faucet.below(),Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,3),true);say(s,u,faucet,"Open the Faucet to pour from the rear container into the container below");signal(s,u,faucet.east(),faucet,true);s.world().modifyBlock(faucet,state->state.setValue(FaucetBlock.POWERED,true),true);say(s,u,faucet,"Close it by hand, or pause it with a Redstone Signal");}
         else{var p=faucet.below(2);depot(s,u,p,new ItemStack(Items.GLASS_BOTTLE));say(s,u,faucet,"Place the Smart Faucet two blocks above a Depot or Belt");
             s.world().modifyBlockEntity(faucet,SmartFaucetBlockEntity.class,be->be.setOutputMode(true));s.world().setFilterData(u.select().position(faucet),SmartFaucetBlockEntity.class,new ItemStack(Items.POTION));say(s,u,faucet,"Hold R-Click on the filter slot to choose Fluid Filter or Output Filter");
             convert(s,p,net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,net.minecraft.world.item.alchemy.Potions.WATER));water(s,source,3750);say(s,u,p,"A matching filling recipe turns the bottle into its filled result");}
@@ -253,6 +264,7 @@ public final class CCDPonderScenes {
         var s=start(b,"fluid_atomizing","Washing with an Atomizer");s.rotateCameraY(180);s.idle(20);place(s,u,MACHINE,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState().setValue(FluidAtomizerBlock.FACING,Direction.SOUTH));click(s,u,MACHINE,new ItemStack(Items.WATER_BUCKET));water(s,MACHINE,3000);drive(s,u,MACHINE,32);
         var p=MACHINE.south(2);depot(s,u,p,AllItems.CRUSHED_IRON.asStack());say(s,u,MACHINE,"Give the Atomizer water and rotation, and its air current can wash items");
         washedIron(s,u,p);say(s,u,p,"Washing Crushed Iron yields Iron Nuggets, with a chance of Redstone as well");signal(s,u,MACHINE.east(),true);s.world().modifyBlock(MACHINE,state->state.setValue(FluidAtomizerBlock.POWERED,true),true);
+        signal(s,u,MACHINE.east(),false);s.world().modifyBlock(MACHINE,state->state.setValue(FluidAtomizerBlock.POWERED,false),true);
         say(s,u,MACHINE,"With an empty filter slot, each Redstone pulse cycles through the fluid's available processes");s.markAsFinished();
     }
     public static void outputFiltering(SceneBuilder b,SceneBuildingUtil u){
@@ -267,7 +279,7 @@ public final class CCDPonderScenes {
     private static void collect(SceneBuilder b,SceneBuildingUtil u,boolean smart){
         var s=start(b,smart?"smart_collection":"fluid_collection",smart?"Filtering Collected Fluid":"Catching Fluid from Above");tank(s,u,MACHINE,0);var grate=MACHINE.above();place(s,u,grate,(smart?CopperDynamics.SMART_COLLECTION_GRATE.get():CopperDynamics.COPPER_COLLECTION_GRATE.get()).defaultBlockState());place(s,u,grate.above(),Blocks.WATER.defaultBlockState());
         say(s,u,grate,"Fluid touching the grate is collected and sent into the container below");s.world().setBlock(grate.above(),Blocks.AIR.defaultBlockState(),true);water(s,MACHINE,1000);
-        if(smart){s.world().setFilterData(u.select().position(grate),SmartCollectionGrateBlockEntity.class,new ItemStack(Items.WATER_BUCKET));say(s,u,grate,"Set a sample or Fluid Filter to choose what the grate collects");signal(s,u,grate.east(),true);s.world().modifyBlock(grate,state->state.setValue(SmartCollectionGrateBlock.POWERED,true),true);say(s,u,grate,"Lit red marks mean a signal has paused collection and draining");}
+        if(smart){s.world().setFilterData(u.select().position(grate),SmartCollectionGrateBlockEntity.class,new ItemStack(Items.WATER_BUCKET));say(s,u,grate,"Set a sample or Fluid Filter to choose what the grate collects");signal(s,u,grate.east(),grate,true);s.world().modifyBlock(grate,state->state.setValue(SmartCollectionGrateBlock.POWERED,true),true);say(s,u,grate,"Lit red marks mean a signal has paused collection and draining");}
         s.markAsFinished();
     }
     public static void waterSupply(SceneBuilder b,SceneBuildingUtil u){
