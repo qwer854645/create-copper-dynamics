@@ -1,14 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "pattern": [
-    " S ",
+    " T ",
     "CFC",
-    " MT"
+    " S "
   ],
   "key": {
-    "S": {
-      "item": "create:spout"
+    "T": {
+      "item": "create:electron_tube"
     },
     "C": {
       "item": "create:copper_sheet"
@@ -16,13 +15,11 @@
     "F": {
       "item": "create:encased_fan"
     },
-    "M": {
-      "item": "create:precision_mechanism"
-    },
-    "T": {
+    "S": {
       "item": "create:fluid_tank"
     }
   },
+  "category": "misc",
   "result": {
     "id": "ccd:fluid_atomizer",
     "count": 1

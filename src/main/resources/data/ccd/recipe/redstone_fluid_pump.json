@@ -1,17 +1,21 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    {
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PT",
+    "I "
+  ],
+  "key": {
+    "P": {
       "item": "ccd:bidirectional_fluid_pump"
     },
-    {
-      "item": "minecraft:repeater"
+    "T": {
+      "item": "minecraft:redstone_torch"
     },
-    {
-      "item": "create:electron_tube"
+    "I": {
+      "item": "create:iron_sheet"
     }
-  ],
+  },
+  "category": "misc",
   "result": {
     "id": "ccd:redstone_fluid_pump",
     "count": 1

@@ -6,10 +6,7 @@
       "item": "create:factory_gauge"
     },
     {
-      "item": "create:fluid_pipe"
-    },
-    {
-      "item": "create:electron_tube"
+      "item": "create:mechanical_pump"
     }
   ],
   "result": {

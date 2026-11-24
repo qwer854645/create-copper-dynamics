@@ -1,20 +1,21 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    {
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HB",
+    "T "
+  ],
+  "key": {
+    "H": {
       "item": "ccd:fluid_hatch"
     },
-    {
+    "B": {
       "item": "create:brass_sheet"
     },
-    {
+    "T": {
       "item": "create:electron_tube"
-    },
-    {
-      "item": "create:filter"
     }
-  ],
+  },
+  "category": "misc",
   "result": {
     "id": "ccd:smart_fluid_hatch",
     "count": 1

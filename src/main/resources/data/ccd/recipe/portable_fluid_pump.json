@@ -1,20 +1,24 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    {
-      "item": "create:mechanical_pump"
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PG",
+    "CK"
+  ],
+  "key": {
+    "P": {
+      "item": "create:fluid_pipe"
     },
-    {
+    "G": {
+      "item": "create:golden_sheet"
+    },
+    "C": {
       "item": "create:hand_crank"
     },
-    {
-      "item": "create:belt_connector"
-    },
-    {
-      "item": "create:copper_sheet"
+    "K": {
+      "item": "minecraft:dried_kelp"
     }
-  ],
+  },
+  "category": "misc",
   "result": {
     "id": "ccd:portable_fluid_pump",
     "count": 1

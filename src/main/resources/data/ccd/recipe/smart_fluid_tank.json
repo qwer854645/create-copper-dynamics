@@ -1,25 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "pattern": [
-    " B ",
-    "FTF",
-    " E "
+    " C ",
+    "TFT",
+    " C "
   ],
   "key": {
-    "B": {
-      "item": "create:brass_casing"
-    },
-    "F": {
-      "item": "create:filter"
+    "C": {
+      "item": "create:railway_casing"
     },
     "T": {
-      "item": "create:fluid_tank"
-    },
-    "E": {
       "item": "create:electron_tube"
+    },
+    "F": {
+      "item": "create:fluid_tank"
     }
   },
+  "category": "misc",
   "result": {
     "id": "ccd:smart_fluid_tank",
     "count": 1

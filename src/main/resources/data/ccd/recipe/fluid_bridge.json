@@ -1,25 +1,14 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "pattern": [
-    " E ",
-    "PMP",
-    " B "
-  ],
-  "key": {
-    "E": {
-      "item": "create:electron_tube"
-    },
-    "P": {
+  "ingredients": [
+    {
       "item": "ccd:fluid_access_port"
     },
-    "M": {
-      "item": "create:precision_mechanism"
-    },
-    "B": {
-      "item": "create:brass_casing"
+    {
+      "item": "ccd:fluid_access_port"
     }
-  },
+  ],
   "result": {
     "id": "ccd:fluid_bridge",
     "count": 1

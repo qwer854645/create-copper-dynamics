@@ -1,33 +1,30 @@
 {
   "type": "create:mechanical_crafting",
-  "accept_mirrored": false,
   "pattern": [
-    " CBC ",
-    "BPTPB",
-    "TWSWT",
-    "BPTPB",
-    " CBC "
+    " CCC ",
+    "CWPWC",
+    "CPOPC",
+    "CWBWC",
+    " CCC "
   ],
   "key": {
     "C": {
-      "item": "create:copper_sheet"
-    },
-    "B": {
-      "item": "create:brass_casing"
-    },
-    "P": {
-      "item": "create:precision_mechanism"
-    },
-    "T": {
-      "item": "create:electron_tube"
+      "item": "create:copper_casing"
     },
     "W": {
+      "item": "minecraft:water_bucket"
+    },
+    "P": {
       "item": "create:mechanical_pump"
     },
-    "S": {
+    "O": {
+      "item": "minecraft:conduit"
+    },
+    "B": {
       "item": "ccd:copper_water_basin"
     }
   },
+  "accept_mirrored": false,
   "result": {
     "id": "ccd:copper_water_supply",
     "count": 1

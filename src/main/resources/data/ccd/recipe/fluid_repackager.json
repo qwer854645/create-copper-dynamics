@@ -1,25 +1,27 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    {
-      "item": "create:repackager"
-    },
-    {
-      "item": "create:fluid_tank"
-    },
-    {
-      "item": "create:electron_tube"
-    },
-    {
-      "item": "create:fluid_pipe"
-    }
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "P"
   ],
+  "key": {
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "P": {
+      "item": "ccd:fluid_packager"
+    }
+  },
+  "category": "misc",
   "result": {
     "id": "ccd:fluid_repackager",
     "count": 1
   },
   "neoforge:conditions": [
+    {
+      "type": "ccd:content_enabled",
+      "feature": "fluid_packager"
+    },
     {
       "type": "ccd:content_enabled",
       "feature": "fluid_repackager"

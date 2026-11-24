@@ -3,13 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "create:mechanical_pump"
+      "item": "create:brass_sheet"
     },
     {
-      "item": "create:gearbox"
-    },
-    {
-      "item": "create:copper_casing"
+      "item": "ccd:booster_pump"
     }
   ],
   "result": {
@@ -20,6 +17,10 @@
     {
       "type": "ccd:content_enabled",
       "feature": "bidirectional_fluid_pump"
+    },
+    {
+      "type": "ccd:content_enabled",
+      "feature": "booster_pump"
     }
   ]
 }

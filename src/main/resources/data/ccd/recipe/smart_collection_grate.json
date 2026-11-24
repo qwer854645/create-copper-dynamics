@@ -1,20 +1,22 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    {
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "G",
+    "T"
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "G": {
       "item": "ccd:copper_collection_grate"
     },
-    {
-      "item": "create:brass_casing"
-    },
-    {
+    "T": {
       "item": "create:electron_tube"
-    },
-    {
-      "item": "create:filter"
     }
-  ],
+  },
+  "category": "misc",
   "result": {
     "id": "ccd:smart_collection_grate",
     "count": 1

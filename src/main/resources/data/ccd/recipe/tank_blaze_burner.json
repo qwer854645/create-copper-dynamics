@@ -1,19 +1,18 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    {
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "T"
+  ],
+  "key": {
+    "B": {
       "item": "create:blaze_burner"
     },
-    {
+    "T": {
       "item": "create:fluid_tank"
-    },
-    {
-      "item": "create:fluid_pipe"
-    },
-    {
-      "item": "create:copper_sheet"
     }
-  ],
+  },
+  "category": "misc",
   "result": {
     "id": "ccd:tank_blaze_burner",
     "count": 1

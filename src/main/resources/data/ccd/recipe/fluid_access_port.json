@@ -1,22 +1,25 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "pattern": [
-    " P ",
-    "PCP",
-    " P "
+    "C",
+    "P",
+    "T"
   ],
   "key": {
+    "C": {
+      "item": "create:copper_casing"
+    },
     "P": {
       "item": "create:fluid_pipe"
     },
-    "C": {
-      "item": "create:copper_casing"
+    "T": {
+      "item": "create:electron_tube"
     }
   },
+  "category": "misc",
   "result": {
     "id": "ccd:fluid_access_port",
-    "count": 2
+    "count": 1
   },
   "neoforge:conditions": [
     {

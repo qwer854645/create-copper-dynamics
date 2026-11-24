@@ -1,20 +1,18 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    {
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "D"
+  ],
+  "key": {
+    "P": {
       "item": "create:mechanical_pump"
     },
-    {
-      "item": "create:fluid_tank"
-    },
-    {
-      "item": "create:large_cogwheel"
-    },
-    {
-      "item": "create:copper_sheet"
+    "D": {
+      "item": "create:item_drain"
     }
-  ],
+  },
+  "category": "misc",
   "result": {
     "id": "ccd:buffer_pump",
     "count": 1

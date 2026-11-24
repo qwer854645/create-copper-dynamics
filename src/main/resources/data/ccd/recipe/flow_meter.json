@@ -1,17 +1,20 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    {
-      "item": "create:speedometer"
-    },
-    {
-      "item": "create:fluid_pipe"
-    },
-    {
-      "item": "create:copper_sheet"
-    }
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SCR"
   ],
+  "key": {
+    "S": {
+      "item": "create:stressometer"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "R": {
+      "item": "create:speedometer"
+    }
+  },
+  "category": "misc",
   "result": {
     "id": "ccd:flow_meter",
     "count": 1

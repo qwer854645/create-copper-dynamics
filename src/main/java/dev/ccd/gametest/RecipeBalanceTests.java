@@ -17,7 +17,7 @@ public class RecipeBalanceTests {
         var tank=manager.byKey(ResourceLocation.fromNamespaceAndPath("ccd","smart_fluid_tank")).orElseThrow().value();
         h.assertTrue(tank.getResultItem(h.getLevel().registryAccess()).getCount()==1,"Smart tank recipe duplicates capacity");
         var turn=manager.byKey(ResourceLocation.fromNamespaceAndPath("ccd","turning_booster_pump")).orElseThrow().value();
-        h.assertTrue(turn.getType()==RecipeType.STONECUTTING&&turn.getResultItem(h.getLevel().registryAccess()).getCount()==1,"Shape conversions must be explicit 1:1 choices");
+        h.assertTrue(turn instanceof net.minecraft.world.item.crafting.ShapelessRecipe&&turn.getResultItem(h.getLevel().registryAccess()).getCount()==1,"Pump conversions must be shapeless 1:1 choices");
         for(var holder:manager.getRecipes()) {
             var result=holder.value().getResultItem(h.getLevel().registryAccess());
             h.assertTrue(!result.is(CopperDynamics.CREATIVE_DELIVERY_TANK_ITEM.get()),"Creative tank has a survival recipe: "+holder.id());

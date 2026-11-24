@@ -1,22 +1,25 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "pattern": [
-    " C ",
+    " B ",
     "PHP",
-    " C "
+    " T "
   ],
   "key": {
-    "C": {
-      "item": "create:copper_sheet"
+    "B": {
+      "item": "create:brass_sheet"
     },
     "P": {
       "item": "create:fluid_pipe"
     },
     "H": {
       "item": "minecraft:hopper"
+    },
+    "T": {
+      "item": "create:electron_tube"
     }
   },
+  "category": "misc",
   "result": {
     "id": "ccd:fluid_transmitter",
     "count": 1

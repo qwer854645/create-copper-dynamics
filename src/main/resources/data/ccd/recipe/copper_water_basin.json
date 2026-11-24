@@ -1,12 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "pattern": [
-    "C C",
+    "FW ",
     "CTC",
     " C "
   ],
   "key": {
+    "F": {
+      "item": "ccd:faucet"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    },
     "C": {
       "item": "create:copper_sheet"
     },
@@ -14,6 +19,7 @@
       "item": "create:fluid_tank"
     }
   },
+  "category": "misc",
   "result": {
     "id": "ccd:copper_water_basin",
     "count": 1
@@ -22,6 +28,10 @@
     {
       "type": "ccd:content_enabled",
       "feature": "copper_water_basin"
+    },
+    {
+      "type": "ccd:content_enabled",
+      "feature": "faucet"
     }
   ]
 }
