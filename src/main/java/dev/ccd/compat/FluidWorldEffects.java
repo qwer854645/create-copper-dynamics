@@ -87,6 +87,8 @@ public final class FluidWorldEffects {
             return;
         }
         if(fluid==CCDFluids.HAUNTING_TYPE.get()){
+            entity.igniteForSeconds(mist?2:4);
+            if(!entity.fireImmune())entity.hurt(entity.damageSources().inFire(),2);
             mistEffect(entity,MobEffects.MOVEMENT_SLOWDOWN,60,0,mist);
             mistEffect(entity,MobEffects.WEAKNESS,60,0,mist);
             return;
@@ -95,7 +97,12 @@ public final class FluidWorldEffects {
             switch(medium.id){
                 case "withering_fluid" -> mistEffect(entity,MobEffects.WITHER,80,0,mist);
                 case "conduit_energy_fluid" -> {
-                    mistEffect(entity,MobEffects.CONDUIT_POWER,100,0,mist);
+                    effect(entity,MobEffects.CONDUIT_POWER,mist?50:100,0);
+                    effect(entity,MobEffects.REGENERATION,mist?50:100,0);
+                }
+                case "smoking_fluid" -> {
+                    if(!entity.fireImmune())entity.hurt(entity.damageSources().hotFloor(),mist?2:1);
+                    mistEffect(entity,MobEffects.MOVEMENT_SLOWDOWN,60,0,mist);
                 }
                 case "moss_suspension" -> mistEffect(entity,CopperDynamics.MOSSIFICATION,80,0,mist);
                 case "tear_solution" -> {

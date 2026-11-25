@@ -57,7 +57,8 @@ public class CatalystMediaTests {
             var mist=h.spawn(net.minecraft.world.entity.EntityType.COW,4,2,2);
             FluidWorldEffects.apply(normal,medium.type.get(),true);FluidWorldEffects.applyMist(mist,medium.type.get());
             var weak=normal.getEffect(entry.getValue());var strong=mist.getEffect(entry.getValue());
-            h.assertTrue(weak!=null&&strong!=null&&strong.getAmplifier()>weak.getAmplifier()&&strong.getDuration()<weak.getDuration(),"Mist scaling missing: "+medium.id);
+            h.assertTrue(weak!=null&&strong!=null&&strong.getDuration()<weak.getDuration()
+                &&(medium.id.equals("conduit_energy_fluid")?strong.getAmplifier()==0&&weak.getAmplifier()==0:strong.getAmplifier()>weak.getAmplifier()),"Mist scaling missing: "+medium.id);
             normal.discard();mist.discard();
         }
         h.succeed();

@@ -9,6 +9,23 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidWorldEffectsTests {
+    @GameTest(template="empty") public static void renamedMediaBurnScaldAndRestore(GameTestHelper h){
+        var soul=h.spawn(net.minecraft.world.entity.EntityType.COW,2,2,2);
+        FluidWorldEffects.apply(soul,dev.ccd.CCDFluids.HAUNTING_TYPE.get(),false);
+        h.assertTrue(soul.isOnFire()&&soul.getHealth()<soul.getMaxHealth(),"Soulfire did not burn");
+        var oil=ProcessingMedia.ALL.stream().filter(m->m.id.equals("smoking_fluid")).findFirst().orElseThrow();
+        var target=h.spawn(net.minecraft.world.entity.EntityType.COW,3,2,2);
+        FluidWorldEffects.apply(target,oil.type.get(),false);
+        h.assertTrue(target.getHealth()==target.getMaxHealth()-1&&target.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),"Oil did not scald and slow");
+        var conduit=ProcessingMedia.ALL.stream().filter(m->m.id.equals("conduit_energy_fluid")).findFirst().orElseThrow();
+        for(boolean mist:new boolean[]{false,true}){
+            var cow=h.spawn(net.minecraft.world.entity.EntityType.COW,4,2,2);
+            if(mist)FluidWorldEffects.applyMist(cow,conduit.type.get());else FluidWorldEffects.apply(cow,conduit.type.get(),false);
+            h.assertTrue(cow.getEffect(net.minecraft.world.effect.MobEffects.CONDUIT_POWER).getAmplifier()==0,"Conduit level was amplified");
+            h.assertTrue(cow.getEffect(net.minecraft.world.effect.MobEffects.REGENERATION).getAmplifier()==0,"Regeneration missing or amplified");
+        }
+        h.succeed();
+    }
     @GameTest(template="empty") public static void mistIsStrongerAndShorter(GameTestHelper h){
         var normal=h.spawn(net.minecraft.world.entity.EntityType.COW,4,2,2);
         FluidWorldEffects.apply(normal,dev.ccd.CCDFluids.HAUNTING_TYPE.get(),false);
@@ -47,6 +64,7 @@ public class FluidWorldEffectsTests {
         h.assertTrue(cow.getDeltaMovement().y==.2&&cow.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),"Slime contact effect missing");
         FluidWorldEffects.apply(cow,dev.ccd.CCDFluids.HAUNTING_TYPE.get(),false);
         h.assertTrue(cow.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS),"Soul fluid contact effect missing");
+        cow.clearFire();
         for(var medium:ProcessingMedia.ALL){
             if(medium.id.equals("seething_reagent"))continue;
             FluidWorldEffects.apply(cow,medium.type.get(),false);
