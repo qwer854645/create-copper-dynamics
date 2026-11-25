@@ -27,16 +27,16 @@ public final class CCDJeiPlugin implements IModPlugin {
             if(dev.ccd.compat.FanCompat.find(rule.mod(),rule.type())==null)continue;
             String category=switch(rule.mod()) {
                 case "createnetherindustry" -> "soul_stripping";
-                case "garnished" -> "freezing";
+                case "garnished", "create_dragons_plus" -> rule.type();
                 default -> "fan_"+rule.type();
             };
-            catalyst(registration,"fluid_atomizer",rule.mod(),category);
+            catalyst(registration,"fluid_atomizer",rule.mod().equals("dndesires")||rule.mod().equals("createnuclear")?"create":rule.mod(),category);
         }
         for(String mod:java.util.List.of("create_dragons_plus","dndesires"))
             if(dev.ccd.compat.FanCompat.find(mod,"sanding")!=null)
-                catalyst(registration,"fluid_atomizer",mod,"fan_sanding");
+                catalyst(registration,"fluid_atomizer",mod.equals("dndesires")?"create":mod,mod.equals("dndesires")?"fan_sanding":"sanding");
         if(dev.ccd.compat.FanCompat.find("create_dragons_plus","coloring_red")!=null)
-            catalyst(registration,"fluid_atomizer","create_dragons_plus","fan_coloring");
+            catalyst(registration,"fluid_atomizer","create_dragons_plus","coloring");
         for(var color:net.minecraft.world.item.DyeColor.values())
             if(dev.ccd.compat.FanCompat.find("garnished",color.getName()+"_dye_blowing")!=null)
                 catalyst(registration,"fluid_atomizer","garnished",color.getName()+"_dye_blowing");
