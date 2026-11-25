@@ -827,7 +827,7 @@
   "ccd.atomizer.processing.name": "%s: %s",
   "block.ccd.fluid_atomizer.tooltip.condition4": "On a Redstone pulse with an empty filter slot",
   "block.ccd.fluid_atomizer.tooltip.behaviour4": "Cycles through the fluid’s available _processes_, once per pulse. A steady signal does not stop the mist.",
-  "ccd.mod_name.ccd": "Copper Dynamics",
+  "ccd.mod_name.ccd": "Create: Copper Dynamics",
   "ccd.mod_name.create": "Create",
   "ccd.mod_name.create_dragons_plus": "Create: Dragons Plus",
   "ccd.mod_name.create_more_catalysts": "Create: More Catalysts",

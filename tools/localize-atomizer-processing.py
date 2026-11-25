@@ -3,7 +3,7 @@ from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
 mods={
-    'ccd':('流体的结合','Copper Dynamics'), 'create':('机械动力','Create'),
+    'ccd':('机械动力：流体工程','Create: Copper Dynamics'), 'create':('机械动力','Create'),
     'create_dragons_plus':('机械动力：龙之加','Create: Dragons Plus'),
     'create_more_catalysts':('机械动力：更多触媒','Create: More Catalysts'),
     'dndesires':('机械动力：梦想与欲望','Create: Dreams & Desires'),

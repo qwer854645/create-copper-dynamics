@@ -827,7 +827,7 @@
   "ccd.atomizer.processing.name": "%s：%s",
   "block.ccd.fluid_atomizer.tooltip.condition4": "过滤槽为空时接入红石脉冲",
   "block.ccd.fluid_atomizer.tooltip.behaviour4": "循环切换当前流体可用的_加工方式_。每次脉冲切换一次，持续供电不会停止喷雾。",
-  "ccd.mod_name.ccd": "流体的结合",
+  "ccd.mod_name.ccd": "机械动力：流体工程",
   "ccd.mod_name.create": "机械动力",
   "ccd.mod_name.create_dragons_plus": "机械动力：龙之加",
   "ccd.mod_name.create_more_catalysts": "机械动力：更多触媒",
