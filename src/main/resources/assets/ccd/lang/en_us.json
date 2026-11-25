@@ -840,5 +840,6 @@
   "ccd.processing.ccd.bulk_gluing": "Bulk Gluing",
   "ccd.processing.ccd.sandblasting": "Bulk Polishing",
   "ccd.processing.ccd.atomizing": "Custom Atomizing",
-  "ccd.processing.ccd.potions": "Potion Mist"
+  "ccd.processing.ccd.potions": "Potion Mist",
+  "ccd.recipe.sandblasting": "Bulk Sandblasting"
 }

@@ -840,5 +840,6 @@
   "ccd.processing.ccd.bulk_gluing": "批量粘接",
   "ccd.processing.ccd.sandblasting": "批量打磨",
   "ccd.processing.ccd.atomizing": "自定义雾化",
-  "ccd.processing.ccd.potions": "药水喷雾"
+  "ccd.processing.ccd.potions": "药水喷雾",
+  "ccd.recipe.sandblasting": "批量喷砂"
 }

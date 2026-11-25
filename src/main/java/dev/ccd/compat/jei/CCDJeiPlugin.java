@@ -13,13 +13,33 @@ import java.util.ArrayList;
 
 @JeiPlugin
 public final class CCDJeiPlugin implements IModPlugin {
+    private boolean ownSandblasting;
+    @Override public void registerCategories(mezz.jei.api.registration.IRecipeCategoryRegistration registration){
+        ownSandblasting=dev.ccd.CCDFeatures.enabled("fluid_atomizer") && dev.ccd.CCDFeatures.enabled("quicksand")
+            && dev.ccd.compat.FanCompat.sanding()==null;
+        if(!ownSandblasting)return;
+        var gui=registration.getJeiHelpers().getGuiHelper();
+        var info=new com.simibubi.create.compat.jei.category.CreateRecipeCategory.Info<>(SandblastingCategory.TYPE,
+            net.minecraft.network.chat.Component.translatable("ccd.recipe.sandblasting"),gui.createBlankDrawable(178,72),
+            gui.createDrawableItemStack(new ItemStack(dev.ccd.CopperDynamics.FLUID_ATOMIZER.get())),
+            java.util.List::<net.minecraft.world.item.crafting.RecipeHolder<com.simibubi.create.content.equipment.sandPaper.SandPaperPolishingRecipe>>of,
+            java.util.List.<java.util.function.Supplier<? extends ItemStack>>of());
+        registration.addRecipeCategories(new SandblastingCategory(info));
+    }
+    @Override public void registerRecipes(mezz.jei.api.registration.IRecipeRegistration registration){
+        if(!ownSandblasting)return;
+        var level=net.minecraft.client.Minecraft.getInstance().level;
+        if(level!=null)registration.addRecipes(SandblastingCategory.TYPE,
+            level.getRecipeManager().getAllRecipesFor(com.simibubi.create.AllRecipeTypes.SANDPAPER_POLISHING.getType()));
+    }
     private final java.util.Set<String> registeredCatalysts=new java.util.HashSet<>();
     @Override public void registerRecipeCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration registration) {
         registeredCatalysts.clear();
-        for(String category:java.util.List.of("fan_washing","fan_smoking","fan_blasting","fan_haunting","sandpaper_polishing"))
+        for(String category:java.util.List.of("fan_washing","fan_smoking","fan_blasting","fan_haunting"))
             catalyst(registration,"fluid_atomizer","create",category);
         catalyst(registration,"smart_faucet","create","spout_filling");
         catalyst(registration,"fluid_arm","create","spout_filling");
+        if(ownSandblasting)catalyst(registration,"fluid_atomizer","ccd","sandblasting");
         catalyst(registration,"fluid_atomizer","create_aquatic_ambitions","channeling");
         for(String category:java.util.List.of("fan_snow_flow","fan_sand_blow","fan_breathed_wind"))
             catalyst(registration,"fluid_atomizer","create_more_catalysts",category);
