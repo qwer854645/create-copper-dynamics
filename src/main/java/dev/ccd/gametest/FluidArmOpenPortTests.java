@@ -14,6 +14,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidArmOpenPortTests {
+    @GameTest(template="empty") public static void tankBurnerUsesGenericReservoirPort(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.TANK_BURNER.get());
+        var absolute=h.absolutePos(pos);
+        h.assertTrue(h.getBlockEntity(pos) instanceof dev.ccd.api.OpenFluidPort,"Tank burner missing open port contract");
+        h.assertTrue(FluidArmPoint.targetFace(h.getLevel(),absolute,Direction.EAST)==Direction.UP,"Port face not normalized");
+        var handler=FluidArmPoint.interactionHandler(h.getLevel(),absolute,Direction.UP);
+        h.assertTrue(handler!=null&&handler.getTankCapacity(0)==4000,"Reservoir port missing");
+        h.assertTrue(handler.fill(new FluidStack(Fluids.WATER,1000),FluidAction.SIMULATE)==0,"Reservoir accepted non-fuel");
+        h.assertTrue(handler.fill(new FluidStack(Fluids.LAVA,1000),FluidAction.EXECUTE)==1000,"Reservoir rejected lava");
+        h.assertTrue(handler.drain(1000,FluidAction.EXECUTE).getAmount()==1000,"Fuel-only native burner fallback intercepted reservoir extraction");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void cauldronsUseNativeDiscreteFluidTransactions(GameTestHelper h){
         var pos=new BlockPos(2,2,2);h.setBlock(pos,net.minecraft.world.level.block.Blocks.CAULDRON);
         var absolute=h.absolutePos(pos);

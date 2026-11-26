@@ -12,7 +12,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
 /** Native burner with a finite reservoir; all actual fuel acceptance is decided by Create. */
-public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity implements com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation {
+public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity implements com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation,dev.ccd.api.OpenFluidPort {
+    @Override public net.minecraft.core.Direction openFluidFace(){return net.minecraft.core.Direction.UP;}
+    @Override public IFluidHandler openFluidHandler(){return tank;}
     public SmartFluidTank tank;
     private boolean acceptsFuel(FluidStack fluid){
             // Buffer native liquid fuels even while the burner cannot currently take more fuel.
