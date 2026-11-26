@@ -78,6 +78,8 @@ def build():
         data = {key: value for key, value in data.items() if not key.startswith('ccd.ponder.')}
         for scene, lines in entries.items():
             for i, text in enumerate(lines):
+                if locale == 'zh_cn':
+                    text = text.replace('流体机械臂', '动力移液臂')
                 data[f'ccd.ponder.{scene}.' + ('header' if i == 0 else f'text_{i}')] = text
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Localized {len(english)} scenes, {sum(len(v)-1 for v in english.values())} captions per language')
