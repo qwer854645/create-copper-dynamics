@@ -17,7 +17,20 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Pseudo
 @Mixin(targets="com.nobodiiiii.createbiotech.content.allay.client.render.AllayCourierEntityRenderer$CourierAccessoriesLayer",remap=false)
 abstract class BiotechAllayPackageMixin {
-    private static final float CCD_CARGO_SCALE=.6f;
+    private static final java.util.Map<BakedModel,double[]> CCD_BOUNDS=java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+    private static double[] ccd$bounds(BakedModel model){
+        double[] bounds={Double.POSITIVE_INFINITY,Double.POSITIVE_INFINITY,Double.POSITIVE_INFINITY,
+            Double.NEGATIVE_INFINITY,Double.NEGATIVE_INFINITY,Double.NEGATIVE_INFINITY};
+        var random=net.minecraft.util.RandomSource.create(0);
+        for(int side=-1;side<6;side++)for(var quad:model.getQuads(null,side<0?null:net.minecraft.core.Direction.values()[side],random)){
+            var vertices=quad.getVertices();int stride=vertices.length/4;
+            for(int vertex=0;vertex<4;vertex++)for(int axis=0;axis<3;axis++){
+                float value=Float.intBitsToFloat(vertices[vertex*stride+axis]);
+                bounds[axis]=Math.min(bounds[axis],value);bounds[axis+3]=Math.max(bounds[axis+3],value);
+            }
+        }
+        return bounds;
+    }
     private static final ClassValue<java.util.Optional<java.lang.reflect.Method>> CCD_PACKAGE_METHOD=new ClassValue<>() {
         @Override protected java.util.Optional<java.lang.reflect.Method> computeValue(Class<?> type){
             try{return java.util.Optional.of(type.getMethod("getPackage"));}
@@ -39,11 +52,16 @@ abstract class BiotechAllayPackageMixin {
             }
         }catch(ReflectiveOperationException | RuntimeException | LinkageError ignored){}
         if(!resize){original.call(renderer,model,light);return;}
+        var bounds=CCD_BOUNDS.computeIfAbsent(model,BiotechAllayPackageMixin::ccd$bounds);
+        double scale=Math.min(6d/16/(bounds[3]-bounds[0]),Math.min(5d/16/(bounds[4]-bounds[1]),6d/16/(bounds[5]-bounds[2])));
+        if(!Double.isFinite(scale)||scale<=0){original.call(renderer,model,light);return;}
         pose.pushPose();
         try{
-            pose.translate(.5,.5,.5);
-            pose.scale(CCD_CARGO_SCALE,CCD_CARGO_SCALE,CCD_CARGO_SCALE);
-            pose.translate(-.5,-.5,-.5);
+            // PartialItemModelRenderer subtracts .5 from model coordinates.
+            // Match Biotech's six-by-five-by-six cargo box at its native center.
+            pose.translate(-.5,-3.5/16-.5,5d/16-.5);
+            pose.scale((float)scale,(float)scale,(float)scale);
+            pose.translate(.5-(bounds[0]+bounds[3])/2,.5-(bounds[1]+bounds[4])/2,.5-(bounds[2]+bounds[5])/2);
             original.call(renderer,model,light);
         }finally{pose.popPose();}
     }
