@@ -35,42 +35,23 @@ public final class SmartFluidTankModels {
                 }
                 return face.getAxis()==state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS)?shift("fluid_tank_top"):shift("fluid_tank");
             }
-            @Override public boolean connectsTo(net.minecraft.world.level.block.state.BlockState state,
-                net.minecraft.world.level.block.state.BlockState other,net.minecraft.world.level.BlockAndTintGetter world,
-                net.minecraft.core.BlockPos pos,net.minecraft.core.BlockPos otherPos,net.minecraft.core.Direction face) {
-                return state.is(other.getBlock()) && world.getBlockEntity(pos) instanceof dev.ccd.content.HorizontalSmartTankBlockEntity a
-                    && world.getBlockEntity(otherPos) instanceof dev.ccd.content.HorizontalSmartTankBlockEntity b
-                    && a.getMainConnectionAxis()==b.getMainConnectionAxis() && a.getController().equals(b.getController());
+            private boolean rotatedSide(net.minecraft.world.level.block.state.BlockState state,net.minecraft.core.Direction face){
+                return face.getAxis().isHorizontal() && face.getAxis()!=state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS);
             }
-            @Override public CTContext buildContext(net.minecraft.world.level.BlockAndTintGetter world,
+            @Override protected net.minecraft.core.Direction getUpDirection(net.minecraft.world.level.BlockAndTintGetter world,
                 net.minecraft.core.BlockPos pos,net.minecraft.world.level.block.state.BlockState state,
-                net.minecraft.core.Direction face,ContextRequirement requirement) {
-                // CT indices follow the model's UV axes, not world up/right.
-                var rotation=net.minecraft.client.resources.model.BlockModelRotation.X0_Y0;
-                var matrix=rotation.getRotation().getMatrix();
-                net.minecraft.core.Direction localFace=null;
-                for(var candidate:net.minecraft.core.Direction.values())
-                    if(net.minecraft.core.Direction.rotate(matrix,candidate)==face) localFace=candidate;
-                var up=localFace.getAxis().isHorizontal()?net.minecraft.core.Direction.UP:net.minecraft.core.Direction.NORTH;
-                var right=localFace.getAxis()==net.minecraft.core.Direction.Axis.X?net.minecraft.core.Direction.SOUTH:net.minecraft.core.Direction.WEST;
-                if(localFace.getAxisDirection()==net.minecraft.core.Direction.AxisDirection.POSITIVE) right=right.getOpposite();
-                if(localFace==net.minecraft.core.Direction.DOWN) { up=up.getOpposite(); right=right.getOpposite(); }
-                up=net.minecraft.core.Direction.rotate(matrix,up);
-                right=net.minecraft.core.Direction.rotate(matrix,right);
-                if(face.getAxis().isHorizontal() && face.getAxis()!=state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS)){
-                    // Side material UVs rotate clockwise by 90 degrees in the authored models.
-                    var previousUp=up;
-                    up=right;
-                    right=previousUp.getOpposite();
-                }
-                var context=new CTContext();
-                var top=pos.relative(up);var bottom=pos.relative(up.getOpposite());
-                var left=pos.relative(right.getOpposite());var east=pos.relative(right);
-                context.up=connectsTo(state,world.getBlockState(top),world,pos,top,face);
-                context.down=connectsTo(state,world.getBlockState(bottom),world,pos,bottom,face);
-                context.left=connectsTo(state,world.getBlockState(left),world,pos,left,face);
-                context.right=connectsTo(state,world.getBlockState(east),world,pos,east,face);
-                return context;
+                net.minecraft.core.Direction face){
+                if(!rotatedSide(state,face))return super.getUpDirection(world,pos,state,face);
+                var right=super.getRightDirection(world,pos,state,face);
+                return face.getAxisDirection()==net.minecraft.core.Direction.AxisDirection.POSITIVE?right.getOpposite():right;
+            }
+            @Override protected net.minecraft.core.Direction getRightDirection(net.minecraft.world.level.BlockAndTintGetter world,
+                net.minecraft.core.BlockPos pos,net.minecraft.world.level.block.state.BlockState state,
+                net.minecraft.core.Direction face){
+                if(!rotatedSide(state,face))return super.getRightDirection(world,pos,state,face);
+                // Create applies the face sign and DOWN correction in buildContext.
+                return face.getAxisDirection()==net.minecraft.core.Direction.AxisDirection.POSITIVE
+                    ?net.minecraft.core.Direction.UP:net.minecraft.core.Direction.DOWN;
             }
         });
     }
@@ -90,9 +71,7 @@ public final class SmartFluidTankModels {
                     if(face.getAxis()==tank.getMainConnectionAxis())continue;
                     var neighbourPos=pos.relative(face);
                     if(world.getBlockState(neighbourPos).is(state.getBlock())
-                        && world.getBlockEntity(neighbourPos) instanceof dev.ccd.content.SmartFluidTankBlockEntity neighbour
-                        && tank.getMainConnectionAxis()==neighbour.getMainConnectionAxis()
-                        && tank.getController().equals(neighbour.getController()))culled.add(face);
+                        && com.simibubi.create.api.connectivity.ConnectivityHandler.isConnected(world,pos,neighbourPos))culled.add(face);
                 }
             }
             return builder.with(CULLED,culled);
