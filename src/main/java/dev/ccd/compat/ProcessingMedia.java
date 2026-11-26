@@ -84,7 +84,7 @@ public final class ProcessingMedia {
         new Medium("moss_suspension",0xff668b36,300),
         new Medium("tear_solution",0xff985de0,300),
         new Medium("corrupting_fluid",0xff8d294e,300),
-        new Medium("smoking_fluid",0xff9b7049,350)
+        new Medium("smoking_fluid",0xff9b7049,450)
     );
     public static void register(IEventBus bus) { TYPES.register(bus); FLUIDS.register(bus); }
 }
