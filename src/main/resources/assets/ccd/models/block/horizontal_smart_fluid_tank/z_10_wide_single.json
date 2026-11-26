@@ -4,7 +4,7 @@
   "textures": {
     "side": "ccd:block/smart_fluid_tank/fluid_tank",
     "top": "ccd:block/smart_fluid_tank/fluid_tank_top",
-    "window": "ccd:block/smart_fluid_tank/fluid_tank_window",
+    "window": "ccd:block/smart_fluid_tank/fluid_tank_window_single",
     "particle": "ccd:block/smart_fluid_tank/fluid_tank"
   },
   "elements": [
@@ -146,6 +146,40 @@
     },
     {
       "from": [
+        0,
+        4,
+        12
+      ],
+      "to": [
+        1,
+        12,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#side",
+          "uv": [
+            12,
+            4,
+            16,
+            12
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ],
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
         0.95,
         4,
         0
@@ -153,26 +187,26 @@
       "to": [
         0.95,
         12,
-        16
+        12
       ],
       "faces": {
         "west": {
           "texture": "#window",
           "uv": [
-            9,
+            1,
             0,
-            15,
-            16
+            8,
+            8
           ],
           "cullface": "west"
         },
         "east": {
           "texture": "#window",
           "uv": [
-            9,
+            1,
             0,
-            15,
-            16
+            8,
+            8
           ],
           "cullface": "west"
         }
@@ -248,6 +282,40 @@
     },
     {
       "from": [
+        15,
+        4,
+        12
+      ],
+      "to": [
+        16,
+        12,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ],
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            12,
+            4,
+            16,
+            12
+          ],
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
         15.05,
         4,
         0
@@ -255,26 +323,26 @@
       "to": [
         15.05,
         12,
-        16
+        12
       ],
       "faces": {
         "east": {
           "texture": "#window",
           "uv": [
-            9,
+            1,
             0,
-            15,
-            16
+            8,
+            8
           ],
           "cullface": "east"
         },
         "west": {
           "texture": "#window",
           "uv": [
-            9,
+            1,
             0,
-            15,
-            16
+            8,
+            8
           ],
           "cullface": "east"
         }

@@ -36,27 +36,25 @@ for axis in ['x','z']:
      for direction in [face,opposite]:
       uv=face_uv(direction)
       if glass:
-       # The existing tank window occupies the right half of its texture.
-       # Only expose its rim at the actual opening boundary, never every block.
-       narrow=panel.startswith('narrow')
-       if panel=='strip' or panel.endswith('single'):
-        uv=[8,0,16,16]
-       else:
-        uv=[8 if narrow else 9,0 if panel.endswith('high') else 1,
-            16 if narrow else 15,16 if panel.endswith('low') else 15]
-       if not narrow and panel!='strip':
-        # Long windows use an unbordered center along the vessel length.
-        uv[0],uv[2]=9,15
+       # Use the native single-window tile (0..8), keeping borders only at
+       # physical boundaries. The repeated long-axis middle is transparent.
+       start,end=(u0,u1) if axis=='x' else (v0,v1)
+       low_y,high_y=(v0,v1) if axis=='x' else (u0,u1)
+       left_edge=start>0
+       right_edge=end<16
+       uv=[0 if left_edge else 1,0 if high_y<16 else 1,
+           8 if right_edge else 7,8 if low_y>0 else 7]
       faces[direction]={'texture':texture,'uv':uv,'cullface':face}
      elements.append({'from':a,'to':b,'faces':faces})
     sides=['north','south'] if axis=='x' else ['west','east']
     for face in ['up','down',*sides]:
      if face not in sides or panel=='closed':wall(face,0,0,16,16);continue
      # Wide panels join along length; narrow panels retain upright rails.
-     lo=0 if panel.startswith('wide') or panel=='strip' else 4
-     hi=16-lo
-     low=4 if panel.endswith(('single','low')) else 0
-     high=12 if panel.endswith(('single','high')) else 16
+     narrow=panel.startswith('narrow')
+     lo=4 if narrow or (bottom if axis=='x' else top) else 0
+     hi=12 if narrow or (top if axis=='x' else bottom) else 16
+     low=4 if panel.endswith('single') else 8 if panel.endswith('low') else 0
+     high=12 if panel.endswith('single') else 8 if panel.endswith('high') else 16
      if panel=='strip':low,high=4,12
      # X side faces use (along,height); Z side faces use (height,along).
      if axis=='z':lo,low,hi,high=low,lo,high,hi
@@ -65,7 +63,7 @@ for axis in ['x','z']:
     if bottom:wall('west' if axis=='x' else 'south',0,0,16,16)
     if top:wall('east' if axis=='x' else 'north',0,0,16,16)
     name=f'{axis}_{int(bottom)}{int(top)}_{panel}'
-    save(root/f'models/block/horizontal_smart_fluid_tank/{name}.json',{'parent':'minecraft:block/block','render_type':'minecraft:cutout_mipped','textures':{'side':'ccd:block/smart_fluid_tank/fluid_tank','top':'ccd:block/smart_fluid_tank/fluid_tank_top','window':'ccd:block/smart_fluid_tank/fluid_tank_window','particle':'ccd:block/smart_fluid_tank/fluid_tank'},'elements':elements})
+    save(root/f'models/block/horizontal_smart_fluid_tank/{name}.json',{'parent':'minecraft:block/block','render_type':'minecraft:cutout_mipped','textures':{'side':'ccd:block/smart_fluid_tank/fluid_tank','top':'ccd:block/smart_fluid_tank/fluid_tank_top','window':'ccd:block/smart_fluid_tank/fluid_tank_window_single','particle':'ccd:block/smart_fluid_tank/fluid_tank'},'elements':elements})
     variants[f'axis={axis},bottom={str(bottom).lower()},panel={panel},top={str(top).lower()}']={'model':'ccd:block/horizontal_smart_fluid_tank/'+name}
 save(root/'blockstates/horizontal_smart_fluid_tank.json',{'variants':variants})
 print('Generated 80 independently authored shell/window models')

@@ -13,6 +13,16 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class HorizontalTankWindowTests {
+    @GameTest(template="empty") public static void thirdsLayoutMatchesConnectedPlacementIntervals(GameTestHelper h){
+        for(int length=3;length<=12;length++){
+            int inset=Math.max(0,length/3-1);
+            for(int along=0;along<length;along++){
+                var panel=dev.ccd.content.HorizontalTankWindows.panel(dev.ccd.content.HorizontalTankWindows.Style.THIRDS,true,3,length,1,along,0);
+                h.assertTrue((panel!=dev.ccd.content.HorizontalTankWindows.Panel.CLOSED)==(along==inset||along==length-1-inset),"Incorrect thirds layout at length "+length);
+            }
+        }
+        h.succeed();
+    }
     @GameTest(template="empty") public static void stylesCyclePersistAndSkipUnavailableLayouts(GameTestHelper h){
         var pos=new BlockPos(1,1,1);h.setBlock(pos,CopperDynamics.HORIZONTAL_SMART_TANK.get());
         var tank=(HorizontalSmartTankBlockEntity)h.getBlockEntity(pos);tank.preventConnectivityUpdate();

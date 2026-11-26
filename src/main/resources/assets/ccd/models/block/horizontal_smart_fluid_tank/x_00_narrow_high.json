@@ -4,7 +4,7 @@
   "textures": {
     "side": "ccd:block/smart_fluid_tank/fluid_tank",
     "top": "ccd:block/smart_fluid_tank/fluid_tank_top",
-    "window": "ccd:block/smart_fluid_tank/fluid_tank_window",
+    "window": "ccd:block/smart_fluid_tank/fluid_tank_window_single",
     "particle": "ccd:block/smart_fluid_tank/fluid_tank"
   },
   "elements": [
@@ -147,7 +147,7 @@
     {
       "from": [
         4,
-        12,
+        8,
         0
       ],
       "to": [
@@ -162,7 +162,7 @@
             4,
             0,
             12,
-            4
+            8
           ],
           "cullface": "north"
         },
@@ -172,7 +172,7 @@
             4,
             0,
             12,
-            4
+            8
           ],
           "cullface": "north"
         }
@@ -186,27 +186,27 @@
       ],
       "to": [
         12,
-        12,
+        8,
         0.95
       ],
       "faces": {
         "north": {
           "texture": "#window",
           "uv": [
-            8,
             0,
-            16,
-            15
+            0,
+            8,
+            7
           ],
           "cullface": "north"
         },
         "south": {
           "texture": "#window",
           "uv": [
-            8,
             0,
-            16,
-            15
+            0,
+            8,
+            7
           ],
           "cullface": "north"
         }
@@ -283,7 +283,7 @@
     {
       "from": [
         4,
-        12,
+        8,
         15
       ],
       "to": [
@@ -298,7 +298,7 @@
             4,
             0,
             12,
-            4
+            8
           ],
           "cullface": "south"
         },
@@ -308,7 +308,7 @@
             4,
             0,
             12,
-            4
+            8
           ],
           "cullface": "south"
         }
@@ -322,27 +322,27 @@
       ],
       "to": [
         12,
-        12,
+        8,
         15.05
       ],
       "faces": {
         "south": {
           "texture": "#window",
           "uv": [
-            8,
             0,
-            16,
-            15
+            0,
+            8,
+            7
           ],
           "cullface": "south"
         },
         "north": {
           "texture": "#window",
           "uv": [
-            8,
             0,
-            16,
-            15
+            0,
+            8,
+            7
           ],
           "cullface": "south"
         }
