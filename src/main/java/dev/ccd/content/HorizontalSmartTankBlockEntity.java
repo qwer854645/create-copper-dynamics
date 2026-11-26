@@ -10,6 +10,10 @@ import net.minecraft.world.phys.AABB;
 public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEntity {
     private HorizontalTankWindows.Style windowStyle=HorizontalTankWindows.Style.WIDE;
     public HorizontalTankWindows.Style windowStyle(){return windowStyle;}
+    @Override public void removeController(boolean keepContents){
+        super.removeController(keepContents);
+        if(level!=null && !level.isClientSide() && !isRemoved())notifyMultiUpdated();
+    }
     @Override public void toggleWindows(){
         var root=getControllerBE();
         if(root!=this){if(root!=null)root.toggleWindows();return;}

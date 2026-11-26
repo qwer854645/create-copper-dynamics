@@ -160,6 +160,8 @@ public class SmartFluidTankBlockEntity extends FluidTankBlockEntity {
         if (isController()) tag.put("Fluids", storedInventory.save(registries));
     }
     @Override protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        var previousController=getController();
+        int previousWidth=width,previousHeight=height;
         super.read(tag, registries, clientPacket);
         storedInventory.load(isController() ? tag.getList("Fluids", Tag.TAG_COMPOUND) : new ListTag(), registries);
         boiler.clear();
@@ -167,6 +169,20 @@ public class SmartFluidTankBlockEntity extends FluidTankBlockEntity {
         var root = getControllerBE();
         if (root != null) root.cachedStorage = null;
         fluidUpdatePending = true;
+        if(clientPacket && level!=null && level.isClientSide()
+            && (!previousController.equals(getController()) || previousWidth!=width || previousHeight!=height)){
+            // CT and internal-face culling depend on controller identity even when
+            // the visible block state happens to stay unchanged during a split.
+            requestModelDataUpdate();
+            level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);
+            for(var direction:net.minecraft.core.Direction.values()){
+                var neighbourPos=worldPosition.relative(direction);
+                if(level.getBlockEntity(neighbourPos) instanceof SmartFluidTankBlockEntity neighbour){
+                    neighbour.requestModelDataUpdate();
+                    level.sendBlockUpdated(neighbourPos,neighbour.getBlockState(),neighbour.getBlockState(),3);
+                }
+            }
+        }
     }
     @Override public void destroy() {
         storedInventory.takeAll();
