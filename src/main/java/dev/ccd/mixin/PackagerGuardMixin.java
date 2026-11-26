@@ -14,6 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class PackagerGuardMixin {
     @Inject(method = "unwrapBox", at = @At("HEAD"), cancellable = true)
     private void ccd$rejectFluidInItemUnpacker(ItemStack box, boolean simulate, CallbackInfoReturnable<Boolean> cir) {
-        if (CompositePackageItem.isSealed(box)) cir.setReturnValue(false);
+        if (CompositePackageItem.isSealed(box)) {
+            var accepted=dev.ccd.compat.ImproveFluidCompat.unpack((PackagerBlockEntity)(Object)this,box,simulate);
+            cir.setReturnValue(Boolean.TRUE.equals(accepted));
+        }
     }
 }

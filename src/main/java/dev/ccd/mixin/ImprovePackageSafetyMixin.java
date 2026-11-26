@@ -12,6 +12,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets="com.molox.createimp.compat.fluidlogistics.FluidLogisticsCompat",remap=false)
 abstract class ImprovePackageSafetyMixin {
+    @Inject(method="normalizeDisplay",at=@At("HEAD"),cancellable=true,require=0)
+    private static void ccd$display(ItemStack stack,CallbackInfoReturnable<ItemStack> cir) {
+        if(stack.getItem() instanceof dev.ccd.content.FluidStockItem)
+            cir.setReturnValue(dev.ccd.content.FluidStockItem.of(dev.ccd.content.FluidStockItem.fluid(stack)));
+    }
+    @Inject(method="packageContainsFluid",at=@At("HEAD"),cancellable=true,require=0)
+    private static void ccd$contains(ItemStack box,CallbackInfoReturnable<Boolean> cir) {
+        if(CourierPackages.hasFluid(box))cir.setReturnValue(true);
+    }
     @Inject(method="blocksItemOnlyUnpack",at=@At("HEAD"),cancellable=true,require=0)
     private static void ccd$protectFluidCargo(ItemStack box,CallbackInfoReturnable<Boolean> cir) {
         if(CourierPackages.hasFluid(box)) cir.setReturnValue(true);
