@@ -35,9 +35,16 @@ public final class ProcessingMedia {
         private Medium(String id,int color,int temperature) {
             this.id=id; this.color=color;
             boolean lava=id.equals("seething_reagent");
+            // Block states evaluate emitted light during construction, before FluidType registration.
+            int light=switch(id){
+                case "seething_reagent" -> 15;
+                case "enriching_reagent", "resonant_solution" -> 8;
+                case "conduit_energy_fluid", "purifying_solution" -> 12;
+                default -> 0;
+            };
             type=TYPES.register(id,()->lava?new FluidType(FluidType.Properties.create().descriptionId("fluid_type.ccd."+id)
                 .canSwim(false).canDrown(false).pathType(net.minecraft.world.level.pathfinder.PathType.LAVA).adjacentPathType(null)
-                .lightLevel(15).density(3000).viscosity(6000).temperature(2000)
+                .lightLevel(light).density(3000).viscosity(6000).temperature(2000)
                 .sound(SoundActions.BUCKET_FILL,SoundEvents.BUCKET_FILL_LAVA).sound(SoundActions.BUCKET_EMPTY,SoundEvents.BUCKET_EMPTY_LAVA)){
                     @Override public double motionScale(net.minecraft.world.entity.Entity entity){return net.neoforged.neoforge.common.NeoForgeMod.LAVA_TYPE.value().motionScale(entity);}
                      @Override public boolean move(net.minecraft.world.level.material.FluidState state,net.minecraft.world.entity.LivingEntity entity,net.minecraft.world.phys.Vec3 movement,double gravity){
@@ -45,20 +52,14 @@ public final class ProcessingMedia {
                      }
                     @Override public void setItemMovement(net.minecraft.world.entity.item.ItemEntity entity){net.neoforged.neoforge.common.NeoForgeMod.LAVA_TYPE.value().setItemMovement(entity);}
                 }:new FluidType(FluidType.Properties.create().descriptionId("fluid_type.ccd."+id)
-                .density(1200).viscosity(2000).temperature(temperature).lightLevel(switch(id){
-                    case "enriching_reagent" -> 8;
-                    case "resonant_solution" -> 8;
-                    case "conduit_energy_fluid" -> 12;
-                    case "purifying_solution" -> 12;
-                    default -> 0;
-                })
+                .density(1200).viscosity(2000).temperature(temperature).lightLevel(light)
                 .sound(SoundActions.BUCKET_FILL,SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY,SoundEvents.BUCKET_EMPTY)));
             source=FLUIDS.register(id,()->lava?new SuperLavaFluid.Source():new BaseFlowingFluid.Source(properties()));
             flowing=FLUIDS.register("flowing_"+id,()->lava?new SuperLavaFluid.Flowing():new BaseFlowingFluid.Flowing(properties()));
             block=CopperDynamics.BLOCKS.register(id,()->id.equals("moss_suspension")
                 ?new dev.ccd.content.MossSuspensionBlock(source.get(),BlockBehaviour.Properties.ofFullCopy(Blocks.WATER))
                 :new LiquidBlock(source.get(),BlockBehaviour.Properties.ofFullCopy(lava?Blocks.LAVA:Blocks.WATER)
-                    .lightLevel(state->type.get().getLightLevel())));
+                     .lightLevel(state->light)));
             bucket=CopperDynamics.ITEMS.register(id+"_bucket",()->new BucketItem(source.get(),new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
         }
         private BaseFlowingFluid.Properties properties() { return new BaseFlowingFluid.Properties(type,source,flowing).block(block).bucket(bucket).tickRate(10); }
