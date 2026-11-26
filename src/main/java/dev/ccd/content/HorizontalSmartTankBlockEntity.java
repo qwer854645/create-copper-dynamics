@@ -63,7 +63,6 @@ public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEnt
         refreshStructure();
     }
     private void refreshStructure(){
-        if(!windowStyle.available(width,height))windowStyle=HorizontalTankWindows.Style.WIDE;
         for(int length=0;length<height;length++)for(int x=0;x<width;x++)for(int z=0;z<width;z++){
             var memberPos=worldPosition.offset(structureOffset(x,length,z));
             if(!level.hasChunkAt(memberPos))continue;
@@ -78,7 +77,8 @@ public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEnt
         var axis=getMainConnectionAxis();
         int along=axis.choose(delta.getX(),delta.getY(),delta.getZ());
         int across=axis==Direction.Axis.X?delta.getZ():delta.getX();
-        var panel=HorizontalTankWindows.panel(windowStyle,window,root.width,root.height,delta.getY(),along,across);
+        var visibleStyle=windowStyle.available(root.width,root.height)?windowStyle:HorizontalTankWindows.Style.WIDE;
+        var panel=HorizontalTankWindows.panel(visibleStyle,window,root.width,root.height,delta.getY(),along,across);
         var next=getBlockState()
             .setValue(HorizontalSmartTankBlock.NEGATIVE_END,along==0)
             .setValue(HorizontalSmartTankBlock.POSITIVE_END,along==root.height-1)

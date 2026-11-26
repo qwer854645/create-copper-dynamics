@@ -13,6 +13,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class HorizontalTankWindowTests {
+    @GameTest(template="empty") public static void temporarySingleMembersKeepInheritedWindowStyle(GameTestHelper h){
+        var pos=new BlockPos(1,1,1);h.setBlock(pos,CopperDynamics.HORIZONTAL_SMART_TANK.get());
+        var tank=(HorizontalSmartTankBlockEntity)h.getBlockEntity(pos);tank.preventConnectivityUpdate();
+        for(var style:dev.ccd.content.HorizontalTankWindows.Style.values()){
+            tank.setExtraData(new HorizontalSmartTankBlockEntity.WindowSettings(true,style));
+            tank.notifyMultiUpdated();
+            h.assertTrue(tank.windowStyle()==style,"Temporary single-block dimensions reset inherited style");
+            tank.setWidth(3);tank.setHeight(6);tank.notifyMultiUpdated();
+            h.assertTrue(tank.windowStyle()==style,"Restored dimensions lost inherited style");
+            tank.setWidth(1);tank.setHeight(1);
+        }
+        h.succeed();
+    }
     @GameTest(template="empty") public static void thirdsLayoutMatchesConnectedPlacementIntervals(GameTestHelper h){
         for(int length=3;length<=12;length++){
             int inset=Math.max(0,length/3-1);
