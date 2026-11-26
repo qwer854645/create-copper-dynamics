@@ -19,9 +19,9 @@ public final class SmartFluidTankModels {
     }
 
     public static void registerModels() {} // Register sprite shifts before atlas loading.
-    public static BakedModel wrap(BakedModel original) { return new CTModel(original, BEHAVIOUR); }
+    public static BakedModel wrap(BakedModel original) { return new TankModel(original, BEHAVIOUR); }
     public static BakedModel wrapHorizontal(BakedModel original) {
-        return new CTModel(original,new FluidTankCTBehaviour(shift("fluid_tank"),shift("fluid_tank_top"),shift("fluid_tank_inner")) {
+        return new TankModel(original,new FluidTankCTBehaviour(shift("fluid_tank"),shift("fluid_tank_top"),shift("fluid_tank_inner")) {
             @Override public CTSpriteShiftEntry getShift(net.minecraft.world.level.block.state.BlockState state,
                 net.minecraft.core.Direction face,net.minecraft.client.renderer.texture.TextureAtlasSprite sprite) {
                 // Create's Base.getDataType queries getShift with a null sprite
@@ -69,5 +69,40 @@ public final class SmartFluidTankModels {
                 return context;
             }
         });
+    }
+    /** Native FluidTankModel-style culling, expressed for either main connection axis. */
+    private static final class TankModel extends CTModel {
+        private static final net.neoforged.neoforge.client.model.data.ModelProperty<java.util.Set<net.minecraft.core.Direction>> CULLED=
+            new net.neoforged.neoforge.client.model.data.ModelProperty<>();
+        TankModel(BakedModel original,com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour behaviour){super(original,behaviour);}
+        @Override protected net.neoforged.neoforge.client.model.data.ModelData.Builder gatherModelData(
+            net.neoforged.neoforge.client.model.data.ModelData.Builder builder,net.minecraft.world.level.BlockAndTintGetter world,
+            net.minecraft.core.BlockPos pos,net.minecraft.world.level.block.state.BlockState state,
+            net.neoforged.neoforge.client.model.data.ModelData data){
+            super.gatherModelData(builder,world,pos,state,data);
+            var culled=java.util.EnumSet.noneOf(net.minecraft.core.Direction.class);
+            if(world.getBlockEntity(pos) instanceof dev.ccd.content.SmartFluidTankBlockEntity tank){
+                for(var face:net.minecraft.core.Direction.values()){
+                    if(face.getAxis()==tank.getMainConnectionAxis())continue;
+                    var neighbourPos=pos.relative(face);
+                    if(world.getBlockState(neighbourPos).is(state.getBlock())
+                        && world.getBlockEntity(neighbourPos) instanceof dev.ccd.content.SmartFluidTankBlockEntity neighbour
+                        && tank.getMainConnectionAxis()==neighbour.getMainConnectionAxis()
+                        && tank.getController().equals(neighbour.getController()))culled.add(face);
+                }
+            }
+            return builder.with(CULLED,culled);
+        }
+        @Override public java.util.List<net.minecraft.client.renderer.block.model.BakedQuad> getQuads(
+            net.minecraft.world.level.block.state.BlockState state,net.minecraft.core.Direction side,net.minecraft.util.RandomSource random,
+            net.neoforged.neoforge.client.model.data.ModelData data,net.minecraft.client.renderer.RenderType renderType){
+            if(side!=null)return java.util.List.of();
+            var result=new java.util.ArrayList<net.minecraft.client.renderer.block.model.BakedQuad>();
+            var culled=data.get(CULLED);
+            for(var face:net.minecraft.core.Direction.values())
+                if(culled==null||!culled.contains(face))result.addAll(super.getQuads(state,face,random,data,renderType));
+            result.addAll(super.getQuads(state,null,random,data,renderType));
+            return result;
+        }
     }
 }
