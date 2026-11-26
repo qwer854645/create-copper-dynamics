@@ -13,7 +13,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Bounded direct packing of unassigned cargo. Order fragments remain owned by Create. */
+/** Bounded direct packing of unassigned parcels. Order fragments remain owned by Create. */
 public final class DirectFluidPacking {
     private DirectFluidPacking() {}
     public record Take(int slot,ItemStack stack) {}
@@ -28,6 +28,7 @@ public final class DirectFluidPacking {
             if(input.isEmpty() || input.has(AllDataComponents.PACKAGE_ORDER_DATA)
                 || input.getItem() instanceof FluidStockItem || CompositePackageItem.isComposite(input))continue;
             boolean parcel=PackageItem.isPackage(input);
+            if(!parcel)continue;
             if(parcel && input.getCount()!=1)continue;
             var nextItems=new ItemStackHandler(PackageItem.SLOTS);
             for(int i=0;i<items.getSlots();i++)nextItems.setStackInSlot(i,items.getStackInSlot(i).copy());
@@ -54,9 +55,6 @@ public final class DirectFluidPacking {
                         || !ItemHandlerHelper.insertItemStacked(nextItems,item.copy(),false).isEmpty()){fits=false;break;}
                 }
                 if(!fits)continue;
-            }else{
-                var rest=ItemHandlerHelper.insertItemStacked(nextItems,input.copy(),false);
-                count-=rest.getCount();if(count==0)continue;
             }
             takes.add(new Take(slot,input.copyWithCount(count)));
             items=nextItems;fluids=nextFluids;

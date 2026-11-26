@@ -32,7 +32,8 @@ public class DirectFluidPackingTests {
         h.assertTrue(CompositePackageItem.fluids(plan.output()).stream().mapToInt(FluidStack::getAmount).sum()==5000,"Fluid volume changed");
         var items=PackageItem.getContents(plan.output());int total=0;
         for(int i=0;i<items.getSlots();i++)total+=items.getStackInSlot(i).getCount();
-        h.assertTrue(total==16,"Item count changed");
+        h.assertTrue(total==4,"Packaged item count changed");
+        h.assertTrue(inventory.getStackInSlot(2).is(Items.IRON_INGOT)&&inventory.getStackInSlot(2).getCount()==12,"Loose items consumed");
         h.assertTrue(DirectFluidPacking.plan(inventory)==null,"Order fragment entered direct packing");
         h.succeed();
     }

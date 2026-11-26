@@ -836,6 +836,6 @@
   "ccd.ponder.fluid_ordering.text_2": "On a receiving Packager, select the fluid and set the amount to keep in stock",
   "ccd.ponder.fluid_ordering.text_3": "Deliveries make up the missing amount; packages already on the way count too",
   "ccd.ponder.fluid_ordering.text_4": "Set the target to zero when you only want to watch the stock",
-  "block.ccd.fluid_repackager.tooltip.condition1": "With loose items or packages without order data in the attached inventory",
-  "block.ccd.fluid_repackager.tooltip.behaviour1": "Packs _loose items_ and _unassigned packages_ with matching addresses into Brass Packages. Excess contents remain in the inventory; order packages still follow order fragment rules."
+  "block.ccd.fluid_repackager.tooltip.condition1": "With packages without order data in the attached inventory",
+  "block.ccd.fluid_repackager.tooltip.behaviour1": "Combines _unassigned fluid packages_ and _cardboard packages_ with matching addresses into Brass Packages. Loose items are ignored; order packages still follow order fragment rules."
 }
