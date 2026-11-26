@@ -33,6 +33,10 @@ public class FluidArmSelectionTests {
         h.assertTrue(arm instanceof dev.ccd.content.FluidArmBlockEntity,"Arm not placed");
         var saved=arm.saveWithFullMetadata(h.getLevel().registryAccess());
         h.assertTrue(saved.getList("InteractionPoints",10).size()==1,"Placement lost preselected targets: "+saved);
+        ((dev.ccd.content.FluidArmBlockEntity)arm).tick();
+        var access=(dev.ccd.mixin.FluidArmAccessor)(Object)arm;
+        h.assertTrue(access.ccd$inputs().size()==1,"Initialization discarded preselected input: "+saved);
+        h.assertTrue(arm.saveWithFullMetadata(h.getLevel().registryAccess()).getList("InteractionPoints",10).size()==1,"Target lost after initialization");
         h.succeed();
     }
     @GameTest(template="empty") public static void destructionReturnsHeldFluid(GameTestHelper h) {

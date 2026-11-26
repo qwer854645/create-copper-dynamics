@@ -87,7 +87,7 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
         for (int i = 0; i < Math.min(tags.size(), MAX_POINTS); i++) {
             CompoundTag tag = tags.getCompound(i);
             if (!tag.getString("Type").equals("ccd:fluid_arm_point")
-                || !tag.contains("Pos", Tag.TAG_COMPOUND)) continue;
+                || !tag.contains("Pos", Tag.TAG_INT_ARRAY)) continue;
             BlockPos relative = NBTHelper.readBlockPos(tag, "Pos");
             if (!relative.closerThan(BlockPos.ZERO, getRange())) continue;
             BlockPos target = worldPosition.offset(relative);
