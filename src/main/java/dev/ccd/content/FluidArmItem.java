@@ -73,11 +73,11 @@ public final class FluidArmItem extends ArmItem {
         }
         // A hatch has one outward interaction face. Hits on its thin rim/top still select it.
         boolean hatch=level.getBlockState(pos).getBlock() instanceof FluidHatchBlock;
-        Direction face = hatch ? level.getBlockState(pos).getValue(FluidHatchBlock.FACING).getOpposite() : context.getClickedFace();
+        Direction face = FluidArmPoint.targetFace(level,pos,context.getClickedFace());
         boolean fillingTarget=FluidArmPoint.fillingTarget(level,pos)!=null;
         if (FluidArmPoint.interactionHandler(level, pos, face) == null && !fillingTarget) {
-            if(hatch){
-                if(!level.isClientSide())player.displayClientMessage(Component.translatable("ccd.fluid_hatch.no_container").withStyle(ChatFormatting.YELLOW),true);
+            if(hatch || FluidArmPoint.hasOpenTop(level,pos) || level.getBlockEntity(pos) instanceof FaucetBlockEntity){
+                if(hatch&&!level.isClientSide())player.displayClientMessage(Component.translatable("ccd.fluid_hatch.no_container").withStyle(ChatFormatting.YELLOW),true);
                 return InteractionResult.sidedSuccess(level.isClientSide());
             }
             return InteractionResult.PASS;

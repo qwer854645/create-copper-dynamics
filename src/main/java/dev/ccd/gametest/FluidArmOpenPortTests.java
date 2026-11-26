@@ -1,0 +1,41 @@
+package dev.ccd.gametest;
+
+import dev.ccd.CopperDynamics;
+import dev.ccd.logistics.FluidArmPoint;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("ccd") @PrefixGameTestTemplate(false)
+public class FluidArmOpenPortTests {
+    @GameTest(template="empty") public static void openPortsAndFaucetRespectAccess(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);
+        for(var block:java.util.List.of(CopperDynamics.BUFFER_PUMP.get(),CopperDynamics.COPPER_COLLECTION_GRATE.get())){
+            h.setBlock(pos,block);
+            var absolute=h.absolutePos(pos);
+            h.assertTrue(FluidArmPoint.canTarget(h.getLevel(),absolute),"Open container rejected");
+            h.assertTrue(FluidArmPoint.targetFace(h.getLevel(),absolute,Direction.EAST)==Direction.UP,"Wrong opening");
+            var handler=FluidArmPoint.interactionHandler(h.getLevel(),absolute,Direction.UP);
+            h.assertTrue(handler.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE)==1000,"Fill failed");
+            h.assertTrue(handler.drain(1000,FluidAction.SIMULATE).getAmount()==1000,"Stationary extraction failed");
+            h.assertTrue(FluidArmPoint.interactionHandler(h.getLevel(),absolute,Direction.EAST)==null,"Closed side exposed");
+        }
+        h.setBlock(pos.north(),com.simibubi.create.AllBlocks.FLUID_TANK.get());
+        h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.absolutePos(pos.north()),null)
+            .fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);
+        var state=CopperDynamics.FAUCET.get().defaultBlockState().setValue(dev.ccd.content.FaucetBlock.FACING,Direction.SOUTH);
+        h.setBlock(pos,state);
+        h.assertTrue(FluidArmPoint.interactionHandler(h.getLevel(),h.absolutePos(pos),Direction.DOWN)==null,"Closed faucet exposed");
+        h.setBlock(pos,state.setValue(dev.ccd.content.FaucetBlock.OPEN,true));
+        var outlet=FluidArmPoint.interactionHandler(h.getLevel(),h.absolutePos(pos),Direction.DOWN);
+        h.assertTrue(outlet!=null&&outlet.drain(1000,FluidAction.SIMULATE).getAmount()==1000,"Open faucet cannot drain");
+        h.assertTrue(outlet.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE)==0,"Faucet accepted reverse filling");
+        h.succeed();
+    }
+}

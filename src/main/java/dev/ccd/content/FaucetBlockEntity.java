@@ -43,6 +43,23 @@ public class FaucetBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
     }
     protected boolean acceptsFluid(FluidStack fluid) { return true; }
     protected boolean allowContainerTransfer() { return true; }
+    /** Arm access is an outlet only, and obeys the handle, Redstone and fluid filter. */
+    @Nullable public IFluidHandler armOutlet() {
+        if(!enabled() || !allowContainerTransfer())return null;
+        var source=inputHandler();if(source==null)return null;
+        return new IFluidHandler(){
+            public int getTanks(){return source.getTanks();}
+            public FluidStack getFluidInTank(int slot){var fluid=source.getFluidInTank(slot);return acceptsFluid(fluid)?fluid.copy():FluidStack.EMPTY;}
+            public int getTankCapacity(int slot){return source.getTankCapacity(slot);}
+            public boolean isFluidValid(int slot,FluidStack fluid){return false;}
+            public int fill(FluidStack fluid,FluidAction action){return 0;}
+            public FluidStack drain(FluidStack fluid,FluidAction action){return enabled()&&allowContainerTransfer()&&acceptsFluid(fluid)?source.drain(fluid,action):FluidStack.EMPTY;}
+            public FluidStack drain(int amount,FluidAction action){
+                for(int i=0;i<getTanks();i++){var sample=getFluidInTank(i);if(!sample.isEmpty()){var result=drain(sample.copyWithAmount(Math.min(amount,sample.getAmount())),action);if(!result.isEmpty())return result;}}
+                return FluidStack.EMPTY;
+            }
+        };
+    }
     @Nullable protected IFluidHandler inputHandler() {
         if (level == null) return null;
         Direction front = getBlockState().getValue(FaucetBlock.FACING);
