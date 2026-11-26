@@ -45,13 +45,20 @@ public final class ProcessingMedia {
                      }
                     @Override public void setItemMovement(net.minecraft.world.entity.item.ItemEntity entity){net.neoforged.neoforge.common.NeoForgeMod.LAVA_TYPE.value().setItemMovement(entity);}
                 }:new FluidType(FluidType.Properties.create().descriptionId("fluid_type.ccd."+id)
-                .density(1200).viscosity(2000).temperature(temperature)
+                .density(1200).viscosity(2000).temperature(temperature).lightLevel(switch(id){
+                    case "enriching_reagent" -> 8;
+                    case "resonant_solution" -> 8;
+                    case "conduit_energy_fluid" -> 12;
+                    case "purifying_solution" -> 12;
+                    default -> 0;
+                })
                 .sound(SoundActions.BUCKET_FILL,SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY,SoundEvents.BUCKET_EMPTY)));
             source=FLUIDS.register(id,()->lava?new SuperLavaFluid.Source():new BaseFlowingFluid.Source(properties()));
             flowing=FLUIDS.register("flowing_"+id,()->lava?new SuperLavaFluid.Flowing():new BaseFlowingFluid.Flowing(properties()));
             block=CopperDynamics.BLOCKS.register(id,()->id.equals("moss_suspension")
                 ?new dev.ccd.content.MossSuspensionBlock(source.get(),BlockBehaviour.Properties.ofFullCopy(Blocks.WATER))
-                :new LiquidBlock(source.get(),BlockBehaviour.Properties.ofFullCopy(lava?Blocks.LAVA:Blocks.WATER)));
+                :new LiquidBlock(source.get(),BlockBehaviour.Properties.ofFullCopy(lava?Blocks.LAVA:Blocks.WATER)
+                    .lightLevel(state->type.get().getLightLevel())));
             bucket=CopperDynamics.ITEMS.register(id+"_bucket",()->new BucketItem(source.get(),new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
         }
         private BaseFlowingFluid.Properties properties() { return new BaseFlowingFluid.Properties(type,source,flowing).block(block).bucket(bucket).tickRate(10); }
