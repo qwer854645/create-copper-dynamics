@@ -45,6 +45,12 @@ public class SmartFluidTankBlockEntity extends FluidTankBlockEntity {
         return storedInventory == null || ownedCapacity() <= 0 ? 0 : Math.min(1f, (float) storedInventory.amount() / ownedCapacity());
     }
     @Override protected void onFluidStackChanged(FluidStack fluid) { fluidUpdatePending = true; }
+    protected final void queueFluidStateUpdate(){
+        fluidUpdatePending=true;
+        var root=getControllerBE();
+        if(root!=null)root.fluidUpdatePending=true;
+    }
+    protected void refreshFluidState(FluidStack brightest){super.onFluidStackChanged(brightest);}
     static boolean isRestructuring() { return RESTRUCTURING.get(); }
     private static void changeStructure(Runnable action) {
         boolean nested = RESTRUCTURING.get();
@@ -111,7 +117,7 @@ public class SmartFluidTankBlockEntity extends FluidTankBlockEntity {
                     > brightest.getFluidType().getLightLevel(brightest))) brightest = fluid;
             }
             // Reuse native comparator, lighting, fluid-level and throttled synchronization updates.
-            super.onFluidStackChanged(brightest);
+            refreshFluidState(brightest);
         }
         if (syncQueued) { syncQueued = false; sendData(); }
     }

@@ -73,6 +73,7 @@ public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEnt
     private void refreshMember(HorizontalSmartTankBlockEntity root){
         window=root.window;windowStyle=root.windowStyle;
         cachedStorage=null;invalidateCapabilities();invalidateRenderBoundingBox();
+        queueFluidStateUpdate();
         var delta=worldPosition.subtract(root.worldPosition);
         var axis=getMainConnectionAxis();
         int along=axis.choose(delta.getX(),delta.getY(),delta.getZ());
@@ -88,6 +89,24 @@ public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEnt
             .setValue(HorizontalSmartTankBlock.PANEL,panel);
         if(!next.equals(getBlockState()))level.setBlock(worldPosition,next,6);
         sendData();setChanged();
+    }
+    @Override protected void refreshFluidState(net.neoforged.neoforge.fluids.FluidStack brightest){
+        // Native FluidTankBlockEntity traverses a Y-axis structure. Keep its
+        // brightness attenuation, but visit this tank's actual horizontal bounds.
+        int light=(int)(brightest.getFluidType().getLightLevel(brightest)/1.2f);
+        int filledLayers=(int)(getFillState()*width+1);
+        boolean rises=brightest.getFluidType().isLighterThanAir();
+        for(int along=0;along<height;along++)for(int vertical=0;vertical<width;vertical++)for(int across=0;across<width;across++){
+            var pos=worldPosition.offset(structureOffset(vertical,along,across));
+            if(!level.hasChunkAt(pos))continue;
+            if(!(level.getBlockEntity(pos) instanceof HorizontalSmartTankBlockEntity member)
+                ||!member.getController().equals(worldPosition))continue;
+            boolean filled=rises?width-vertical<=filledLayers:vertical<filledLayers;
+            int expected=filled?light:light>0?1:0;
+            level.updateNeighbourForOutputSignal(pos,member.getBlockState().getBlock());
+            if(member.luminosity!=expected)member.setLuminosity(expected);
+        }
+        setChanged();sendData();
     }
     @Override protected AABB createRenderBoundingBox() {
         return new AABB(worldPosition).expandTowards(getMainConnectionAxis()==Direction.Axis.X?height-1:width-1,width-1,getMainConnectionAxis()==Direction.Axis.Z?height-1:width-1);
