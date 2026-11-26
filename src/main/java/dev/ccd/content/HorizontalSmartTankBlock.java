@@ -23,8 +23,18 @@ public final class HorizontalSmartTankBlock extends SmartFluidTankBlock {
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { super.createBlockStateDefinition(builder); builder.add(AXIS,PANEL); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return defaultBlockState().setValue(AXIS,context.getHorizontalDirection().getAxis()); }
-    @Override public BlockState rotate(BlockState state,Rotation rotation) { return rotation==Rotation.CLOCKWISE_90 || rotation==Rotation.COUNTERCLOCKWISE_90 ? state.setValue(AXIS,state.getValue(AXIS)==Direction.Axis.X?Direction.Axis.Z:Direction.Axis.X):state; }
-    @Override public BlockState mirror(BlockState state,Mirror mirror) { return state; }
+    private BlockState transformed(BlockState state,Direction positive){
+        var result=state.setValue(AXIS,positive.getAxis());
+        if(positive.getAxisDirection()==Direction.AxisDirection.NEGATIVE)
+            result=result.setValue(NEGATIVE_END,state.getValue(POSITIVE_END)).setValue(POSITIVE_END,state.getValue(NEGATIVE_END));
+        return result;
+    }
+    @Override public BlockState rotate(BlockState state,Rotation rotation) {
+        return transformed(state,rotation.rotate(Direction.fromAxisAndDirection(state.getValue(AXIS),Direction.AxisDirection.POSITIVE)));
+    }
+    @Override public BlockState mirror(BlockState state,Mirror mirror) {
+        return transformed(state,mirror.mirror(Direction.fromAxisAndDirection(state.getValue(AXIS),Direction.AxisDirection.POSITIVE)));
+    }
     @Override public net.minecraft.world.InteractionResult onWrenched(BlockState state,net.minecraft.world.item.context.UseOnContext context) {
         var tank=context.getLevel().getBlockEntity(context.getClickedPos());
         if(tank instanceof HorizontalSmartTankBlockEntity horizontal) {

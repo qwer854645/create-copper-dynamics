@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 
 /** Use Create's actual fluid-box renderer; bands are storage proportions, not mixing or density. */
 public final class SmartFluidTankRenderer extends FluidTankRenderer {
+    private final java.util.Map<SmartFluidTankBlockEntity,TankFluidLevels> levels=new java.util.WeakHashMap<>();
     public SmartFluidTankRenderer(BlockEntityRendererProvider.Context context) { super(context); }
     @Override protected void renderSafe(FluidTankBlockEntity entity, float partialTicks, PoseStack pose,
         MultiBufferSource buffer, int light, int overlay) {
@@ -17,6 +18,7 @@ public final class SmartFluidTankRenderer extends FluidTankRenderer {
         var view = tank.inventory.snapshot();
         if (view == null) return;
         double denominator = Math.max(view.capacity(), view.amount());
+        var boundaries=levels.computeIfAbsent(tank,key->new TankFluidLevels()).update(view.fluids(),denominator,tank.getLevel().getGameTime(),partialTicks);
         float totalHeight = tank.getHeight() - .5f;
         boolean horizontal=tank instanceof dev.ccd.content.HorizontalSmartTankBlockEntity;
         if(horizontal) totalHeight=tank.getWidth()-.5f;
@@ -27,8 +29,9 @@ public final class SmartFluidTankRenderer extends FluidTankRenderer {
         float maxX=(alongX?tank.getHeight():tank.getWidth())-minX;
         float maxZ=(alongZ?tank.getHeight():tank.getWidth())-minZ;
         float bottom = .25f;
-        for (var fluid : view.fluids()) {
-            float top = bottom + (float) (totalHeight * fluid.getAmount() / denominator);
+        for (int index=0;index<view.fluids().size();index++) {
+            var fluid=view.fluids().get(index);
+            float top = .25f+totalHeight*boundaries[index];
             if (top - bottom > .00001f) NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fluid,
                 minX, bottom, minZ,maxX,top,maxZ,
                 buffer, pose, light, false, true);

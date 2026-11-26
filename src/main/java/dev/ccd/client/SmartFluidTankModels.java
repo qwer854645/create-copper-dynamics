@@ -27,11 +27,10 @@ public final class SmartFluidTankModels {
                 // Create's Base.getDataType queries getShift with a null sprite
                 // while gathering CT model data, before any face texture is selected.
                 if(sprite != null) {
-                    var name=sprite.contents().name().getPath();
-                    if(name.endsWith("fluid_tank_inner")) return null;
-                    if(name.endsWith("fluid_tank_top")) return shift("fluid_tank_top");
-                    if(name.endsWith("fluid_tank")) return shift("fluid_tank");
-                    if(!name.endsWith("fluid_tank") && !name.endsWith("fluid_tank_top")) return null;
+                    var side=shift("fluid_tank");var end=shift("fluid_tank_top");
+                    if(sprite==side.getOriginal())return side;
+                    if(sprite==end.getOriginal())return end;
+                    return null;
                 }
                 return face.getAxis()==state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS)?shift("fluid_tank_top"):shift("fluid_tank");
             }

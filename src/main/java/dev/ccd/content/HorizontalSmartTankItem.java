@@ -12,24 +12,17 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Native tank layer-placement rules, expressed in the horizontal controller's coordinates. */
 public final class HorizontalSmartTankItem extends BlockItem {
+    private record PlacementSettings(Direction.Axis axis,HorizontalSmartTankBlockEntity.WindowSettings windows) {}
+    private static final ThreadLocal<PlacementSettings> PLACEMENT=new ThreadLocal<>();
     public HorizontalSmartTankItem(Block block, Properties properties) { super(block, properties); }
 
     @Override protected boolean updateCustomBlockEntityTag(BlockPos pos,net.minecraft.world.level.Level level,
         net.minecraft.world.entity.player.Player player,net.minecraft.world.item.ItemStack stack,BlockState state){
         boolean updated=super.updateCustomBlockEntityTag(pos,level,player,stack,state);
         if(!level.isClientSide() && level.getBlockEntity(pos) instanceof HorizontalSmartTankBlockEntity placed){
-            // New members must inherit a closed shell before native connectivity ORs window flags.
-            var directions=new java.util.ArrayList<Direction>();
-            directions.add(state.getValue(HorizontalSmartTankBlock.AXIS)==Direction.Axis.X?Direction.WEST:Direction.NORTH);
-            directions.add(directions.getFirst().getOpposite());
-            for(var direction:Direction.values())if(!directions.contains(direction))directions.add(direction);
-            for(var direction:directions){
-                if(!(level.getBlockEntity(pos.relative(direction)) instanceof HorizontalSmartTankBlockEntity neighbour)
-                    || neighbour.getMainConnectionAxis()!=placed.getMainConnectionAxis())continue;
-                var root=neighbour.getControllerBE();
-                if(root!=null && !root.getBlockPos().equals(pos)){
-                    placed.setExtraData(root.getExtraData());placed.notifyMultiUpdated();return true;
-                }
+            var settings=PLACEMENT.get();
+            if(settings!=null){
+                placed.setExtraData(settings.windows());placed.notifyMultiUpdated();return true;
             }
         }
         return updated;
@@ -38,6 +31,8 @@ public final class HorizontalSmartTankItem extends BlockItem {
     @Override protected BlockState getPlacementState(BlockPlaceContext context) {
         BlockState state = super.getPlacementState(context);
         if (state == null) return null;
+        var settings=PLACEMENT.get();
+        if(settings!=null)return state.setValue(HorizontalSmartTankBlock.AXIS,settings.axis());
         var neighbour = context.getLevel().getBlockState(context.getClickedPos()
             .relative(context.getClickedFace().getOpposite()));
         if (neighbour.is(getBlock()))
@@ -46,6 +41,17 @@ public final class HorizontalSmartTankItem extends BlockItem {
     }
 
     @Override public InteractionResult place(BlockPlaceContext context) {
+        var previous=PLACEMENT.get();
+        try{
+            var clicked=context.getClickedPos().relative(context.getClickedFace().getOpposite());
+            if(context.getLevel().getBlockEntity(clicked) instanceof HorizontalSmartTankBlockEntity tank
+                &&tank.getBlockState().is(getBlock()) && tank.getControllerBE() instanceof HorizontalSmartTankBlockEntity root)
+                PLACEMENT.set(new PlacementSettings(root.getMainConnectionAxis(),new HorizontalSmartTankBlockEntity.WindowSettings(root.hasWindow(),root.windowStyle())));
+            else PLACEMENT.remove();
+            return placeLayer(context);
+        }finally{if(previous==null)PLACEMENT.remove();else PLACEMENT.set(previous);}
+    }
+    private InteractionResult placeLayer(BlockPlaceContext context) {
         var player = context.getPlayer();
         var level = context.getLevel();
         Direction face = context.getClickedFace();
