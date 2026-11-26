@@ -19,11 +19,15 @@ public final class HorizontalSmartTankItem extends BlockItem {
         boolean updated=super.updateCustomBlockEntityTag(pos,level,player,stack,state);
         if(!level.isClientSide() && level.getBlockEntity(pos) instanceof HorizontalSmartTankBlockEntity placed){
             // New members must inherit a closed shell before native connectivity ORs window flags.
-            for(var direction:Direction.values()){
+            var directions=new java.util.ArrayList<Direction>();
+            directions.add(state.getValue(HorizontalSmartTankBlock.AXIS)==Direction.Axis.X?Direction.WEST:Direction.NORTH);
+            directions.add(directions.getFirst().getOpposite());
+            for(var direction:Direction.values())if(!directions.contains(direction))directions.add(direction);
+            for(var direction:directions){
                 if(!(level.getBlockEntity(pos.relative(direction)) instanceof HorizontalSmartTankBlockEntity neighbour)
                     || neighbour.getMainConnectionAxis()!=placed.getMainConnectionAxis())continue;
                 var root=neighbour.getControllerBE();
-                if(root!=null){
+                if(root!=null && !root.getBlockPos().equals(pos)){
                     placed.setExtraData(root.getExtraData());placed.notifyMultiUpdated();return true;
                 }
             }

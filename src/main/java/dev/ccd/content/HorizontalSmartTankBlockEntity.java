@@ -66,6 +66,7 @@ public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEnt
         int width=root==null?this.width:root.getWidth();
         int height=root==null?this.height:root.getHeight();
         if(root!=null){window=root.hasWindow();if(root instanceof HorizontalSmartTankBlockEntity horizontal)windowStyle=horizontal.windowStyle;}
+        if(!windowStyle.available(width,height))windowStyle=HorizontalTankWindows.Style.WIDE;
         int coordinate=getMainConnectionAxis().choose(worldPosition.getX(),worldPosition.getY(),worldPosition.getZ());
         int start=getMainConnectionAxis().choose(getController().getX(),getController().getY(),getController().getZ());
         // Shape quadrants are expressed in the upright model's local X/Z plane.

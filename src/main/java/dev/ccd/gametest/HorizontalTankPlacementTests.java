@@ -31,6 +31,8 @@ public class HorizontalTankPlacementTests {
     }
     @GameTest(template="empty") public static void openEastExtensionRetainsEndCap(GameTestHelper h){check(h,Direction.EAST,false,true);}
     @GameTest(template="empty") public static void openNorthExtensionRetainsEndCap(GameTestHelper h){check(h,Direction.NORTH,false,true);}
+    @GameTest(template="empty") public static void openWestExtensionRetainsEndCap(GameTestHelper h){check(h,Direction.WEST,false,true);}
+    @GameTest(template="empty") public static void openSouthExtensionRetainsEndCap(GameTestHelper h){check(h,Direction.SOUTH,false,true);}
     private static void check(GameTestHelper h, Direction face, boolean sneak) {
         check(h,face,sneak,false);
     }
