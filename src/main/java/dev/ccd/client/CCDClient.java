@@ -51,6 +51,9 @@ public final class CCDClient {
         registerPackageModel("fluid_package");
         registerPackageModel("fluid_arm_cargo");
         registerPackageModel("composite_package");
+        registerPackageModel("copper_package_lemon");
+        AllPartialModels.PACKAGE_RIGGING.put(ResourceLocation.fromNamespaceAndPath("ccd","copper_package_lemon"),
+            PartialModel.of(ResourceLocation.fromNamespaceAndPath("create","item/package/rigging_10x8")));
         for(var variant:dev.ccd.content.MetalPackages.VARIANTS) {
             registerPackageModel(variant.id());
             AllPartialModels.PACKAGE_RIGGING.put(ResourceLocation.fromNamespaceAndPath("ccd",variant.id()),

@@ -8,6 +8,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 /** Native-style item-per-shape registration, with separate material selection pools. */
 public final class MetalPackages {
+    public static final DeferredHolder<Item,FluidPackageItem> LEMON=CopperDynamics.ITEMS.register("copper_package_lemon",
+        ()->new FluidPackageItem(new Item.Properties().stacksTo(1),10,8,18F));
     public record Variant(String id,String material,String size,DeferredHolder<Item,? extends Item> item) {}
     public static final List<Variant> VARIANTS=new ArrayList<>();
     static {
@@ -23,6 +25,8 @@ public final class MetalPackages {
     }
     public static void register() {}
     public static net.minecraft.world.item.ItemStack randomBox(boolean brass) {
+        if(!brass && java.util.concurrent.ThreadLocalRandom.current().nextInt(7500)==0)
+            return new net.minecraft.world.item.ItemStack(LEMON.get());
         var choices=new ArrayList<Item>();
         choices.add(brass?CopperDynamics.COMPOSITE_PACKAGE.get():CopperDynamics.FLUID_PACKAGE.get());
         String material=brass?"brass":"copper";

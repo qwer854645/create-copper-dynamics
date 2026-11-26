@@ -1,1 +1,8 @@
-{"replace":false,"values":["ccd:fluid_package","ccd:composite_package"]}
+{
+  "replace": false,
+  "values": [
+    "ccd:fluid_package",
+    "ccd:composite_package",
+    "ccd:copper_package_lemon"
+  ]
+}
