@@ -30,7 +30,7 @@ public final class FluidFilterItem extends FilterItem {
     @Override public DataComponentType<?> getComponentType() { return CopperDynamics.FLUID_FILTER_DATA.get(); }
     @Override public ItemStack[] getFilterItems(ItemStack stack) { return new ItemStack[0]; }
     @Override public List<Component> makeSummary(ItemStack stack) {
-        return List.of(Component.translatable(attributes ? "ccd.filter.attributes" : "ccd.filter.fluids"));
+        return List.of();
     }
     @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         return new FluidFilterMenu(id, inventory, player.getMainHandItem());
