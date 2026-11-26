@@ -23,7 +23,32 @@ for axis in ['x','z']:
      opposite={'north':'south','south':'north','west':'east','east':'west','up':'down','down':'up'}[face]
      texture='#window' if glass else '#side'
      if face in (['west','east'] if axis=='x' else ['north','south']):texture='#top'
-     elements.append({'from':a,'to':b,'faces':{direction:{'texture':texture,'uv':[0,0,16,16],'cullface':face} for direction in [face,opposite]}})
+     def face_uv(direction):
+      # Crop by physical coordinates, exactly one texel per model unit.
+      # Opposite inner faces retain their own viewing orientation.
+      x,y,z=a;X,Y,Z=b
+      return {'north':[16-X,16-Y,16-x,16-y],
+              'south':[x,16-Y,X,16-y],
+              'west':[z,16-Y,Z,16-y],
+              'east':[16-Z,16-Y,16-z,16-y],
+              'up':[x,z,X,Z], 'down':[x,16-Z,X,16-z]}[direction]
+     faces={}
+     for direction in [face,opposite]:
+      uv=face_uv(direction)
+      if glass:
+       # The existing tank window occupies the right half of its texture.
+       # Only expose its rim at the actual opening boundary, never every block.
+       narrow=panel.startswith('narrow')
+       if panel=='strip' or panel.endswith('single'):
+        uv=[8,0,16,16]
+       else:
+        uv=[8 if narrow else 9,0 if panel.endswith('high') else 1,
+            16 if narrow else 15,16 if panel.endswith('low') else 15]
+       if not narrow and panel!='strip':
+        # Long windows use an unbordered center along the vessel length.
+        uv[0],uv[2]=9,15
+      faces[direction]={'texture':texture,'uv':uv,'cullface':face}
+     elements.append({'from':a,'to':b,'faces':faces})
     sides=['north','south'] if axis=='x' else ['west','east']
     for face in ['up','down',*sides]:
      if face not in sides or panel=='closed':wall(face,0,0,16,16);continue

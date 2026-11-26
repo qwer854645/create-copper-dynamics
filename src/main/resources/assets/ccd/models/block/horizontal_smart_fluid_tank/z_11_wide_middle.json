@@ -91,20 +91,20 @@
         "west": {
           "texture": "#window",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            9,
+            1,
+            15,
+            15
           ],
           "cullface": "west"
         },
         "east": {
           "texture": "#window",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            9,
+            1,
+            15,
+            15
           ],
           "cullface": "west"
         }
@@ -125,20 +125,20 @@
         "east": {
           "texture": "#window",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            9,
+            1,
+            15,
+            15
           ],
           "cullface": "east"
         },
         "west": {
           "texture": "#window",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            9,
+            1,
+            15,
+            15
           ],
           "cullface": "east"
         }

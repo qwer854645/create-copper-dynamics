@@ -91,7 +91,7 @@
         "north": {
           "texture": "#side",
           "uv": [
-            0,
+            12,
             0,
             16,
             16
@@ -103,7 +103,7 @@
           "uv": [
             0,
             0,
-            16,
+            4,
             16
           ],
           "cullface": "north"
@@ -127,7 +127,7 @@
           "uv": [
             0,
             0,
-            16,
+            4,
             16
           ],
           "cullface": "north"
@@ -135,7 +135,7 @@
         "south": {
           "texture": "#side",
           "uv": [
-            0,
+            12,
             0,
             16,
             16
@@ -159,20 +159,20 @@
         "north": {
           "texture": "#side",
           "uv": [
+            4,
             0,
-            0,
-            16,
-            16
+            12,
+            4
           ],
           "cullface": "north"
         },
         "south": {
           "texture": "#side",
           "uv": [
+            4,
             0,
-            0,
-            16,
-            16
+            12,
+            4
           ],
           "cullface": "north"
         }
@@ -193,20 +193,20 @@
         "north": {
           "texture": "#window",
           "uv": [
-            0,
+            8,
             0,
             16,
-            16
+            15
           ],
           "cullface": "north"
         },
         "south": {
           "texture": "#window",
           "uv": [
-            0,
+            8,
             0,
             16,
-            16
+            15
           ],
           "cullface": "north"
         }
@@ -229,7 +229,7 @@
           "uv": [
             0,
             0,
-            16,
+            4,
             16
           ],
           "cullface": "south"
@@ -237,7 +237,7 @@
         "north": {
           "texture": "#side",
           "uv": [
-            0,
+            12,
             0,
             16,
             16
@@ -261,7 +261,7 @@
         "south": {
           "texture": "#side",
           "uv": [
-            0,
+            12,
             0,
             16,
             16
@@ -273,7 +273,7 @@
           "uv": [
             0,
             0,
-            16,
+            4,
             16
           ],
           "cullface": "south"
@@ -295,20 +295,20 @@
         "south": {
           "texture": "#side",
           "uv": [
+            4,
             0,
-            0,
-            16,
-            16
+            12,
+            4
           ],
           "cullface": "south"
         },
         "north": {
           "texture": "#side",
           "uv": [
+            4,
             0,
-            0,
-            16,
-            16
+            12,
+            4
           ],
           "cullface": "south"
         }
@@ -329,20 +329,20 @@
         "south": {
           "texture": "#window",
           "uv": [
-            0,
+            8,
             0,
             16,
-            16
+            15
           ],
           "cullface": "south"
         },
         "north": {
           "texture": "#window",
           "uv": [
-            0,
+            8,
             0,
             16,
-            16
+            15
           ],
           "cullface": "south"
         }
