@@ -110,6 +110,16 @@
           ],
           "cullface": "north",
           "rotation": 90
+        },
+        "down": {
+          "texture": "#inner",
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "cullface": "north"
         }
       }
     },
@@ -214,6 +224,16 @@
           ],
           "cullface": "south",
           "rotation": 90
+        },
+        "down": {
+          "texture": "#inner",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "cullface": "south"
         }
       }
     },

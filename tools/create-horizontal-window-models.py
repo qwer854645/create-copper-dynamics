@@ -70,6 +70,13 @@ for axis in ['x','z']:
        u,v,U,V=uv
        faces[direction]['uv']=[v,16-U,V,16-u]
        faces[direction]['rotation']=90
+     # A wall is a one-pixel slab. Its front/back alone leave the reveal
+     # between recessed glass and the outer frame invisible at oblique angles.
+     for dimension in axes:
+      negative,positive={0:('west','east'),1:('down','up'),2:('north','south')}[dimension]
+      for direction,coordinate in [(negative,a[dimension]),(positive,b[dimension])]:
+       if coordinate<=0 or coordinate>=16:continue
+       faces[direction]={'texture':'#inner','uv':face_uv(direction),'cullface':face}
      assert 1 <= len(faces) <= 6
      elements.append({'from':a,'to':b,'faces':faces})
     sides=['north','south'] if axis=='x' else ['west','east']

@@ -110,6 +110,16 @@
           ],
           "cullface": "west",
           "rotation": 90
+        },
+        "down": {
+          "texture": "#inner",
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "cullface": "west"
         }
       }
     },
@@ -146,6 +156,26 @@
           ],
           "cullface": "west",
           "rotation": 90
+        },
+        "up": {
+          "texture": "#inner",
+          "uv": [
+            0,
+            0,
+            1,
+            4
+          ],
+          "cullface": "west"
+        },
+        "south": {
+          "texture": "#inner",
+          "uv": [
+            0,
+            8,
+            1,
+            16
+          ],
+          "cullface": "west"
         }
       }
     },
@@ -182,6 +212,26 @@
           ],
           "cullface": "west",
           "rotation": 90
+        },
+        "up": {
+          "texture": "#inner",
+          "uv": [
+            0,
+            12,
+            1,
+            16
+          ],
+          "cullface": "west"
+        },
+        "north": {
+          "texture": "#inner",
+          "uv": [
+            15,
+            8,
+            16,
+            16
+          ],
+          "cullface": "west"
         }
       }
     },
@@ -422,6 +472,16 @@
           ],
           "cullface": "east",
           "rotation": 90
+        },
+        "down": {
+          "texture": "#inner",
+          "uv": [
+            15,
+            0,
+            16,
+            16
+          ],
+          "cullface": "east"
         }
       }
     },
@@ -458,6 +518,26 @@
           ],
           "cullface": "east",
           "rotation": 90
+        },
+        "up": {
+          "texture": "#inner",
+          "uv": [
+            15,
+            0,
+            16,
+            4
+          ],
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#inner",
+          "uv": [
+            15,
+            8,
+            16,
+            16
+          ],
+          "cullface": "east"
         }
       }
     },
@@ -494,6 +574,26 @@
           ],
           "cullface": "east",
           "rotation": 90
+        },
+        "up": {
+          "texture": "#inner",
+          "uv": [
+            15,
+            12,
+            16,
+            16
+          ],
+          "cullface": "east"
+        },
+        "north": {
+          "texture": "#inner",
+          "uv": [
+            0,
+            8,
+            1,
+            16
+          ],
+          "cullface": "east"
         }
       }
     },
