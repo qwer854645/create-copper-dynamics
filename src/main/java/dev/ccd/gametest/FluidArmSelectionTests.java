@@ -16,6 +16,28 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidArmSelectionTests {
+    @GameTest(template="empty") public static void hatchAnimationTargetsActualFrontSurface(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);
+        try{
+            var position=dev.ccd.logistics.FluidArmPoint.class.getDeclaredMethod("getInteractionPositionVector");
+            position.setAccessible(true);
+            for(var inward:Direction.Plane.HORIZONTAL){
+                h.setBlock(pos,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,inward));
+                var absolute=h.absolutePos(pos);var state=h.getBlockState(pos);
+                var point=new dev.ccd.logistics.FluidArmPoint(h.getLevel(),absolute,state,inward.getOpposite(),
+                    com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.TAKE);
+                var target=(Vec3)position.invoke(point);
+                var bounds=state.getShape(h.getLevel(),absolute).bounds().move(absolute);
+                var outward=inward.getOpposite();
+                double expected=outward.getAxis()==Direction.Axis.X
+                    ?outward.getStepX()>0?bounds.maxX:bounds.minX
+                    :outward.getStepZ()>0?bounds.maxZ:bounds.minZ;
+                h.assertTrue(Math.abs(outward.getAxis().choose(target.x,target.y,target.z)-expected)<1e-6,"Animation misses hatch surface: "+inward);
+                h.assertTrue(Math.abs(target.y-bounds.getCenter().y)<1e-6,"Animation misses hatch height");
+            }
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+        h.succeed();
+    }
     @GameTest(template="empty") public static void hatchRimClicksSelectInsteadOfPlacing(GameTestHelper h){
         var pos=new BlockPos(2,2,2);
         h.setBlock(pos.north(),CopperDynamics.SMART_FLUID_TANK.get());

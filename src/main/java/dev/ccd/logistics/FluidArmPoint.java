@@ -80,6 +80,20 @@ public final class FluidArmPoint extends ArmInteractionPoint {
             && pos.closerThan(arm.getBlockPos(), ArmBlockEntity.getRange());
     }
     @Override protected Vec3 getInteractionPositionVector() {
+        var state=level.getBlockState(pos);
+        if(state.getBlock() instanceof FluidHatchBlock){
+            var shape=state.getShape(level,pos);
+            if(!shape.isEmpty()){
+                var bounds=shape.bounds();
+                var center=bounds.getCenter();
+                var normal=state.getValue(FluidHatchBlock.FACING).getOpposite();
+                return Vec3.atLowerCornerOf(pos).add(
+                    normal.getStepX()==0?center.x:normal.getStepX()>0?bounds.maxX:bounds.minX,
+                    center.y,
+                    normal.getStepZ()==0?center.z:normal.getStepZ()>0?bounds.maxZ:bounds.minZ);
+            }
+        }
+        if(fillingTarget(level,pos)!=null)return Vec3.atLowerCornerOf(pos).add(.5,.875,.5);
         return Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(face.getNormal()).scale(.5));
     }
     @Override protected Direction getInteractionDirection() { return face.getOpposite(); }
