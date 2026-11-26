@@ -14,6 +14,23 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class HorizontalSmartTankItem extends BlockItem {
     public HorizontalSmartTankItem(Block block, Properties properties) { super(block, properties); }
 
+    @Override protected boolean updateCustomBlockEntityTag(BlockPos pos,net.minecraft.world.level.Level level,
+        net.minecraft.world.entity.player.Player player,net.minecraft.world.item.ItemStack stack,BlockState state){
+        boolean updated=super.updateCustomBlockEntityTag(pos,level,player,stack,state);
+        if(!level.isClientSide() && level.getBlockEntity(pos) instanceof HorizontalSmartTankBlockEntity placed){
+            // New members must inherit a closed shell before native connectivity ORs window flags.
+            for(var direction:Direction.values()){
+                if(!(level.getBlockEntity(pos.relative(direction)) instanceof HorizontalSmartTankBlockEntity neighbour)
+                    || neighbour.getMainConnectionAxis()!=placed.getMainConnectionAxis())continue;
+                var root=neighbour.getControllerBE();
+                if(root!=null && !root.hasWindow()){
+                    placed.setExtraData(false);placed.notifyMultiUpdated();return true;
+                }
+            }
+        }
+        return updated;
+    }
+
     @Override protected BlockState getPlacementState(BlockPlaceContext context) {
         BlockState state = super.getPlacementState(context);
         if (state == null) return null;

@@ -45,6 +45,8 @@ public class HorizontalTankPlacementTests {
             var stack = new ItemStack(CopperDynamics.HORIZONTAL_SMART_TANK_ITEM.get(), 8);
             player.setItemInHand(InteractionHand.MAIN_HAND, stack);
             var absolute = h.absolutePos(origin);
+            var root=((dev.ccd.content.HorizontalSmartTankBlockEntity)h.getBlockEntity(origin)).getControllerBE();
+            root.setWindows(false);
             var hit = new BlockHitResult(Vec3.atCenterOf(absolute).add(Vec3.atLowerCornerOf(face.getNormal()).scale(.5)), face, absolute, false);
             var context = new BlockPlaceContext(player, InteractionHand.MAIN_HAND, stack, hit);
             var result = CopperDynamics.HORIZONTAL_SMART_TANK_ITEM.get().place(context);
@@ -62,7 +64,16 @@ public class HorizontalTankPlacementTests {
             h.assertTrue(stack.getCount() == (sneak ? 7 : 4), "Incorrect item consumption");
             player.setShiftKeyDown(false);
             player.getInventory().clearContent();
-            h.succeed();
+            h.runAfterDelay(6,()->{
+                for(int x=0;x<2;x++)for(int z=0;z<2;z++){
+                    var target=origin.relative(face).offset(axis==Direction.Axis.X?new BlockPos(0,x,z):new BlockPos(x,z,0));
+                    if(h.getLevel().getBlockEntity(h.absolutePos(target)) instanceof dev.ccd.content.HorizontalSmartTankBlockEntity tank){
+                        h.assertTrue(!tank.getControllerBE().hasWindow(),"Extension reopened closed tank");
+                        h.assertTrue(h.getBlockState(target).getValue(HorizontalSmartTankBlock.SHAPE)==com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.PLAIN,"New member kept a window");
+                    }
+                }
+                h.succeed();
+            });
         });
     }
 }
