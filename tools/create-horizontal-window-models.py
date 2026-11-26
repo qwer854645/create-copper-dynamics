@@ -33,18 +33,35 @@ for axis in ['x','z']:
               'east':[16-Z,16-Y,16-z,16-y],
               'up':[x,z,X,Z], 'down':[x,16-Z,X,16-z]}[direction]
      faces={}
+     if glass:
+      # Keep the source rim one model unit thick. Split the glass into
+      # boundary strips instead of stretching an entire eight-pixel tile.
+      along0,along1=(u0,u1) if axis=='x' else (v0,v1)
+      height0,height1=(v0,v1) if axis=='x' else (u0,u1)
+      horizontal=[(along0,along1,2,6)]
+      vertical=[(height0,height1,2,5)]
+      if along0>0:
+       horizontal=[(along0,along0+1,0,1),(along0+1,along1,2,6)]
+      if along1<16:
+       start=horizontal.pop()
+       horizontal.extend([(start[0],along1-1,start[2],start[3]),(along1-1,along1,7,8)])
+      if height0>0:
+       vertical=[(height0,height0+1,7,8),(height0+1,height1,2,5)]
+      if height1<16:
+       start=vertical.pop()
+       vertical.extend([(start[0],height1-1,start[2],start[3]),(height1-1,height1,0,1)])
+      for l,r,U,V in horizontal:
+       for low,high,v,Vv in vertical:
+        if l>=r or low>=high:continue
+        lower=a.copy();upper=b.copy()
+        lower[axes[0]],lower[axes[1]]=(l,low) if axis=='x' else (low,l)
+        upper[axes[0]],upper[axes[1]]=(r,high) if axis=='x' else (high,r)
+        elements.append({'from':lower,'to':upper,'faces':{
+         direction:{'texture':'#window','uv':[U,v,V,Vv],'cullface':face}
+         for direction in [face,opposite]}})
+      return
      for direction in [face,opposite]:
       uv=face_uv(direction)
-      if glass:
-       # Use the native single-window tile (0..8), keeping borders only at
-       # physical boundaries. The repeated long-axis middle is transparent.
-       start,end=(u0,u1) if axis=='x' else (v0,v1)
-       low_y,high_y=(v0,v1) if axis=='x' else (u0,u1)
-       left_edge=start>0
-       right_edge=end<16
-       # The source single-window rim includes white pixels at x=6..7,
-       # y=1 and y=5..7. Never stretch that rim across a connected opening.
-       uv=[2,2,6,5]
       faces[direction]={'texture':texture,'uv':uv,'cullface':face}
       if not glass and texture=='#side':
        # Preserve the sideways orientation of the original tank material.

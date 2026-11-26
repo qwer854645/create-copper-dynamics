@@ -160,7 +160,41 @@
       ],
       "to": [
         0.95,
-        12,
+        5,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#window",
+          "uv": [
+            2,
+            7,
+            6,
+            8
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#window",
+          "uv": [
+            2,
+            7,
+            6,
+            8
+          ],
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
+        0.95,
+        5,
+        0
+      ],
+      "to": [
+        0.95,
+        11,
         16
       ],
       "faces": {
@@ -181,6 +215,40 @@
             2,
             6,
             5
+          ],
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
+        0.95,
+        11,
+        0
+      ],
+      "to": [
+        0.95,
+        12,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#window",
+          "uv": [
+            2,
+            0,
+            6,
+            1
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#window",
+          "uv": [
+            2,
+            0,
+            6,
+            1
           ],
           "cullface": "west"
         }
@@ -266,7 +334,41 @@
       ],
       "to": [
         15.05,
-        12,
+        5,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#window",
+          "uv": [
+            2,
+            7,
+            6,
+            8
+          ],
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#window",
+          "uv": [
+            2,
+            7,
+            6,
+            8
+          ],
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        15.05,
+        5,
+        0
+      ],
+      "to": [
+        15.05,
+        11,
         16
       ],
       "faces": {
@@ -287,6 +389,40 @@
             2,
             6,
             5
+          ],
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        15.05,
+        11,
+        0
+      ],
+      "to": [
+        15.05,
+        12,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#window",
+          "uv": [
+            2,
+            0,
+            6,
+            1
+          ],
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#window",
+          "uv": [
+            2,
+            0,
+            6,
+            1
           ],
           "cullface": "east"
         }

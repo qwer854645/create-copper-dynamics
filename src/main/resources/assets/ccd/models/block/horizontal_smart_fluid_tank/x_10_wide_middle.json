@@ -123,6 +123,40 @@
         0.95
       ],
       "to": [
+        5,
+        16,
+        0.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#window",
+          "uv": [
+            0,
+            2,
+            1,
+            5
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#window",
+          "uv": [
+            0,
+            2,
+            1,
+            5
+          ],
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        0.95
+      ],
+      "to": [
         16,
         16,
         0.95
@@ -189,6 +223,40 @@
     {
       "from": [
         4,
+        0,
+        15.05
+      ],
+      "to": [
+        5,
+        16,
+        15.05
+      ],
+      "faces": {
+        "south": {
+          "texture": "#window",
+          "uv": [
+            0,
+            2,
+            1,
+            5
+          ],
+          "cullface": "south"
+        },
+        "north": {
+          "texture": "#window",
+          "uv": [
+            0,
+            2,
+            1,
+            5
+          ],
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
         0,
         15.05
       ],
