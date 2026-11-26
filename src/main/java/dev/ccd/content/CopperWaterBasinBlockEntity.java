@@ -19,7 +19,9 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /** Reuse native creative draining and input disposal; only the fluid identity and capacity are fixed. */
-public class CopperWaterBasinBlockEntity extends FluidTankBlockEntity {
+public class CopperWaterBasinBlockEntity extends FluidTankBlockEntity implements dev.ccd.api.OpenFluidPort {
+    @Override public net.minecraft.core.Direction openFluidFace(){return net.minecraft.core.Direction.UP;}
+    @Override public net.neoforged.neoforge.fluids.capability.IFluidHandler openFluidHandler(){return getTankInventory();}
     public static final int CAPACITY = 1_000_000;
 
     public CopperWaterBasinBlockEntity(BlockPos pos, BlockState state) {

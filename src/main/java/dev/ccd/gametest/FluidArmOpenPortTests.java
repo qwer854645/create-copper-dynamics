@@ -14,6 +14,24 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidArmOpenPortTests {
+    @GameTest(template="empty") public static void cauldronsUseNativeDiscreteFluidTransactions(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,net.minecraft.world.level.block.Blocks.CAULDRON);
+        var absolute=h.absolutePos(pos);
+        h.assertTrue(FluidArmPoint.canTarget(h.getLevel(),absolute),"Cauldron rejected");
+        var handler=FluidArmPoint.interactionHandler(h.getLevel(),absolute,Direction.UP);
+        h.assertTrue(handler!=null,"Native cauldron capability unavailable");
+        h.assertTrue(handler.fill(new FluidStack(Fluids.WATER,1000),FluidAction.SIMULATE)==1000,"Cauldron fill simulation failed");
+        h.assertTrue(h.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.CAULDRON),"Simulation changed cauldron");
+        handler.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);
+        handler=FluidArmPoint.interactionHandler(h.getLevel(),absolute,Direction.UP);
+        h.assertTrue(handler.drain(1000,FluidAction.EXECUTE).getAmount()==1000,"Cauldron drain failed");
+        h.assertTrue(h.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.CAULDRON),"Cauldron not emptied");
+        h.setBlock(pos,com.simibubi.create.AllBlocks.BASIN.get());
+        h.assertTrue(FluidArmPoint.canTarget(h.getLevel(),absolute),"Tagged basin rejected");
+        h.setBlock(pos,com.simibubi.create.AllBlocks.FLUID_TANK.get());
+        h.assertTrue(dev.ccd.logistics.OpenFluidPorts.face(h.getLevel(),absolute)==null,"Closed tank classified as open");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void openPortsAndFaucetRespectAccess(GameTestHelper h){
         var pos=new BlockPos(2,2,2);
         for(var block:java.util.List.of(CopperDynamics.BUFFER_PUMP.get(),CopperDynamics.COPPER_COLLECTION_GRATE.get())){

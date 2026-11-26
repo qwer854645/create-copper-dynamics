@@ -9,7 +9,9 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Finite buffer supplied externally; rotational power only pumps stored fluid outward. */
-public final class BufferPumpBlockEntity extends PumpBlockEntity {
+public final class BufferPumpBlockEntity extends PumpBlockEntity implements dev.ccd.api.OpenFluidPort {
+    @Override public Direction openFluidFace(){return Direction.UP;}
+    @Override public IFluidHandler openFluidHandler(){return buffer;}
     public static final int CAPACITY=2000;
     public com.simibubi.create.foundation.fluid.SmartFluidTank buffer;
     public BufferPumpBlockEntity(BlockPos pos,BlockState state){super(CopperDynamics.BUFFER_PUMP_BE.get(),pos,state);}

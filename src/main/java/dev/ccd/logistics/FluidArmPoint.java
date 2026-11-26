@@ -30,16 +30,13 @@ public final class FluidArmPoint extends ArmInteractionPoint {
     private final Direction face;
     public Direction face() { return face; }
     public static boolean hasOpenTop(Level level,BlockPos pos){
-        var entity=level.getBlockEntity(pos);
-        return entity instanceof dev.ccd.content.CopperCollectionGrateBlockEntity
-            || entity instanceof dev.ccd.content.BufferPumpBlockEntity
-            || entity instanceof dev.ccd.content.CopperWaterBasinBlockEntity;
+        return OpenFluidPorts.face(level,pos)==Direction.UP;
     }
     public static Direction targetFace(Level level,BlockPos pos,Direction clicked){
         var state=level.getBlockState(pos);
         if(state.getBlock() instanceof FluidHatchBlock)return state.getValue(FluidHatchBlock.FACING).getOpposite();
-        if(hasOpenTop(level,pos))return Direction.UP;
-        if(level.getBlockEntity(pos) instanceof dev.ccd.content.FaucetBlockEntity)return Direction.DOWN;
+        var opening=OpenFluidPorts.face(level,pos);
+        if(opening!=null)return opening;
         return clicked;
     }
     public FluidArmPoint(Level level, BlockPos pos, BlockState state, Direction face, Mode mode) {
@@ -56,7 +53,7 @@ public final class FluidArmPoint extends ArmInteractionPoint {
     /** Shared by selection and every capability lookup, including points restored from older saves. */
     public static boolean canTarget(Level level, BlockPos pos) {
         return level.hasChunkAt(pos) && (level.getBlockState(pos).getBlock() instanceof FluidHatchBlock
-            || hasOpenTop(level,pos) || level.getBlockEntity(pos) instanceof dev.ccd.content.FaucetBlockEntity
+            || OpenFluidPorts.face(level,pos)!=null
             || level.getBlockEntity(pos) instanceof com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity
             || CCDConfig.ARM_ALLOW_DIRECT_CONTAINER_INTERACTION.get());
     }
@@ -67,12 +64,7 @@ public final class FluidArmPoint extends ArmInteractionPoint {
     @Nullable public static IFluidHandler interactionHandler(Level level, BlockPos pos, Direction face) {
         if (!level.hasChunkAt(pos)) return null;
         if(!dev.ccd.CCDFeatures.enabled(level.getBlockState(pos)))return null;
-        if(level.getBlockEntity(pos) instanceof dev.ccd.content.FaucetBlockEntity faucet)return sideIs(face,Direction.DOWN)?faucet.armOutlet():null;
-        if(hasOpenTop(level,pos)){
-            if(!sideIs(face,Direction.UP))return null;
-            if(level.getBlockEntity(pos) instanceof dev.ccd.content.BufferPumpBlockEntity pump)return pump.buffer;
-            if(level.getBlockEntity(pos) instanceof dev.ccd.content.CopperCollectionGrateBlockEntity grate)return grate.inventory();
-        }
+        if(OpenFluidPorts.face(level,pos)!=null)return OpenFluidPorts.handler(level,pos,face);
         if (level.getBlockEntity(pos) instanceof FluidHatchBlockEntity hatch) return hatch.interactionHandler(face);
         var handler=level.getCapability(Capabilities.FluidHandler.BLOCK, pos, face);
         if(level.getBlockEntity(pos) instanceof dev.ccd.content.TankBlazeBurnerBlockEntity)return handler;
@@ -95,7 +87,6 @@ public final class FluidArmPoint extends ArmInteractionPoint {
         }
         return handler;
     }
-    private static boolean sideIs(Direction actual,Direction expected){return actual==null||actual==expected;}
     private boolean allowed(ArmBlockEntity arm) {
         return arm instanceof FluidArmBlockEntity && !arm.isRemoved() && level == arm.getLevel()
             && pos.closerThan(arm.getBlockPos(), ArmBlockEntity.getRange());

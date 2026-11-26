@@ -26,7 +26,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import org.jetbrains.annotations.Nullable;
 
 /** A basic container-fed faucet. No internal tank, item-processing behaviour or exposed fluid inventory. */
-public class FaucetBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class FaucetBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation,dev.ccd.api.OpenFluidPort {
+    @Override public Direction openFluidFace(){return Direction.DOWN;}
+    @Override public IFluidHandler openFluidHandler(){return armOutlet();}
     public static final int LIMIT = 1_000;
     private final dev.ccd.logistics.AdjacentFluidCapability sourceCapability=new dev.ccd.logistics.AdjacentFluidCapability(this);
     private final dev.ccd.logistics.AdjacentFluidCapability targetCapability=new dev.ccd.logistics.AdjacentFluidCapability(this);

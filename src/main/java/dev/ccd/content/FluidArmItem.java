@@ -76,7 +76,7 @@ public final class FluidArmItem extends ArmItem {
         Direction face = FluidArmPoint.targetFace(level,pos,context.getClickedFace());
         boolean fillingTarget=FluidArmPoint.fillingTarget(level,pos)!=null;
         if (FluidArmPoint.interactionHandler(level, pos, face) == null && !fillingTarget) {
-            if(hatch || FluidArmPoint.hasOpenTop(level,pos) || level.getBlockEntity(pos) instanceof FaucetBlockEntity){
+            if(hatch || dev.ccd.logistics.OpenFluidPorts.face(level,pos)!=null){
                 if(hatch&&!level.isClientSide())player.displayClientMessage(Component.translatable("ccd.fluid_hatch.no_container").withStyle(ChatFormatting.YELLOW),true);
                 return InteractionResult.sidedSuccess(level.isClientSide());
             }
