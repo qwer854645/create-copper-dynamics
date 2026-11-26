@@ -14,19 +14,27 @@ public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEnt
     @Override public int getMaxWidth() { return 3; }
     @Override public BlockPos structureOffset(int x,int y,int z) { return getMainConnectionAxis()==Direction.Axis.X?new BlockPos(y,x,z):new BlockPos(x,z,y); }
     @Override public void setWindows(boolean enabled) {
-        window=enabled;
         if(level==null || level.isClientSide()) return;
+        var root=getControllerBE();
+        if(root!=null && root!=this){root.setWindows(enabled);return;}
+        window=enabled;
+        var parts=new java.util.ArrayList<HorizontalSmartTankBlockEntity>();
         for(int y=0;y<height;y++) for(int x=0;x<width;x++) for(int z=0;z<width;z++) {
             var pos=getController().offset(structureOffset(x,y,z));
             if(!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof HorizontalSmartTankBlockEntity part)
                 || !getController().equals(part.getController())) continue;
             part.window=enabled;
-            part.notifyMultiUpdated();
+            parts.add(part);
         }
+        for(var part:parts)part.notifyMultiUpdated();
     }
     @Override public void notifyMultiUpdated() {
         cachedStorage=null; invalidateCapabilities(); invalidateRenderBoundingBox();
         if(level==null || level.isClientSide()) return;
+        var root=getControllerBE();
+        int width=root==null?this.width:root.getWidth();
+        int height=root==null?this.height:root.getHeight();
+        if(root!=null)window=root.hasWindow();
         int coordinate=getMainConnectionAxis().choose(worldPosition.getX(),worldPosition.getY(),worldPosition.getZ());
         int start=getMainConnectionAxis().choose(getController().getX(),getController().getY(),getController().getZ());
         // Shape quadrants are expressed in the upright model's local X/Z plane.

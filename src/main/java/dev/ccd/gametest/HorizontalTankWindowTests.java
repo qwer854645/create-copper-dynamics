@@ -1,0 +1,44 @@
+package dev.ccd.gametest;
+
+import dev.ccd.CopperDynamics;
+import dev.ccd.content.HorizontalSmartTankBlock;
+import dev.ccd.content.HorizontalSmartTankBlockEntity;
+import com.simibubi.create.content.fluids.tank.FluidTankBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("ccd") @PrefixGameTestTemplate(false)
+public class HorizontalTankWindowTests {
+    @GameTest(template="empty") public static void memberWindowToggleUsesControllerDimensions(GameTestHelper h){
+        for(var axis:new Direction.Axis[]{Direction.Axis.X,Direction.Axis.Z})for(int width=1;width<=3;width++){
+            var origin=new BlockPos(1,1,1);
+            var parts=new java.util.ArrayList<HorizontalSmartTankBlockEntity>();
+            for(int length=0;length<3;length++)for(int x=0;x<width;x++)for(int z=0;z<width;z++){
+                var offset=axis==Direction.Axis.X?new BlockPos(length,x,z):new BlockPos(x,z,length);
+                var pos=origin.offset(offset);
+                h.setBlock(pos,CopperDynamics.HORIZONTAL_SMART_TANK.get().defaultBlockState().setValue(HorizontalSmartTankBlock.AXIS,axis));
+                var part=(HorizontalSmartTankBlockEntity)h.getBlockEntity(pos);
+                part.preventConnectivityUpdate();part.setController(h.absolutePos(origin));parts.add(part);
+            }
+            var root=parts.getFirst();root.setWidth(width);root.setHeight(3);
+            for(boolean enabled:new boolean[]{false,true,false,true}){
+                parts.getLast().setWindows(enabled);
+                int windows=0;
+                for(var part:parts){
+                    var state=part.getBlockState();
+                    h.assertTrue(part.hasWindow()==enabled,"Member window state not synchronized");
+                    if(state.getValue(FluidTankBlock.SHAPE)!=FluidTankBlock.Shape.PLAIN)windows++;
+                    int index=axis.choose(part.getBlockPos().getX()-h.absolutePos(origin).getX(),0,part.getBlockPos().getZ()-h.absolutePos(origin).getZ());
+                    h.assertTrue(state.getValue(FluidTankBlock.TOP)==(index==(axis==Direction.Axis.Z?0:2)),"Toggle changed end cap");
+                }
+                h.assertTrue(windows==(enabled?(width==3?12:width*width*3):0),"Wrong number of window models");
+            }
+            for(var part:parts)h.setBlock(part.getBlockPos().subtract(h.absolutePos(BlockPos.ZERO)),net.minecraft.world.level.block.Blocks.AIR);
+        }
+        h.succeed();
+    }
+}
