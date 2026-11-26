@@ -80,7 +80,7 @@ public final class ProcessingMedia {
     }
     public static final List<Medium> ALL=List.of(
         new Medium("seething_reagent",0xff518fe8,1300),
-        new Medium("enriching_reagent",0xff126568,300),
+        new Medium("enriching_reagent",0xff126568,450),
         new Medium("soul_stripping_reagent",0xffafeeee,300),
         new Medium("explosive_slurry",0xffa64e36,300),
         new Medium("resonant_solution",0xffb774c9,300),
