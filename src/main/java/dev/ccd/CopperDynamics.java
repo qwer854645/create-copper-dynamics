@@ -465,11 +465,20 @@ public final class CopperDynamics {
                 output.accept(FLUID_ATTRIBUTE_FILTER.get());
                 output.accept(COPPER_BUCKET.get());
                 output.accept(BRASS_BUCKET.get());
+                // CCD media, then base Create processing, then addon media grouped by origin.
                 output.accept(QUICKSAND_BUCKET.get());
                 output.accept(SLIME_BUCKET.get());
+                for(var medium:dev.ccd.compat.ProcessingMedia.ALL)
+                    if(medium.id.equals("seething_reagent")&&medium.visible())output.accept(medium.bucket.get());
                 output.accept(HAUNTING_BUCKET.get());
-                for(var medium:dev.ccd.compat.ProcessingMedia.ALL) if(medium.visible()) output.accept(medium.bucket.get());
+                for(var medium:dev.ccd.compat.ProcessingMedia.ALL)
+                    if(medium.id.equals("smoking_fluid")&&medium.visible())output.accept(medium.bucket.get());
                 output.accept(net.minecraft.world.item.Items.POWDER_SNOW_BUCKET);
+                for(String mod:java.util.List.of("createnuclear","createnetherindustry","create_more_catalysts"))
+                    for(var medium:dev.ccd.compat.ProcessingMedia.ALL)
+                        if(!medium.id.equals("seething_reagent")&&!medium.id.equals("smoking_fluid")
+                            &&dev.ccd.compat.ProcessingMedia.requiredMod(medium.id).equals(mod)&&medium.visible())
+                            output.accept(medium.bucket.get());
             }).build());
         TABS.register(bus);
         bus.addListener(this::registerCapabilities);
