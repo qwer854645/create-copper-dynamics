@@ -459,6 +459,7 @@ public final class CopperDynamics {
                 output.accept(FLUID_GAUGE_ITEM.get());
                 output.accept(FLUID_PACKAGE.get());
                 for(var variant:dev.ccd.content.MetalPackages.VARIANTS) if(variant.material().equals("copper")) output.accept(variant.item().get());
+                output.accept(dev.ccd.content.MetalPackages.LEMON.get());
                 output.accept(COMPOSITE_PACKAGE.get());
                 for(var variant:dev.ccd.content.MetalPackages.VARIANTS) if(variant.material().equals("brass")) output.accept(variant.item().get());
                 output.accept(FLUID_FILTER.get());
