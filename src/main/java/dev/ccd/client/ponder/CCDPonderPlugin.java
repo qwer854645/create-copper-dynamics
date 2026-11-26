@@ -40,8 +40,6 @@ public final class CCDPonderPlugin implements PonderPlugin {
         scene(helper,"pumping",CCDPonderScenes::omniPumping,"omni_pump");
         scene(helper,"pumping",CCDPonderScenes::metering,"flow_meter");
         scene(helper,"valves",CCDPonderScenes::redstoneValve,"redstone_fluid_valve");
-        scene(helper,"tanks",CCDPonderScenes::filtering,"fluid_filter","fluid_attribute_filter");
-        scene(helper,"collection",CCDPonderScenes::buckets,"copper_bucket","brass_bucket");
         scene(helper,"packaging",CCDPonderScenes::ordering,"fluid_gauge");
     }
     private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath("ccd",path); }

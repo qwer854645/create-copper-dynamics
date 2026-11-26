@@ -335,12 +335,4 @@ public final class CCDPonderScenes {
         s.world().modifyBlockEntity(gauge,FluidGaugeBlockEntity.class,be->{var p=be.panels.get(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.PanelSlot.TOP_LEFT);p.setFilter(new ItemStack(Items.WATER_BUCKET));p.count=4000;p.upTo=true;});say(s,u,gauge,"On a receiving Packager, select the fluid and set the amount to keep in stock");
         water(s,tank,4000);say(s,u,tank,"Deliveries make up the missing amount; packages already on the way count too");s.world().modifyBlockEntity(gauge,FluidGaugeBlockEntity.class,be->be.panels.get(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.PanelSlot.TOP_LEFT).count=0);say(s,u,gauge,"Set the target to zero when you only want to watch the stock");s.markAsFinished();
     }
-    public static void filtering(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"fluid_filtering","Choosing Fluids with a Filter");tank(s,u,SOURCE,4000);place(s,u,MACHINE,CopperDynamics.SMART_FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.WEST));clickFace(s,u,MACHINE,Direction.EAST,new ItemStack(CopperDynamics.FLUID_FILTER.get()));
-        say(s,u,MACHINE,"Open a Fluid Filter in your hand and copy samples from filled containers");s.world().setFilterData(u.select().position(MACHINE),SmartFluidHatchBlockEntity.class,new ItemStack(Items.WATER_BUCKET));say(s,u,MACHINE,"Choose Allow or Deny, then put the filter in the machine's slot");
-        say(s,u,MACHINE,"An Attribute Filter can match properties instead, such as a fluid's tags or source mod");s.markAsFinished();
-    }
-    public static void buckets(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"metal_buckets","Carrying More than One Bucket");tank(s,u,MACHINE,6000);click(s,u,MACHINE,new ItemStack(CopperDynamics.COPPER_BUCKET.get()));water(s,MACHINE,5000);say(s,u,MACHINE,"Use the bucket on a container to draw fluid");click(s,u,MACHINE,new ItemStack(CopperDynamics.BRASS_BUCKET.get()));say(s,u,MACHINE,"Copper and Brass Buckets hold several buckets of the same fluid");water(s,MACHINE,6000);say(s,u,MACHINE,"Sneak-R-Click to pour it back; world blocks are placed one bucket at a time");s.markAsFinished();
-    }
 }
