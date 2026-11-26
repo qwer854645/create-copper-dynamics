@@ -62,8 +62,8 @@ for axis in ['x','z']:
       return
      for direction in [face,opposite]:
       uv=face_uv(direction)
-      # Interior walls use the dedicated inner material, without exterior CT seams.
-      material=texture if direction==face else '#inner'
+      # Both sides of each wall share the same exterior material.
+      material=texture
       faces[direction]={'texture':material,'uv':uv,'cullface':face}
       if not glass and texture=='#side' and face not in ('up','down'):
        # Preserve the sideways orientation of the original tank material.
@@ -76,7 +76,7 @@ for axis in ['x','z']:
       negative,positive={0:('west','east'),1:('down','up'),2:('north','south')}[dimension]
       for direction,coordinate in [(negative,a[dimension]),(positive,b[dimension])]:
        if coordinate<=0 or coordinate>=16:continue
-       faces[direction]={'texture':'#inner','uv':face_uv(direction),'cullface':face}
+       faces[direction]={'texture':'#side','uv':face_uv(direction),'cullface':face}
      assert 1 <= len(faces) <= 6
      elements.append({'from':a,'to':b,'faces':faces})
     sides=['north','south'] if axis=='x' else ['west','east']
