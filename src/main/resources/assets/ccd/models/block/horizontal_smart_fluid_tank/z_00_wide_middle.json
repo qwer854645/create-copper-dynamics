@@ -19,7 +19,30 @@
         16,
         16
       ],
-      "faces": {}
+      "faces": {
+        "up": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "up",
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "up",
+          "rotation": 90
+        }
+      }
     },
     {
       "from": [
@@ -32,7 +55,30 @@
         1,
         16
       ],
-      "faces": {}
+      "faces": {
+        "down": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "down",
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "down",
+          "rotation": 90
+        }
+      }
     },
     {
       "from": [

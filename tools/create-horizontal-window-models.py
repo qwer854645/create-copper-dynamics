@@ -45,12 +45,13 @@ for axis in ['x','z']:
        # The source single-window rim includes white pixels at x=6..7,
        # y=1 and y=5..7. Never stretch that rim across a connected opening.
        uv=[2,2,6,5]
-       faces[direction]={'texture':texture,'uv':uv,'cullface':face}
-       if not glass and texture=='#side':
-        # Preserve the sideways orientation of the original tank material.
-        u,v,U,V=uv
-        faces[direction]['uv']=[v,16-U,V,16-u]
-        faces[direction]['rotation']=90
+      faces[direction]={'texture':texture,'uv':uv,'cullface':face}
+      if not glass and texture=='#side':
+       # Preserve the sideways orientation of the original tank material.
+       u,v,U,V=uv
+       faces[direction]['uv']=[v,16-U,V,16-u]
+       faces[direction]['rotation']=90
+     assert 1 <= len(faces) <= 6
      elements.append({'from':a,'to':b,'faces':faces})
     sides=['north','south'] if axis=='x' else ['west','east']
     for face in ['up','down',*sides]:
