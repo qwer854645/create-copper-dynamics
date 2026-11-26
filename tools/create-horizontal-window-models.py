@@ -63,7 +63,7 @@ for axis in ['x','z']:
      for direction in [face,opposite]:
       uv=face_uv(direction)
       faces[direction]={'texture':texture,'uv':uv,'cullface':face}
-      if not glass and texture=='#side':
+      if not glass and texture=='#side' and face!='up':
        # Preserve the sideways orientation of the original tank material.
        u,v,U,V=uv
        faces[direction]['uv']=[v,16-U,V,16-u]
