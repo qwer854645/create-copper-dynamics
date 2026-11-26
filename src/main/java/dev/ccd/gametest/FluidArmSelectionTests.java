@@ -16,6 +16,25 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidArmSelectionTests {
+    @GameTest(template="empty") public static void preselectedTargetsSurvivePlacement(GameTestHelper h){
+        var hatch=new BlockPos(2,2,2);var armPos=new BlockPos(3,2,2);
+        h.setBlock(hatch.north(),CopperDynamics.SMART_FLUID_TANK.get());
+        h.setBlock(hatch,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.NORTH));
+        h.setBlock(armPos.below(),net.minecraft.world.level.block.Blocks.ANDESITE);
+        var player=h.makeMockPlayer(GameType.CREATIVE);
+        var stack=new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get());player.setItemInHand(InteractionHand.MAIN_HAND,stack);
+        var item=(FluidArmItem)stack.getItem();
+        item.onItemUseFirst(stack,new UseOnContext(h.getLevel(),player,InteractionHand.MAIN_HAND,stack,
+            new BlockHitResult(Vec3.atCenterOf(h.absolutePos(hatch)),Direction.SOUTH,h.absolutePos(hatch),false)));
+        h.assertTrue(FluidArmItem.selected(stack,h.getLevel()).size()==1,"Preselection failed");
+        item.useOn(new UseOnContext(h.getLevel(),player,InteractionHand.MAIN_HAND,stack,
+            new BlockHitResult(Vec3.atCenterOf(h.absolutePos(armPos.below())).add(0,.5,0),Direction.UP,h.absolutePos(armPos.below()),false)));
+        var arm=h.getBlockEntity(armPos);
+        h.assertTrue(arm instanceof dev.ccd.content.FluidArmBlockEntity,"Arm not placed");
+        var saved=arm.saveWithFullMetadata(h.getLevel().registryAccess());
+        h.assertTrue(saved.getList("InteractionPoints",10).size()==1,"Placement lost preselected targets: "+saved);
+        h.succeed();
+    }
     @GameTest(template="empty") public static void destructionReturnsHeldFluid(GameTestHelper h) {
         var pos=new BlockPos(2,1,2);
         h.setBlock(pos,CopperDynamics.FLUID_ARM.get());
