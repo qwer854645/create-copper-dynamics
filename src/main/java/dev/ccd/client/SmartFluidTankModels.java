@@ -29,6 +29,8 @@ public final class SmartFluidTankModels {
                 if(sprite != null) {
                     var name=sprite.contents().name().getPath();
                     if(name.endsWith("fluid_tank_inner")) return shift("fluid_tank_inner");
+                    if(name.endsWith("fluid_tank_top")) return shift("fluid_tank_top");
+                    if(name.endsWith("fluid_tank")) return shift("fluid_tank");
                     if(!name.endsWith("fluid_tank") && !name.endsWith("fluid_tank_top")) return null;
                 }
                 return face.getAxis()==state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS)?shift("fluid_tank_top"):shift("fluid_tank");

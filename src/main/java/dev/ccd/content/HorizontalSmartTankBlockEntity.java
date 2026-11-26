@@ -37,10 +37,13 @@ public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEnt
         var shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.PLAIN;
         if(window) {
             if(width==1) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW;
-            else if(localX==0 && localZ==0) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_NW;
-            else if(localX==width-1 && localZ==0) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_NE;
-            else if(localX==0 && localZ==width-1) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_SW;
-            else if(localX==width-1 && localZ==width-1) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_SE;
+            else if(width==2){
+                if(localX==0 && localZ==0) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_NW;
+                else if(localX==1 && localZ==0) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_NE;
+                else if(localX==0 && localZ==1) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_SW;
+                else if(localX==1 && localZ==1) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_SE;
+            }else if(width==3 && Math.abs(localX-localZ)==1)
+                shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW;
         }
         // X90 maps local +Y to world -Z; X90/Y90 maps it to world +X.
         boolean reversed=getMainConnectionAxis()==Direction.Axis.Z;
