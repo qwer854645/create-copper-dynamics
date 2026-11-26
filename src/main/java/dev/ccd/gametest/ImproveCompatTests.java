@@ -13,6 +13,44 @@ import com.simibubi.create.content.logistics.box.PackageItem;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ImproveCompatTests {
+    @GameTest(template="empty") public static void warehouseFullStorageAndChangedDemandRejectWholeParcel(GameTestHelper h) {
+        if(!Boolean.getBoolean("ccd.improveProbe")){h.succeed();return;}
+        try {
+            var pos=new net.minecraft.core.BlockPos(3,2,2);
+            h.setBlock(pos,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse("createimp:work_warehouse")));
+            var warehouse=h.getBlockEntity(pos);
+            h.setBlock(pos.west(),com.simibubi.create.AllBlocks.PACKAGER.getDefaultState().setValue(com.simibubi.create.content.logistics.packager.PackagerBlock.FACING,net.minecraft.core.Direction.WEST));
+            var packager=(com.simibubi.create.content.logistics.packager.PackagerBlockEntity)h.getBlockEntity(pos.west());packager.targetInventory.findNewCapability();
+            var ctor=Class.forName("com.molox.createimp.block.template_panel.TemplateMaterialCalculator$NetworkBigItemStack").getConstructor(UUID.class,ItemStack.class,int.class);
+            var water=new FluidStack(Fluids.WATER,500);
+            var slots=new ItemStackHandler(9);slots.setStackInSlot(0,new ItemStack(Items.DIAMOND,3));
+            var box=CompositePackageItem.containing(slots,List.of(water));var original=box.copy();
+            var demands=List.of(ctor.newInstance(UUID.randomUUID(),FluidStockItem.of(water),500),ctor.newInstance(UUID.randomUUID(),new ItemStack(Items.DIAMOND),3));
+            ImproveFluidCompat.call(warehouse,"setDemandList",new Class<?>[]{List.class},demands);
+            var items=(ItemStackHandler)ImproveFluidCompat.field(warehouse,"storage");
+            for(int i=0;i<items.getSlots();i++)items.setStackInSlot(i,new ItemStack(Items.COBBLESTONE,items.getSlotLimit(i)));
+            var before=warehouse.saveWithFullMetadata(h.getLevel().registryAccess());
+            h.assertTrue(!packager.unwrapBox(box,true)&&!packager.unwrapBox(box,false),"Full item storage accepted mixed parcel");
+            h.assertTrue(before.equals(warehouse.saveWithFullMetadata(h.getLevel().registryAccess()))&&ItemStack.matches(box,original),"Full storage consumed part of parcel");
+            for(int i=0;i<items.getSlots();i++)items.setStackInSlot(i,ItemStack.EMPTY);
+            var storage=ImproveFluidCompat.field(warehouse,"fluidStorage");
+            int fluidSlots=(Integer)ImproveFluidCompat.call(storage,"getSlots",new Class<?>[]{});
+            for(int i=0;i<fluidSlots;i++) {
+                var fluid=new FluidStack(Fluids.LAVA,1);fluid.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Variant "+i));
+                ImproveFluidCompat.call(storage,"addFluid",new Class<?>[]{FluidStack.class},fluid);
+            }
+            before=warehouse.saveWithFullMetadata(h.getLevel().registryAccess());
+            h.assertTrue(!packager.unwrapBox(box,true)&&!packager.unwrapBox(box,false),"Full fluid storage accepted new fluid");
+            h.assertTrue(before.equals(warehouse.saveWithFullMetadata(h.getLevel().registryAccess())),"Full fluid storage changed items or demand");
+            ImproveFluidCompat.call(storage,"clear",new Class<?>[]{});
+            h.assertTrue(packager.unwrapBox(box,true),"Unblocked warehouse rejected simulation");
+            ImproveFluidCompat.call(warehouse,"setDemandList",new Class<?>[]{List.class},List.of());
+            before=warehouse.saveWithFullMetadata(h.getLevel().registryAccess());
+            h.assertTrue(!packager.unwrapBox(box,false),"Cancelled demand accepted parcel after simulation");
+            h.assertTrue(before.equals(warehouse.saveWithFullMetadata(h.getLevel().registryAccess()))&&ItemStack.matches(box,original),"Changed demand lost cargo");
+            org.slf4j.LoggerFactory.getLogger("CCD-Improve-Test").info("PASS warehouse full item/fluid slots and cancelled demand preserve complete parcel");h.succeed();
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
     @GameTest(template="empty") public static void sharedTankArrivalConsumesNetworkPromiseOnce(GameTestHelper h) {
         if(!Boolean.getBoolean("ccd.improveProbe")){h.succeed();return;}
         var tank=new net.minecraft.core.BlockPos(3,2,3);

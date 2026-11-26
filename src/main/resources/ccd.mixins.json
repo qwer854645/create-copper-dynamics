@@ -37,6 +37,7 @@
     "ImproveFluidDisplayMixin",
     "ImproveFluidConsumersMixin",
     "ImproveFluidArrivalsMixin",
+    "ImproveWarehouseSettlementMixin",
     "CourierPlaneMixin",
     "CourierStockMixin",
     "PhantomPackagePreviewMixin",
@@ -66,6 +67,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "ImproveTerminalFluidMixin",
     "BiotechAllayPackageMixin",
     "ChineseModTitleMixin",
     "FluidArmCutoutMixin",
