@@ -57,6 +57,12 @@ public final class SmartFluidTankModels {
                 if(localFace==net.minecraft.core.Direction.DOWN) { up=up.getOpposite(); right=right.getOpposite(); }
                 up=net.minecraft.core.Direction.rotate(matrix,up);
                 right=net.minecraft.core.Direction.rotate(matrix,right);
+                if(face.getAxis()!=state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS)){
+                    // Side material UVs rotate clockwise by 90 degrees in the authored models.
+                    var previousUp=up;
+                    up=right;
+                    right=previousUp.getOpposite();
+                }
                 var context=new CTContext();
                 var top=pos.relative(up);var bottom=pos.relative(up.getOpposite());
                 var left=pos.relative(right.getOpposite());var east=pos.relative(right);

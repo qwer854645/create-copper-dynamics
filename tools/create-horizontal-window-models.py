@@ -42,9 +42,15 @@ for axis in ['x','z']:
        low_y,high_y=(v0,v1) if axis=='x' else (u0,u1)
        left_edge=start>0
        right_edge=end<16
-       uv=[0 if left_edge else 1,0 if high_y<16 else 1,
-           8 if right_edge else 7,8 if low_y>0 else 7]
-      faces[direction]={'texture':texture,'uv':uv,'cullface':face}
+       # The source single-window rim includes white pixels at x=6..7,
+       # y=1 and y=5..7. Never stretch that rim across a connected opening.
+       uv=[2,2,6,5]
+       faces[direction]={'texture':texture,'uv':uv,'cullface':face}
+       if not glass and texture=='#side':
+        # Preserve the sideways orientation of the original tank material.
+        u,v,U,V=uv
+        faces[direction]['uv']=[v,16-U,V,16-u]
+        faces[direction]['rotation']=90
      elements.append({'from':a,'to':b,'faces':faces})
     sides=['north','south'] if axis=='x' else ['west','east']
     for face in ['up','down',*sides]:
