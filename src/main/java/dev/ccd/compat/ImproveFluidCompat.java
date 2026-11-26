@@ -26,6 +26,19 @@ public final class ImproveFluidCompat {
         var fluid = FluidPackageItem.contents(box);
         if (!fluid.isEmpty()) result.add(fluid.copy());
         for (var entry : CompositePackageItem.fluids(box)) result.add(entry.copy());
+        if(result.isEmpty() && fluidLogisticsLoaded() && !CompositePackageItem.isSealed(box)) {
+            try {
+                var api=Class.forName("com.yision.fluidlogistics.api.packager.PackageResources");
+                var inspection=api.getMethod("inspectPackage",ItemStack.class).invoke(null,box);
+                var resources=(List<?>)call(inspection,"resources",new Class<?>[]{});
+                var ghosts=Class.forName("com.yision.fluidlogistics.compat.ghost.FluidGhostStacks");
+                for(var resource:resources) {
+                    var key=(ItemStack)call(resource,"key",new Class<?>[]{});
+                    var fluidKey=(FluidStack)ghosts.getMethod("getFluid",ItemStack.class).invoke(null,key);
+                    if(!fluidKey.isEmpty())result.add(fluidKey.copyWithAmount((Integer)call(resource,"amount",new Class<?>[]{})));
+                }
+            }catch(ReflectiveOperationException error){throw new IllegalStateException("Fluid Logistics contents",error);}
+        }
         return result;
     }
     public static Object call(Object receiver, String method, Class<?>[] types, Object... args) {
@@ -99,7 +112,15 @@ public final class ImproveFluidCompat {
         if (count != fragments.size()) return List.of();
         var validator = new dev.ccd.logistics.CompositeRepackageHelper(null);
         int complete = -1;
-        for (var box : fragments) complete = validator.addPackageFragment(box);
+        for (var box : fragments) {
+            var readable=box;
+            if(!CompositePackageItem.isSealed(box)&&!fluids(box).isEmpty()) {
+                readable=CompositePackageItem.containing(PackageItem.getContents(box),fluids(box));
+                PackageItem.addAddress(readable,PackageItem.getAddress(box));
+                readable.set(AllDataComponents.PACKAGE_ORDER_DATA,box.get(AllDataComponents.PACKAGE_ORDER_DATA));
+            }
+            complete = validator.addPackageFragment(readable);
+        }
         if (complete != order) return List.of();
         // The CCD helper also rejects duplicate indices, incompatible addresses and invalid cargo.
         if (validator.repack(order, random).isEmpty()) return List.of();

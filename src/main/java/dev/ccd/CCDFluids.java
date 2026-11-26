@@ -62,11 +62,13 @@ public final class CCDFluids {
         return new BaseFlowingFluid.Properties(POWDER_SNOW_TYPE, POWDER_SNOW, FLOWING_POWDER_SNOW);
     }
     public static void register(IEventBus bus) { TYPES.register(bus); FLUIDS.register(bus); }
-    /** Prefer Crafted Beginning's existing snow fluid when available. */
+    /** Prefer registered snow media supplied by optional integrations. */
     public static Fluid powderSnow() {
         var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("createcraftedbeginning","slush");
-        return net.minecraft.core.registries.BuiltInRegistries.FLUID.containsKey(id)
-            ? net.minecraft.core.registries.BuiltInRegistries.FLUID.get(id) : POWDER_SNOW.get();
+        if(net.minecraft.core.registries.BuiltInRegistries.FLUID.containsKey(id))return net.minecraft.core.registries.BuiltInRegistries.FLUID.get(id);
+        var logistics=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("fluidlogistics","powder_snow");
+        return net.minecraft.core.registries.BuiltInRegistries.FLUID.containsKey(logistics)
+            ? net.minecraft.core.registries.BuiltInRegistries.FLUID.get(logistics) : POWDER_SNOW.get();
     }
     public static boolean isPowderSnow(Fluid fluid) {
         return fluid.getFluidType()==POWDER_SNOW_TYPE.get() || fluid.isSame(powderSnow());

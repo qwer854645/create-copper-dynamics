@@ -19,7 +19,9 @@ public final class PowderSnowCompatTests {
     @GameTest(template="empty")
     public static void bucketAndWorldPickupUseSelectedSnowFluid(GameTestHelper h){
         var external=ResourceLocation.fromNamespaceAndPath("createcraftedbeginning","slush");
-        var expected=BuiltInRegistries.FLUID.containsKey(external)?BuiltInRegistries.FLUID.get(external):CCDFluids.POWDER_SNOW.get();
+        var logistics=ResourceLocation.parse("fluidlogistics:powder_snow");
+        var expected=BuiltInRegistries.FLUID.containsKey(external)?BuiltInRegistries.FLUID.get(external)
+            :BuiltInRegistries.FLUID.containsKey(logistics)?BuiltInRegistries.FLUID.get(logistics):CCDFluids.POWDER_SNOW.get();
         h.assertTrue(CCDFluids.powderSnow()==expected,"Wrong preferred snow fluid");
         var bucket=new ItemStack(Items.POWDER_SNOW_BUCKET).getCapability(Capabilities.FluidHandler.ITEM);
         h.assertTrue(bucket!=null && bucket.getFluidInTank(0).getFluid()==expected,"Bucket and world snow disagree");

@@ -79,8 +79,8 @@ public class ImproveTemplateChainTests {
             h.runAfterDelay(80,()->{try {
             var queueField=packager.getClass().getDeclaredField("queuedExitingPackages");queueField.setAccessible(true);
             @SuppressWarnings("unchecked") var outgoing=(List<com.simibubi.create.content.logistics.BigItemStack>)queueField.get(packager);
-            int dispatched=FluidPackageItem.contents(packager.heldBox).getAmount();
-            for(var entry:outgoing)dispatched+=FluidPackageItem.contents(entry.stack).getAmount()*entry.count;
+            int dispatched=ImproveFluidCompat.fluids(packager.heldBox).stream().mapToInt(FluidStack::getAmount).sum();
+            for(var entry:outgoing)dispatched+=ImproveFluidCompat.fluids(entry.stack).stream().mapToInt(FluidStack::getAmount).sum()*entry.count;
             h.assertTrue(dispatched==2250,"Template stage failed to dispatch exact fluid ingredients: "+dispatched+" stage="+call(warehouse,"getStage")+" snapshot="+call(warehouse,"getTemplateSnapshot")+" log="+call(warehouse,"getLatestLogMessage"));
             h.assertTrue((Integer)ImproveFluidCompat.call(ImproveFluidCompat.field(warehouse,"fluidStorage"),"getAmount",new Class<?>[]{FluidStack.class},new FluidStack(Fluids.WATER,1))==0,"Dispatched fluid remained in warehouse");
             h.assertTrue(FluidPackageItem.contents(packager.heldBox).isEmpty()||com.simibubi.create.content.logistics.box.PackageItem.getAddress(packager.heldBox).equals("Process"),"Ingredients sent to wrong address");
