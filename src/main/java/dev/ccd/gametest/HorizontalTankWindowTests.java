@@ -13,6 +13,20 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class HorizontalTankWindowTests {
+    @GameTest(template="empty") public static void stylesCyclePersistAndSkipUnavailableLayouts(GameTestHelper h){
+        var pos=new BlockPos(1,1,1);h.setBlock(pos,CopperDynamics.HORIZONTAL_SMART_TANK.get());
+        var tank=(HorizontalSmartTankBlockEntity)h.getBlockEntity(pos);tank.preventConnectivityUpdate();
+        tank.setWidth(3);tank.setHeight(6);tank.setWindows(false);
+        for(var style:dev.ccd.content.HorizontalTankWindows.Style.values()){
+            tank.toggleWindows();h.assertTrue(tank.hasWindow()&&tank.windowStyle()==style,"Incorrect window cycle");
+            var tag=tank.saveWithFullMetadata(h.getLevel().registryAccess());tank.loadWithComponents(tag,h.getLevel().registryAccess());
+            h.assertTrue(tank.windowStyle()==style,"Window style lost on reload");
+        }
+        tank.toggleWindows();h.assertTrue(!tank.hasWindow(),"Cycle did not close windows");
+        tank.setWidth(1);tank.setHeight(1);tank.toggleWindows();tank.toggleWindows();
+        h.assertTrue(!tank.hasWindow(),"Unavailable modes were not skipped");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void memberWindowToggleUsesControllerDimensions(GameTestHelper h){
         for(var axis:new Direction.Axis[]{Direction.Axis.X,Direction.Axis.Z})for(int width=1;width<=3;width++){
             var origin=new BlockPos(1,1,1);

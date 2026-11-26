@@ -23,8 +23,8 @@ public final class HorizontalSmartTankItem extends BlockItem {
                 if(!(level.getBlockEntity(pos.relative(direction)) instanceof HorizontalSmartTankBlockEntity neighbour)
                     || neighbour.getMainConnectionAxis()!=placed.getMainConnectionAxis())continue;
                 var root=neighbour.getControllerBE();
-                if(root!=null && !root.hasWindow()){
-                    placed.setExtraData(false);placed.notifyMultiUpdated();return true;
+                if(root!=null){
+                    placed.setExtraData(root.getExtraData());placed.notifyMultiUpdated();return true;
                 }
             }
         }

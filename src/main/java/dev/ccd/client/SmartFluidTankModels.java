@@ -46,9 +46,7 @@ public final class SmartFluidTankModels {
                 net.minecraft.core.BlockPos pos,net.minecraft.world.level.block.state.BlockState state,
                 net.minecraft.core.Direction face,ContextRequirement requirement) {
                 // CT indices follow the model's UV axes, not world up/right.
-                var rotation=state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS)==net.minecraft.core.Direction.Axis.X
-                    ?net.minecraft.client.resources.model.BlockModelRotation.X90_Y90
-                    :net.minecraft.client.resources.model.BlockModelRotation.X90_Y0;
+                var rotation=net.minecraft.client.resources.model.BlockModelRotation.X0_Y0;
                 var matrix=rotation.getRotation().getMatrix();
                 net.minecraft.core.Direction localFace=null;
                 for(var candidate:net.minecraft.core.Direction.values())

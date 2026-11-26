@@ -15,10 +15,11 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 public final class HorizontalSmartTankBlock extends SmartFluidTankBlock {
     public static final EnumProperty<Direction.Axis> AXIS=BlockStateProperties.HORIZONTAL_AXIS;
+    public static final EnumProperty<HorizontalTankWindows.Panel> PANEL=EnumProperty.create("panel",HorizontalTankWindows.Panel.class);
     public static final MapCodec<HorizontalSmartTankBlock> CODEC=simpleCodec(HorizontalSmartTankBlock::new);
-    public HorizontalSmartTankBlock(Properties properties) { super(properties); registerDefaultState(defaultBlockState().setValue(AXIS,Direction.Axis.X)); }
+    public HorizontalSmartTankBlock(Properties properties) { super(properties); registerDefaultState(defaultBlockState().setValue(AXIS,Direction.Axis.X).setValue(PANEL,HorizontalTankWindows.Panel.WIDE_SINGLE)); }
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { super.createBlockStateDefinition(builder); builder.add(AXIS); }
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { super.createBlockStateDefinition(builder); builder.add(AXIS,PANEL); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return defaultBlockState().setValue(AXIS,context.getHorizontalDirection().getAxis()); }
     @Override public BlockState rotate(BlockState state,Rotation rotation) { return rotation==Rotation.CLOCKWISE_90 || rotation==Rotation.COUNTERCLOCKWISE_90 ? state.setValue(AXIS,state.getValue(AXIS)==Direction.Axis.X?Direction.Axis.Z:Direction.Axis.X):state; }
     @Override public BlockState mirror(BlockState state,Mirror mirror) { return state; }
@@ -27,7 +28,7 @@ public final class HorizontalSmartTankBlock extends SmartFluidTankBlock {
         if(tank instanceof HorizontalSmartTankBlockEntity horizontal) {
             if(!context.getLevel().isClientSide()) {
                 var root=horizontal.getControllerBE();
-                if(root!=null) root.setWindows(!root.hasWindow());
+                if(root instanceof HorizontalSmartTankBlockEntity horizontalRoot) horizontalRoot.toggleWindows();
             }
             return net.minecraft.world.InteractionResult.SUCCESS;
         }

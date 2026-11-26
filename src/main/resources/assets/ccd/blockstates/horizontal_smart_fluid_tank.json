@@ -1,244 +1,244 @@
 {
   "variants": {
-    "axis=x,bottom=false,shape=plain,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=closed,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_00_closed"
     },
-    "axis=x,bottom=false,shape=window,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle_window",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=wide_single,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_00_wide_single"
     },
-    "axis=x,bottom=false,shape=window_ne,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle_window_ne",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=wide_low,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_00_wide_low"
     },
-    "axis=x,bottom=false,shape=window_nw,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle_window_nw",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=wide_middle,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_00_wide_middle"
     },
-    "axis=x,bottom=false,shape=window_se,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle_window_se",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=wide_high,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_00_wide_high"
     },
-    "axis=x,bottom=false,shape=window_sw,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle_window_sw",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=narrow_single,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_00_narrow_single"
     },
-    "axis=x,bottom=false,shape=plain,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=narrow_low,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_00_narrow_low"
     },
-    "axis=x,bottom=false,shape=window,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top_window",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=narrow_middle,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_00_narrow_middle"
     },
-    "axis=x,bottom=false,shape=window_ne,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top_window_ne",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=narrow_high,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_00_narrow_high"
     },
-    "axis=x,bottom=false,shape=window_nw,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top_window_nw",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=strip,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_00_strip"
     },
-    "axis=x,bottom=false,shape=window_se,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top_window_se",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=closed,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_01_closed"
     },
-    "axis=x,bottom=false,shape=window_sw,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top_window_sw",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=wide_single,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_01_wide_single"
     },
-    "axis=x,bottom=true,shape=plain,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=wide_low,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_01_wide_low"
     },
-    "axis=x,bottom=true,shape=window,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom_window",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=wide_middle,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_01_wide_middle"
     },
-    "axis=x,bottom=true,shape=window_ne,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom_window_ne",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=wide_high,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_01_wide_high"
     },
-    "axis=x,bottom=true,shape=window_nw,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom_window_nw",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=narrow_single,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_01_narrow_single"
     },
-    "axis=x,bottom=true,shape=window_se,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom_window_se",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=narrow_low,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_01_narrow_low"
     },
-    "axis=x,bottom=true,shape=window_sw,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom_window_sw",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=narrow_middle,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_01_narrow_middle"
     },
-    "axis=x,bottom=true,shape=plain,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=narrow_high,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_01_narrow_high"
     },
-    "axis=x,bottom=true,shape=window,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single_window",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=false,panel=strip,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_01_strip"
     },
-    "axis=x,bottom=true,shape=window_ne,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single_window_ne",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=true,panel=closed,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_10_closed"
     },
-    "axis=x,bottom=true,shape=window_nw,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single_window_nw",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=true,panel=wide_single,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_10_wide_single"
     },
-    "axis=x,bottom=true,shape=window_se,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single_window_se",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=true,panel=wide_low,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_10_wide_low"
     },
-    "axis=x,bottom=true,shape=window_sw,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single_window_sw",
-      "x": 90,
-      "y": 90
+    "axis=x,bottom=true,panel=wide_middle,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_10_wide_middle"
     },
-    "axis=z,bottom=false,shape=plain,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=wide_high,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_10_wide_high"
     },
-    "axis=z,bottom=false,shape=window,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle_window",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=narrow_single,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_10_narrow_single"
     },
-    "axis=z,bottom=false,shape=window_ne,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle_window_ne",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=narrow_low,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_10_narrow_low"
     },
-    "axis=z,bottom=false,shape=window_nw,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle_window_nw",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=narrow_middle,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_10_narrow_middle"
     },
-    "axis=z,bottom=false,shape=window_se,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle_window_se",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=narrow_high,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_10_narrow_high"
     },
-    "axis=z,bottom=false,shape=window_sw,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_middle_window_sw",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=strip,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_10_strip"
     },
-    "axis=z,bottom=false,shape=plain,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=closed,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_11_closed"
     },
-    "axis=z,bottom=false,shape=window,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top_window",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=wide_single,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_11_wide_single"
     },
-    "axis=z,bottom=false,shape=window_ne,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top_window_ne",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=wide_low,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_11_wide_low"
     },
-    "axis=z,bottom=false,shape=window_nw,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top_window_nw",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=wide_middle,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_11_wide_middle"
     },
-    "axis=z,bottom=false,shape=window_se,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top_window_se",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=wide_high,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_11_wide_high"
     },
-    "axis=z,bottom=false,shape=window_sw,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_top_window_sw",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=narrow_single,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_11_narrow_single"
     },
-    "axis=z,bottom=true,shape=plain,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=narrow_low,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_11_narrow_low"
     },
-    "axis=z,bottom=true,shape=window,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom_window",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=narrow_middle,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_11_narrow_middle"
     },
-    "axis=z,bottom=true,shape=window_ne,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom_window_ne",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=narrow_high,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_11_narrow_high"
     },
-    "axis=z,bottom=true,shape=window_nw,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom_window_nw",
-      "x": 90,
-      "y": 0
+    "axis=x,bottom=true,panel=strip,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/x_11_strip"
     },
-    "axis=z,bottom=true,shape=window_se,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom_window_se",
-      "x": 90,
-      "y": 0
+    "axis=z,bottom=false,panel=closed,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_00_closed"
     },
-    "axis=z,bottom=true,shape=window_sw,top=false": {
-      "model": "ccd:block/smart_fluid_tank/block_bottom_window_sw",
-      "x": 90,
-      "y": 0
+    "axis=z,bottom=false,panel=wide_single,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_00_wide_single"
     },
-    "axis=z,bottom=true,shape=plain,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single",
-      "x": 90,
-      "y": 0
+    "axis=z,bottom=false,panel=wide_low,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_00_wide_low"
     },
-    "axis=z,bottom=true,shape=window,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single_window",
-      "x": 90,
-      "y": 0
+    "axis=z,bottom=false,panel=wide_middle,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_00_wide_middle"
     },
-    "axis=z,bottom=true,shape=window_ne,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single_window_ne",
-      "x": 90,
-      "y": 0
+    "axis=z,bottom=false,panel=wide_high,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_00_wide_high"
     },
-    "axis=z,bottom=true,shape=window_nw,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single_window_nw",
-      "x": 90,
-      "y": 0
+    "axis=z,bottom=false,panel=narrow_single,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_00_narrow_single"
     },
-    "axis=z,bottom=true,shape=window_se,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single_window_se",
-      "x": 90,
-      "y": 0
+    "axis=z,bottom=false,panel=narrow_low,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_00_narrow_low"
     },
-    "axis=z,bottom=true,shape=window_sw,top=true": {
-      "model": "ccd:block/smart_fluid_tank/block_single_window_sw",
-      "x": 90,
-      "y": 0
+    "axis=z,bottom=false,panel=narrow_middle,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_00_narrow_middle"
+    },
+    "axis=z,bottom=false,panel=narrow_high,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_00_narrow_high"
+    },
+    "axis=z,bottom=false,panel=strip,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_00_strip"
+    },
+    "axis=z,bottom=false,panel=closed,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_01_closed"
+    },
+    "axis=z,bottom=false,panel=wide_single,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_01_wide_single"
+    },
+    "axis=z,bottom=false,panel=wide_low,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_01_wide_low"
+    },
+    "axis=z,bottom=false,panel=wide_middle,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_01_wide_middle"
+    },
+    "axis=z,bottom=false,panel=wide_high,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_01_wide_high"
+    },
+    "axis=z,bottom=false,panel=narrow_single,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_01_narrow_single"
+    },
+    "axis=z,bottom=false,panel=narrow_low,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_01_narrow_low"
+    },
+    "axis=z,bottom=false,panel=narrow_middle,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_01_narrow_middle"
+    },
+    "axis=z,bottom=false,panel=narrow_high,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_01_narrow_high"
+    },
+    "axis=z,bottom=false,panel=strip,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_01_strip"
+    },
+    "axis=z,bottom=true,panel=closed,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_10_closed"
+    },
+    "axis=z,bottom=true,panel=wide_single,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_10_wide_single"
+    },
+    "axis=z,bottom=true,panel=wide_low,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_10_wide_low"
+    },
+    "axis=z,bottom=true,panel=wide_middle,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_10_wide_middle"
+    },
+    "axis=z,bottom=true,panel=wide_high,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_10_wide_high"
+    },
+    "axis=z,bottom=true,panel=narrow_single,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_10_narrow_single"
+    },
+    "axis=z,bottom=true,panel=narrow_low,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_10_narrow_low"
+    },
+    "axis=z,bottom=true,panel=narrow_middle,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_10_narrow_middle"
+    },
+    "axis=z,bottom=true,panel=narrow_high,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_10_narrow_high"
+    },
+    "axis=z,bottom=true,panel=strip,top=false": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_10_strip"
+    },
+    "axis=z,bottom=true,panel=closed,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_11_closed"
+    },
+    "axis=z,bottom=true,panel=wide_single,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_11_wide_single"
+    },
+    "axis=z,bottom=true,panel=wide_low,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_11_wide_low"
+    },
+    "axis=z,bottom=true,panel=wide_middle,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_11_wide_middle"
+    },
+    "axis=z,bottom=true,panel=wide_high,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_11_wide_high"
+    },
+    "axis=z,bottom=true,panel=narrow_single,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_11_narrow_single"
+    },
+    "axis=z,bottom=true,panel=narrow_low,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_11_narrow_low"
+    },
+    "axis=z,bottom=true,panel=narrow_middle,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_11_narrow_middle"
+    },
+    "axis=z,bottom=true,panel=narrow_high,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_11_narrow_high"
+    },
+    "axis=z,bottom=true,panel=strip,top=true": {
+      "model": "ccd:block/horizontal_smart_fluid_tank/z_11_strip"
     }
   }
 }
