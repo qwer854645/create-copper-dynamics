@@ -7,6 +7,26 @@ panels=['closed','wide_single','wide_low','wide_middle','wide_high','narrow_sing
 def save(path,data):
  path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(data,indent=2)+'\n')
 variants={}
+def opening(panel,negative_end,positive_end):
+ """Local rectangle: length first, world height second; independent of axis."""
+ narrow=panel.startswith('narrow')
+ left=4 if narrow or negative_end else 0
+ right=12 if narrow or positive_end else 16
+ lower=4 if panel.endswith('single') else 8 if panel.endswith('low') else 0
+ upper=12 if panel.endswith('single') else 8 if panel.endswith('high') else 16
+ if panel=='strip':lower,upper=4,12
+ return left,lower,right,upper
+
+def glass_segments(start,end,lower_uv,upper_uv,center_uv):
+ """Keep boundary texels one model unit wide, with a stretchable clear center."""
+ result=[]
+ if start>0:
+  result.append((start,start+1,*lower_uv));start+=1
+ middle_end=end-1 if end<16 else end
+ if start<middle_end:result.append((start,middle_end,*center_uv))
+ if end<16:result.append((end-1,end,*upper_uv))
+ return result
+
 for axis in ['x','z']:
  for bottom in [False,True]:
   for top in [False,True]:
@@ -38,18 +58,8 @@ for axis in ['x','z']:
       # boundary strips instead of stretching an entire eight-pixel tile.
       along0,along1=(u0,u1) if axis=='x' else (v0,v1)
       height0,height1=(v0,v1) if axis=='x' else (u0,u1)
-      horizontal=[(along0,along1,2,6)]
-      vertical=[(height0,height1,2,5)]
-      if along0>0:
-       horizontal=[(along0,along0+1,0,1),(along0+1,along1,2,6)]
-      if along1<16:
-       start=horizontal.pop()
-       horizontal.extend([(start[0],along1-1,start[2],start[3]),(along1-1,along1,7,8)])
-      if height0>0:
-       vertical=[(height0,height0+1,7,8),(height0+1,height1,2,5)]
-      if height1<16:
-       start=vertical.pop()
-       vertical.extend([(start[0],height1-1,start[2],start[3]),(height1-1,height1,0,1)])
+      horizontal=glass_segments(along0,along1,(0,1),(7,8),(2,6))
+      vertical=glass_segments(height0,height1,(7,8),(0,1),(2,5))
       for l,r,U,V in horizontal:
        for low,high,v,Vv in vertical:
         if l>=r or low>=high:continue
@@ -82,21 +92,22 @@ for axis in ['x','z']:
     sides=['north','south'] if axis=='x' else ['west','east']
     for face in ['up','down',*sides]:
      if face not in sides or panel=='closed':wall(face,0,0,16,16);continue
-     # Wide panels join along length; narrow panels retain upright rails.
-     narrow=panel.startswith('narrow')
-     lo=4 if narrow or (bottom if axis=='x' else top) else 0
-     hi=12 if narrow or (top if axis=='x' else bottom) else 16
-     low=4 if panel.endswith('single') else 8 if panel.endswith('low') else 0
-     high=12 if panel.endswith('single') else 8 if panel.endswith('high') else 16
-     if panel=='strip':low,high=4,12
+     lo,low,hi,high=opening(panel,bottom,top)
      # X side faces use (along,height); Z side faces use (height,along).
      if axis=='z':lo,low,hi,high=low,lo,high,hi
      wall(face,0,0,lo,16);wall(face,hi,0,16,16)
      wall(face,lo,0,hi,low);wall(face,lo,high,hi,16);wall(face,lo,low,hi,high,True)
-    if bottom:wall('west' if axis=='x' else 'south',0,0,16,16)
-    if top:wall('east' if axis=='x' else 'north',0,0,16,16)
+    if bottom:wall('west' if axis=='x' else 'north',0,0,16,16)
+    if top:wall('east' if axis=='x' else 'south',0,0,16,16)
     name=f'{axis}_{int(bottom)}{int(top)}_{panel}'
     save(root/f'models/block/horizontal_smart_fluid_tank/{name}.json',{'parent':'minecraft:block/block','render_type':'minecraft:cutout_mipped','textures':{'side':'ccd:block/smart_fluid_tank/fluid_tank','inner':'ccd:block/smart_fluid_tank/fluid_tank_inner','top':'ccd:block/smart_fluid_tank/fluid_tank_top','window':'ccd:block/smart_fluid_tank/fluid_tank_window_single','particle':'ccd:block/smart_fluid_tank/fluid_tank'},'elements':elements})
     variants[f'axis={axis},bottom={str(bottom).lower()},panel={panel},top={str(top).lower()}']={'model':'ccd:block/horizontal_smart_fluid_tank/'+name}
 save(root/'blockstates/horizontal_smart_fluid_tank.json',{'variants':variants})
-print('Generated 80 independently authored shell/window models')
+for path in (root/'models/block/horizontal_smart_fluid_tank').glob('*.json'):
+ model=json.loads(path.read_text())
+ for element in model['elements']:
+  assert 1<=len(element['faces'])<=6,path
+  assert all(0<=a<=b<=16 for a,b in zip(element['from'],element['to'])),path
+  for face in element['faces'].values():
+   assert len(face['uv'])==4 and all(0<=v<=16 for v in face['uv']),path
+print('Generated and validated 80 independently authored shell/window models')

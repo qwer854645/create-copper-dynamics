@@ -28,13 +28,12 @@ public final class HorizontalTankModelTests {
                 tank.preventConnectivityUpdate(); tank.setController(h.absolutePos(origin));
                 tank.setWidth(2); tank.setHeight(3); tank.setWindows(true); tank.notifyMultiUpdated();
                 var state=h.getBlockState(pos);
-                int localX=axis==Direction.Axis.X?z:x;
-                int localZ=axis==Direction.Axis.X?x:z;
-                var expected=localX==0?(localZ==0?FluidTankBlock.Shape.WINDOW_NW:FluidTankBlock.Shape.WINDOW_SW)
-                    :(localZ==0?FluidTankBlock.Shape.WINDOW_NE:FluidTankBlock.Shape.WINDOW_SE);
-                h.assertTrue(state.getValue(HorizontalSmartTankBlock.SHAPE)==expected,"Rotated window corner mismatch "+axis+" "+pos);
-                h.assertTrue(state.getValue(HorizontalSmartTankBlock.BOTTOM)==(layer==(axis==Direction.Axis.Z?2:0)),"Wrong bottom end "+axis);
-                h.assertTrue(state.getValue(HorizontalSmartTankBlock.TOP)==(layer==(axis==Direction.Axis.Z?0:2)),"Wrong top end "+axis);
+                int across=axis==Direction.Axis.X?z:x;
+                int vertical=axis==Direction.Axis.X?x:z;
+                var expected=dev.ccd.content.HorizontalTankWindows.panel(dev.ccd.content.HorizontalTankWindows.Style.WIDE,true,2,3,vertical,layer,across);
+                h.assertTrue(state.getValue(HorizontalSmartTankBlock.PANEL)==expected,"Horizontal panel mismatch "+axis+" "+pos);
+                h.assertTrue(state.getValue(HorizontalSmartTankBlock.NEGATIVE_END)==(layer==0),"Wrong negative end "+axis);
+                h.assertTrue(state.getValue(HorizontalSmartTankBlock.POSITIVE_END)==(layer==2),"Wrong positive end "+axis);
             }
         }
         h.succeed();

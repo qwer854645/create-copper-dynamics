@@ -15,9 +15,11 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 public final class HorizontalSmartTankBlock extends SmartFluidTankBlock {
     public static final EnumProperty<Direction.Axis> AXIS=BlockStateProperties.HORIZONTAL_AXIS;
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty NEGATIVE_END=BOTTOM;
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty POSITIVE_END=TOP;
     public static final EnumProperty<HorizontalTankWindows.Panel> PANEL=EnumProperty.create("panel",HorizontalTankWindows.Panel.class);
     public static final MapCodec<HorizontalSmartTankBlock> CODEC=simpleCodec(HorizontalSmartTankBlock::new);
-    public HorizontalSmartTankBlock(Properties properties) { super(properties); registerDefaultState(defaultBlockState().setValue(AXIS,Direction.Axis.X).setValue(PANEL,HorizontalTankWindows.Panel.WIDE_SINGLE)); }
+    public HorizontalSmartTankBlock(Properties properties) { super(properties); registerDefaultState(defaultBlockState().setValue(AXIS,Direction.Axis.X).setValue(NEGATIVE_END,true).setValue(POSITIVE_END,true).setValue(PANEL,HorizontalTankWindows.Panel.WIDE_SINGLE)); }
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { super.createBlockStateDefinition(builder); builder.add(AXIS,PANEL); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return defaultBlockState().setValue(AXIS,context.getHorizontalDirection().getAxis()); }

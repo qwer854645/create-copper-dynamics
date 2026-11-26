@@ -20,13 +20,17 @@ public final class SmartFluidTankRenderer extends FluidTankRenderer {
         float totalHeight = tank.getHeight() - .5f;
         boolean horizontal=tank instanceof dev.ccd.content.HorizontalSmartTankBlockEntity;
         if(horizontal) totalHeight=tank.getWidth()-.5f;
+        boolean alongX=horizontal&&tank.getMainConnectionAxis()==net.minecraft.core.Direction.Axis.X;
+        boolean alongZ=horizontal&&tank.getMainConnectionAxis()==net.minecraft.core.Direction.Axis.Z;
+        float sideInset=1.125f/16;
+        float minX=alongX?.25f:sideInset,minZ=alongZ?.25f:sideInset;
+        float maxX=(alongX?tank.getHeight():tank.getWidth())-minX;
+        float maxZ=(alongZ?tank.getHeight():tank.getWidth())-minZ;
         float bottom = .25f;
         for (var fluid : view.fluids()) {
             float top = bottom + (float) (totalHeight * fluid.getAmount() / denominator);
             if (top - bottom > .00001f) NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fluid,
-                .07f, bottom, .07f,
-                horizontal && tank.getMainConnectionAxis()==net.minecraft.core.Direction.Axis.X?tank.getHeight()-.07f:tank.getWidth()-.07f,
-                top, horizontal && tank.getMainConnectionAxis()==net.minecraft.core.Direction.Axis.Z?tank.getHeight()-.07f:tank.getWidth()-.07f,
+                minX, bottom, minZ,maxX,top,maxZ,
                 buffer, pose, light, false, true);
             bottom = top;
         }

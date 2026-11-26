@@ -55,11 +55,11 @@ public class HorizontalTankWindowTests {
                 for(var part:parts){
                     var state=part.getBlockState();
                     h.assertTrue(part.hasWindow()==enabled,"Member window state not synchronized");
-                    if(state.getValue(FluidTankBlock.SHAPE)!=FluidTankBlock.Shape.PLAIN)windows++;
+                    if(state.getValue(HorizontalSmartTankBlock.PANEL)!=dev.ccd.content.HorizontalTankWindows.Panel.CLOSED)windows++;
                     int index=axis.choose(part.getBlockPos().getX()-h.absolutePos(origin).getX(),0,part.getBlockPos().getZ()-h.absolutePos(origin).getZ());
-                    h.assertTrue(state.getValue(FluidTankBlock.TOP)==(index==(axis==Direction.Axis.Z?0:2)),"Toggle changed end cap");
+                    h.assertTrue(state.getValue(HorizontalSmartTankBlock.POSITIVE_END)==(index==2),"Toggle changed end cap");
                 }
-                h.assertTrue(windows==(enabled?(width==3?12:width*width*3):0),"Wrong number of window models");
+                h.assertTrue(windows==(enabled?(width==3?18:width*width*3):0),"Wrong number of window models");
             }
             for(var part:parts)h.setBlock(part.getBlockPos().subtract(h.absolutePos(BlockPos.ZERO)),net.minecraft.world.level.block.Blocks.AIR);
         }

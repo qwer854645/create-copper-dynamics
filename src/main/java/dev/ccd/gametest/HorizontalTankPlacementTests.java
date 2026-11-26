@@ -79,7 +79,7 @@ public class HorizontalTankPlacementTests {
                         if(!open)h.assertTrue(h.getBlockState(target).getValue(HorizontalSmartTankBlock.SHAPE)==com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.PLAIN,"New member kept a window");
                         if(!sneak){
                             var actual=h.getBlockState(target);
-                            boolean top=axis==Direction.Axis.X?face==Direction.EAST:face==Direction.NORTH;
+                            boolean top=face.getAxisDirection()==Direction.AxisDirection.POSITIVE;
                             h.assertTrue(actual.getValue(HorizontalSmartTankBlock.TOP)==top
                                 &&actual.getValue(HorizontalSmartTankBlock.BOTTOM)!=top,"New end cap missing "+face+" "+target);
                             var previous=h.getBlockState(target.relative(face.getOpposite()));

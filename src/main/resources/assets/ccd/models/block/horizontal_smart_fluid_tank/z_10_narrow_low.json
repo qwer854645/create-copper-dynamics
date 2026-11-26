@@ -805,24 +805,14 @@
       "from": [
         0,
         0,
-        15
+        0
       ],
       "to": [
         16,
         16,
-        16
+        1
       ],
       "faces": {
-        "south": {
-          "texture": "#top",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "cullface": "south"
-        },
         "north": {
           "texture": "#top",
           "uv": [
@@ -831,7 +821,17 @@
             16,
             16
           ],
-          "cullface": "south"
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "north"
         }
       }
     }

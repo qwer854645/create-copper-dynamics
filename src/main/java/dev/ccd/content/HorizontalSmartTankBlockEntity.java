@@ -52,62 +52,42 @@ public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEnt
         var root=getControllerBE();
         if(root!=null && root!=this){root.setWindows(enabled);return;}
         window=enabled;
-        var parts=new java.util.ArrayList<HorizontalSmartTankBlockEntity>();
-        for(int y=0;y<height;y++) for(int x=0;x<width;x++) for(int z=0;z<width;z++) {
-            var pos=getController().offset(structureOffset(x,y,z));
-            if(!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof HorizontalSmartTankBlockEntity part)
-                || !getController().equals(part.getController())) continue;
-            part.window=enabled;
-            part.windowStyle=windowStyle;
-            parts.add(part);
-        }
-        for(var part:parts)part.notifyMultiUpdated();
+        refreshStructure();
     }
     @Override public void notifyMultiUpdated() {
-        cachedStorage=null; invalidateCapabilities(); invalidateRenderBoundingBox();
         if(level==null || level.isClientSide()) return;
         var root=getControllerBE();
-        int width=root==null?this.width:root.getWidth();
-        int height=root==null?this.height:root.getHeight();
-        if(root!=null){window=root.hasWindow();if(root instanceof HorizontalSmartTankBlockEntity horizontal)windowStyle=horizontal.windowStyle;}
+        if(root instanceof HorizontalSmartTankBlockEntity horizontal && root!=this){
+            refreshMember(horizontal);return;
+        }
+        refreshStructure();
+    }
+    private void refreshStructure(){
         if(!windowStyle.available(width,height))windowStyle=HorizontalTankWindows.Style.WIDE;
-        int coordinate=getMainConnectionAxis().choose(worldPosition.getX(),worldPosition.getY(),worldPosition.getZ());
-        int start=getMainConnectionAxis().choose(getController().getX(),getController().getY(),getController().getZ());
-        // Shape quadrants are expressed in the upright model's local X/Z plane.
-        // The blockstate rotates that plane onto the horizontal cross-section.
-        var delta=worldPosition.subtract(getController());
-        int localX=getMainConnectionAxis()==Direction.Axis.X?delta.getZ():delta.getX();
-        int localZ=delta.getY();
-        int along=coordinate-start;
-        var panel=HorizontalTankWindows.panel(windowStyle,window,width,height,localZ,along,localX);
-        var shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.PLAIN;
-        if(window) {
-            if(width==1) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW;
-            else if(width==2){
-                if(localX==0 && localZ==0) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_NW;
-                else if(localX==1 && localZ==0) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_NE;
-                else if(localX==0 && localZ==1) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_SW;
-                else if(localX==1 && localZ==1) shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW_SE;
-            }else if(width==3 && Math.abs(localX-localZ)==1)
-                shape=com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.WINDOW;
+        for(int length=0;length<height;length++)for(int x=0;x<width;x++)for(int z=0;z<width;z++){
+            var memberPos=worldPosition.offset(structureOffset(x,length,z));
+            if(!level.hasChunkAt(memberPos))continue;
+            if(level.getBlockEntity(memberPos) instanceof HorizontalSmartTankBlockEntity member
+                && member.getController().equals(worldPosition))member.refreshMember(this);
         }
-        // X90 maps local +Y to world -Z; X90/Y90 maps it to world +X.
-        boolean reversed=getMainConnectionAxis()==Direction.Axis.Z;
-        level.setBlock(worldPosition,getBlockState().setValue(HorizontalSmartTankBlock.BOTTOM,coordinate==(reversed?start+height-1:start))
-            .setValue(HorizontalSmartTankBlock.TOP,coordinate==(reversed?start:start+height-1)).setValue(HorizontalSmartTankBlock.SHAPE,shape)
-            .setValue(HorizontalSmartTankBlock.PANEL,panel),6);
-        sendData(); setChanged();
-        // Native tank connectivity notifies the controller after assigning the new
-        // dimensions. Refresh every member so the previous end loses its cap and
-        // the newly added end receives one, even when members were notified early.
-        if(isController()){
-            for(int length=0;length<height;length++)for(int x=0;x<width;x++)for(int z=0;z<width;z++){
-                var memberPos=worldPosition.offset(structureOffset(x,length,z));
-                if(memberPos.equals(worldPosition)||!level.hasChunkAt(memberPos))continue;
-                if(level.getBlockEntity(memberPos) instanceof HorizontalSmartTankBlockEntity member
-                    && member.getController().equals(worldPosition))member.notifyMultiUpdated();
-            }
-        }
+    }
+    private void refreshMember(HorizontalSmartTankBlockEntity root){
+        window=root.window;windowStyle=root.windowStyle;
+        cachedStorage=null;invalidateCapabilities();invalidateRenderBoundingBox();
+        var delta=worldPosition.subtract(root.worldPosition);
+        var axis=getMainConnectionAxis();
+        int along=axis.choose(delta.getX(),delta.getY(),delta.getZ());
+        int across=axis==Direction.Axis.X?delta.getZ():delta.getX();
+        var panel=HorizontalTankWindows.panel(windowStyle,window,root.width,root.height,delta.getY(),along,across);
+        var next=getBlockState()
+            .setValue(HorizontalSmartTankBlock.NEGATIVE_END,along==0)
+            .setValue(HorizontalSmartTankBlock.POSITIVE_END,along==root.height-1)
+            // Inherited native properties are inert compatibility with FluidTankBlock;
+            // only PANEL and the two explicit ends select horizontal geometry.
+            .setValue(HorizontalSmartTankBlock.SHAPE,com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.PLAIN)
+            .setValue(HorizontalSmartTankBlock.PANEL,panel);
+        if(!next.equals(getBlockState()))level.setBlock(worldPosition,next,6);
+        sendData();setChanged();
     }
     @Override protected AABB createRenderBoundingBox() {
         return new AABB(worldPosition).expandTowards(getMainConnectionAxis()==Direction.Axis.X?height-1:width-1,width-1,getMainConnectionAxis()==Direction.Axis.Z?height-1:width-1);

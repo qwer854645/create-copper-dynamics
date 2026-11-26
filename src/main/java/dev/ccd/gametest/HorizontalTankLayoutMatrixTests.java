@@ -35,8 +35,8 @@ public class HorizontalTankLayoutMatrixTests {
                         var expected=HorizontalTankWindows.panel(style,true,width,length,delta.getY(),along,across);
                         var state=part.getBlockState();
                         h.assertTrue(state.getValue(HorizontalSmartTankBlock.PANEL)==expected,"Incorrect member panel");
-                        h.assertTrue(state.getValue(HorizontalSmartTankBlock.BOTTOM)==(along==(axis==Direction.Axis.Z?length-1:0)),"Incorrect bottom cap");
-                        h.assertTrue(state.getValue(HorizontalSmartTankBlock.TOP)==(along==(axis==Direction.Axis.Z?0:length-1)),"Incorrect top cap");
+                        h.assertTrue(state.getValue(HorizontalSmartTankBlock.NEGATIVE_END)==(along==0),"Incorrect negative cap");
+                        h.assertTrue(state.getValue(HorizontalSmartTankBlock.POSITIVE_END)==(along==length-1),"Incorrect positive cap");
                         var saved=part.saveWithFullMetadata(h.getLevel().registryAccess());
                         part.loadWithComponents(saved,h.getLevel().registryAccess());part.notifyMultiUpdated();
                         h.assertTrue(part.getBlockState().getValue(HorizontalSmartTankBlock.PANEL)==expected,"Reload changed panel");
