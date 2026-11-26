@@ -28,7 +28,7 @@ public final class SmartFluidTankModels {
                 // while gathering CT model data, before any face texture is selected.
                 if(sprite != null) {
                     var name=sprite.contents().name().getPath();
-                    if(name.endsWith("fluid_tank_inner")) return shift("fluid_tank_inner");
+                    if(name.endsWith("fluid_tank_inner")) return null;
                     if(name.endsWith("fluid_tank_top")) return shift("fluid_tank_top");
                     if(name.endsWith("fluid_tank")) return shift("fluid_tank");
                     if(!name.endsWith("fluid_tank") && !name.endsWith("fluid_tank_top")) return null;
@@ -57,7 +57,7 @@ public final class SmartFluidTankModels {
                 if(localFace==net.minecraft.core.Direction.DOWN) { up=up.getOpposite(); right=right.getOpposite(); }
                 up=net.minecraft.core.Direction.rotate(matrix,up);
                 right=net.minecraft.core.Direction.rotate(matrix,right);
-                if(face!=net.minecraft.core.Direction.UP && face.getAxis()!=state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS)){
+                if(face.getAxis().isHorizontal() && face.getAxis()!=state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS)){
                     // Side material UVs rotate clockwise by 90 degrees in the authored models.
                     var previousUp=up;
                     up=right;

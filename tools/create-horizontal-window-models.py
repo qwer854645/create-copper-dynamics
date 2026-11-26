@@ -62,8 +62,10 @@ for axis in ['x','z']:
       return
      for direction in [face,opposite]:
       uv=face_uv(direction)
-      faces[direction]={'texture':texture,'uv':uv,'cullface':face}
-      if not glass and texture=='#side' and face!='up':
+      # Interior walls use the dedicated inner material, without exterior CT seams.
+      material=texture if direction==face else '#inner'
+      faces[direction]={'texture':material,'uv':uv,'cullface':face}
+      if not glass and texture=='#side' and face not in ('up','down'):
        # Preserve the sideways orientation of the original tank material.
        u,v,U,V=uv
        faces[direction]['uv']=[v,16-U,V,16-u]
@@ -87,7 +89,7 @@ for axis in ['x','z']:
     if bottom:wall('west' if axis=='x' else 'south',0,0,16,16)
     if top:wall('east' if axis=='x' else 'north',0,0,16,16)
     name=f'{axis}_{int(bottom)}{int(top)}_{panel}'
-    save(root/f'models/block/horizontal_smart_fluid_tank/{name}.json',{'parent':'minecraft:block/block','render_type':'minecraft:cutout_mipped','textures':{'side':'ccd:block/smart_fluid_tank/fluid_tank','top':'ccd:block/smart_fluid_tank/fluid_tank_top','window':'ccd:block/smart_fluid_tank/fluid_tank_window_single','particle':'ccd:block/smart_fluid_tank/fluid_tank'},'elements':elements})
+    save(root/f'models/block/horizontal_smart_fluid_tank/{name}.json',{'parent':'minecraft:block/block','render_type':'minecraft:cutout_mipped','textures':{'side':'ccd:block/smart_fluid_tank/fluid_tank','inner':'ccd:block/smart_fluid_tank/fluid_tank_inner','top':'ccd:block/smart_fluid_tank/fluid_tank_top','window':'ccd:block/smart_fluid_tank/fluid_tank_window_single','particle':'ccd:block/smart_fluid_tank/fluid_tank'},'elements':elements})
     variants[f'axis={axis},bottom={str(bottom).lower()},panel={panel},top={str(top).lower()}']={'model':'ccd:block/horizontal_smart_fluid_tank/'+name}
 save(root/'blockstates/horizontal_smart_fluid_tank.json',{'variants':variants})
 print('Generated 80 independently authored shell/window models')

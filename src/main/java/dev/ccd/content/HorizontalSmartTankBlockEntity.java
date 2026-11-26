@@ -92,6 +92,17 @@ public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEnt
             .setValue(HorizontalSmartTankBlock.TOP,coordinate==(reversed?start:start+height-1)).setValue(HorizontalSmartTankBlock.SHAPE,shape)
             .setValue(HorizontalSmartTankBlock.PANEL,panel),6);
         sendData(); setChanged();
+        // Native tank connectivity notifies the controller after assigning the new
+        // dimensions. Refresh every member so the previous end loses its cap and
+        // the newly added end receives one, even when members were notified early.
+        if(isController()){
+            for(int length=0;length<height;length++)for(int x=0;x<width;x++)for(int z=0;z<width;z++){
+                var memberPos=worldPosition.offset(structureOffset(x,length,z));
+                if(memberPos.equals(worldPosition)||!level.hasChunkAt(memberPos))continue;
+                if(level.getBlockEntity(memberPos) instanceof HorizontalSmartTankBlockEntity member
+                    && member.getController().equals(worldPosition))member.notifyMultiUpdated();
+            }
+        }
     }
     @Override protected AABB createRenderBoundingBox() {
         return new AABB(worldPosition).expandTowards(getMainConnectionAxis()==Direction.Axis.X?height-1:width-1,width-1,getMainConnectionAxis()==Direction.Axis.Z?height-1:width-1);

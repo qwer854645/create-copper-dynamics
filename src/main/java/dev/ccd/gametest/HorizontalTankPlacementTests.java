@@ -29,7 +29,12 @@ public class HorizontalTankPlacementTests {
     public static void sneakingPlacesOnlyOneTank(GameTestHelper h) {
         check(h, Direction.SOUTH, true);
     }
+    @GameTest(template="empty") public static void openEastExtensionRetainsEndCap(GameTestHelper h){check(h,Direction.EAST,false,true);}
+    @GameTest(template="empty") public static void openNorthExtensionRetainsEndCap(GameTestHelper h){check(h,Direction.NORTH,false,true);}
     private static void check(GameTestHelper h, Direction face, boolean sneak) {
+        check(h,face,sneak,false);
+    }
+    private static void check(GameTestHelper h, Direction face, boolean sneak,boolean open) {
         var axis = face.getAxis();
         var origin = new BlockPos(2, 2, 2);
         var state = CopperDynamics.HORIZONTAL_SMART_TANK.get().defaultBlockState().setValue(HorizontalSmartTankBlock.AXIS, axis);
@@ -46,7 +51,7 @@ public class HorizontalTankPlacementTests {
             player.setItemInHand(InteractionHand.MAIN_HAND, stack);
             var absolute = h.absolutePos(origin);
             var root=((dev.ccd.content.HorizontalSmartTankBlockEntity)h.getBlockEntity(origin)).getControllerBE();
-            root.setWindows(false);
+            root.setWindows(open);
             var hit = new BlockHitResult(Vec3.atCenterOf(absolute).add(Vec3.atLowerCornerOf(face.getNormal()).scale(.5)), face, absolute, false);
             var context = new BlockPlaceContext(player, InteractionHand.MAIN_HAND, stack, hit);
             var result = CopperDynamics.HORIZONTAL_SMART_TANK_ITEM.get().place(context);
@@ -68,8 +73,17 @@ public class HorizontalTankPlacementTests {
                 for(int x=0;x<2;x++)for(int z=0;z<2;z++){
                     var target=origin.relative(face).offset(axis==Direction.Axis.X?new BlockPos(0,x,z):new BlockPos(x,z,0));
                     if(h.getLevel().getBlockEntity(h.absolutePos(target)) instanceof dev.ccd.content.HorizontalSmartTankBlockEntity tank){
-                        h.assertTrue(!tank.getControllerBE().hasWindow(),"Extension reopened closed tank");
-                        h.assertTrue(h.getBlockState(target).getValue(HorizontalSmartTankBlock.SHAPE)==com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.PLAIN,"New member kept a window");
+                        h.assertTrue(tank.getControllerBE().hasWindow()==open,"Extension changed window setting");
+                        if(!open)h.assertTrue(h.getBlockState(target).getValue(HorizontalSmartTankBlock.SHAPE)==com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.PLAIN,"New member kept a window");
+                        if(!sneak){
+                            var actual=h.getBlockState(target);
+                            boolean top=axis==Direction.Axis.X?face==Direction.EAST:face==Direction.NORTH;
+                            h.assertTrue(actual.getValue(HorizontalSmartTankBlock.TOP)==top
+                                &&actual.getValue(HorizontalSmartTankBlock.BOTTOM)!=top,"New end cap missing "+face+" "+target);
+                            var previous=h.getBlockState(target.relative(face.getOpposite()));
+                            h.assertTrue(previous.getValue(HorizontalSmartTankBlock.TOP)!=top
+                                &&previous.getValue(HorizontalSmartTankBlock.BOTTOM)==top,"Old end cap not removed");
+                        }
                     }
                 }
                 h.succeed();

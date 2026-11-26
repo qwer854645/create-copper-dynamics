@@ -3,6 +3,7 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "side": "ccd:block/smart_fluid_tank/fluid_tank",
+    "inner": "ccd:block/smart_fluid_tank/fluid_tank_inner",
     "top": "ccd:block/smart_fluid_tank/fluid_tank_top",
     "window": "ccd:block/smart_fluid_tank/fluid_tank_window_single",
     "particle": "ccd:block/smart_fluid_tank/fluid_tank"
@@ -31,7 +32,7 @@
           "cullface": "up"
         },
         "down": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
@@ -62,19 +63,17 @@
             16,
             16
           ],
-          "cullface": "down",
-          "rotation": 90
+          "cullface": "down"
         },
         "up": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "cullface": "down",
-          "rotation": 90
+          "cullface": "down"
         }
       }
     },
@@ -102,7 +101,7 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             12,
@@ -138,7 +137,7 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
@@ -174,7 +173,7 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             8,
             4,
@@ -414,7 +413,7 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
@@ -450,7 +449,7 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             12,
@@ -486,7 +485,7 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             8,
             4,
@@ -725,7 +724,7 @@
           "cullface": "west"
         },
         "east": {
-          "texture": "#top",
+          "texture": "#inner",
           "uv": [
             0,
             0,
@@ -759,7 +758,7 @@
           "cullface": "east"
         },
         "west": {
-          "texture": "#top",
+          "texture": "#inner",
           "uv": [
             0,
             0,
