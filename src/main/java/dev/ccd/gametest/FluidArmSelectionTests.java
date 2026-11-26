@@ -16,6 +16,25 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidArmSelectionTests {
+    @GameTest(template="empty") public static void hatchRimClicksSelectInsteadOfPlacing(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);
+        h.setBlock(pos.north(),CopperDynamics.SMART_FLUID_TANK.get());
+        h.setBlock(pos,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.NORTH));
+        var player=h.makeMockPlayer(GameType.CREATIVE);
+        var stack=new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get());player.setItemInHand(InteractionHand.MAIN_HAND,stack);
+        var item=(FluidArmItem)stack.getItem();
+        int clicks=0;
+        for(var face:Direction.values()){
+            var context=new UseOnContext(h.getLevel(),player,InteractionHand.MAIN_HAND,stack,
+                new BlockHitResult(Vec3.atCenterOf(h.absolutePos(pos)),face,h.absolutePos(pos),false));
+            h.assertTrue(item.useOn(context).consumesAction(),"Hatch face was not handled: "+face);
+            var points=FluidArmItem.selected(stack,h.getLevel());
+            h.assertTrue(points.size()==1&&points.getFirst().face()==Direction.SOUTH,"Rim hit selected wrong face");
+            h.assertTrue(points.getFirst().input()==(++clicks%2==1),"Selection toggled more than once");
+            h.assertTrue(!h.getBlockState(pos.relative(face)).is(CopperDynamics.FLUID_ARM.get()),"Click placed an arm");
+        }
+        h.succeed();
+    }
     @GameTest(template="empty") public static void preselectedTargetsSurvivePlacement(GameTestHelper h){
         var hatch=new BlockPos(2,2,2);var armPos=new BlockPos(3,2,2);
         h.setBlock(hatch.north(),CopperDynamics.SMART_FLUID_TANK.get());

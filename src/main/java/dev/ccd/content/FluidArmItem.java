@@ -71,9 +71,17 @@ public final class FluidArmItem extends ArmItem {
             }
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
-        Direction face = context.getClickedFace();
+        // A hatch has one outward interaction face. Hits on its thin rim/top still select it.
+        boolean hatch=level.getBlockState(pos).getBlock() instanceof FluidHatchBlock;
+        Direction face = hatch ? level.getBlockState(pos).getValue(FluidHatchBlock.FACING).getOpposite() : context.getClickedFace();
         boolean fillingTarget=FluidArmPoint.fillingTarget(level,pos)!=null;
-        if (FluidArmPoint.interactionHandler(level, pos, face) == null && !fillingTarget) return InteractionResult.PASS;
+        if (FluidArmPoint.interactionHandler(level, pos, face) == null && !fillingTarget) {
+            if(hatch){
+                if(!level.isClientSide())player.displayClientMessage(Component.translatable("ccd.fluid_hatch.no_container").withStyle(ChatFormatting.YELLOW),true);
+                return InteractionResult.sidedSuccess(level.isClientSide());
+            }
+            return InteractionResult.PASS;
+        }
         if (!FluidArmPoint.canTarget(level, pos) && !fillingTarget) {
             if (!level.isClientSide()) player.displayClientMessage(Component.translatable("ccd.fluid_arm.hatch_required").withStyle(ChatFormatting.YELLOW), true);
             return InteractionResult.sidedSuccess(level.isClientSide());
@@ -134,6 +142,8 @@ public final class FluidArmItem extends ArmItem {
     @Override public InteractionResult useOn(UseOnContext context) {
         // onItemUseFirst handles fluid selection; do not consume unrelated
         // item inventories through ArmItem's item-target detection.
+        var selection=onItemUseFirst(context.getItemInHand(),context);
+        if(selection!=InteractionResult.PASS)return selection;
         return place(new net.minecraft.world.item.context.BlockPlaceContext(context));
     }
     private boolean apply(ItemStack stack, Level level, FluidArmBlockEntity arm, Player player) {

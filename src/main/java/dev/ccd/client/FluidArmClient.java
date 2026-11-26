@@ -8,8 +8,6 @@ import dev.ccd.mixin.FluidArmAccessor;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode;
 import net.createmod.catnip.outliner.Outliner;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -35,18 +33,13 @@ public final class FluidArmClient {
                 points.add(new FluidArmItem.Selected(point.getPos(),fluid.face(),false));
         } else return;
         for (var selected : points) {
-            if (!FluidArmPoint.canTarget(minecraft.level, selected.pos())
-                || FluidArmPoint.interactionHandler(minecraft.level,selected.pos(),selected.face())==null) continue;
+            boolean filling=FluidArmPoint.fillingTarget(minecraft.level,selected.pos())!=null;
+            if (!filling && (!FluidArmPoint.canTarget(minecraft.level, selected.pos())
+                || FluidArmPoint.interactionHandler(minecraft.level,selected.pos(),selected.face())==null)) continue;
             int color=(selected.input()?Mode.TAKE:Mode.DEPOSIT).getColor();
             var shape=minecraft.level.getBlockState(selected.pos()).getShape(minecraft.level,selected.pos());
-            if(!shape.isEmpty()) Outliner.getInstance().showAABB(java.util.List.of("ccd_arm_target",selected),
+            if(!shape.isEmpty()) Outliner.getInstance().showAABB(java.util.List.of("ccd_arm_target",selected.pos()),
                 shape.bounds().move(selected.pos())).colored(color).lineWidth(1/16f);
-            Vec3 center = Vec3.atCenterOf(selected.pos()).add(Vec3.atLowerCornerOf(selected.face().getNormal()).scale(.51));
-            double x = selected.face().getStepX() == 0 ? .35 : .025;
-            double y = selected.face().getStepY() == 0 ? .35 : .025;
-            double z = selected.face().getStepZ() == 0 ? .35 : .025;
-            Outliner.getInstance().showAABB(selected, new AABB(center.x - x, center.y - y, center.z - z,
-                center.x + x, center.y + y, center.z + z)).colored(color).lineWidth(1 / 32f);
         }
     }
 }
