@@ -179,6 +179,10 @@ public final class CCDClient {
             ResourceLocation.fromNamespaceAndPath(CopperDynamics.ID, "fluid_stock"), "inventory");
         var stockModel = event.getModels().get(stock);
         if (stockModel != null) event.getModels().put(stock, new FluidStockModel(stockModel));
+        var portableTank = new net.minecraft.client.resources.model.ModelResourceLocation(
+            ResourceLocation.fromNamespaceAndPath(CopperDynamics.ID, "copper_bucket"), "inventory");
+        var portableTankModel = event.getModels().get(portableTank);
+        if(portableTankModel != null) event.getModels().put(portableTank, new PortableCopperTankModel(portableTankModel));
         var cargo = new net.minecraft.client.resources.model.ModelResourceLocation(
             ResourceLocation.fromNamespaceAndPath(CopperDynamics.ID, "fluid_arm_cargo"), "inventory");
         var cargoModel = event.getModels().get(cargo);
