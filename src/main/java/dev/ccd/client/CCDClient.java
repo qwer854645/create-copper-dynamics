@@ -165,6 +165,10 @@ public final class CCDClient {
             var model=event.getModels().get(location);
             if(model!=null) event.getModels().put(location,BrassBoxModel.install(location.id(),model));
         }
+        var gaugeItem = new net.minecraft.client.resources.model.ModelResourceLocation(
+            ResourceLocation.fromNamespaceAndPath(CopperDynamics.ID, "fluid_gauge"), "inventory");
+        var gaugeItemModel = event.getModels().get(gaugeItem);
+        if (gaugeItemModel != null) event.getModels().put(gaugeItem, new FluidGaugeItemModel(gaugeItemModel));
         var stock = new net.minecraft.client.resources.model.ModelResourceLocation(
             ResourceLocation.fromNamespaceAndPath(CopperDynamics.ID, "fluid_stock"), "inventory");
         var stockModel = event.getModels().get(stock);
