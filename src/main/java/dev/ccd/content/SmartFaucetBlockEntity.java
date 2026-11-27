@@ -202,6 +202,13 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
         var result=com.simibubi.create.content.fluids.transfer.GenericItemFilling.fillItem(level,required,copy,fluid);
         return !result.isEmpty()&&filtering.test(result);
     }
+    @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
+        super.addToGoggleTooltip(tooltip, sneaking);
+        CCDTooltip.stat(tooltip, "ccd.goggles.filter_mode", Component.translatable(outputMode
+            ? "ccd.smart_faucet.filter_output" : "ccd.smart_faucet.filter_fluid")
+            .withStyle(net.minecraft.ChatFormatting.AQUA));
+        return true;
+    }
     @Override protected void write(net.minecraft.nbt.CompoundTag tag,net.minecraft.core.HolderLookup.Provider registries,boolean clientPacket) {
         super.write(tag,registries,clientPacket);tag.putBoolean("FilterOutput",outputMode);
     }

@@ -26,4 +26,14 @@ public class BoosterPumpBlockEntity extends PumpBlockEntity {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
         super.tick();
     }
+    @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip, boolean sneaking) {
+        super.addToGoggleTooltip(tooltip, sneaking);
+        dev.ccd.CCDTooltip.heading(tooltip, "ccd.goggles.pumping");
+        dev.ccd.CCDTooltip.stat(tooltip, "ccd.goggles.range", dev.ccd.CCDTooltip.number(
+            dev.ccd.CCDConfig.boosterRange(com.simibubi.create.content.fluids.FluidPropagator.getPumpRange()))
+            .append(net.minecraft.network.chat.Component.translatable("ccd.unit.blocks")));
+        dev.ccd.CCDTooltip.stat(tooltip, "ccd.goggles.pressure_multiplier", dev.ccd.CCDTooltip.number(
+            dev.ccd.CCDConfig.PUMP_PRESSURE_MULTIPLIER.get()).append("×"));
+        return true;
+    }
 }
