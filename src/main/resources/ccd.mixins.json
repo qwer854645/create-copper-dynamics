@@ -90,6 +90,7 @@
     "FluidArmVisualModelsMixin",
     "FluidGaugeScreenPreviewMixin",
     "FluidGaugeSetItemPreviewMixin",
-    "FluidGaugeJeiGhostMixin"
+    "FluidGaugeJeiGhostMixin",
+    "FactoryPanelScreenAccessor"
   ]
 }
