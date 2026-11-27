@@ -41,7 +41,7 @@ public final class FluidGaugeBehaviour extends FactoryPanelBehaviour {
     }
 
     @Override public ValueSettingsBoard createBoard(Player player, BlockHitResult hit) {
-        return new ValueSettingsBoard(Component.translatable("ccd.gauge.target_amount"), 100, 10,
+        return new ValueSettingsBoard(Component.translatable("create.factory_panel.target_amount"), 100, 10,
             List.of(Component.literal("mB"), Component.literal("B")), new ValueSettingsFormatter(this::formatValue));
     }
     @Override public void setValueSettings(Player player, ValueSettings settings, boolean ctrlDown) {
@@ -61,7 +61,6 @@ public final class FluidGaugeBehaviour extends FactoryPanelBehaviour {
         return getFilter().isEmpty() ? Component.empty()
             : super.getCountLabelForValueBox().append(" mB");
     }
-    @Override public MutableComponent getAmountTip() { return Component.translatable("ccd.gauge.amount_tip"); }
     @Override public ItemRequirement getRequiredItems() {
         return active ? new ItemRequirement(ItemRequirement.ItemUseType.CONSUME, CopperDynamics.FLUID_GAUGE_ITEM.get()) : ItemRequirement.NONE;
     }

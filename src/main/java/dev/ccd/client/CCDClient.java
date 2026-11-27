@@ -129,7 +129,7 @@ public final class CCDClient {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             TooltipModifier.REGISTRY.registerProvider(item -> {
-                if(item instanceof dev.ccd.content.FluidStockItem)return TooltipModifier.EMPTY;
+                if(item instanceof dev.ccd.content.FluidStockItem || item instanceof dev.ccd.content.FluidArmCargoItem)return TooltipModifier.EMPTY;
                 if (!BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(CopperDynamics.ID)
                     && item != net.minecraft.world.item.Items.POWDER_SNOW_BUCKET) return null;
                 return new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)

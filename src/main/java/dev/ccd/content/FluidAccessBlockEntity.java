@@ -50,8 +50,18 @@ public final class FluidAccessBlockEntity extends SmartBlockEntity implements IH
             direction->direction.getAxis()==getBlockState().getValue(FluidAccessBlock.FACING).getAxis()));
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip,boolean sneaking) {
+        if (getBlockState().getValue(FluidAccessBlock.POWERED)) {
+            dev.ccd.CCDTooltip.heading(tooltip, "ccd.gui.goggles.connection");
+            dev.ccd.CCDTooltip.line(tooltip, net.minecraft.ChatFormatting.YELLOW, "ccd.connection.paused");
+            return true;
+        }
         var fluids = new java.util.ArrayList<FluidStack>();
         var snapshot=sources();
+        if (snapshot.isEmpty()) {
+            dev.ccd.CCDTooltip.heading(tooltip, "ccd.gui.goggles.connection");
+            dev.ccd.CCDTooltip.line(tooltip, net.minecraft.ChatFormatting.YELLOW, "ccd.fluid_hatch.no_container");
+            return true;
+        }
         for (var source:snapshot) for (int i=0, tanks=source.handler().getTanks();i<tanks;i++) {
             var fluid=source.handler().getFluidInTank(i);
             if(!source.filter().test(fluid))continue;
@@ -63,6 +73,7 @@ public final class FluidAccessBlockEntity extends SmartBlockEntity implements IH
         // Filtered multi-fluid views can expose shared virtual slots. Do not sum
         // their capacities into an invented physical storage size.
         dev.ccd.CCDTooltip.heading(tooltip,"create.gui.goggles.fluid_container");
+        if (fluids.isEmpty()) dev.ccd.CCDTooltip.line(tooltip, "ccd.goggles.no_fluids");
         for(var fluid:fluids) {
             com.simibubi.create.foundation.utility.CreateLang.fluidName(fluid).style(net.minecraft.ChatFormatting.GRAY).forGoggles(tooltip,1);
             com.simibubi.create.foundation.utility.CreateLang.builder().add(dev.ccd.CCDTooltip.amount(fluid.getAmount())).forGoggles(tooltip,1);

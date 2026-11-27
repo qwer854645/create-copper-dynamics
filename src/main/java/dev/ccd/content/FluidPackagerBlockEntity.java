@@ -384,7 +384,8 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
         CCDTooltip.heading(tooltip, "ccd.gui.goggles.packager");
         CCDTooltip.line(tooltip, status.equals("no_container") || status.equals("recovery") ? ChatFormatting.YELLOW : ChatFormatting.GRAY,
             "ccd.status." + status);
-        if (!filter.isEmpty()) CCDTooltip.line(tooltip, "ccd.packager.filter_set", filter.getHoverName());
+        if (!filter.isEmpty()) CCDTooltip.stat(tooltip, "ccd.goggles.filter",
+            com.simibubi.create.foundation.utility.CreateLang.fluidName(filter).component().withStyle(ChatFormatting.AQUA));
         if (!recovery.isEmpty()) CCDTooltip.line(tooltip, "ccd.packager.recovery_amount", recovery.getHoverName(), CCDTooltip.amount(recovery.getAmount()));
         if (!compositeRecovery.isEmpty()) {
             var items=PackageItem.getContents(compositeRecovery);
