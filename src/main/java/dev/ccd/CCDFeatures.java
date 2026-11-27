@@ -52,7 +52,7 @@ public final class CCDFeatures {
             "fluid_arm", "fluid_packager", "fluid_repackager", "fluid_gauge", "fluid_package", "composite_package"});
         section(builder,"tools","Handheld fluid containers and filter configuration.",new String[]{
             "fluid_filter", "fluid_attribute_filter", "copper_bucket", "brass_bucket"});
-        section(builder,"processing","Burner and atomizer devices; fluid media are configured separately by origin.",new String[]{"tank_blaze_burner","fluid_atomizer","vanilla_burner_pipe_fueling"});
+        section(builder,"processing","Burner and atomizer devices; fluid media are configured separately by origin.",new String[]{"tank_blaze_burner","fluid_atomizer","fluid_basin","vanilla_burner_pipe_fueling"});
         section(builder,"fluids","Processing origin categories. Each switch controls all listed source/flowing fluids, blocks, buckets, CCD recipes and effects. Does not disable the upstream mod.",new String[]{
             "seething_reagent","powder_snow","quicksand","base_fluids","nuclear_fluids","nether_industry_fluids","more_catalysts_fluids"});
         builder.pop();
@@ -90,6 +90,7 @@ public final class CCDFeatures {
             case "powder_snow" -> "Enable CCD fluid transport and processing support for powder snow. Does not disable the vanilla bucket or block.";
             case "copper_water_basin" -> "Enable the infinite water basin and manual/piped access. Does not control the Water Supply Box.";
             case "copper_water_supply" -> "Enable automatic adjacent water supply and the box's water interfaces. Supply rate is set in ccd-server.toml.";
+            case "fluid_basin" -> "Enable the native-derived Basin with three 2000 mB tanks and four item slots in each input/output section.";
             case "fluid_atomizer" -> "Enable fluid-powered airflow processing and entity effects. Fluid switches are configured below, individually or by origin.";
             case "booster_pump" -> "Enable the extended-pressure pump. Pressure, range and stress multipliers are configured in ccd-server.toml.";
             case "redstone_fluid_pump" -> "Enable the pump whose flow direction is reversed by a redstone signal.";

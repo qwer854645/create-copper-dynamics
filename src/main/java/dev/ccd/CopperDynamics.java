@@ -312,6 +312,15 @@ public final class CopperDynamics {
         BLOCK_ENTITIES.register("smart_fluid_hatch", () -> BlockEntityType.Builder.of(
             SmartFluidHatchBlockEntity::new, SMART_FLUID_HATCH.get()).build(null));
 
+    public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.FluidBasinBlock> FLUID_BASIN =
+        BLOCKS.register("fluid_basin", () -> new dev.ccd.content.FluidBasinBlock(
+            BlockBehaviour.Properties.ofFullCopy(AllBlocks.BASIN.get())));
+    public static final DeferredHolder<Item, BlockItem> FLUID_BASIN_ITEM =
+        ITEMS.register("fluid_basin", () -> new BlockItem(FLUID_BASIN.get(), new Item.Properties()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.ccd.content.FluidBasinBlockEntity>> FLUID_BASIN_BE =
+        BLOCK_ENTITIES.register("fluid_basin", () -> BlockEntityType.Builder.of(
+            dev.ccd.content.FluidBasinBlockEntity::new, FLUID_BASIN.get()).build(null));
+
     public static final DeferredHolder<net.minecraft.world.level.block.Block, SmartFluidTankBlock> SMART_FLUID_TANK =
         BLOCKS.register("smart_fluid_tank", () -> new SmartFluidTankBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_YELLOW).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()
@@ -450,6 +459,7 @@ public final class CopperDynamics {
                 output.accept(COPPER_COLLECTION_GRATE_ITEM.get());
                 output.accept(SMART_COLLECTION_GRATE_ITEM.get());
                 output.accept(FLUID_ATOMIZER_ITEM.get());
+                output.accept(FLUID_BASIN_ITEM.get());
                 output.accept(COPPER_WATER_BASIN_ITEM.get());
                 output.accept(COPPER_WATER_SUPPLY_ITEM.get());
                 output.accept(FLOW_METER_ITEM.get());
@@ -488,6 +498,8 @@ public final class CopperDynamics {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(CCDFluids::setup);
+        event.enqueueWork(() -> com.simibubi.create.api.behaviour.movement.MovementBehaviour.REGISTRY.register(
+            FLUID_BASIN.get(), new com.simibubi.create.content.processing.basin.BasinMovementBehaviour()));
         event.enqueueWork(dev.ccd.compat.SuperLavaFluid::setupInteractions);
         event.enqueueWork(()->BlockStressValues.IMPACTS.register(OMNI_PUMP.get(),()->BlockStressValues.getImpact(AllBlocks.MECHANICAL_PUMP.get())*CCDConfig.PUMP_STRESS_MULTIPLIER.get()));
         event.enqueueWork(() -> BlockStressValues.IMPACTS.register(BUFFER_PUMP.get(),()->BlockStressValues.getImpact(AllBlocks.MECHANICAL_PUMP.get())));
@@ -511,6 +523,10 @@ public final class CopperDynamics {
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FLUID_BASIN_BE.get(),
+            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.items() : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLUID_BASIN_BE.get(),
+            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.fluids() : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,TANK_BURNER_BE.get(),(be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.tank : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,com.simibubi.create.AllBlockEntityTypes.HEATER.get(),
             (be,side)->CCDFeatures.enabled("vanilla_burner_pipe_fueling")?new dev.ccd.compat.SuperLavaFuel(be):null);

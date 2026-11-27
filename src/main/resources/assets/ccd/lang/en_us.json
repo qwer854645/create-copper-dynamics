@@ -834,5 +834,11 @@
   "ccd.ponder.fluid_ordering.text_4": "Set the target to zero when you only want to watch the stock",
   "block.ccd.fluid_repackager.tooltip.condition1": "With packages without order data in the attached inventory",
   "block.ccd.fluid_repackager.tooltip.behaviour1": "Combines _unassigned fluid packages_ and _cardboard packages_ with matching addresses into Brass Packages. Loose items are ignored; order packages still follow order fragment rules.",
-  "item.ccd.copper_package_lemon": "Lemon Copper Package"
+  "item.ccd.copper_package_lemon": "Lemon Copper Package",
+  "block.ccd.fluid_basin": "Fluid Basin",
+  "block.ccd.fluid_basin.tooltip.summary": "A Basin for fluid recipes: _3 independent tanks_ of _2000 mB each_ and _4 item slots_ in each input/output section.",
+  "block.ccd.fluid_basin.tooltip.condition1": "Under a Mechanical Mixer or Press",
+  "block.ccd.fluid_basin.tooltip.behaviour1": "Uses native Basin recipes, filtering and output routing. The same fluid does not occupy multiple tanks within one section.",
+  "ccd.configuration.content.fluid_basin": "Fluid Basin",
+  "ccd.configuration.content.fluid_basin.tooltip": "Enable the Fluid Basin. Disabling retains saved contents, stops processing, transfer and hand interaction, and hides acquisition recipes. Restart to apply."
 }

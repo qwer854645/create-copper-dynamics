@@ -31,6 +31,7 @@
     "ccd:vertical_turning_booster_pump",
     "ccd:flow_meter",
     "ccd:omni_pump",
-    "ccd:tank_blaze_burner"
+    "ccd:tank_blaze_burner",
+    "ccd:fluid_basin"
   ]
 }

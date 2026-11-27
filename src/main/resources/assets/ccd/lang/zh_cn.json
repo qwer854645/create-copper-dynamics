@@ -834,5 +834,11 @@
   "ccd.ponder.fluid_ordering.text_4": "将目标数量设为零，可以只查看库存",
   "block.ccd.fluid_repackager.tooltip.condition1": "箱子内放入无订单包裹时",
   "block.ccd.fluid_repackager.tooltip.behaviour1": "将同址的_无订单流体包裹_与_纸壳包裹_合装为黄铜包裹。散装物品不会装箱；订单包裹仍按订单分片规则处理。",
-  "item.ccd.copper_package_lemon": "柠檬铜包裹"
+  "item.ccd.copper_package_lemon": "柠檬铜包裹",
+  "block.ccd.fluid_basin": "流体工作盆",
+  "block.ccd.fluid_basin.tooltip.summary": "用于流体配方的工作盆：输入、输出各有 _3 个独立液槽_，每槽 _2000 mB_；物品槽各 _4 格_。",
+  "block.ccd.fluid_basin.tooltip.condition1": "用于动力搅拌器或辊压机时",
+  "block.ccd.fluid_basin.tooltip.behaviour1": "沿用原生工作盆配方、过滤和出料；同种流体在同一区域内不分占多个液槽。",
+  "ccd.configuration.content.fluid_basin": "流体工作盆",
+  "ccd.configuration.content.fluid_basin.tooltip": "启用流体工作盆。关闭后保留已存内容，停止加工、输送及手持交互，并隐藏获取配方。重启游戏或服务器后生效。"
 }

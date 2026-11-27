@@ -37,6 +37,8 @@ public final class CCDJeiPlugin implements IModPlugin {
         registeredCatalysts.clear();
         for(String category:java.util.List.of("fan_washing","fan_smoking","fan_blasting","fan_haunting"))
             catalyst(registration,"fluid_atomizer","create",category);
+        for (String category : java.util.List.of("mixing", "automatic_shapeless", "automatic_brewing", "packing", "automatic_packing"))
+            catalyst(registration,"fluid_basin","create",category);
         catalyst(registration,"smart_faucet","create","spout_filling");
         catalyst(registration,"fluid_arm","create","spout_filling");
         if(ownSandblasting)catalyst(registration,"fluid_atomizer","ccd","sandblasting");

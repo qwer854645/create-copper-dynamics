@@ -100,6 +100,8 @@ public final class CCDClient {
         event.registerBlockEntityRenderer(CopperDynamics.COPPER_COLLECTION_GRATE_BE.get(), CopperCollectionGrateRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.SMART_COLLECTION_GRATE_BE.get(), CopperCollectionGrateRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.FLUID_ATOMIZER_BE.get(), AtomizerRenderer::new);
+        event.registerBlockEntityRenderer(CopperDynamics.FLUID_BASIN_BE.get(),
+            com.simibubi.create.content.processing.basin.BasinRenderer::new);
     }
     @SubscribeEvent public static void fluidExtensions(RegisterClientExtensionsEvent event) {
         event.registerFluidType(new IClientFluidTypeExtensions(){
@@ -134,6 +136,8 @@ public final class CCDClient {
                     .andThen(TooltipModifier.mapNull(KineticStats.create(item)));
             });
         });
+        event.enqueueWork(() -> net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
+            CopperDynamics.FLUID_BASIN.get(), net.minecraft.client.renderer.RenderType.cutoutMipped()));
         event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(CopperDynamics.FLUID_ATOMIZER_BE.get())
             .factory(com.simibubi.create.content.kinetics.fan.FanVisual::new).neverSkipVanillaRender().apply());
         event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(CopperDynamics.FLUID_ARM_BE.get())

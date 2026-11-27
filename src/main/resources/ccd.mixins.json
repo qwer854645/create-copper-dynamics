@@ -63,7 +63,8 @@
     "AtomizerOutputRecipeMixin",
     "PowderSnowFluidTargetMixin",
     "SmartFaucetBeltMixin",
-    "SmartFaucetDepotMixin"
+    "SmartFaucetDepotMixin",
+    "FluidBasinStorageMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -92,6 +93,7 @@
     "FluidArmVisualModelsMixin",
     "FluidGaugeScreenPreviewMixin",
     "FluidGaugeSetItemPreviewMixin",
-    "FluidGaugeJeiGhostMixin"
+    "FluidGaugeJeiGhostMixin",
+    "FluidBasinRendererMixin"
   ]
 }
