@@ -66,6 +66,8 @@ public final class FluidPackagerBlock extends PackagerBlock {
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
         Player player, BlockHitResult hit) {
+        // Preserve native item placement after useItemOn passes stock links, gauges and frogports through.
+        if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FluidPackagerBlockEntity be) {
                 be.setFilter(FluidStack.EMPTY);

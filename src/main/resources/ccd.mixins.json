@@ -87,6 +87,9 @@
     "CanisterFrogRenderMixin",
     "CanisterFrogVisualMixin",
     "FluidArmRendererModelsMixin",
-    "FluidArmVisualModelsMixin"
+    "FluidArmVisualModelsMixin",
+    "FluidGaugeScreenPreviewMixin",
+    "FluidGaugeSetItemPreviewMixin",
+    "FluidGaugeJeiGhostMixin"
   ]
 }

@@ -127,6 +127,7 @@ public final class CCDClient {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             TooltipModifier.REGISTRY.registerProvider(item -> {
+                if(item instanceof dev.ccd.content.FluidStockItem)return TooltipModifier.EMPTY;
                 if (!BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(CopperDynamics.ID)
                     && item != net.minecraft.world.item.Items.POWDER_SNOW_BUCKET) return null;
                 return new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
@@ -164,6 +165,10 @@ public final class CCDClient {
             var model=event.getModels().get(location);
             if(model!=null) event.getModels().put(location,BrassBoxModel.install(location.id(),model));
         }
+        var stock = new net.minecraft.client.resources.model.ModelResourceLocation(
+            ResourceLocation.fromNamespaceAndPath(CopperDynamics.ID, "fluid_stock"), "inventory");
+        var stockModel = event.getModels().get(stock);
+        if (stockModel != null) event.getModels().put(stock, new FluidStockModel(stockModel));
         var cargo = new net.minecraft.client.resources.model.ModelResourceLocation(
             ResourceLocation.fromNamespaceAndPath(CopperDynamics.ID, "fluid_arm_cargo"), "inventory");
         var cargoModel = event.getModels().get(cargo);

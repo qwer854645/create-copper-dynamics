@@ -24,6 +24,8 @@ public final class FluidStockItem extends Item {
     }
     public static FluidStack sample(ItemStack stack) {
         if (stack.isEmpty()) return FluidStack.EMPTY;
+        if (com.simibubi.create.content.fluids.potion.PotionFluidHandler.isPotionItem(stack))
+            return com.simibubi.create.content.fluids.potion.PotionFluidHandler.getFluidFromPotionItem(stack).copyWithAmount(1);
         FluidStack token = fluid(stack);
         if (!token.isEmpty()) return token;
         FluidStack cargo = FluidPackageItem.contents(stack);
