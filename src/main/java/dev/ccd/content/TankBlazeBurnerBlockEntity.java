@@ -59,10 +59,8 @@ public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity imp
     @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip,boolean sneaking){
         dev.ccd.CCDTooltip.fluidContents(tooltip,tank.isEmpty()?java.util.List.of():java.util.List.of(tank.getFluid()),tank.getCapacity());
         dev.ccd.CCDTooltip.heading(tooltip,"ccd.tank_burner.heating");
-        dev.ccd.CCDTooltip.stat(tooltip,"ccd.tank_burner.heat_label",net.minecraft.network.chat.Component.translatable(
-            "ccd.tank_burner.heat."+getHeatLevelFromBlock().getSerializedName()).withStyle(net.minecraft.ChatFormatting.AQUA));
-        dev.ccd.CCDTooltip.stat(tooltip,"ccd.tank_burner.remaining_label",dev.ccd.CCDTooltip.number((remainingBurnTime+19)/20)
-            .append(net.minecraft.network.chat.Component.translatable("ccd.unit.seconds")));
+        dev.ccd.CCDTooltip.line(tooltip,"ccd.tank_burner.heat",net.minecraft.network.chat.Component.translatable("ccd.tank_burner.heat."+getHeatLevelFromBlock().getSerializedName()));
+        dev.ccd.CCDTooltip.line(tooltip,"ccd.tank_burner.remaining",dev.ccd.CCDTooltip.number((remainingBurnTime+19)/20));
         return true;
     }
 }
