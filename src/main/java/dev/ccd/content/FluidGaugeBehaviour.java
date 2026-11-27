@@ -15,8 +15,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import dev.ccd.CopperDynamics;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.api.distmarker.Dist;
 
 /** Keeps native ticking, connections, configuration packets, summary queries,
  * RequestPromiseQueue and request distribution. Only units and filter conversion differ. */
@@ -52,8 +50,7 @@ public final class FluidGaugeBehaviour extends FactoryPanelBehaviour {
         upTo = true; // Native item/stack multiplication must never change mB quantities.
     }
     @Override public ValueSettings getValueSettings() {
-        // Native ValueSettingsScreen allocates one column per value. Keep its
-        // quick selector small; the inherited config screen has an exact mB field.
+        // Reuse the native compact value board with fluid units.
         return count >= 1_000 ? new ValueSettings(1, Math.min(100, count / 1_000)) : new ValueSettings(0, Math.min(100, count));
     }
     @Override public MutableComponent formatValue(ValueSettings settings) {
@@ -65,10 +62,6 @@ public final class FluidGaugeBehaviour extends FactoryPanelBehaviour {
             : super.getCountLabelForValueBox().append(" mB");
     }
     @Override public MutableComponent getAmountTip() { return Component.translatable("ccd.gauge.amount_tip"); }
-    @Override @OnlyIn(Dist.CLIENT) public void displayScreen(Player player) {
-        if (player instanceof net.minecraft.client.player.LocalPlayer)
-            net.createmod.catnip.gui.ScreenOpener.open(new dev.ccd.client.FluidGaugeScreen(this));
-    }
     @Override public ItemRequirement getRequiredItems() {
         return active ? new ItemRequirement(ItemRequirement.ItemUseType.CONSUME, CopperDynamics.FLUID_GAUGE_ITEM.get()) : ItemRequirement.NONE;
     }
