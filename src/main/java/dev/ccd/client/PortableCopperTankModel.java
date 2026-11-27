@@ -19,6 +19,9 @@ public final class PortableCopperTankModel extends BakedModelWrapper<BakedModel>
     private final List<BakedQuad> quads;
     private record Appearance(net.minecraft.resources.ResourceLocation sprite,int tint,int amount) {}
     public PortableCopperTankModel(BakedModel original) {
+        this(original,CopperBucketItem.CAPACITY);
+    }
+    public PortableCopperTankModel(BakedModel original,int capacity) {
         super(original);quads=null;
         var variants=new HashMap<Appearance,BakedModel>();
         overrides=new ItemOverrides() {
@@ -26,12 +29,12 @@ public final class PortableCopperTankModel extends BakedModelWrapper<BakedModel>
                 var fluid=CopperBucketItem.contents(stack);
                 if(fluid.isEmpty())return PortableCopperTankModel.this;
                 var extension=IClientFluidTypeExtensions.of(fluid.getFluid());
-                var appearance=new Appearance(extension.getStillTexture(fluid),extension.getTintColor(fluid),Math.min(CopperBucketItem.CAPACITY,fluid.getAmount()));
-                return variants.computeIfAbsent(appearance,key->new PortableCopperTankModel(original,key));
+                var appearance=new Appearance(extension.getStillTexture(fluid),extension.getTintColor(fluid),Math.min(capacity,fluid.getAmount()));
+                return variants.computeIfAbsent(appearance,key->new PortableCopperTankModel(original,key,capacity));
             }
         };
     }
-    private PortableCopperTankModel(BakedModel original,Appearance appearance) {
+    private PortableCopperTankModel(BakedModel original,Appearance appearance,int capacity) {
         super(original);overrides=ItemOverrides.EMPTY;
         quads=new ArrayList<>(original.getQuads(null,null,RandomSource.create(0)));
         // The imported shell uses cullface on its outer faces. Item rendering requests
@@ -40,7 +43,7 @@ public final class PortableCopperTankModel extends BakedModelWrapper<BakedModel>
             quads.addAll(original.getQuads(null,side,RandomSource.create(0)));
         if(appearance.sprite()==null)return;
         var sprite=Minecraft.getInstance().getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).apply(appearance.sprite());
-        float low=4.01f,high=low+7.98f*appearance.amount()/CopperBucketItem.CAPACITY;
+        float low=4.01f,high=low+7.98f*appearance.amount()/capacity;
         var from=new org.joml.Vector3f(3.01f,low,3.01f);var to=new org.joml.Vector3f(12.99f,high,12.99f);
         var bakery=new FaceBakery();
         for(var side:Direction.values()) {
