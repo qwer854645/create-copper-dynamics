@@ -83,9 +83,18 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
         inputIdentity = ItemStack.EMPTY;
         readyAt = 0;
     }
+    private int targetDistance(TransportedItemStackHandlerBehaviour handler) {
+        if (level == null || !dev.ccd.CCDFeatures.enabled(getBlockState()) || handler.blockEntity.isRemoved()) return 0;
+        BlockPos target = handler.getPos();
+        if (target.getX() != worldPosition.getX() || target.getZ() != worldPosition.getZ()
+            || !level.hasChunkAt(target) || level.getBlockEntity(target) != handler.blockEntity) return 0;
+        int distance = worldPosition.getY() - target.getY();
+        if (distance == 1) return 1;
+        return distance == 2 && !BeltProcessingBehaviour.isBlocked(level, target) ? 2 : 0;
+    }
     private boolean canProcess(TransportedItemStack item, TransportedItemStackHandlerBehaviour handler) {
         return level != null && !level.isClientSide() && !isRemoved() && !handler.blockEntity.isVirtual()
-            && enabled() && !transferring && !BeltProcessingBehaviour.isBlocked(level, worldPosition.below(2))
+            && enabled() && !transferring && targetDistance(handler) > 0
             && FillingBySpout.canItemBeFilled(level, item.stack);
     }
     private ProcessingResult receive(TransportedItemStack item, TransportedItemStackHandlerBehaviour handler) {
@@ -154,7 +163,7 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
             return;
         }
         if (!enabled() || !acceptsFluid(actual) || isRemoved()
-            || BeltProcessingBehaviour.isBlocked(level, worldPosition.below(2)) || handler.blockEntity.isRemoved()
+            || targetDistance(handler) == 0 || handler.blockEntity.isRemoved()
             || level.getBlockEntity(handler.getPos()) != handler.blockEntity) {
             returnUndelivered(plan.source(), actual);
             return;
@@ -171,7 +180,7 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
             return TransportedResult.convertToAndLeaveHeld(result.isEmpty() ? List.of() : List.of(output),
                 leftover.isEmpty() ? null : remaining);
         });
-        if (committed[0]) splash(actual, 2);
+        if (committed[0]) splash(actual, worldPosition.getY() - handler.getPos().getY());
         else returnUndelivered(plan.source(), actual);
     }
     /** Inspect declared recipe outputs without rolling random results during preflight. */

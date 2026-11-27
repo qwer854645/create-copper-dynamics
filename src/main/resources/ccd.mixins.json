@@ -61,7 +61,9 @@
     "FluidArmAccessor",
     "AtomizerFanProcessingMixin",
     "AtomizerOutputRecipeMixin",
-    "PowderSnowFluidTargetMixin"
+    "PowderSnowFluidTargetMixin",
+    "SmartFaucetBeltMixin",
+    "SmartFaucetDepotMixin"
   ],
   "injectors": {
     "defaultRequire": 1
