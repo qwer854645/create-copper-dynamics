@@ -90,7 +90,7 @@ public final class CCDFeatures {
             case "powder_snow" -> "Enable CCD fluid transport and processing support for powder snow. Does not disable the vanilla bucket or block.";
             case "copper_water_basin" -> "Enable the infinite water basin and manual/piped access. Does not control the Water Supply Box.";
             case "copper_water_supply" -> "Enable automatic adjacent water supply and the box's water interfaces. Supply rate is set in ccd-server.toml.";
-            case "fluid_basin" -> "Enable the native-derived Basin with three 2000 mB tanks and four item slots in each input/output section.";
+            case "fluid_basin" -> "Enable the native-derived Basin with three 2000 mB tanks and three item slots in each input/output section.";
             case "fluid_atomizer" -> "Enable fluid-powered airflow processing and entity effects. Fluid switches are configured below, individually or by origin.";
             case "booster_pump" -> "Enable the extended-pressure pump. Pressure, range and stress multipliers are configured in ccd-server.toml.";
             case "redstone_fluid_pump" -> "Enable the pump whose flow direction is reversed by a redstone signal.";

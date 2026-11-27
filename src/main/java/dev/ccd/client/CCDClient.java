@@ -129,6 +129,8 @@ public final class CCDClient {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             TooltipModifier.REGISTRY.registerProvider(item -> {
+                if(item == CopperDynamics.SMART_FLUID_TANK_ITEM.get() || item == CopperDynamics.HORIZONTAL_SMART_TANK_ITEM.get())
+                    return tooltip -> SmartTankTooltip.modify(item, tooltip);
                 if(item instanceof dev.ccd.content.FluidStockItem || item instanceof dev.ccd.content.FluidArmCargoItem)return TooltipModifier.EMPTY;
                 if (!BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(CopperDynamics.ID)
                     && item != net.minecraft.world.item.Items.POWDER_SNOW_BUCKET) return null;
