@@ -34,6 +34,10 @@ public final class PortableCopperTankModel extends BakedModelWrapper<BakedModel>
     private PortableCopperTankModel(BakedModel original,Appearance appearance) {
         super(original);overrides=ItemOverrides.EMPTY;
         quads=new ArrayList<>(original.getQuads(null,null,RandomSource.create(0)));
+        // The imported shell uses cullface on its outer faces. Item rendering requests
+        // those six directional lists too; retain them when flattening a filled variant.
+        for(var side:Direction.values())
+            quads.addAll(original.getQuads(null,side,RandomSource.create(0)));
         if(appearance.sprite()==null)return;
         var sprite=Minecraft.getInstance().getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).apply(appearance.sprite());
         float low=4.01f,high=low+7.98f*appearance.amount()/CopperBucketItem.CAPACITY;
