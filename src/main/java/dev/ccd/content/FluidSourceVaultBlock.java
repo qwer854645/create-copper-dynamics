@@ -10,17 +10,25 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.item.*;
 import net.minecraft.world.entity.LivingEntity;
 
-public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.simibubi.create.content.equipment.wrench.IWrenchable, com.simibubi.create.api.equipment.goggles.IProxyHoveringInformation {
+public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.simibubi.create.content.equipment.wrench.IWrenchable, com.simibubi.create.api.equipment.goggles.IProxyHoveringInformation, com.simibubi.create.api.contraption.transformable.TransformableBlock {
     @Override public BlockPos getInformationSource(Level level,BlockPos pos,BlockState state){return root(pos,state);}
     public static final IntegerProperty X=IntegerProperty.create("x",0,2),Y=IntegerProperty.create("y",0,2),Z=IntegerProperty.create("z",0,2);
+    public static final net.minecraft.world.level.block.state.properties.DirectionProperty UP=net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
     public static final com.mojang.serialization.MapCodec<FluidSourceVaultBlock> CODEC=simpleCodec(FluidSourceVaultBlock::new);
-    public FluidSourceVaultBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(X,1).setValue(Y,0).setValue(Z,1));}
+    public FluidSourceVaultBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(X,1).setValue(Y,0).setValue(Z,1).setValue(UP,Direction.UP));}
     @Override protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(X,Y,Z);}
-    public static BlockPos root(BlockPos pos,BlockState state){return pos.offset(1-state.getValue(X),-state.getValue(Y),1-state.getValue(Z));}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(X,Y,Z,UP);}
+    public static BlockPos root(BlockPos pos,BlockState state){return pos.offset(1-state.getValue(X),1-state.getValue(Y),1-state.getValue(Z)).relative(state.getValue(UP).getOpposite());}
     public static java.util.List<BlockPos> volume(BlockPos root){var result=new java.util.ArrayList<BlockPos>();for(int x=-1;x<=1;x++)for(int y=0;y<3;y++)for(int z=-1;z<=1;z++)result.add(root.offset(x,y,z));return result;}
-    public static FluidSourceVaultBlockEntity controller(Level level,BlockPos pos){var state=level.getBlockState(pos);if(!(state.getBlock() instanceof FluidSourceVaultBlock))return null;var origin=root(pos,state);for(var part:volume(origin))if(!level.hasChunkAt(part)||!(level.getBlockState(part).getBlock() instanceof FluidSourceVaultBlock)||!root(part,level.getBlockState(part)).equals(origin))return null;return level.getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be?be:null;}
-    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return state.getValue(X)==1&&state.getValue(Y)==0&&state.getValue(Z)==1?new FluidSourceVaultBlockEntity(pos,state):null;}
+    public static java.util.List<BlockPos> volume(BlockPos root,BlockState state){var result=new java.util.ArrayList<BlockPos>();var center=root.relative(state.getValue(UP));for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++)result.add(center.offset(x,y,z));return result;}
+    public static FluidSourceVaultBlockEntity controller(Level level,BlockPos pos){var state=level.getBlockState(pos);if(!(state.getBlock() instanceof FluidSourceVaultBlock))return null;var origin=root(pos,state);for(var part:volume(origin,state))if(!level.hasChunkAt(part)||!(level.getBlockState(part).getBlock() instanceof FluidSourceVaultBlock)||!root(part,level.getBlockState(part)).equals(origin))return null;return level.getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be?be:null;}
+    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return root(pos,state).equals(pos)?new FluidSourceVaultBlockEntity(pos,state):null;}
+    @Override public BlockState transform(BlockState state,com.simibubi.create.content.contraptions.StructureTransform transform){
+        var offset=new net.minecraft.world.phys.Vec3(state.getValue(X)-1,state.getValue(Y)-1,state.getValue(Z)-1);
+        var rotated=transform.applyWithoutOffsetUncentered(offset);
+        var up=transform.rotateFacing(transform.mirrorFacing(state.getValue(UP)));
+        return state.setValue(X,(int)Math.round(rotated.x)+1).setValue(Y,(int)Math.round(rotated.y)+1).setValue(Z,(int)Math.round(rotated.z)+1).setValue(UP,up);
+    }
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public net.minecraft.world.InteractionResult onSneakWrenched(BlockState state,net.minecraft.world.item.context.UseOnContext context){
         if(!context.getLevel().isClientSide){
@@ -42,11 +50,11 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
         for(var part:volume(pos))level.invalidateCapabilities(part);
     }
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){
-        if(!state.is(next.getBlock())&&!level.isClientSide){
+        if(!state.is(next.getBlock())&&!level.isClientSide&&!moving){
             var origin=root(pos,state);
             if(level.getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be&&!be.dismantling){
                 be.dismantling=true;var item=be.portable();
-                for(var part:volume(origin))if(!part.equals(pos)&&level.hasChunkAt(part)&&level.getBlockState(part).getBlock()==this&&root(part,level.getBlockState(part)).equals(origin))level.setBlock(part,Blocks.AIR.defaultBlockState(),3);
+                for(var part:volume(origin,state))if(!part.equals(pos)&&level.hasChunkAt(part)&&level.getBlockState(part).getBlock()==this&&root(part,level.getBlockState(part)).equals(origin))level.setBlock(part,Blocks.AIR.defaultBlockState(),3);
                 if(!be.creativeRemoval)Block.popResource(level,pos,item);
             }
         }

@@ -34,6 +34,7 @@ public class SmartFluidTankBlockEntity extends FluidTankBlockEntity {
     }
     protected SmartFluidTankBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type,pos,state); }
     public BlockPos structureOffset(int x,int y,int z) { return new BlockPos(x,y,z); }
+    public void restoreMountedContents(List<FluidStack> fluids){storedInventory.restoreMounted(fluids);}
     @Override protected SmartFluidTank createInventory() {
         // The parent's single-fluid field must not become a second owner or participate in connectivity migration.
         return new SmartFluidTank(0, fluid -> {});

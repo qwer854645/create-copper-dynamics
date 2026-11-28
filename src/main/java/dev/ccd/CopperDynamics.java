@@ -93,6 +93,10 @@ public final class CopperDynamics {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, ID);
     public static final DeferredRegister<net.minecraft.world.level.block.Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    public static final DeferredRegister<com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType<?>> MOUNTED_FLUIDS =
+        DeferredRegister.create(com.simibubi.create.api.registry.CreateRegistries.MOUNTED_FLUID_STORAGE_TYPE, ID);
+    public static final DeferredHolder<com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType<?>,dev.ccd.logistics.SmartTankMountedStorage.Type> MOUNTED_SMART_TANK =
+        MOUNTED_FLUIDS.register("smart_fluid_tank",dev.ccd.logistics.SmartTankMountedStorage.Type::new);
     public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.TankBlazeBurnerBlock> TANK_BURNER=BLOCKS.register("tank_blaze_burner",()->new dev.ccd.content.TankBlazeBurnerBlock(BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops().noOcclusion().lightLevel(com.simibubi.create.content.processing.burner.BlazeBurnerBlock::getLight)));
     public static final DeferredHolder<Item,BlockItem> TANK_BURNER_ITEM=ITEMS.register("tank_blaze_burner",()->new BlockItem(TANK_BURNER.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.TankBlazeBurnerBlockEntity>> TANK_BURNER_BE=BLOCK_ENTITIES.register("tank_blaze_burner",()->BlockEntityType.Builder.of(dev.ccd.content.TankBlazeBurnerBlockEntity::new,TANK_BURNER.get()).build(null));
@@ -444,6 +448,7 @@ public final class CopperDynamics {
         ITEMS.register(bus);
         BLOCKS.register(bus);
         BLOCK_ENTITIES.register(bus);
+        MOUNTED_FLUIDS.register(bus);
         COMPONENTS.register(bus);
         MENUS.register(bus);
         bus.addListener(dev.ccd.filter.FluidFilterPacket::register);
@@ -522,6 +527,7 @@ public final class CopperDynamics {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(CCDFluids::setup);
+        event.enqueueWork(dev.ccd.logistics.ContraptionCompat::setup);
         event.enqueueWork(() -> com.simibubi.create.api.behaviour.movement.MovementBehaviour.REGISTRY.register(
             FLUID_BASIN.get(), new com.simibubi.create.content.processing.basin.BasinMovementBehaviour()));
         event.enqueueWork(dev.ccd.compat.SuperLavaFluid::setupInteractions);

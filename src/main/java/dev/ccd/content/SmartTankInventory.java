@@ -19,6 +19,7 @@ public final class SmartTankInventory implements IFluidHandler {
         this.changed = changed;
     }
     public int capacity() { return capacity.getAsInt(); }
+    public void restoreMounted(List<FluidStack> fluids){contents.clear();for(var fluid:fluids)if(!fluid.isEmpty())contents.add(fluid.copy());changed.run();}
     public long amount() { return contents.stream().mapToLong(FluidStack::getAmount).sum(); }
     public int kinds() {
         List<FluidStack> identities = new ArrayList<>();
