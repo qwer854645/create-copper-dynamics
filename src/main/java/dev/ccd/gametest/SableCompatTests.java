@@ -12,6 +12,33 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class SableCompatTests {
+    @GameTest(template="empty",timeoutTicks=160) public static void sableMovedDevicesRefreshRedstoneAtDestination(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        try{
+            var origin=h.absolutePos(new BlockPos(3,3,3));var destination=origin.above(20);
+            var blocks=java.util.List.of(CopperDynamics.REDSTONE_FLUID_VALVE.get(),CopperDynamics.THREE_WAY_VALVE.get(),CopperDynamics.FLUID_ACCESS_PORT.get(),CopperDynamics.COPPER_WATER_SUPPLY.get());
+            var positions=new java.util.ArrayList<BlockPos>();
+            for(int i=0;i<blocks.size();i++){
+                var pos=origin.offset(i*3,0,0);positions.add(pos);
+                h.getLevel().setBlock(pos,blocks.get(i).defaultBlockState(),3);
+                h.getLevel().setBlock(destination.offset(i*3,0,0).above(),Blocks.REDSTONE_BLOCK.defaultBlockState(),3);
+            }
+            var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+            var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(origin,destination,0,Rotation.NONE,h.getLevel());
+            Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class).invoke(null,h.getLevel(),transform,positions);
+            h.runAfterDelay(10,()->{
+                for(int i=0;i<blocks.size();i++){
+                    var pos=destination.offset(i*3,0,0);var state=h.getLevel().getBlockState(pos);
+                    h.assertTrue(state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED),"Moved device ignored destination signal: "+blocks.get(i));
+                    h.getLevel().setBlock(pos.above(),Blocks.AIR.defaultBlockState(),3);
+                }
+                h.runAfterDelay(10,()->{
+                    for(int i=0;i<blocks.size();i++)h.assertTrue(!h.getLevel().getBlockState(destination.offset(i*3,0,0)).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED),"Moved device retained removed signal: "+blocks.get(i));
+                    h.succeed();
+                });
+            });
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
     @GameTest(template="empty") public static void sableBridgeRotationPreservesSidedFluidFilters(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
         try{

@@ -68,6 +68,9 @@ abstract class SableTankMovementMixin {
             // vault and cache null. Notify again once all shell parts are present.
             for(var pos:parts){
                 var target=(BlockPos)apply.invoke(transform,pos);
+                var state=targetLevel.getBlockState(target);
+                if(state.getBlock() instanceof dev.ccd.content.CopperWaterSupplyBlock supply)
+                    supply.neighborChanged(state,targetLevel,target,supply,target,false);
                 if(targetLevel.getBlockState(target).getBlock() instanceof dev.ccd.content.FluidSourceVaultBlock)
                     targetLevel.invalidateCapabilities(target);
             }
