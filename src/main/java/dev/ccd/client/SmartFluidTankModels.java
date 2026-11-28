@@ -35,7 +35,8 @@ public final class SmartFluidTankModels {
                 return face.getAxis()==state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS)?shift("fluid_tank_top"):shift("fluid_tank");
             }
             private boolean rotatedSide(net.minecraft.world.level.block.state.BlockState state,net.minecraft.core.Direction face){
-                return face.getAxis()!=state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS);
+                var axis=state.getValue(dev.ccd.content.HorizontalSmartTankBlock.AXIS);
+                return face.getAxis()!=axis && (face.getAxis().isHorizontal() || axis==net.minecraft.core.Direction.Axis.X);
             }
             @Override protected net.minecraft.core.Direction getUpDirection(net.minecraft.world.level.BlockAndTintGetter world,
                 net.minecraft.core.BlockPos pos,net.minecraft.world.level.block.state.BlockState state,

@@ -92,8 +92,12 @@ for axis in ['x','z']:
       for direction,spec in faces.items():
        if direction in ('up','down') and spec['texture']=='#side':
         u,v,U,V=face_uv(direction)
-        spec['uv']=[v,16-U,V,16-u]
-        spec['rotation']=90
+        if axis=='x':
+         spec['uv']=[v,16-U,V,16-u]
+         spec['rotation']=90
+        else:
+         spec['uv']=[u,v,U,V]
+         spec.pop('rotation',None)
       assert 1 <= len(faces) <= 6
      elements.append({'from':a,'to':b,'faces':faces})
     sides=['north','south'] if axis=='x' else ['west','east']

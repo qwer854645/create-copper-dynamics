@@ -29,8 +29,7 @@
             16,
             16
           ],
-          "cullface": "up",
-          "rotation": 90
+          "cullface": "up"
         },
         "down": {
           "texture": "#side",
@@ -40,8 +39,7 @@
             16,
             16
           ],
-          "cullface": "up",
-          "rotation": 90
+          "cullface": "up"
         }
       }
     },
@@ -65,8 +63,7 @@
             16,
             16
           ],
-          "cullface": "down",
-          "rotation": 90
+          "cullface": "down"
         },
         "up": {
           "texture": "#side",
@@ -76,8 +73,7 @@
             16,
             16
           ],
-          "cullface": "down",
-          "rotation": 90
+          "cullface": "down"
         }
       }
     },
