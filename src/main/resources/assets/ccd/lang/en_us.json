@@ -1,4 +1,6 @@
 {
+  "ccd.valve.state": "Valve State:",
+  "ccd.valve.route": "Current Route:",
   "block.ccd.fluid_source_vault": "Fluid Source Vault",
   "block.ccd.fluid_source_vault.tooltip.summary": "Fill with one fluid to the Hose Pulley's bottomless threshold to establish an _unlimited supply_.",
   "block.ccd.fluid_source_vault.tooltip.condition1": "When placed",

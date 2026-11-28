@@ -51,9 +51,7 @@ public final class FluidAccessBlockEntity extends SmartBlockEntity implements IH
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip,boolean sneaking) {
         if (getBlockState().getValue(FluidAccessBlock.POWERED)) {
-            dev.ccd.CCDTooltip.heading(tooltip, "ccd.gui.goggles.connection");
-            dev.ccd.CCDTooltip.line(tooltip, net.minecraft.ChatFormatting.YELLOW, "ccd.connection.paused");
-            return true;
+            return false;
         }
         var fluids = new java.util.ArrayList<FluidStack>();
         var snapshot=sources();
@@ -64,16 +62,13 @@ public final class FluidAccessBlockEntity extends SmartBlockEntity implements IH
         }
         for (var source:snapshot) for (int i=0, tanks=source.handler().getTanks();i<tanks;i++) {
             var fluid=source.handler().getFluidInTank(i);
-            if(!source.filter().test(fluid))continue;
-            if (fluid.isEmpty()) continue;
+            if(!source.filter().test(fluid)||fluid.isEmpty())continue;
             var existing=fluids.stream().filter(f->FluidStack.isSameFluidSameComponents(f,fluid)).findFirst();
-            if(existing.isPresent()) existing.get().setAmount((int)Math.min(Integer.MAX_VALUE,(long)existing.get().getAmount()+fluid.getAmount()));
+            if(existing.isPresent())existing.get().setAmount((int)Math.min(Integer.MAX_VALUE,(long)existing.get().getAmount()+fluid.getAmount()));
             else fluids.add(fluid.copy());
         }
-        // Filtered multi-fluid views can expose shared virtual slots. Do not sum
-        // their capacities into an invented physical storage size.
         dev.ccd.CCDTooltip.heading(tooltip,"create.gui.goggles.fluid_container");
-        if (fluids.isEmpty()) dev.ccd.CCDTooltip.line(tooltip, "ccd.goggles.no_fluids");
+        if(fluids.isEmpty())dev.ccd.CCDTooltip.line(tooltip,"ccd.goggles.no_fluids");
         for(var fluid:fluids) {
             com.simibubi.create.foundation.utility.CreateLang.fluidName(fluid).style(net.minecraft.ChatFormatting.GRAY).forGoggles(tooltip,1);
             com.simibubi.create.foundation.utility.CreateLang.builder().add(dev.ccd.CCDTooltip.amount(fluid.getAmount())).forGoggles(tooltip,1);
