@@ -53,6 +53,12 @@ public final class CCDTooltip {
     public static void line(List<Component> tooltip, String key, Object... args) {
         line(tooltip, ChatFormatting.GRAY, key, args);
     }
+    /** Same container rows and bottomless-source hint used by Create's fluid equipment. */
+    public static void infiniteContainer(List<Component> tooltip, boolean sneaking,
+        net.neoforged.neoforge.fluids.capability.IFluidHandler handler) {
+        containerContents(tooltip, sneaking, handler);
+        com.simibubi.create.foundation.item.TooltipHelper.addHint(tooltip, "hint.hose_pulley");
+    }
     /** Like native kinetic statistics: label at the section level, value indented once. */
     public static void stat(List<Component> tooltip,String label,Component value){
         CreateLang.builder().add(Component.translatable(label)).style(ChatFormatting.GRAY).forGoggles(tooltip);

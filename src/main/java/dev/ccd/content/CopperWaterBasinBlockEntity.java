@@ -41,8 +41,7 @@ public class CopperWaterBasinBlockEntity extends FluidTankBlockEntity implements
     @Override public void toggleWindows() {} // An open basin always displays its water.
 
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
-        CCDTooltip.heading(tooltip, "ccd.gui.goggles.water_source");
-        CCDTooltip.line(tooltip, ChatFormatting.AQUA, "ccd.water_basin.infinite");
+        CCDTooltip.infiniteContainer(tooltip, sneaking, getTankInventory());
         return true;
     }
 

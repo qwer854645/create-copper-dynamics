@@ -12,8 +12,7 @@ public final class WireMeshLavaCageBlockEntity extends CopperWaterBasinBlockEnti
     }
     @Override protected SmartFluidTank createInventory() { return new FixedSourceTank(Fluids.LAVA, this::onFluidStackChanged); }
     @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip, boolean sneaking) {
-        dev.ccd.CCDTooltip.heading(tooltip, "ccd.gui.goggles.lava_source");
-        dev.ccd.CCDTooltip.line(tooltip, net.minecraft.ChatFormatting.AQUA, "ccd.lava_cage.infinite");
+        dev.ccd.CCDTooltip.infiniteContainer(tooltip, sneaking, getTankInventory());
         return true;
     }
 }
