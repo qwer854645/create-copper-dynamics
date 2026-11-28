@@ -15,6 +15,93 @@ import com.simibubi.create.content.contraptions.bearing.BearingContraption;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ContraptionStorageTests {
+    @GameTest(template="empty") public static void smartFaucetFilterAndModeSurviveRotation(GameTestHelper h){
+        try{
+            var pos=new BlockPos(3,3,3);var absolute=h.absolutePos(pos);h.setBlock(pos,CopperDynamics.SMART_FAUCET.get());
+            var original=h.getBlockEntity(pos);
+            var tag=original.saveWithFullMetadata(h.getLevel().registryAccess());tag.putBoolean("FilterOutput",true);
+            original.loadWithComponents(tag,h.getLevel().registryAccess());
+            var filter=com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour.get(h.getLevel(),absolute,com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour.TYPE);
+            h.assertTrue(filter!=null,"Missing filter behaviour");filter.setFilter(new ItemStack(net.minecraft.world.item.Items.DIAMOND));
+            var contraption=new BearingContraption(false,Direction.UP);h.assertTrue(contraption.assemble(h.getLevel(),absolute.below()),"Faucet capture failed");
+            contraption.getStorage().initialize();contraption.removeBlocksFromWorld(h.getLevel(),BlockPos.ZERO);
+            var restored=Contraption.fromNBT(h.getLevel(),contraption.writeNBT(h.getLevel().registryAccess(),false),false);
+            restored.addBlocksToWorld(h.getLevel(),new StructureTransform(absolute,Direction.Axis.Y,Rotation.CLOCKWISE_90,Mirror.NONE));
+            var actual=h.getBlockEntity(pos);var actualFilter=com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour.get(h.getLevel(),absolute,com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour.TYPE);
+            h.assertTrue(actual.saveWithFullMetadata(h.getLevel().registryAccess()).getBoolean("FilterOutput")&&actualFilter.getFilter().is(net.minecraft.world.item.Items.DIAMOND),"Filter or mode lost after rotation");h.succeed();
+        }catch(AssemblyException e){throw new RuntimeException(e);}
+    }
+    @GameTest(template="empty") public static void loadedDevicesRetainPotionComponentsAfterRelocation(GameTestHelper h){
+        var pos=new BlockPos(3,3,3);var absolute=h.absolutePos(pos);
+        var potion=com.simibubi.create.content.fluids.potion.PotionFluid.of(750,new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.LONG_SWIFTNESS),com.simibubi.create.content.fluids.potion.PotionFluid.BottleType.REGULAR);
+        try{
+            for(var block:java.util.List.of(CopperDynamics.BUFFER_PUMP.get(),CopperDynamics.FLUID_ATOMIZER.get(),CopperDynamics.FLUID_BASIN.get(),CopperDynamics.COPPER_COLLECTION_GRATE.get())){
+                h.setBlock(pos,block);
+                var handler=h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,absolute,null);
+                h.assertTrue(handler!=null&&handler.fill(potion,FluidAction.EXECUTE)==750,"Fixture did not hold potion: "+block);
+                var contraption=new BearingContraption(false,Direction.UP);h.assertTrue(contraption.assemble(h.getLevel(),absolute.below()),"Loaded capture failed");
+                contraption.getStorage().initialize();contraption.removeBlocksFromWorld(h.getLevel(),BlockPos.ZERO);
+                var restored=Contraption.fromNBT(h.getLevel(),contraption.writeNBT(h.getLevel().registryAccess(),false),false);
+                restored.addBlocksToWorld(h.getLevel(),new StructureTransform(absolute,Direction.Axis.Y,Rotation.CLOCKWISE_90,Mirror.NONE));
+                var actual=h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,absolute,null);
+                int total=0;
+                for(int i=0;actual!=null&&i<actual.getTanks();i++){var f=actual.getFluidInTank(i);if(!f.isEmpty()){h.assertTrue(FluidStack.isSameFluidSameComponents(f,potion),"Potion identity changed: "+block);total+=f.getAmount();}}
+                h.assertTrue(total==750,"Relocation changed stored amount: "+block+" "+total);
+                h.getLevel().removeBlockEntity(absolute);h.setBlock(pos,Blocks.AIR);
+            }h.succeed();
+        }catch(AssemblyException error){throw new RuntimeException(error);}
+    }
+    @GameTest(template="empty") public static void vaultFrameTransformsPreserveRootForEveryAxis(GameTestHelper h){
+        var origin=new BlockPos(6,6,6);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+        for(var axis:Direction.Axis.values())for(var rotation:Rotation.values())for(var mirror:Mirror.values()){
+            var transform=new StructureTransform(new BlockPos(2,3,4),axis,rotation,mirror);
+            var root=transform.apply(origin);
+            for(var part:FluidSourceVaultBlock.volume(origin)){
+                var state=block.defaultBlockState().setValue(FluidSourceVaultBlock.X,part.getX()-origin.getX()+1).setValue(FluidSourceVaultBlock.Y,part.getY()-origin.getY()).setValue(FluidSourceVaultBlock.Z,part.getZ()-origin.getZ()+1);
+                var next=transform.apply(state);
+                h.assertTrue(FluidSourceVaultBlock.root(transform.apply(part),next).equals(root),"Vault root lost: "+axis+"/"+rotation+"/"+mirror);
+            }
+        }h.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=160) public static void multiblockTanksRotateWithMountedContents(GameTestHelper h){
+        var pos=new BlockPos(3,3,3);
+        var blocks=java.util.List.of(CopperDynamics.SMART_FLUID_TANK.get(),CopperDynamics.HORIZONTAL_SMART_TANK.get());
+        for(int n=0;n<blocks.size();n++){
+            var block=blocks.get(n);var base=pos.offset(n*5,0,0);
+            h.setBlock(base,block);h.setBlock(base.relative(n==0?Direction.UP:Direction.EAST),block);
+        }
+        h.runAfterDelay(10,()->{
+            try{
+                for(int n=0;n<blocks.size();n++){
+                    var base=pos.offset(n*5,0,0);var absolute=h.absolutePos(base);
+                    var tank=(SmartFluidTankBlockEntity)h.getBlockEntity(base);
+                    h.assertTrue(tank.inventory.fill(new FluidStack(Fluids.WATER,10000),FluidAction.EXECUTE)==10000,"Multiblock capacity missing");
+                    tank.inventory.fill(new FluidStack(Fluids.LAVA,2000),FluidAction.EXECUTE);
+                    var contraption=new BearingContraption(false,Direction.UP);
+                    h.assertTrue(contraption.assemble(h.getLevel(),absolute.below()),"Multiblock capture failed");
+                    h.assertTrue(contraption.getBlocks().size()==2,"Multiblock member not captured");
+                    contraption.getStorage().initialize();contraption.removeBlocksFromWorld(h.getLevel(),BlockPos.ZERO);
+                    var restored=Contraption.fromNBT(h.getLevel(),contraption.writeNBT(h.getLevel().registryAccess(),false),false);
+                    var fluids=restored.getStorage().getFluids();
+                    h.assertTrue(fluids.drain(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE).getAmount()==1000,"Mounted multiblock not shared");
+                    var transform=new StructureTransform(absolute,Direction.Axis.Y,Rotation.CLOCKWISE_90,Mirror.NONE);
+                    restored.addBlocksToWorld(h.getLevel(),transform);
+                    final int index=n;
+                    h.runAfterDelay(10,()->{
+                        long water=0,lava=0;var seen=new java.util.HashSet<BlockPos>();
+                        for(var info:restored.getBlocks().values()){
+                            var member=(SmartFluidTankBlockEntity)h.getLevel().getBlockEntity(transform.apply(info.pos()));
+                            h.assertTrue(member!=null,"Rotated member missing");
+                            if(!seen.add(member.getController()))continue;
+                            for(int i=0;i<member.inventory.getTanks();i++){var f=member.inventory.getFluidInTank(i);if(f.getFluid()==Fluids.WATER)water+=f.getAmount();if(f.getFluid()==Fluids.LAVA)lava+=f.getAmount();}
+                        }
+                        h.assertTrue(water==9000&&lava==2000,"Rotated multiblock totals changed: "+index+" "+water+"/"+lava);
+                        if(index==1)h.succeed();
+                    });
+                }
+            }catch(AssemblyException error){throw new RuntimeException(error);}
+        });
+    }
     @GameTest(template="empty") public static void smartTankNativeAssemblyStorageAndRestore(GameTestHelper h){
         try{
             var pos=new BlockPos(3,3,3);var absolute=h.absolutePos(pos);h.setBlock(pos,CopperDynamics.SMART_FLUID_TANK.get());
