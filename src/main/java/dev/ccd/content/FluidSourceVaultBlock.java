@@ -37,6 +37,9 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
         if(level.isClientSide)return;
         for(var part:volume(pos))if(!part.equals(pos))level.setBlock(part,defaultBlockState().setValue(X,part.getX()-pos.getX()+1).setValue(Y,part.getY()-pos.getY()).setValue(Z,part.getZ()-pos.getZ()+1),3);
         if(level.getBlockEntity(pos) instanceof FluidSourceVaultBlockEntity be)be.restore(stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag());
+        // Shell capabilities depend on the complete structure, not just this shell's state.
+        // Earlier placement notifications may have cached null while other parts were absent.
+        for(var part:volume(pos))level.invalidateCapabilities(part);
     }
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){
         if(!state.is(next.getBlock())&&!level.isClientSide){

@@ -12,6 +12,37 @@ import net.minecraft.world.item.ItemStack;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidSourceVaultTests {
+    @GameTest(template="empty",timeoutTicks=160) public static void preexistingSupplyBoxesFillNewVaultShell(GameTestHelper h){
+        var root=new BlockPos(3,2,3);var absolute=h.absolutePos(root);
+        var sides=new java.util.ArrayList<BlockPos>();
+        for(int x=-1;x<=1;x++)for(int y=0;y<3;y++) {
+            sides.add(root.offset(x,y,-2));sides.add(root.offset(x,y,2));
+        }
+        for(int z=-1;z<=1;z++)for(int y=0;y<3;y++) {
+            sides.add(root.offset(-2,y,z));sides.add(root.offset(2,y,z));
+        }
+        for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++) {
+            sides.add(root.offset(x,-1,z));sides.add(root.offset(x,3,z));
+        }
+        for(var pos:sides)h.setBlock(pos,CopperDynamics.COPPER_WATER_SUPPLY.get());
+        // Pre-cache a shell lookup while the structure is still incomplete, as happens
+        // during the 27 placement notifications received by already-running supply boxes.
+        h.runAfterDelay(25,()->{
+            var shell=absolute.offset(-1,0,-1);
+            var cache=net.neoforged.neoforge.capabilities.BlockCapabilityCache.create(
+                net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.getLevel(),shell,net.minecraft.core.Direction.WEST);
+            var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+            h.getLevel().setBlock(shell,block.defaultBlockState().setValue(FluidSourceVaultBlock.X,0).setValue(FluidSourceVaultBlock.Z,0),3);
+            h.assertTrue(cache.getCapability()==null,"Incomplete structure exposed inventory");
+            h.setBlock(root,block);block.setPlacedBy(h.getLevel(),absolute,h.getBlockState(root),null,new ItemStack(block));
+            h.assertTrue(cache.getCapability()!=null,"Completed structure left cached shell unavailable");
+            h.runAfterDelay(30,()->{
+                var be=(FluidSourceVaultBlockEntity)h.getBlockEntity(root);
+                h.assertTrue(be.tank.getFluidAmount()>0&&be.tank.getFluid().getFluid()==Fluids.WATER,"Preexisting surrounding supply boxes did not fill vault");
+                h.succeed();
+            });
+        });
+    }
     @GameTest(template="empty") public static void blockedVaultPlacementLeavesWorldAndItemUntouched(GameTestHelper h){
         var player=net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
         var pos=new BlockPos(2,1,2);h.setBlock(pos.below(),net.minecraft.world.level.block.Blocks.STONE);
