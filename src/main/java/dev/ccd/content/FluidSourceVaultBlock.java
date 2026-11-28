@@ -29,6 +29,12 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
         var up=transform.rotateFacing(transform.mirrorFacing(state.getValue(UP)));
         return state.setValue(X,(int)Math.round(rotated.x)+1).setValue(Y,(int)Math.round(rotated.y)+1).setValue(Z,(int)Math.round(rotated.z)+1).setValue(UP,up);
     }
+    @Override public BlockState rotate(BlockState state,Rotation rotation){
+        return transform(state,new com.simibubi.create.content.contraptions.StructureTransform(BlockPos.ZERO,Direction.Axis.Y,rotation,Mirror.NONE));
+    }
+    @Override public BlockState mirror(BlockState state,Mirror mirror){
+        return transform(state,new com.simibubi.create.content.contraptions.StructureTransform(BlockPos.ZERO,Direction.Axis.Y,Rotation.NONE,mirror));
+    }
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public net.minecraft.world.InteractionResult onSneakWrenched(BlockState state,net.minecraft.world.item.context.UseOnContext context){
         if(!context.getLevel().isClientSide){

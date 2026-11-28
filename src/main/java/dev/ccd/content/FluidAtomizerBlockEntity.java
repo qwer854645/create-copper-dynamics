@@ -173,7 +173,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     private void pulseEntities(List<net.minecraft.world.entity.Entity> entities) {
         if (level.isClientSide() || !mistActive || active == null || level.getGameTime() < nextEntityPulse) return;
         nextEntityPulse = level.getGameTime() + (active.recipe() == null ? 20 : active.recipe().entityInterval());
-        for (var entity : entities) if (entity instanceof LivingEntity living && entity.isAlive() && entity.getBoundingBox().intersects(airCurrent.bounds)) {
+        for (var entity : entities) if (entity instanceof LivingEntity living && entity.isAlive() && dev.ccd.compat.SableAirflow.bounds(airCurrent,entity).intersects(airCurrent.bounds)) {
             dev.ccd.compat.FluidWorldEffects.applyMist(living,activeFluid.getFluidType());
             var recipe = active.recipe();
             if (recipe != null && !recipe.entityTypes().isEmpty() && !recipe.entityTypes().contains(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()))) continue;

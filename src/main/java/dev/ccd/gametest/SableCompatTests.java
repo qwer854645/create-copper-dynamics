@@ -1,0 +1,62 @@
+package dev.ccd.gametest;
+
+import dev.ccd.CopperDynamics;
+import dev.ccd.content.*;
+import net.minecraft.core.*;
+import net.minecraft.gametest.framework.*;
+import net.neoforged.neoforge.gametest.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+
+@GameTestHolder("ccd") @PrefixGameTestTemplate(false)
+public class SableCompatTests {
+    @GameTest(template="empty") public static void vaultVanillaRotationMatchesStructureTransform(GameTestHelper h){
+        var block=CopperDynamics.FLUID_SOURCE_VAULT.get();var origin=new BlockPos(3,2,3);
+        for(var rotation:Rotation.values()){
+            var transform=new com.simibubi.create.content.contraptions.StructureTransform(BlockPos.ZERO,Direction.Axis.Y,rotation,Mirror.NONE);
+            for(var part:FluidSourceVaultBlock.volume(origin)){
+                var state=block.defaultBlockState().setValue(FluidSourceVaultBlock.X,part.getX()-origin.getX()+1).setValue(FluidSourceVaultBlock.Y,part.getY()-origin.getY()).setValue(FluidSourceVaultBlock.Z,part.getZ()-origin.getZ()+1);
+                h.assertTrue(state.rotate(rotation)==transform.apply(state),"Sable rotation differs from Create rotation");
+                h.assertTrue(FluidSourceVaultBlock.root(transform.apply(part),state.rotate(rotation)).equals(transform.apply(origin)),"Rotated shell lost root");
+            }
+        }h.succeed();
+    }
+    @GameTest(template="empty") public static void releasedSableMovesCompleteVaultWithFluid(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        try{
+            var origin=h.absolutePos(new BlockPos(3,2,3));var destination=origin.offset(8,0,0);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+            h.getLevel().setBlock(origin,block.defaultBlockState(),3);block.setPlacedBy(h.getLevel(),origin,block.defaultBlockState(),null,new ItemStack(block));
+            var be=(FluidSourceVaultBlockEntity)h.getLevel().getBlockEntity(origin);be.tank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER,4321),FluidAction.EXECUTE);
+            var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+            var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class)
+                .newInstance(origin,destination,-1,Rotation.CLOCKWISE_90,h.getLevel());
+            var apply=type.getMethod("apply",BlockPos.class);
+            for(var pos:FluidSourceVaultBlock.volume(origin))h.getLevel().setBlock((BlockPos)apply.invoke(transform,pos),Blocks.AIR.defaultBlockState(),3);
+            Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class)
+                .invoke(null,h.getLevel(),transform,FluidSourceVaultBlock.volume(origin));
+            for(var pos:FluidSourceVaultBlock.volume(origin)){
+                var target=(BlockPos)apply.invoke(transform,pos);var controller=FluidSourceVaultBlock.controller(h.getLevel(),target);
+                h.assertTrue(controller!=null&&controller.getBlockPos().equals(destination)&&controller.tank.getFluidAmount()==4321,"Released Sable move lost vault root or contents: "+target+" state="+h.getLevel().getBlockState(target)+" root="+controller);
+                h.assertTrue(h.getLevel().getBlockState(pos).isAir(),"Original shell remains");
+            }
+            h.assertTrue(h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new net.minecraft.world.phys.AABB(origin).inflate(4)).isEmpty(),"Sable assembly duplicated vault item");
+            org.slf4j.LoggerFactory.getLogger("CCD-Sable-Test").info("PASS released Sable moveBlocks rotated all 27 vault parts and retained 4321 mB");h.succeed();
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
+    @GameTest(template="empty") public static void airflowProjectionHookResolvesForAtomizer(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.FLUID_ATOMIZER.get());
+        var atomizer=(FluidAtomizerBlockEntity)h.getBlockEntity(pos);var current=atomizer.getAirCurrent();
+        var entity=net.minecraft.world.entity.EntityType.PIG.create(h.getLevel());entity.setPos(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos)));
+        if(net.neoforged.fml.ModList.get().isLoaded("sable")){
+            try{
+                // Sable initializes its weak containing-sublevel reference at AirCurrent tick HEAD.
+                var update=java.util.Arrays.stream(current.getClass().getMethods()).filter(m->m.getName().contains("sable$updateSubLevel")).findFirst().orElseThrow(()->new IllegalStateException(java.util.Arrays.toString(current.getClass().getMethods())));
+                update.invoke(current,new org.spongepowered.asm.mixin.injection.callback.CallbackInfo("tick",false));
+                h.assertTrue(java.util.Arrays.stream(current.getClass().getMethods()).anyMatch(m->m.getName().contains("sable$reverseProjectEntityBB")&&m.getReturnType()==net.minecraft.world.phys.AABB.class),"Released airflow projection missing");
+            }catch(ReflectiveOperationException e){throw new RuntimeException(e);}
+        }
+        h.assertTrue(dev.ccd.compat.SableAirflow.bounds(current,entity).equals(entity.getBoundingBox()),"World-space fallback changed entity bounds");h.succeed();
+    }
+}
