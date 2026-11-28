@@ -1,4 +1,5 @@
 {
+  "ccd.goggles.output_mode_label": "Output Mode:",
   "ccd.valve.state": "Valve State:",
   "ccd.valve.route": "Current Route:",
   "block.ccd.fluid_source_vault": "Fluid Source Vault",

@@ -57,12 +57,11 @@ public final class CreativeDeliveryTankBlockEntity extends SmartBlockEntity impl
     @Override protected void write(net.minecraft.nbt.CompoundTag tag,net.minecraft.core.HolderLookup.Provider registries,boolean packet){super.write(tag,registries,packet);tag.put("SelectedFluid",selected.saveOptional(registries));}
     @Override protected void read(net.minecraft.nbt.CompoundTag tag,net.minecraft.core.HolderLookup.Provider registries,boolean packet){super.read(tag,registries,packet);selected=FluidStack.parseOptional(registries,tag.getCompound("SelectedFluid"));}
     @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip,boolean sneaking){
-        dev.ccd.CCDTooltip.heading(tooltip,"create.gui.goggles.fluid_container");
-        if(selected.isEmpty())dev.ccd.CCDTooltip.line(tooltip,"ccd.creative_delivery.empty");
-        else{
-            com.simibubi.create.foundation.utility.CreateLang.fluidName(selected).style(net.minecraft.ChatFormatting.GRAY).forGoggles(tooltip,1);
-            dev.ccd.CCDTooltip.line(tooltip,net.minecraft.ChatFormatting.GOLD,"ccd.creative_delivery.active");
-        }
-        dev.ccd.CCDTooltip.line(tooltip,"ccd.goggles.output_mode",modeName(worldOutput.getValue()));return true;
+        if(selected.isEmpty()){
+            dev.ccd.CCDTooltip.heading(tooltip,"create.gui.goggles.fluid_container");
+            dev.ccd.CCDTooltip.line(tooltip,"ccd.creative_delivery.empty");
+        }else dev.ccd.CCDTooltip.infiniteContainer(tooltip,sneaking,handler);
+        dev.ccd.CCDTooltip.stat(tooltip,"ccd.goggles.output_mode_label",modeName(worldOutput.getValue())
+            .withStyle(net.minecraft.ChatFormatting.AQUA));return true;
     }
 }

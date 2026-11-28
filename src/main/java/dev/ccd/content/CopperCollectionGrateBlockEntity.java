@@ -127,7 +127,7 @@ public class CopperCollectionGrateBlockEntity extends SmartBlockEntity implement
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
         containedFluidTooltip(tooltip, sneaking, tank.getCapability());
-        if (drainer.isInfinite()) CCDTooltip.line(tooltip, ChatFormatting.AQUA, "ccd.collection_grate.infinite");
+        if (drainer.isInfinite()) com.simibubi.create.foundation.item.TooltipHelper.addHint(tooltip, "hint.hose_pulley");
         return true;
     }
 }

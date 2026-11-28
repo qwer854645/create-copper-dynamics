@@ -1,4 +1,5 @@
 {
+  "ccd.goggles.output_mode_label": "输出模式：",
   "ccd.valve.state": "阀门状态：",
   "ccd.valve.route": "当前通路：",
   "block.ccd.fluid_source_vault": "流体源库",
