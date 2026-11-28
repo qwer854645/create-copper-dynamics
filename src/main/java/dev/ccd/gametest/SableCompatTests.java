@@ -12,6 +12,23 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class SableCompatTests {
+    @GameTest(template="empty") public static void sableBridgeRotationPreservesSidedFluidFilters(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        try{
+            var origin=h.absolutePos(new BlockPos(3,3,3));var destination=origin.above(20);
+            h.getLevel().setBlock(origin,CopperDynamics.FLUID_BRIDGE.get().defaultBlockState().setValue(FluidAccessBlock.FACING,Direction.EAST),3);
+            var bridge=(FluidAccessBlockEntity)h.getLevel().getBlockEntity(origin);
+            bridge.filters.setFilter(Direction.WEST,new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+            bridge.filters.setFilter(Direction.EAST,new ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
+            h.assertTrue(bridge.accepts(Direction.WEST,new FluidStack(net.minecraft.world.level.material.Fluids.WATER,1)),"Fixture water filter unsupported before movement");
+            var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+            var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(origin,destination,-1,Rotation.CLOCKWISE_90,h.getLevel());
+            Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class).invoke(null,h.getLevel(),transform,java.util.List.of(origin));
+            var actual=(FluidAccessBlockEntity)h.getLevel().getBlockEntity(destination);
+            h.assertTrue(actual.accepts(Direction.NORTH,new FluidStack(net.minecraft.world.level.material.Fluids.WATER,1))&&!actual.accepts(Direction.NORTH,new FluidStack(net.minecraft.world.level.material.Fluids.LAVA,1)),"Rotated negative filter lost");
+            h.assertTrue(actual.accepts(Direction.SOUTH,new FluidStack(net.minecraft.world.level.material.Fluids.LAVA,1))&&!actual.accepts(Direction.SOUTH,new FluidStack(net.minecraft.world.level.material.Fluids.WATER,1)),"Rotated positive filter lost");h.succeed();
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
     @GameTest(template="empty",timeoutTicks=160) public static void sableMovedSupplyBoxResumesAdjacentWaterSupply(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
         var origin=h.absolutePos(new BlockPos(3,3,3));
