@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["FL ", "CTC", " C "],
+  "key": {
+    "F": {"item": "ccd:faucet"},
+    "L": {"item": "minecraft:lava_bucket"},
+    "C": {"item": "create:copper_sheet"},
+    "T": {"item": "create:fluid_tank"}
+  },
+  "result": {"id": "ccd:wire_mesh_lava_cage", "count": 1},
+  "neoforge:conditions": [
+    {"type": "ccd:content_enabled", "feature": "wire_mesh_lava_cage"},
+    {"type": "ccd:content_enabled", "feature": "faucet"}
+  ]
+}

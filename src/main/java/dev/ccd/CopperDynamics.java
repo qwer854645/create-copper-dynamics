@@ -1,4 +1,6 @@
 package dev.ccd;
+import dev.ccd.content.WireMeshLavaCageBlock;
+import dev.ccd.content.WireMeshLavaCageBlockEntity;
 
 import com.simibubi.create.content.logistics.packager.PackagerBlockEntity;
 import com.simibubi.create.AllBlocks;
@@ -342,6 +344,16 @@ public final class CopperDynamics {
         BLOCK_ENTITIES.register("copper_water_basin", () -> BlockEntityType.Builder.of(
             CopperWaterBasinBlockEntity::new, COPPER_WATER_BASIN.get()).build(null));
 
+    public static final DeferredHolder<net.minecraft.world.level.block.Block, WireMeshLavaCageBlock> WIRE_MESH_LAVA_CAGE =
+        BLOCKS.register("wire_mesh_lava_cage", () -> new WireMeshLavaCageBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops()
+            .sound(net.minecraft.world.level.block.SoundType.COPPER)));
+    public static final DeferredHolder<Item, BlockItem> WIRE_MESH_LAVA_CAGE_ITEM =
+        ITEMS.register("wire_mesh_lava_cage", () -> new BlockItem(WIRE_MESH_LAVA_CAGE.get(), new Item.Properties()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WireMeshLavaCageBlockEntity>> WIRE_MESH_LAVA_CAGE_BE =
+        BLOCK_ENTITIES.register("wire_mesh_lava_cage", () -> BlockEntityType.Builder.of(
+            WireMeshLavaCageBlockEntity::new, WIRE_MESH_LAVA_CAGE.get()).build(null));
+
     public static final DeferredHolder<net.minecraft.world.level.block.Block, CopperWaterSupplyBlock> COPPER_WATER_SUPPLY =
         BLOCKS.register("copper_water_supply", () -> new CopperWaterSupplyBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()
@@ -461,6 +473,7 @@ public final class CopperDynamics {
                 output.accept(FLUID_ATOMIZER_ITEM.get());
                 output.accept(FLUID_BASIN_ITEM.get());
                 output.accept(COPPER_WATER_BASIN_ITEM.get());
+                output.accept(WIRE_MESH_LAVA_CAGE_ITEM.get());
                 output.accept(COPPER_WATER_SUPPLY_ITEM.get());
                 output.accept(FLOW_METER_ITEM.get());
                 output.accept(FLUID_ARM_ITEM.get());
@@ -548,6 +561,8 @@ public final class CopperDynamics {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SMART_FLUID_TANK_BE.get(),
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.inventory : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COPPER_WATER_BASIN_BE.get(),
+            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.getTankInventory() : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WIRE_MESH_LAVA_CAGE_BE.get(),
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.getTankInventory() : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COPPER_WATER_SUPPLY_BE.get(),
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.getTankInventory() : null);

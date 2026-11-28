@@ -32,6 +32,7 @@
     "ccd:flow_meter",
     "ccd:omni_pump",
     "ccd:tank_blaze_burner",
-    "ccd:fluid_basin"
+    "ccd:fluid_basin",
+    "ccd:wire_mesh_lava_cage"
   ]
 }

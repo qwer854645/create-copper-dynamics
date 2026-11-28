@@ -32,7 +32,7 @@ public class CopperWaterBasinBlockEntity extends FluidTankBlockEntity implements
     }
     // Keep the regular native entity: FluidHelper deliberately duplicates containers for creative-tank entities.
     // Only the inventory needs creative behavior; survival buckets and bottles must still be consumed normally.
-    @Override protected SmartFluidTank createInventory() { return new FixedWaterTank(this::onFluidStackChanged); }
+    @Override protected SmartFluidTank createInventory() { return new FixedSourceTank(Fluids.WATER, this::onFluidStackChanged); }
     // This container is always one block; skip native multiblock formation rather than creating zero-height tanks.
     @Override protected void updateConnectivity() { updateConnectivity = false; }
     @Override public int getMaxWidth() { return 1; }
@@ -46,24 +46,26 @@ public class CopperWaterBasinBlockEntity extends FluidTankBlockEntity implements
         return true;
     }
 
-    private static final class FixedWaterTank extends CreativeSmartFluidTank {
-        private FixedWaterTank(Consumer<FluidStack> changed) {
+    protected static final class FixedSourceTank extends CreativeSmartFluidTank {
+        private final net.minecraft.world.level.material.Fluid source;
+        protected FixedSourceTank(net.minecraft.world.level.material.Fluid source, Consumer<FluidStack> changed) {
             super(CAPACITY, changed);
+            this.source = source;
             // The native entity calls createInventory from its constructor, before its other fields exist.
-            fluid = water();
+            fluid = sourceStack();
         }
-        private static FluidStack water() { return new FluidStack(Fluids.WATER, CAPACITY); }
+        private FluidStack sourceStack() { return new FluidStack(source, CAPACITY); }
 
-        @Override public FixedWaterTank setCapacity(int ignored) {
+        @Override public FixedSourceTank setCapacity(int ignored) {
             super.setCapacity(CAPACITY);
             return this;
         }
-        @Override public void setFluid(FluidStack ignored) { super.setFluid(water()); }
+        @Override public void setFluid(FluidStack ignored) { super.setFluid(sourceStack()); }
         // Native creative-tank bucket interaction sets the input fluid, or clears it after filling an item.
-        @Override public void setContainedFluid(FluidStack ignored) { super.setContainedFluid(water()); }
-        @Override public FixedWaterTank readFromNBT(HolderLookup.Provider registries, CompoundTag tag) {
-            // Water is intrinsic to the block, rather than configurable saved cargo.
-            fluid = water();
+        @Override public void setContainedFluid(FluidStack ignored) { super.setContainedFluid(sourceStack()); }
+        @Override public FixedSourceTank readFromNBT(HolderLookup.Provider registries, CompoundTag tag) {
+            // The source is intrinsic to the block, rather than configurable saved cargo.
+            fluid = sourceStack();
             return this;
         }
         // fill and both drain overloads deliberately use Create's unchanged creative-tank implementation.

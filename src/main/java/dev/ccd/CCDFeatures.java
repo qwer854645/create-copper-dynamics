@@ -47,7 +47,7 @@ public final class CCDFeatures {
             "creative_delivery_fluid_tank", "fluid_access_port", "fluid_bridge", "flow_meter"});
         section(builder,"storage","Storage, handheld access, collection and water supply.",new String[]{"smart_fluid_tank",
             "horizontal_smart_fluid_tank", "faucet", "smart_faucet", "fluid_hatch", "smart_fluid_hatch",
-            "copper_collection_grate", "smart_collection_grate", "copper_water_basin", "copper_water_supply"});
+            "copper_collection_grate", "smart_collection_grate", "copper_water_basin", "wire_mesh_lava_cage", "copper_water_supply"});
         section(builder,"logistics","Fluid cargo handling and logistics. Package size variants share their material's setting.",new String[]{
             "fluid_arm", "fluid_packager", "fluid_repackager", "fluid_gauge", "fluid_package", "composite_package"});
         section(builder,"tools","Handheld fluid containers and filter configuration.",new String[]{
