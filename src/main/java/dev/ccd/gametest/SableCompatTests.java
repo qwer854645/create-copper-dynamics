@@ -12,6 +12,68 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class SableCompatTests {
+    @GameTest(template="empty",timeoutTicks=200) public static void realSableSublevelRetainsTankAndRejectsWorldArmTargets(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        try{
+            var origin=h.absolutePos(new BlockPos(3,3,3));
+            h.getLevel().setBlock(origin,CopperDynamics.SMART_FLUID_TANK.get().defaultBlockState(),3);
+            var tank=(SmartFluidTankBlockEntity)h.getLevel().getBlockEntity(origin);
+            tank.inventory.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER,4000),FluidAction.EXECUTE);
+            var boxType=Class.forName("dev.ryanhcode.sable.companion.math.BoundingBox3ic");
+            var box=Class.forName("dev.ryanhcode.sable.companion.math.BoundingBox3i").getConstructor(int.class,int.class,int.class,int.class,int.class,int.class).newInstance(origin.getX(),origin.getY(),origin.getZ(),origin.getX(),origin.getY(),origin.getZ());
+            var sub=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("assembleBlocks",net.minecraft.server.level.ServerLevel.class,BlockPos.class,Iterable.class,boxType).invoke(null,h.getLevel(),origin,java.util.List.of(origin),box);
+            var plot=sub.getClass().getMethod("getPlot").invoke(sub);
+            var local=(BlockPos)plot.getClass().getMethod("getCenterBlock").invoke(plot);
+            h.assertTrue(!dev.ccd.compat.SableTargets.sameSpace(h.getLevel(),local,origin),"Real sublevel accepted main-world target");
+            h.assertTrue(dev.ccd.compat.SableTargets.sameSpace(h.getLevel(),local,local.east()),"Same sublevel target rejected");
+            var actual=(SmartFluidTankBlockEntity)h.getLevel().getBlockEntity(local);
+            h.assertTrue(actual!=null&&actual.inventory.amount()==4000,"Real sublevel assembly lost tank fluid");
+            var atomizerPos=local.east();
+            h.getLevel().setBlock(atomizerPos,CopperDynamics.FLUID_ATOMIZER.get().defaultBlockState(),3);
+            var atomizer=(FluidAtomizerBlockEntity)h.getLevel().getBlockEntity(atomizerPos);
+            var current=atomizer.getAirCurrent();
+            var update=java.util.Arrays.stream(current.getClass().getMethods()).filter(m->m.getName().contains("sable$updateSubLevel")).findFirst().orElseThrow();
+            update.invoke(current,new org.spongepowered.asm.mixin.injection.callback.CallbackInfo("tick",false));
+            var pose=sub.getClass().getMethod("logicalPose").invoke(sub);
+            var worldCenter=(net.minecraft.world.phys.Vec3)pose.getClass().getMethod("transformPosition",net.minecraft.world.phys.Vec3.class).invoke(pose,net.minecraft.world.phys.Vec3.atCenterOf(atomizerPos));
+            var pig=net.minecraft.world.entity.EntityType.PIG.create(h.getLevel());pig.setPos(worldCenter);
+            var projected=dev.ccd.compat.SableAirflow.bounds(current,pig);
+            h.assertTrue(Math.abs(projected.getCenter().x-(atomizerPos.getX()+.5))<.01&&Math.abs(projected.getCenter().z-(atomizerPos.getZ()+.5))<.01,"Actual sublevel airflow projection stayed in world coordinates");
+            // Rotate the real sub-level pose, rather than only rotating block states.
+            var orientation=pose.getClass().getMethod("orientation").invoke(pose);
+            orientation.getClass().getMethod("rotateY",double.class).invoke(orientation,Math.PI/2);
+            worldCenter=(net.minecraft.world.phys.Vec3)pose.getClass().getMethod("transformPosition",net.minecraft.world.phys.Vec3.class).invoke(pose,net.minecraft.world.phys.Vec3.atCenterOf(atomizerPos));
+            pig.setPos(worldCenter);projected=dev.ccd.compat.SableAirflow.bounds(current,pig);
+            h.assertTrue(Math.abs(projected.getCenter().x-(atomizerPos.getX()+.5))<.01&&Math.abs(projected.getCenter().z-(atomizerPos.getZ()+.5))<.01,"Rotated real sublevel airflow projection is incorrect");
+            var potion=com.simibubi.create.content.fluids.potion.PotionFluid.of(1000,new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.LONG_SWIFTNESS),com.simibubi.create.content.fluids.potion.PotionFluid.BottleType.REGULAR);
+            var selection=new dev.ccd.atomizing.AtomizingRules.Selection("ccd:potions",null,null,1,20,true);
+            for(var entry:java.util.Map.of("active",(Object)selection,"activeFluid",potion,"mistActive",true).entrySet()){
+                var field=FluidAtomizerBlockEntity.class.getDeclaredField(entry.getKey());field.setAccessible(true);field.set(atomizer,entry.getValue());
+            }
+            current.bounds=new net.minecraft.world.phys.AABB(atomizerPos).inflate(.25);
+            var pulse=FluidAtomizerBlockEntity.class.getDeclaredMethod("pulseEntities",java.util.List.class);pulse.setAccessible(true);pulse.invoke(atomizer,java.util.List.of(pig));
+            h.assertTrue(pig.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED),"Rotated real sublevel mist did not apply potion effect");
+            var outside=net.minecraft.world.entity.EntityType.PIG.create(h.getLevel());outside.setPos(worldCenter.add(20,0,0));
+            var nextPulse=FluidAtomizerBlockEntity.class.getDeclaredField("nextEntityPulse");nextPulse.setAccessible(true);nextPulse.setLong(atomizer,0);
+            pulse.invoke(atomizer,java.util.List.of(outside));
+            h.assertTrue(!outside.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED),"Mist affected entity outside transformed bounds");
+            // Native Sable policy must also hold at CCD's actual configuration entry.
+            var armPos=local.east(2);h.getLevel().setBlock(armPos,CopperDynamics.FLUID_ARM.get().defaultBlockState(),3);
+            h.getLevel().setBlock(origin,CopperDynamics.COPPER_WATER_BASIN.get().defaultBlockState(),3);
+            var arm=(FluidArmBlockEntity)h.getLevel().getBlockEntity(armPos);
+            var worldPoint=new dev.ccd.logistics.FluidArmPoint(h.getLevel(),origin,h.getLevel().getBlockState(origin),Direction.UP,com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.TAKE);
+            arm.configure(java.util.List.of(worldPoint));
+            h.assertTrue(((dev.ccd.mixin.FluidArmAccessor)(Object)arm).ccd$pointTag().isEmpty(),"CCD configuration retained cross-space target");
+            h.runAfterDelay(10,()->{
+                h.assertTrue(actual.inventory.drain(new FluidStack(net.minecraft.world.level.material.Fluids.WATER,500),FluidAction.EXECUTE).getAmount()==500,"Real sublevel capability drain failed");
+                h.assertTrue(actual.inventory.amount()==3500,"Real sublevel contents changed unexpectedly");
+                var supplyPos=local.west();h.getLevel().setBlock(supplyPos,CopperDynamics.COPPER_WATER_SUPPLY.get().defaultBlockState(),3);
+                h.runAfterDelay(25,()->{
+                    h.assertTrue(actual.inventory.amount()>3500,"Actual Sable sublevel did not tick automatic water supply");h.succeed();
+                });
+            });
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
     @GameTest(template="empty") public static void sableArmWorldTargetsRetainNativePolicy(GameTestHelper h){
         var arm=h.absolutePos(new BlockPos(2,2,2));var target=arm.east();
         h.assertTrue(dev.ccd.compat.SableTargets.sameSpace(h.getLevel(),arm,target),"Ordinary world targets rejected");
