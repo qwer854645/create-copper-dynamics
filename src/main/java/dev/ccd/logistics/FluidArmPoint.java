@@ -88,6 +88,7 @@ public final class FluidArmPoint extends ArmInteractionPoint {
     }
     private boolean allowed(ArmBlockEntity arm) {
         return arm instanceof FluidArmBlockEntity && !arm.isRemoved() && level == arm.getLevel()
+            && dev.ccd.compat.SableTargets.sameSpace(level,arm.getBlockPos(),pos)
             && pos.closerThan(arm.getBlockPos(), ArmBlockEntity.getRange());
     }
     @Override protected Vec3 getInteractionPositionVector() {

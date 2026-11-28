@@ -12,6 +12,11 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class SableCompatTests {
+    @GameTest(template="empty") public static void sableArmWorldTargetsRetainNativePolicy(GameTestHelper h){
+        var arm=h.absolutePos(new BlockPos(2,2,2));var target=arm.east();
+        h.assertTrue(dev.ccd.compat.SableTargets.sameSpace(h.getLevel(),arm,target),"Ordinary world targets rejected");
+        h.assertTrue(dev.ccd.compat.SableTargets.sameSpace(h.getLevel(),arm,arm),"Same position rejected");h.succeed();
+    }
     @GameTest(template="empty") public static void sableActivatedVaultSurvivesFourRotatedMoves(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
         try{

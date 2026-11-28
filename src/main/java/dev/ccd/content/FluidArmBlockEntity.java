@@ -91,6 +91,7 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
             BlockPos relative = NBTHelper.readBlockPos(tag, "Pos");
             if (!relative.closerThan(BlockPos.ZERO, getRange())) continue;
             BlockPos target = worldPosition.offset(relative);
+            if(!dev.ccd.compat.SableTargets.sameSpace(level,worldPosition,target))continue;
             int side = tag.getInt("FluidFace");
             if (side < 0 || side >= Direction.values().length || !level.hasChunkAt(target)) continue;
             var mode = NBTHelper.readEnum(tag, "Mode", ArmInteractionPoint.Mode.class);
@@ -151,7 +152,7 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
         ListTag tags = new ListTag();
         for (var point : points) {
             if (tags.size() >= MAX_POINTS) break;
-            if (point.getPos().closerThan(worldPosition, getRange()) && point.isValid()) tags.add(point.serialize(worldPosition));
+            if (point.getPos().closerThan(worldPosition, getRange()) && dev.ccd.compat.SableTargets.sameSpace(level,worldPosition,point.getPos()) && point.isValid()) tags.add(point.serialize(worldPosition));
         }
         var state = state();
         state.ccd$pointTag(tags);

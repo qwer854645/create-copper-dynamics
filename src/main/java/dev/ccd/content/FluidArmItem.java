@@ -155,6 +155,7 @@ public final class FluidArmItem extends ArmItem {
         List<FluidArmPoint> points = new ArrayList<>();
         for (Selected point : selected) {
             if (point.pos().equals(arm.getBlockPos()) || !point.pos().closerThan(arm.getBlockPos(), FluidArmBlockEntity.getRange())
+                || !dev.ccd.compat.SableTargets.sameSpace(level,arm.getBlockPos(),point.pos())
                 || !level.hasChunkAt(point.pos())) continue;
             var target = new FluidArmPoint(level, point.pos(), level.getBlockState(point.pos()), point.face(),
                 point.input() ? Mode.TAKE : Mode.DEPOSIT);
