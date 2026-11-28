@@ -12,6 +12,38 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class SableCompatTests {
+    @GameTest(template="empty",timeoutTicks=160) public static void sableMovedSupplyBoxResumesAdjacentWaterSupply(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        var origin=h.absolutePos(new BlockPos(3,3,3));
+        h.getLevel().setBlock(origin,CopperDynamics.COPPER_WATER_SUPPLY.get().defaultBlockState(),3);
+        h.getLevel().setBlock(origin.east(),CopperDynamics.SMART_FLUID_TANK.get().defaultBlockState(),3);
+        h.runAfterDelay(25,()->{try{
+            var destination=origin.above(20);
+            var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+            var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(origin,destination,-1,Rotation.CLOCKWISE_90,h.getLevel());
+            Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class).invoke(null,h.getLevel(),transform,java.util.List.of(origin,origin.east()));
+            var target=(BlockPos)type.getMethod("apply",BlockPos.class).invoke(transform,origin.east());
+            var tank=(SmartFluidTankBlockEntity)h.getLevel().getBlockEntity(target);
+            tank.inventory.drain(Integer.MAX_VALUE,FluidAction.EXECUTE);
+            h.runAfterDelay(25,()->{
+                h.assertTrue(tank.inventory.amount()>0,"Moved supply box did not rebuild endpoint caches");
+                h.assertTrue(tank.inventory.getFluidInTank(0).getFluid()==net.minecraft.world.level.material.Fluids.WATER,"Moved supply changed source");h.succeed();
+            });
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}});
+    }
+    @GameTest(template="empty") public static void sableVaultMoveInvalidatesPreexistingShellCache(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        try{
+            var origin=h.absolutePos(new BlockPos(3,2,3));var destination=origin.above(20);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+            h.getLevel().setBlock(origin,block.defaultBlockState(),3);block.setPlacedBy(h.getLevel(),origin,block.defaultBlockState(),null,new ItemStack(block));
+            var cache=net.neoforged.neoforge.capabilities.BlockCapabilityCache.create(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.getLevel(),destination.offset(-1,0,-1),Direction.WEST);
+            h.assertTrue(cache.getCapability()==null,"Target not empty");
+            var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+            var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(origin,destination,0,Rotation.NONE,h.getLevel());
+            Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class).invoke(null,h.getLevel(),transform,FluidSourceVaultBlock.volume(origin));
+            h.assertTrue(cache.getCapability()!=null,"Sable vault left shell cache unavailable");h.succeed();
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
     @GameTest(template="empty") public static void sableRotationPreservesFluidArmTargetFaces(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
         try{

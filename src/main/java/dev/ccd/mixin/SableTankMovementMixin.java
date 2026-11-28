@@ -48,6 +48,13 @@ abstract class SableTankMovementMixin {
                     member.restoreMovedMember(contents);
                 }
             }
+            // Capability queries during batch notifications can observe an incomplete
+            // vault and cache null. Notify again once all shell parts are present.
+            for(var pos:parts){
+                var target=(BlockPos)apply.invoke(transform,pos);
+                if(targetLevel.getBlockState(target).getBlock() instanceof dev.ccd.content.FluidSourceVaultBlock)
+                    targetLevel.invalidateCapabilities(target);
+            }
         }catch(ReflectiveOperationException error){throw new IllegalStateException("Sable tank relocation",error);}
     }
 }
