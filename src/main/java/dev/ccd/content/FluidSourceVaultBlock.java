@@ -10,7 +10,8 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.item.*;
 import net.minecraft.world.entity.LivingEntity;
 
-public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.simibubi.create.content.equipment.wrench.IWrenchable {
+public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.simibubi.create.content.equipment.wrench.IWrenchable, com.simibubi.create.api.equipment.goggles.IProxyHoveringInformation {
+    @Override public BlockPos getInformationSource(Level level,BlockPos pos,BlockState state){return root(pos,state);}
     public static final IntegerProperty X=IntegerProperty.create("x",0,2),Y=IntegerProperty.create("y",0,2),Z=IntegerProperty.create("z",0,2);
     public static final com.mojang.serialization.MapCodec<FluidSourceVaultBlock> CODEC=simpleCodec(FluidSourceVaultBlock::new);
     public FluidSourceVaultBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(X,1).setValue(Y,0).setValue(Z,1));}

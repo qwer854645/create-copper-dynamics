@@ -26,6 +26,8 @@ public class FluidSourceVaultTests {
         var pos=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
         h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));
         var be=(FluidSourceVaultBlockEntity)h.getBlockEntity(pos);int goal=FluidSourceVaultBlockEntity.threshold();
+        for(var part:FluidSourceVaultBlock.volume(h.absolutePos(pos)))
+            h.assertTrue(block.getInformationSource(h.getLevel(),part,h.getLevel().getBlockState(part)).equals(h.absolutePos(pos)),"Goggles did not resolve shell to controller");
         h.assertTrue(be.tank.fill(new FluidStack(Fluids.WATER,1234),FluidAction.EXECUTE)==1234,"Fill failed");
         var progress=be.portable();
         h.assertTrue(be.tank.drain(234,FluidAction.EXECUTE).getAmount()==234&&be.tank.getFluidAmount()==1000,"Finite drain did not reduce progress");

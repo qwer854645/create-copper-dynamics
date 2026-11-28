@@ -37,7 +37,6 @@ public final class FluidSourceVaultBlockEntity extends BlockEntity implements co
         if(!tank.isEmpty())dev.ccd.CCDTooltip.stat(lines,"ccd.source_vault.fluid",dev.ccd.compat.FluidNames.name(tank.getFluid()).copy().withStyle(net.minecraft.ChatFormatting.AQUA));
         if(!infinite){
             dev.ccd.CCDTooltip.stat(lines,"ccd.source_vault.fill_label",dev.ccd.CCDTooltip.amount(tank.getFluidAmount()).append(" / ").append(dev.ccd.CCDTooltip.amount(threshold())));
-            dev.ccd.CCDTooltip.stat(lines,"ccd.source_vault.percent_label",dev.ccd.CCDTooltip.number(Math.min(100,100d*tank.getFluidAmount()/threshold())).append("%"));
         }
         return true;
     }
