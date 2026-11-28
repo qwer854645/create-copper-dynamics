@@ -21,7 +21,7 @@ public final class HorizontalTankWindows {
         if(!open || across!=0 && across!=width-1)return Panel.CLOSED;
         if(style==Style.HORIZONTAL)return vertical==width/2?Panel.STRIP:Panel.CLOSED;
         boolean narrow=style!=Style.WIDE;
-        int inset=style==Style.THIRDS?Math.max(0,length/3-1):0;
+        int inset=style==Style.THIRDS?Math.max(1,length/3-1):0;
         if(narrow && along!=inset && along!=length-1-inset)return Panel.CLOSED;
         if(width==1)return narrow?Panel.NARROW_SINGLE:Panel.WIDE_SINGLE;
         if(vertical==0)return narrow?Panel.NARROW_LOW:Panel.WIDE_LOW;

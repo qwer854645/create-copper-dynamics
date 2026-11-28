@@ -13,6 +13,21 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class HorizontalTankWindowTests {
+    @GameTest(template="empty") public static void formedTankThirdsWindowsMoveInwardWhenWrenched(GameTestHelper h){
+        var origin=new BlockPos(1,1,1);
+        for(int x=0;x<5;x++)h.setBlock(origin.east(x),CopperDynamics.HORIZONTAL_SMART_TANK.get().defaultBlockState().setValue(HorizontalSmartTankBlock.AXIS,Direction.Axis.X));
+        h.runAfterDelay(8,()->{
+            var root=(HorizontalSmartTankBlockEntity)((HorizontalSmartTankBlockEntity)h.getBlockEntity(origin)).getControllerBE();
+            h.assertTrue(root!=null&&root.getHeight()==5,"Five-block vessel failed to form");
+            root.setWindows(false);root.toggleWindows();root.toggleWindows();
+            h.assertTrue(root.windowStyle()==dev.ccd.content.HorizontalTankWindows.Style.ENDS,"End windows not selected");
+            for(int along=0;along<5;along++)h.assertTrue((h.getBlockState(origin.east(along)).getValue(HorizontalSmartTankBlock.PANEL)!=dev.ccd.content.HorizontalTankWindows.Panel.CLOSED)==(along==0||along==4),"End layout wrong");
+            root.toggleWindows();
+            h.assertTrue(root.windowStyle()==dev.ccd.content.HorizontalTankWindows.Style.THIRDS,"Thirds mode was skipped");
+            for(int along=0;along<5;along++)h.assertTrue((h.getBlockState(origin.east(along)).getValue(HorizontalSmartTankBlock.PANEL)!=dev.ccd.content.HorizontalTankWindows.Panel.CLOSED)==(along==1||along==3),"Thirds windows did not move inward");
+            h.succeed();
+        });
+    }
     @GameTest(template="empty") public static void temporarySingleMembersKeepInheritedWindowStyle(GameTestHelper h){
         var pos=new BlockPos(1,1,1);h.setBlock(pos,CopperDynamics.HORIZONTAL_SMART_TANK.get());
         var tank=(HorizontalSmartTankBlockEntity)h.getBlockEntity(pos);tank.preventConnectivityUpdate();
@@ -28,7 +43,7 @@ public class HorizontalTankWindowTests {
     }
     @GameTest(template="empty") public static void thirdsLayoutMatchesConnectedPlacementIntervals(GameTestHelper h){
         for(int length=3;length<=12;length++){
-            int inset=Math.max(0,length/3-1);
+            int inset=Math.max(1,length/3-1);
             for(int along=0;along<length;along++){
                 var panel=dev.ccd.content.HorizontalTankWindows.panel(dev.ccd.content.HorizontalTankWindows.Style.THIRDS,true,3,length,1,along,0);
                 h.assertTrue((panel!=dev.ccd.content.HorizontalTankWindows.Panel.CLOSED)==(along==inset||along==length-1-inset),"Incorrect thirds layout at length "+length);
