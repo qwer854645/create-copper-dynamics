@@ -12,6 +12,37 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class SableCompatTests {
+    @GameTest(template="empty",timeoutTicks=160) public static void sablePartialTankMoveConservesBothSides(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        for(int n=0;n<2;n++){
+            var base=h.absolutePos(new BlockPos(3+n*4,3,3));
+            h.getLevel().setBlock(base,CopperDynamics.SMART_FLUID_TANK.get().defaultBlockState(),3);
+            h.getLevel().setBlock(base.above(),CopperDynamics.SMART_FLUID_TANK.get().defaultBlockState(),3);
+        }
+        h.runAfterDelay(10,()->{try{
+            for(int n=0;n<2;n++){
+                var base=h.absolutePos(new BlockPos(3+n*4,3,3));
+                var tank=(SmartFluidTankBlockEntity)h.getLevel().getBlockEntity(base);
+                tank.inventory.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER,10000),FluidAction.EXECUTE);
+                tank.inventory.fill(new FluidStack(net.minecraft.world.level.material.Fluids.LAVA,2000),FluidAction.EXECUTE);
+                var source=n==0?base:base.above();var destination=source.above(20);
+                var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+                var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(source,destination,0,Rotation.NONE,h.getLevel());
+                Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class).invoke(null,h.getLevel(),transform,java.util.List.of(source));
+                final int index=n;
+                h.runAfterDelay(10,()->{
+                    long water=0,lava=0;var roots=new java.util.HashSet<BlockPos>();
+                    for(var pos:java.util.List.of(destination,index==0?base.above():base)){
+                        var member=(SmartFluidTankBlockEntity)h.getLevel().getBlockEntity(pos);
+                        h.assertTrue(member!=null,"Partial move lost member");if(!roots.add(member.getController()))continue;
+                        for(int i=0;i<member.inventory.getTanks();i++){var fluid=member.inventory.getFluidInTank(i);if(fluid.getFluid()==net.minecraft.world.level.material.Fluids.WATER)water+=fluid.getAmount();if(fluid.getFluid()==net.minecraft.world.level.material.Fluids.LAVA)lava+=fluid.getAmount();}
+                    }
+                    h.assertTrue(water==10000&&lava==2000,"Partial Sable move changed total: movedController="+(index==0)+" "+water+"/"+lava);
+                    if(index==1)h.succeed();
+                });
+            }
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}});
+    }
     @GameTest(template="empty",timeoutTicks=160) public static void sableMovedDevicesRefreshRedstoneAtDestination(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
         try{

@@ -30,10 +30,15 @@ abstract class SableTankMovementMixin {
             bridgeFilters.put(pos,saved);
         }
         for(var pos:parts)if(level.getBlockEntity(pos) instanceof SmartFluidTankBlockEntity tank){
-            groups.computeIfAbsent(tank.getController(),k->new ArrayList<>()).add(pos);
-            if(tank.isController()){
-                var view=tank.inventory.snapshot();if(view!=null)cargo.put(pos,view.fluids());
+            var root=tank.getControllerBE();
+            if(root==null||groups.containsKey(root.getBlockPos()))continue;
+            var members=new ArrayList<BlockPos>();
+            for(int y=0;y<root.getHeight();y++)for(int x=0;x<root.getWidth();x++)for(int z=0;z<root.getWidth();z++){
+                var member=root.getBlockPos().offset(root.structureOffset(x,y,z));
+                if(level.hasChunkAt(member)&&level.getBlockEntity(member) instanceof SmartFluidTankBlockEntity actual&&actual.getController().equals(root.getBlockPos()))members.add(member);
             }
+            var view=root.inventory.snapshot();
+            if(view!=null){groups.put(root.getBlockPos(),members);cargo.put(root.getBlockPos(),view.fluids());}
         }
         original.call(level,transform,parts);
         try{
@@ -54,8 +59,10 @@ abstract class SableTankMovementMixin {
             for(var entry:cargo.entrySet()){
                 var fluids=new ArrayList<FluidStack>();entry.getValue().forEach(f->fluids.add(f.copy()));int index=0;
                 for(var pos:groups.get(entry.getKey())){
-                    var target=(BlockPos)apply.invoke(transform,pos);
-                    if(!(targetLevel.getBlockEntity(target) instanceof SmartFluidTankBlockEntity member))continue;
+                    boolean moved=parts.contains(pos);
+                    var target=moved?(BlockPos)apply.invoke(transform,pos):pos;
+                    var destinationLevel=moved?targetLevel:level;
+                    if(!(destinationLevel.getBlockEntity(target) instanceof SmartFluidTankBlockEntity member))continue;
                     int room=com.simibubi.create.content.fluids.tank.FluidTankBlockEntity.getCapacityMultiplier();
                     var contents=new ArrayList<FluidStack>();
                     while(room>0&&index<fluids.size()){
