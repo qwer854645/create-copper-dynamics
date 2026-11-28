@@ -12,6 +12,47 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class SableCompatTests {
+    @GameTest(template="empty") public static void sableActivatedVaultSurvivesFourRotatedMoves(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        try{
+            var origin=h.absolutePos(new BlockPos(3,2,3));var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+            h.getLevel().setBlock(origin,block.defaultBlockState(),3);block.setPlacedBy(h.getLevel(),origin,block.defaultBlockState(),null,new ItemStack(block));
+            int goal=FluidSourceVaultBlockEntity.threshold();
+            ((FluidSourceVaultBlockEntity)h.getLevel().getBlockEntity(origin)).tank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER,goal),FluidAction.EXECUTE);
+            var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+            var move=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class);
+            for(int turn=0;turn<4;turn++){
+                var destination=origin.above(8);
+                var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(origin,destination,-1,Rotation.CLOCKWISE_90,h.getLevel());
+                move.invoke(null,h.getLevel(),transform,FluidSourceVaultBlock.volume(origin));origin=destination;
+                var actual=FluidSourceVaultBlock.controller(h.getLevel(),origin);
+                h.assertTrue(actual!=null,"Repeated move lost source controller");
+                var saved=actual.saveWithFullMetadata(h.getLevel().registryAccess());actual.loadWithComponents(saved,h.getLevel().registryAccess());
+                for(int repeat=0;repeat<2;repeat++)h.assertTrue(actual.tank.drain(goal,FluidAction.EXECUTE).getAmount()==goal&&actual.tank.getFluidAmount()==goal,"Move/reload lost infinite activation");
+                h.assertTrue(actual.tank.fill(new FluidStack(net.minecraft.world.level.material.Fluids.LAVA,1000),FluidAction.EXECUTE)==0,"Activated source accepted replacement fluid");
+            }h.succeed();
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
+    @GameTest(template="empty") public static void sableBridgeFourRotationsRestoreOriginalFilterDirections(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        try{
+            var origin=h.absolutePos(new BlockPos(3,3,3));
+            h.getLevel().setBlock(origin,CopperDynamics.FLUID_BRIDGE.get().defaultBlockState().setValue(FluidAccessBlock.FACING,Direction.EAST),3);
+            var bridge=(FluidAccessBlockEntity)h.getLevel().getBlockEntity(origin);
+            bridge.filters.setFilter(Direction.WEST,new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));bridge.filters.setFilter(Direction.EAST,new ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
+            var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+            var move=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class);
+            Direction water=Direction.WEST,lava=Direction.EAST;
+            for(int turn=0;turn<4;turn++){
+                var destination=origin.above(8);var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(origin,destination,-1,Rotation.CLOCKWISE_90,h.getLevel());
+                move.invoke(null,h.getLevel(),transform,java.util.List.of(origin));origin=destination;
+                water=Rotation.CLOCKWISE_90.rotate(water);lava=Rotation.CLOCKWISE_90.rotate(lava);
+                var actual=(FluidAccessBlockEntity)h.getLevel().getBlockEntity(origin);
+                h.assertTrue(actual.filters.getFilter(water).is(net.minecraft.world.item.Items.WATER_BUCKET)&&actual.filters.getFilter(lava).is(net.minecraft.world.item.Items.LAVA_BUCKET),"Repeated rotation changed filter direction");
+                h.assertTrue(actual.accepts(water,new FluidStack(net.minecraft.world.level.material.Fluids.WATER,1))&&!actual.accepts(water,new FluidStack(net.minecraft.world.level.material.Fluids.LAVA,1)),"Repeated rotation changed filter matching");
+            }h.succeed();
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
     @GameTest(template="empty",timeoutTicks=160) public static void sablePartialTankMoveConservesBothSides(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
         for(int n=0;n<2;n++){
