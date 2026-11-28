@@ -29,5 +29,16 @@ public final class FluidSourceVaultBlockEntity extends BlockEntity implements co
     @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket(){return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);}
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider registries){super.saveAdditional(tag,registries);tag.put("Tank",tank.writeToNBT(registries,new CompoundTag()));tag.putBoolean("Infinite",infinite);}
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries){super.loadAdditional(tag,registries);tank.readFromNBT(registries,tag.getCompound("Tank"));infinite=tag.getBoolean("Infinite")&&!tank.isEmpty();}
-    @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> lines,boolean sneaking){if(!tank.isEmpty())lines.add(dev.ccd.compat.FluidNames.name(tank.getFluid()));lines.add(net.minecraft.network.chat.Component.translatable(infinite?eligible(tank.getFluid().getFluid())?"ccd.source_vault.infinite":"ccd.source_vault.disabled":"ccd.source_vault.progress",tank.getFluidAmount(),threshold()));return true;}
+    @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> lines,boolean sneaking){
+        dev.ccd.CCDTooltip.heading(lines,"ccd.gui.goggles.source_vault");
+        boolean allowed=!tank.isEmpty()&&eligible(tank.getFluid().getFluid());
+        String status=infinite?allowed?"ccd.source_vault.infinite":"ccd.source_vault.disabled":tank.isEmpty()?"ccd.source_vault.empty":allowed?"ccd.source_vault.filling":"ccd.source_vault.finite_only";
+        dev.ccd.CCDTooltip.line(lines,infinite&&allowed?net.minecraft.ChatFormatting.AQUA:!tank.isEmpty()&&!allowed?net.minecraft.ChatFormatting.YELLOW:net.minecraft.ChatFormatting.GRAY,status);
+        if(!tank.isEmpty())dev.ccd.CCDTooltip.stat(lines,"ccd.source_vault.fluid",dev.ccd.compat.FluidNames.name(tank.getFluid()).copy().withStyle(net.minecraft.ChatFormatting.AQUA));
+        if(!infinite){
+            dev.ccd.CCDTooltip.stat(lines,"ccd.source_vault.fill_label",dev.ccd.CCDTooltip.amount(tank.getFluidAmount()).append(" / ").append(dev.ccd.CCDTooltip.amount(threshold())));
+            dev.ccd.CCDTooltip.stat(lines,"ccd.source_vault.percent_label",dev.ccd.CCDTooltip.number(Math.min(100,100d*tank.getFluidAmount()/threshold())).append("%"));
+        }
+        return true;
+    }
 }
