@@ -33,6 +33,7 @@
     "ccd:omni_pump",
     "ccd:tank_blaze_burner",
     "ccd:fluid_basin",
-    "ccd:wire_mesh_lava_cage"
+    "ccd:wire_mesh_lava_cage",
+    "ccd:fluid_source_vault"
   ]
 }

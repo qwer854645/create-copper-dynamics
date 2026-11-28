@@ -1,0 +1,59 @@
+package dev.ccd.content;
+
+import dev.ccd.CopperDynamics;
+import net.minecraft.core.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.item.*;
+import net.minecraft.world.entity.LivingEntity;
+
+public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.simibubi.create.content.equipment.wrench.IWrenchable {
+    public static final IntegerProperty X=IntegerProperty.create("x",0,2),Y=IntegerProperty.create("y",0,2),Z=IntegerProperty.create("z",0,2);
+    public static final com.mojang.serialization.MapCodec<FluidSourceVaultBlock> CODEC=simpleCodec(FluidSourceVaultBlock::new);
+    public FluidSourceVaultBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(X,1).setValue(Y,0).setValue(Z,1));}
+    @Override protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(X,Y,Z);}
+    public static BlockPos root(BlockPos pos,BlockState state){return pos.offset(1-state.getValue(X),-state.getValue(Y),1-state.getValue(Z));}
+    public static java.util.List<BlockPos> volume(BlockPos root){var result=new java.util.ArrayList<BlockPos>();for(int x=-1;x<=1;x++)for(int y=0;y<3;y++)for(int z=-1;z<=1;z++)result.add(root.offset(x,y,z));return result;}
+    public static FluidSourceVaultBlockEntity controller(Level level,BlockPos pos){var state=level.getBlockState(pos);if(!(state.getBlock() instanceof FluidSourceVaultBlock))return null;var origin=root(pos,state);for(var part:volume(origin))if(!level.hasChunkAt(part)||!(level.getBlockState(part).getBlock() instanceof FluidSourceVaultBlock)||!root(part,level.getBlockState(part)).equals(origin))return null;return level.getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be?be:null;}
+    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return state.getValue(X)==1&&state.getValue(Y)==0&&state.getValue(Z)==1?new FluidSourceVaultBlockEntity(pos,state):null;}
+    @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
+    @Override public net.minecraft.world.InteractionResult onSneakWrenched(BlockState state,net.minecraft.world.item.context.UseOnContext context){
+        if(!context.getLevel().isClientSide){
+            var pos=context.getClickedPos();var origin=root(pos,state);
+            if(context.getLevel().getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be){
+                var stack=be.portable();be.creativeRemoval=true;context.getLevel().destroyBlock(pos,false);
+                if(context.getPlayer()!=null)net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(context.getPlayer(),stack);else Block.popResource(context.getLevel(),pos,stack);
+            }
+        }
+        return net.minecraft.world.InteractionResult.SUCCESS;
+    }
+    @Override public net.minecraft.world.InteractionResult onWrenched(BlockState state,net.minecraft.world.item.context.UseOnContext context){return net.minecraft.world.InteractionResult.SUCCESS;}
+    @Override public void setPlacedBy(Level level,BlockPos pos,BlockState state,LivingEntity placer,ItemStack stack){
+        if(level.isClientSide)return;
+        for(var part:volume(pos))if(!part.equals(pos))level.setBlock(part,defaultBlockState().setValue(X,part.getX()-pos.getX()+1).setValue(Y,part.getY()-pos.getY()).setValue(Z,part.getZ()-pos.getZ()+1),3);
+        if(level.getBlockEntity(pos) instanceof FluidSourceVaultBlockEntity be)be.restore(stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag());
+    }
+    @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){
+        if(!state.is(next.getBlock())&&!level.isClientSide){
+            var origin=root(pos,state);
+            if(level.getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be&&!be.dismantling){
+                be.dismantling=true;var item=be.portable();
+                for(var part:volume(origin))if(!part.equals(pos)&&level.hasChunkAt(part)&&level.getBlockState(part).getBlock()==this&&root(part,level.getBlockState(part)).equals(origin))level.setBlock(part,Blocks.AIR.defaultBlockState(),3);
+                if(!be.creativeRemoval)Block.popResource(level,pos,item);
+            }
+        }
+        super.onRemove(state,level,pos,next,moving);
+    }
+    @Override public BlockState playerWillDestroy(Level level,BlockPos pos,BlockState state,net.minecraft.world.entity.player.Player player){var be=controller(level,pos);if(be!=null)be.creativeRemoval=player.isCreative();return super.playerWillDestroy(level,pos,state,player);}
+    @Override protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,net.minecraft.world.phys.BlockHitResult hit){
+        var be=controller(level,pos);if(be==null)return net.minecraft.world.ItemInteractionResult.FAIL;
+        if(level.isClientSide)return net.minecraft.world.ItemInteractionResult.SUCCESS;
+        var result=player.isShiftKeyDown()?net.neoforged.neoforge.fluids.FluidUtil.tryEmptyContainer(stack,be.tank,Integer.MAX_VALUE,player,true):net.neoforged.neoforge.fluids.FluidUtil.tryFillContainer(stack,be.tank,Integer.MAX_VALUE,player,true);
+        if(result.isSuccess()){player.setItemInHand(hand,result.getResult());return net.minecraft.world.ItemInteractionResult.SUCCESS;}
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+}

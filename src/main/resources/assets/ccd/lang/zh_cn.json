@@ -1,4 +1,10 @@
 {
+  "block.ccd.fluid_source_vault": "流体源库",
+  "block.ccd.fluid_source_vault.tooltip.summary": "占据 _3×3×3_ 空间。充填至原版无限源阈值后，可_无限抽取_允许的流体；拆除保留进度。",
+  "ccd.source_vault.progress": "充填进度：%s / %s mB",
+  "ccd.source_vault.infinite": "无限供应",
+  "ccd.source_vault.disabled": "服务器配置禁止无限供应此流体",
+  "ccd.configuration.content.fluid_source_vault": "流体源库",
   "block.ccd.wire_mesh_lava_cage": "铁丝网岩浆笼",
   "block.ccd.wire_mesh_lava_cage.tooltip.summary": "提供_无限岩浆_，可通过管道或手持容器取用。",
   "block.ccd.wire_mesh_lava_cage.tooltip.control1": "右击时",

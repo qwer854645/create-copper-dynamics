@@ -146,6 +146,15 @@ public final class CCDClient {
             .factory(ArmVisual::new).neverSkipVanillaRender().apply());
     }
     @SubscribeEvent public static void models(ModelEvent.ModifyBakingResult event) {
+        for(var state:CopperDynamics.FLUID_SOURCE_VAULT.get().getStateDefinition().getPossibleStates()) {
+            var key=BlockModelShaper.stateToModelLocation(state);var model=event.getModels().get(key);
+            if(model!=null)event.getModels().put(key,new com.simibubi.create.foundation.block.connected.CTModel(model,
+                new com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour(com.simibubi.create.AllSpriteShifts.COPPER_CASING){
+                    @Override public boolean connectsTo(net.minecraft.world.level.block.state.BlockState a,net.minecraft.world.level.block.state.BlockState b,net.minecraft.world.level.BlockAndTintGetter world,net.minecraft.core.BlockPos pos,net.minecraft.core.BlockPos other,net.minecraft.core.Direction face){
+                        return a.is(CopperDynamics.FLUID_SOURCE_VAULT.get())&&b.is(CopperDynamics.FLUID_SOURCE_VAULT.get())&&dev.ccd.content.FluidSourceVaultBlock.root(pos,a).equals(dev.ccd.content.FluidSourceVaultBlock.root(other,b));
+                    }
+                }));
+        }
         for(var state:CopperDynamics.HORIZONTAL_SMART_TANK.get().getStateDefinition().getPossibleStates()) {
             var location=BlockModelShaper.stateToModelLocation(state);
             var baked=event.getModels().get(location);

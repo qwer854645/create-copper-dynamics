@@ -1,4 +1,10 @@
 {
+  "block.ccd.fluid_source_vault": "Fluid Source Vault",
+  "block.ccd.fluid_source_vault.tooltip.summary": "Occupies _3×3×3 blocks_. Fill to Create's bottomless threshold to _supply eligible fluids indefinitely_. Retains contents when moved.",
+  "ccd.source_vault.progress": "Fill progress: %s / %s mB",
+  "ccd.source_vault.infinite": "Unlimited supply",
+  "ccd.source_vault.disabled": "Infinite supply disabled by server configuration",
+  "ccd.configuration.content.fluid_source_vault": "Fluid Source Vault",
   "block.ccd.wire_mesh_lava_cage": "Wire Mesh Lava Cage",
   "block.ccd.wire_mesh_lava_cage.tooltip.summary": "Provides _unlimited lava_ for pipes and handheld containers.",
   "block.ccd.wire_mesh_lava_cage.tooltip.control1": "When R-Clicked",

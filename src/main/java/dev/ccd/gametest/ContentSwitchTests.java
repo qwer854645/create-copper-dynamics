@@ -60,7 +60,7 @@ public class ContentSwitchTests {
     }
     @GameTest(template="empty") public static void defaultFeatureMappings(GameTestHelper h) {
         h.assertTrue(!CCDFeatures.REBIRTH_NAME.getDefault(),"Easter egg must be off by default");
-        h.assertTrue(CCDFeatures.CONTENT.size()+CCDFeatures.COMPAT_FLUID_MODES.size()==47,"Content switch coverage changed: "+(CCDFeatures.CONTENT.size()+CCDFeatures.COMPAT_FLUID_MODES.size()));
+        h.assertTrue(CCDFeatures.CONTENT.size()+CCDFeatures.COMPAT_FLUID_MODES.size()==48,"Content switch coverage changed: "+(CCDFeatures.CONTENT.size()+CCDFeatures.COMPAT_FLUID_MODES.size()));
         h.assertTrue(!CCDFeatures.CONTENT.get("vanilla_burner_pipe_fueling").getDefault(),"Vanilla burner pipe fueling must default off");
         h.assertTrue(CCDFeatures.CONTENT.get("omni_pump").getDefault(),"Omni pump must default to enabled");
         for(var mode:CCDFeatures.COMPAT_FLUID_MODES.values())h.assertTrue(mode.getDefault()==CCDFeatures.CompatFluidMode.ENABLED,"Compat fluids must default to ENABLED");
