@@ -7,7 +7,7 @@
   "block.ccd.fluid_source_vault.tooltip.condition1": "放置时",
   "block.ccd.fluid_source_vault.tooltip.behaviour1": "展开为 _3×3×3_ 结构，需留出完整空间。",
   "block.ccd.fluid_source_vault.tooltip.condition2": "充填时",
-  "block.ccd.fluid_source_vault.tooltip.behaviour2": "储存_一种流体_，无限源阈值与允许的流体遵循_机械动力配置_。",
+  "block.ccd.fluid_source_vault.tooltip.behaviour2": "仅接收可无限化的_一种流体_，阈值与允许的流体遵循_机械动力配置_。",
   "block.ccd.fluid_source_vault.tooltip.condition3": "拆除时",
   "block.ccd.fluid_source_vault.tooltip.behaviour3": "保留_流体与充填进度_，已激活的源库可直接搬迁。",
   "block.ccd.fluid_source_vault.tooltip.control1": "手持容器右击时",

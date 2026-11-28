@@ -7,7 +7,7 @@
   "block.ccd.fluid_source_vault.tooltip.condition1": "When placed",
   "block.ccd.fluid_source_vault.tooltip.behaviour1": "Expands into a _3×3×3 structure_. Requires clear space.",
   "block.ccd.fluid_source_vault.tooltip.condition2": "While filling",
-  "block.ccd.fluid_source_vault.tooltip.behaviour2": "Stores _one fluid_. The bottomless threshold and eligible fluids follow _Create's configuration_.",
+  "block.ccd.fluid_source_vault.tooltip.behaviour2": "Accepts _one eligible fluid_ only. The bottomless threshold and allowed fluids follow _Create's configuration_.",
   "block.ccd.fluid_source_vault.tooltip.condition3": "When dismantled",
   "block.ccd.fluid_source_vault.tooltip.behaviour3": "Retains _fluid and fill progress_, including an activated source.",
   "block.ccd.fluid_source_vault.tooltip.control1": "R-Click with a container",

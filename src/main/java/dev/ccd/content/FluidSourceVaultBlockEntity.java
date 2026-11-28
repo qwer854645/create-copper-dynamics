@@ -16,6 +16,7 @@ public final class FluidSourceVaultBlockEntity extends BlockEntity implements co
     public static boolean eligible(net.minecraft.world.level.material.Fluid fluid){var config=com.simibubi.create.infrastructure.config.AllConfigs.server().fluids;return config.hosePulleyBlockThreshold.get()!=-1&&config.bottomlessFluidMode.get().test(fluid);}
     private boolean available(){return level!=null&&dev.ccd.CCDFeatures.enabled(getBlockState())&&FluidSourceVaultBlock.controller(level,worldPosition)==this;}
     public final FluidTank tank=new FluidTank(Integer.MAX_VALUE){
+        @Override public boolean isFluidValid(FluidStack resource){return !resource.isEmpty()&&eligible(resource.getFluid());}
         @Override public int getCapacity(){return infinite?Math.max(threshold(),getFluidAmount()):threshold();}
         @Override public int fill(FluidStack resource,FluidAction action){if(!available()||infinite)return 0;int accepted=Math.min(resource.getAmount(),Math.max(0,getCapacity()-getFluidAmount()));if(accepted==0)return 0;return super.fill(resource.copyWithAmount(accepted),action);}
         @Override public FluidStack drain(int amount,FluidAction action){if(!available()||amount<=0)return FluidStack.EMPTY;if(infinite)return eligible(getFluid().getFluid())?getFluid().copyWithAmount(amount):FluidStack.EMPTY;return super.drain(amount,action);}

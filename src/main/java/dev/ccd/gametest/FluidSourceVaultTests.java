@@ -12,6 +12,18 @@ import net.minecraft.world.item.ItemStack;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidSourceVaultTests {
+    @GameTest(template="empty") public static void vaultRejectsNonBottomlessFluids(GameTestHelper h){
+        var pos=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+        h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));
+        var be=(FluidSourceVaultBlockEntity)h.getBlockEntity(pos);
+        var potion=com.simibubi.create.content.fluids.potion.PotionFluid.of(1000,
+            new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.SWIFTNESS),
+            com.simibubi.create.content.fluids.potion.PotionFluid.BottleType.REGULAR);
+        h.assertTrue(!FluidSourceVaultBlockEntity.eligible(potion.getFluid()),"Fixture unexpectedly allows infinite potion");
+        h.assertTrue(!be.tank.isFluidValid(0,potion),"Invalid fluid advertised as accepted");
+        h.assertTrue(be.tank.fill(potion,FluidAction.SIMULATE)==0&&be.tank.fill(potion,FluidAction.EXECUTE)==0&&be.tank.isEmpty(),"Non-bottomless fluid entered vault");
+        h.assertTrue(be.tank.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE)==1000,"Allowed water was rejected");h.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=160) public static void preexistingSupplyBoxesFillNewVaultShell(GameTestHelper h){
         var root=new BlockPos(3,2,3);var absolute=h.absolutePos(root);
         var sides=new java.util.ArrayList<BlockPos>();
