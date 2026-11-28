@@ -87,7 +87,15 @@ for axis in ['x','z']:
       for direction,coordinate in [(negative,a[dimension]),(positive,b[dimension])]:
        if coordinate<=0 or coordinate>=16:continue
        faces[direction]={'texture':'#side','uv':face_uv(direction),'cullface':face}
-     assert 1 <= len(faces) <= 6
+      # The tank's side material has a directional copper band. On horizontal
+      # faces its U axis must follow the vessel length, including window reveals.
+      if axis=='z':
+       for direction,spec in faces.items():
+        if direction in ('up','down') and spec['texture']=='#side':
+         u,v,U,V=spec['uv']
+         spec['uv']=[v,16-U,V,16-u]
+         spec['rotation']=90
+      assert 1 <= len(faces) <= 6
      elements.append({'from':a,'to':b,'faces':faces})
     sides=['north','south'] if axis=='x' else ['west','east']
     for face in ['up','down',*sides]:
