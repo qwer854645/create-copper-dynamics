@@ -15,6 +15,50 @@ import com.simibubi.create.content.contraptions.bearing.BearingContraption;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ContraptionExtendedTests {
+    @GameTest(template="empty",timeoutTicks=120) public static void partialSidewaysLandingUsesRemainingTankCapacity(GameTestHelper h){
+        var pos=new BlockPos(3,4,3);h.setBlock(pos,CopperDynamics.SMART_FLUID_TANK.get());h.setBlock(pos.above(),CopperDynamics.SMART_FLUID_TANK.get());
+        h.runAfterDelay(10,()->{
+            try{
+                var absolute=h.absolutePos(pos);var tank=(SmartFluidTankBlockEntity)h.getBlockEntity(pos);tank.inventory.fill(new FluidStack(Fluids.WATER,6000),FluidAction.EXECUTE);
+                var contraption=new BearingContraption(false,Direction.UP);h.assertTrue(contraption.assemble(h.getLevel(),absolute.below()),"Partial capture failed");
+                contraption.getStorage().initialize();contraption.removeBlocksFromWorld(h.getLevel(),BlockPos.ZERO);
+                var restored=Contraption.fromNBT(h.getLevel(),contraption.writeNBT(h.getLevel().registryAccess(),false),false);
+                var transform=new StructureTransform(absolute,Direction.Axis.Z,Rotation.CLOCKWISE_90,Mirror.NONE);
+                var blocked=transform.apply(new BlockPos(0,1,0));h.getLevel().setBlock(blocked,Blocks.BEDROCK.defaultBlockState(),3);
+                restored.addBlocksToWorld(h.getLevel(),transform);
+                h.runAfterDelay(10,()->{
+                    long amount=0;var roots=new java.util.HashSet<BlockPos>();
+                    for(var info:restored.getBlocks().values())if(h.getLevel().getBlockEntity(transform.apply(info.pos())) instanceof SmartFluidTankBlockEntity member&&roots.add(member.getController()))amount+=member.inventory.amount();
+                    h.assertTrue(amount==6000,"Partial landing lost cargo that fits remaining tank: "+amount);
+                    h.assertTrue(h.getLevel().getBlockState(blocked).is(Blocks.BEDROCK),"Partial landing replaced obstruction");h.succeed();
+                });
+            }catch(AssemblyException e){throw new RuntimeException(e);}
+        });
+    }
+    @GameTest(template="empty") public static void blockedTankLandingDoesNotDuplicateMountedContents(GameTestHelper h){
+        try{
+            var pos=new BlockPos(3,4,3);var absolute=h.absolutePos(pos);
+            h.setBlock(pos,CopperDynamics.SMART_FLUID_TANK.get());
+            var tank=(SmartFluidTankBlockEntity)h.getBlockEntity(pos);tank.inventory.fill(new FluidStack(Fluids.WATER,4000),FluidAction.EXECUTE);
+            var contraption=new BearingContraption(false,Direction.UP);h.assertTrue(contraption.assemble(h.getLevel(),absolute.below()),"Capture failed");
+            contraption.getStorage().initialize();contraption.removeBlocksFromWorld(h.getLevel(),BlockPos.ZERO);
+            var restored=Contraption.fromNBT(h.getLevel(),contraption.writeNBT(h.getLevel().registryAccess(),false),false);
+            h.setBlock(pos,Blocks.BEDROCK);
+            restored.addBlocksToWorld(h.getLevel(),new StructureTransform(absolute,Direction.Axis.Z,Rotation.CLOCKWISE_90,Mirror.NONE));
+            h.assertTrue(h.getBlockState(pos).is(Blocks.BEDROCK),"Native landing overwrote obstruction");
+            var drops=h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new net.minecraft.world.phys.AABB(absolute).inflate(2));
+            h.assertTrue(drops.size()==1&&drops.getFirst().getItem().is(CopperDynamics.SMART_FLUID_TANK_ITEM.get()),"Blocked landing duplicated or omitted native tank drop");h.succeed();
+        }catch(AssemblyException e){throw new RuntimeException(e);}
+    }
+    @GameTest(template="empty") public static void mountedFluidSyncOnlyMarksExecutedChanges(GameTestHelper h){
+        var storage=new dev.ccd.logistics.SmartTankMountedStorage(16000,8,java.util.List.of(new FluidStack(Fluids.WATER,5000)));
+        h.assertTrue(!storage.isDirty(),"Fresh mounted storage dirty");
+        storage.drain(1000,FluidAction.SIMULATE);storage.fill(new FluidStack(Fluids.LAVA,1000),FluidAction.SIMULATE);
+        h.assertTrue(!storage.isDirty(),"Simulation scheduled fluid sync");
+        storage.drain(1000,FluidAction.EXECUTE);h.assertTrue(storage.isDirty(),"Drain did not schedule sync");storage.markClean();
+        storage.fill(new FluidStack(Fluids.LAVA,1000),FluidAction.EXECUTE);h.assertTrue(storage.isDirty(),"Fill did not schedule sync");
+        h.assertTrue(storage.getFluidInTank(0).getAmount()==4000&&storage.getFluidInTank(1).getAmount()==1000,"Simulation changed contents");h.succeed();
+    }
     @GameTest(template="empty") public static void packagerHeldMixedParcelSurvivesStructureReload(GameTestHelper h){
         try{
             var pos=new BlockPos(3,3,3);var absolute=h.absolutePos(pos);h.setBlock(pos,CopperDynamics.FLUID_PACKAGER.get());
