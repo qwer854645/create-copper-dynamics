@@ -12,6 +12,54 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class SableCompatTests {
+    @GameTest(template="empty") public static void sableRotationPreservesFluidArmTargetFaces(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        try{
+            var origin=h.absolutePos(new BlockPos(3,3,3));var destination=origin.offset(0,20,0);
+            h.getLevel().setBlock(origin,CopperDynamics.FLUID_ARM.get().defaultBlockState(),3);
+            var arm=(dev.ccd.mixin.FluidArmAccessor)h.getLevel().getBlockEntity(origin);
+            var points=new net.minecraft.nbt.ListTag();var point=new net.minecraft.nbt.CompoundTag();
+            point.putString("Type","ccd:fluid_arm_point");point.put("Pos",net.minecraft.nbt.NbtUtils.writeBlockPos(new BlockPos(2,0,0)));point.putInt("FluidFace",Direction.WEST.get3DDataValue());point.putString("Mode","TAKE");points.add(point);arm.ccd$pointTag(points);
+            var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+            var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(origin,destination,-1,Rotation.CLOCKWISE_90,h.getLevel());
+            Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class).invoke(null,h.getLevel(),transform,java.util.List.of(origin));
+            var actual=(dev.ccd.mixin.FluidArmAccessor)h.getLevel().getBlockEntity(destination);
+            var saved=actual.ccd$pointTag().getCompound(0);
+            h.assertTrue(net.createmod.catnip.nbt.NBTHelper.readBlockPos(saved,"Pos").equals(new BlockPos(0,0,2))&&saved.getInt("FluidFace")==Direction.NORTH.get3DDataValue(),"Sable rotation lost CCD arm target or fluid face: "+saved);h.succeed();
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
+    @GameTest(template="empty",timeoutTicks=160) public static void sableRotatesHorizontalMultifluidTank(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        var local=new BlockPos(3,3,3);h.setBlock(local,CopperDynamics.HORIZONTAL_SMART_TANK.get());h.setBlock(local.east(),CopperDynamics.HORIZONTAL_SMART_TANK.get());
+        h.runAfterDelay(10,()->{try{
+            var origin=h.absolutePos(local);var destination=origin.offset(0,20,0);
+            var be=(SmartFluidTankBlockEntity)h.getBlockEntity(local);be.inventory.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER,10000),FluidAction.EXECUTE);be.inventory.fill(new FluidStack(net.minecraft.world.level.material.Fluids.LAVA,2000),FluidAction.EXECUTE);
+            var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+            var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(origin,destination,-1,Rotation.CLOCKWISE_90,h.getLevel());
+            Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class).invoke(null,h.getLevel(),transform,java.util.List.of(origin,origin.east()));
+            h.runAfterDelay(10,()->{
+                var actual=(SmartFluidTankBlockEntity)h.getLevel().getBlockEntity(destination);long water=0,lava=0;
+                for(int i=0;i<actual.inventory.getTanks();i++){var f=actual.inventory.getFluidInTank(i);if(f.getFluid()==net.minecraft.world.level.material.Fluids.WATER)water+=f.getAmount();if(f.getFluid()==net.minecraft.world.level.material.Fluids.LAVA)lava+=f.getAmount();}
+                h.assertTrue(water==10000&&lava==2000,"Sable horizontal rotation lost fluid: "+water+"/"+lava);h.succeed();
+            });
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}});
+    }
+    @GameTest(template="empty",timeoutTicks=160) public static void sableMovesMultifluidTankWithoutTruncation(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
+        var local=new BlockPos(3,3,3);h.setBlock(local,CopperDynamics.SMART_FLUID_TANK.get());h.setBlock(local.above(),CopperDynamics.SMART_FLUID_TANK.get());
+        h.runAfterDelay(10,()->{try{
+            var origin=h.absolutePos(local);var destination=origin.offset(0,20,0);
+            var be=(SmartFluidTankBlockEntity)h.getBlockEntity(local);be.inventory.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER,10000),FluidAction.EXECUTE);be.inventory.fill(new FluidStack(net.minecraft.world.level.material.Fluids.LAVA,2000),FluidAction.EXECUTE);
+            var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
+            var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(origin,destination,0,Rotation.NONE,h.getLevel());
+            Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper").getMethod("moveBlocks",net.minecraft.server.level.ServerLevel.class,type,Iterable.class).invoke(null,h.getLevel(),transform,java.util.List.of(origin,origin.above()));
+            h.runAfterDelay(10,()->{
+                var actual=(SmartFluidTankBlockEntity)h.getLevel().getBlockEntity(destination);long water=0,lava=0;
+                for(int i=0;i<actual.inventory.getTanks();i++){var f=actual.inventory.getFluidInTank(i);if(f.getFluid()==net.minecraft.world.level.material.Fluids.WATER)water+=f.getAmount();if(f.getFluid()==net.minecraft.world.level.material.Fluids.LAVA)lava+=f.getAmount();}
+                h.assertTrue(water==10000&&lava==2000,"Sable tank move truncated fluid: "+water+"/"+lava);h.succeed();
+            });
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}});
+    }
     @GameTest(template="empty") public static void vaultVanillaRotationMatchesStructureTransform(GameTestHelper h){
         var block=CopperDynamics.FLUID_SOURCE_VAULT.get();var origin=new BlockPos(3,2,3);
         for(var rotation:Rotation.values()){

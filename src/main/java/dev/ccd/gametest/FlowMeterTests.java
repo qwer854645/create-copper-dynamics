@@ -27,10 +27,13 @@ public class FlowMeterTests {
         var source=(FluidTankBlockEntity)h.getBlockEntity(sourcePos);
         var pump=(PumpBlockEntity)h.getBlockEntity(pumpPos);
         h.runAfterDelay(10,()->{source.getTankInventory().fill(new FluidStack(Fluids.WATER,8000),FluidAction.EXECUTE);pump.setSpeed(64);pump.onSpeedChanged(0);pump.updatePressureChange();});
-        h.runAfterDelay(60,()->{
+        final boolean[] measured={false};
+        h.onEachTick(()->{
+            if(measured[0])return;
             var sink=(FluidTankBlockEntity)h.getBlockEntity(sinkPos);
             var meter=(FlowMeterBlockEntity)h.getBlockEntity(meterPos);
-            h.assertTrue(sink.getTankInventory().getFluidAmount()>0,"Pipe did not transfer water");
+            if(sink.getTankInventory().getFluidAmount()==0||meter.flowRate==0)return;
+            measured[0]=true;
             h.assertTrue(dev.ccd.compat.pnp.PnPCompat.active()?meter.flowRate>0:meter.flowRate==64,"Expected actual flow, got "+meter.flowRate);
             // Full destination keeps pressure but must produce a zero reading.
             sink.getTankInventory().fill(new FluidStack(Fluids.WATER,8000),FluidAction.EXECUTE);

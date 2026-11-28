@@ -1,0 +1,53 @@
+package dev.ccd.mixin;
+
+import java.util.*;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import dev.ccd.content.SmartFluidTankBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.fluids.FluidStack;
+import org.spongepowered.asm.mixin.*;
+import org.spongepowered.asm.mixin.injection.Coerce;
+
+/** Sable moves a whole batch before connectivity ticks. Preserve controller-owned
+ * cargo across its temporary disconnected states, then let native tanks reform. */
+@Pseudo
+@Mixin(targets="dev.ryanhcode.sable.api.SubLevelAssemblyHelper",remap=false)
+abstract class SableTankMovementMixin {
+    @WrapMethod(method="moveBlocks")
+    private static void ccd$moveTanks(ServerLevel level,@Coerce Object transform,Iterable<BlockPos> positions,Operation<Void> original){
+        var parts=new ArrayList<BlockPos>();positions.forEach(p->parts.add(p.immutable()));
+        var groups=new HashMap<BlockPos,List<BlockPos>>();
+        var cargo=new HashMap<BlockPos,List<FluidStack>>();
+        for(var pos:parts)if(level.getBlockEntity(pos) instanceof SmartFluidTankBlockEntity tank){
+            groups.computeIfAbsent(tank.getController(),k->new ArrayList<>()).add(pos);
+            if(tank.isController()){
+                var view=tank.inventory.snapshot();if(view!=null)cargo.put(pos,view.fluids());
+            }
+        }
+        original.call(level,transform,parts);
+        try{
+            var targetLevel=(ServerLevel)transform.getClass().getMethod("getLevel").invoke(transform);
+            var apply=transform.getClass().getMethod("apply",BlockPos.class);
+            var rotation=(net.minecraft.world.level.block.Rotation)transform.getClass().getMethod("getRotation").invoke(transform);
+            if(rotation!=net.minecraft.world.level.block.Rotation.NONE)for(var pos:parts){
+                if(targetLevel.getBlockEntity((BlockPos)apply.invoke(transform,pos)) instanceof dev.ccd.content.FluidArmBlockEntity arm)
+                    arm.transform(arm,new com.simibubi.create.content.contraptions.StructureTransform(BlockPos.ZERO,net.minecraft.core.Direction.Axis.Y,rotation,net.minecraft.world.level.block.Mirror.NONE));
+            }
+            for(var entry:cargo.entrySet()){
+                var fluids=new ArrayList<FluidStack>();entry.getValue().forEach(f->fluids.add(f.copy()));int index=0;
+                for(var pos:groups.get(entry.getKey())){
+                    var target=(BlockPos)apply.invoke(transform,pos);
+                    if(!(targetLevel.getBlockEntity(target) instanceof SmartFluidTankBlockEntity member))continue;
+                    int room=com.simibubi.create.content.fluids.tank.FluidTankBlockEntity.getCapacityMultiplier();
+                    var contents=new ArrayList<FluidStack>();
+                    while(room>0&&index<fluids.size()){
+                        var fluid=fluids.get(index);int amount=Math.min(room,fluid.getAmount());contents.add(fluid.copyWithAmount(amount));fluid.shrink(amount);room-=amount;if(fluid.isEmpty())index++;
+                    }
+                    member.restoreMovedMember(contents);
+                }
+            }
+        }catch(ReflectiveOperationException error){throw new IllegalStateException("Sable tank relocation",error);}
+    }
+}
