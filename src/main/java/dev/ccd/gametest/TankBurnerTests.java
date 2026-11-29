@@ -18,7 +18,7 @@ public class TankBurnerTests {
         var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.TANK_BURNER.get().defaultBlockState());
         var be=(TankBlazeBurnerBlockEntity)h.getBlockEntity(pos);
         var handler=dev.ccd.logistics.FluidArmPoint.interactionHandler(h.getLevel(),h.absolutePos(pos),Direction.UP);
-        h.assertTrue(dev.ccd.logistics.FluidArmPoint.canTarget(h.getLevel(),h.absolutePos(pos))&&handler==be.tank,"Arm did not target actual tank");
+        h.assertTrue(dev.ccd.logistics.FluidArmPoint.canTarget(h.getLevel(),h.absolutePos(pos))&&handler==be.openFluidHandler(),"Arm did not target guarded reservoir port");
         h.assertTrue(handler.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE)==0,"Nonfuel accepted");
         h.assertTrue(handler.fill(new FluidStack(Fluids.LAVA,4000),FluidAction.SIMULATE)==4000&&be.tank.isEmpty(),"Simulation mutated storage");
         handler.fill(new FluidStack(Fluids.LAVA,4000),FluidAction.EXECUTE);

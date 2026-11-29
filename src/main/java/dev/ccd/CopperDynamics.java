@@ -557,7 +557,7 @@ public final class CopperDynamics {
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.items() : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLUID_BASIN_BE.get(),
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.fluids() : null);
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,TANK_BURNER_BE.get(),(be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.tank : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,TANK_BURNER_BE.get(),(be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.openFluidHandler() : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,com.simibubi.create.AllBlockEntityTypes.HEATER.get(),
             (be,side)->CCDFeatures.enabled("vanilla_burner_pipe_fueling")?new dev.ccd.compat.SuperLavaFuel(be,true):null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,BUFFER_PUMP_BE.get(),(be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.handler(side) : null);

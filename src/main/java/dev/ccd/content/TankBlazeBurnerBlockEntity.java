@@ -14,8 +14,21 @@ import com.simibubi.create.foundation.fluid.SmartFluidTank;
 /** Native burner with a finite reservoir; all actual fuel acceptance is decided by Create. */
 public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity implements com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation,dev.ccd.api.OpenFluidPort {
     @Override public net.minecraft.core.Direction openFluidFace(){return net.minecraft.core.Direction.UP;}
-    @Override public IFluidHandler openFluidHandler(){return tank;}
+    @Override public IFluidHandler openFluidHandler(){return externalTank;}
     public SmartFluidTank tank;
+    private boolean storageAvailable(){
+        return level!=null&&!isRemoved()&&level.hasChunkAt(worldPosition)
+            &&level.getBlockEntity(worldPosition)==this&&dev.ccd.CCDFeatures.enabled(getBlockState());
+    }
+    private final IFluidHandler externalTank=new IFluidHandler(){
+        @Override public int getTanks(){return tank.getTanks();}
+        @Override public FluidStack getFluidInTank(int slot){return tank.getFluidInTank(slot).copy();}
+        @Override public int getTankCapacity(int slot){return tank.getTankCapacity(slot);}
+        @Override public boolean isFluidValid(int slot,FluidStack fluid){return storageAvailable()&&tank.isFluidValid(slot,fluid);}
+        @Override public int fill(FluidStack fluid,FluidAction action){return storageAvailable()?tank.fill(fluid,action):0;}
+        @Override public FluidStack drain(int amount,FluidAction action){return storageAvailable()?tank.drain(amount,action):FluidStack.EMPTY;}
+        @Override public FluidStack drain(FluidStack fluid,FluidAction action){return storageAvailable()?tank.drain(fluid,action):FluidStack.EMPTY;}
+    };
     private boolean acceptsFuel(FluidStack fluid){
             // Buffer native liquid fuels even while the burner cannot currently take more fuel.
             var bucket=new ItemStack(fluid.getFluid().getBucket());
