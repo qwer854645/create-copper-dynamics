@@ -29,7 +29,8 @@ public final class FluidAccess {
     }
     private static List<Source> resolve(Level level, BlockPos pos, Direction side, Set<BlockPos> visited, int depth) {
         if (level == null || depth > 16 || !level.hasChunkAt(pos) || !visited.add(pos)) return List.of();
-        if (!dev.ccd.CCDFeatures.enabled(level.getBlockState(pos))) return List.of();
+        var sourceState = level.getBlockState(pos);
+        if (!dev.ccd.CCDFeatures.enabled(sourceState)) return List.of();
         var entity = level.getBlockEntity(pos);
         if (entity instanceof FluidAccessBlockEntity access) {
             if (depth != 0 || level.hasNeighborSignal(pos)) return List.of();
@@ -57,7 +58,12 @@ public final class FluidAccess {
         try {
             var handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
             if (handler == null) return List.of();
-            return List.of(new Source(entity instanceof FluidTankBlockEntity tank ? tank.getController() : pos.immutable(), handler, fluid -> true));
+            // Vault shells expose the controller's one tank even without their
+            // own block entity. Count and exclude that physical inventory once.
+            BlockPos identity = sourceState.getBlock() instanceof dev.ccd.content.FluidSourceVaultBlock
+                ? dev.ccd.content.FluidSourceVaultBlock.root(pos,sourceState)
+                : entity instanceof FluidTankBlockEntity tank ? tank.getController() : pos.immutable();
+            return List.of(new Source(identity, handler, fluid -> true));
         } finally { active.remove(pos); if (active.isEmpty()) ACTIVE.remove(); }
     }
 

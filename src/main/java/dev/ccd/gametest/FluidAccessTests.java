@@ -24,6 +24,30 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(CopperDynamics.ID)
 @PrefixGameTestTemplate(false)
 public final class FluidAccessTests {
+    @GameTest(template="empty") public static void vaultShellsShareOneLogisticsInventoryIdentity(GameTestHelper h) {
+        var root=new BlockPos(3,1,3);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+        h.setBlock(root,block);block.setPlacedBy(h.getLevel(),h.absolutePos(root),h.getBlockState(root),null,new ItemStack(block));
+        var vault=(dev.ccd.content.FluidSourceVaultBlockEntity)h.getBlockEntity(root);
+        h.assertTrue(vault.tank.fill(water(750),FluidAction.EXECUTE)==750,"Vault fixture did not accept water");
+        var west=root.west(2);var east=root.east(2);
+        h.setBlock(west,CopperDynamics.FLUID_PACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.WEST));
+        h.setBlock(east,CopperDynamics.FLUID_PACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.EAST));
+        var a=(FluidPackagerBlockEntity)h.getBlockEntity(west);var b=(FluidPackagerBlockEntity)h.getBlockEntity(east);
+        var first=FluidAccess.resolve(h.getLevel(),a.targetFluidPos(),Direction.WEST);
+        var second=FluidAccess.resolve(h.getLevel(),b.targetFluidPos(),Direction.EAST);
+        h.assertTrue(first.size()==1&&second.size()==1,"Shell endpoint did not resolve");
+        h.assertTrue(first.getFirst().identity().equals(h.absolutePos(root))&&second.getFirst().identity().equals(h.absolutePos(root)),"Shells did not resolve to the same controller identity");
+        var token=FluidStockItem.of(water(1));
+        try(var scope=new FluidStockScope(null)){
+            h.assertTrue(a.getAvailableItems().getCountOf(token)+b.getAvailableItems().getCountOf(token)==750,"Vault fluid was counted once per shell");
+        }
+        var excluded=a.targetInventory.getIdentifiedInventory();
+        h.assertTrue(excluded!=null&&b.isTargetingSameInventory(excluded),"Same vault was not recognized as the receiving inventory");
+        try(var scope=new FluidStockScope(excluded)){
+            h.assertTrue(a.getAvailableItems().getCountOf(token)==0&&b.getAvailableItems().getCountOf(token)==0,"Another shell bypassed restock source exclusion");
+        }
+        h.assertTrue(vault.tank.getFluidAmount()==750,"Logistics queries consumed fluid");h.succeed();
+    }
     @GameTest(template="empty")
     public static void placementFindsContainerInsteadOfFollowingClickedFace(GameTestHelper h) {
         var pos=new BlockPos(2,2,2);
