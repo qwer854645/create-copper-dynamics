@@ -9,7 +9,16 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /** A full bucket per native fuel insertion; simulation never changes burner state. */
 public final class SuperLavaFuel implements IFluidHandler {
     private final BlazeBurnerBlockEntity burner;
-    public SuperLavaFuel(BlazeBurnerBlockEntity burner){this.burner=burner;}
+    private final boolean pipe;
+    public SuperLavaFuel(BlazeBurnerBlockEntity burner){this(burner,false);}
+    public SuperLavaFuel(BlazeBurnerBlockEntity burner,boolean pipe){this.burner=burner;this.pipe=pipe;}
+    private boolean available(){
+        var level=burner.getLevel();
+        return level!=null&&!burner.isRemoved()&&level.hasChunkAt(burner.getBlockPos())
+            &&level.getBlockEntity(burner.getBlockPos())==burner
+            &&dev.ccd.CCDFeatures.enabled(burner.getBlockState())
+            &&(!pipe||dev.ccd.CCDFeatures.enabled("vanilla_burner_pipe_fueling"));
+    }
     private ProcessingMedia.Medium medium(){return ProcessingMedia.ALL.getFirst();}
     @Override public int getTanks(){return 1;}
     @Override public FluidStack getFluidInTank(int tank){
@@ -21,7 +30,7 @@ public final class SuperLavaFuel implements IFluidHandler {
         return fluid.isEmpty()?ItemStack.EMPTY:new ItemStack(fluid.getFluid().getBucket());
     }
     @Override public boolean isFluidValid(int tank,FluidStack fluid){
-        if(fluid.isEmpty())return false;
+        if(!available()||fluid.isEmpty())return false;
         var item=fuelItem(fluid);
         return !item.isEmpty()&&((BlazeBurnerFuelInvoker)burner).ccd$tryFuel(item,false,true);
     }
