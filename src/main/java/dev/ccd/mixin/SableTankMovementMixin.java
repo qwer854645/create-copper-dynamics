@@ -17,7 +17,18 @@ import org.spongepowered.asm.mixin.injection.Coerce;
 abstract class SableTankMovementMixin {
     @WrapMethod(method="moveBlocks")
     private static void ccd$moveTanks(ServerLevel level,@Coerce Object transform,Iterable<BlockPos> positions,Operation<Void> original){
-        var parts=new ArrayList<BlockPos>();positions.forEach(p->parts.add(p.immutable()));
+        var parts=new ArrayList<BlockPos>();for(var pos:positions)parts.add(pos.immutable());
+        // A source vault is one device, just as in native Create attachment checks.
+        // Expand a partial Sable selection before snapshots and the actual batch move.
+        var selectedParts=new LinkedHashSet<BlockPos>(parts);
+        for(var pos:parts){
+            var state=level.getBlockState(pos);
+            if(state.getBlock() instanceof dev.ccd.content.FluidSourceVaultBlock){
+                var owner=dev.ccd.content.FluidSourceVaultBlock.controller(level,pos);
+                if(owner!=null)selectedParts.addAll(dev.ccd.content.FluidSourceVaultBlock.volume(owner.getBlockPos(),owner.getBlockState()));
+            }
+        }
+        parts=new ArrayList<>(selectedParts);
         var groups=new HashMap<BlockPos,List<BlockPos>>();
         var cargo=new HashMap<BlockPos,List<FluidStack>>();
         var bridgeFilters=new HashMap<BlockPos,net.minecraft.nbt.CompoundTag>();
@@ -36,7 +47,13 @@ abstract class SableTankMovementMixin {
             var view=root.inventory.snapshot();
             if(view!=null){groups.put(root.getBlockPos(),members);cargo.put(root.getBlockPos(),view.fluids());}
         }
-        original.call(level,transform,parts);
+        boolean previous=dev.ccd.content.FluidSourceVaultBlock.BATCH_RELOCATION.get();
+        dev.ccd.content.FluidSourceVaultBlock.BATCH_RELOCATION.set(true);
+        try{original.call(level,transform,parts);}
+        finally{
+            if(previous)dev.ccd.content.FluidSourceVaultBlock.BATCH_RELOCATION.set(true);
+            else dev.ccd.content.FluidSourceVaultBlock.BATCH_RELOCATION.remove();
+        }
         try{
             var targetLevel=(ServerLevel)transform.getClass().getMethod("getLevel").invoke(transform);
             var apply=transform.getClass().getMethod("apply",BlockPos.class);

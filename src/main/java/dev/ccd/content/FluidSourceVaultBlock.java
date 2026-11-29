@@ -11,6 +11,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.entity.LivingEntity;
 
 public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.simibubi.create.content.equipment.wrench.IWrenchable, com.simibubi.create.api.equipment.goggles.IProxyHoveringInformation, com.simibubi.create.api.contraption.transformable.TransformableBlock {
+    public static final ThreadLocal<Boolean> BATCH_RELOCATION=ThreadLocal.withInitial(()->false);
     @Override public BlockPos getInformationSource(Level level,BlockPos pos,BlockState state){return root(pos,state);}
     public static final IntegerProperty X=IntegerProperty.create("x",0,2),Y=IntegerProperty.create("y",0,2),Z=IntegerProperty.create("z",0,2);
     public static final net.minecraft.world.level.block.state.properties.DirectionProperty UP=net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
@@ -66,7 +67,7 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
         for(var part:volume(pos))level.invalidateCapabilities(part);
     }
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){
-        if(!state.is(next.getBlock())&&!level.isClientSide&&!moving){
+        if(!state.is(next.getBlock())&&!level.isClientSide&&!moving&&!BATCH_RELOCATION.get()){
             var origin=root(pos,state);
             if(level.getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be&&!be.dismantling){
                 be.dismantling=true;var item=be.portable();
