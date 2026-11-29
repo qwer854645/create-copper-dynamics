@@ -72,7 +72,7 @@ public final class CCDConfig {
             "Exact registered fluid ID. Unlisted fluids keep normal rules. Integer values 0..4000; last matching entry wins.",
             "0 is free but still requires matching fluid. Does not enable unavailable processing or disabled fluids.")
             .translation("ccd.configuration.atomizer.fluidConsumptionOverrides")
-            .worldRestart().defineListAllowEmpty("fluidConsumptionOverrides",java.util.List.of(),()->"minecraft:water=5",CCDConfig::validFluidOverride);
+            .worldRestart().defineListAllowEmpty("fluidConsumptionOverrides",java.util.List.of("create:potion=2"),()->"minecraft:water=5",CCDConfig::validFluidOverride);
         ATOMIZER_NORMAL_COST = builder.comment("[in mB per second] Fluid consumed when atomizing a fan-processing medium. Custom recipes may override this.")
             .translation("ccd.configuration.atomizer.normalConsumption")
             .worldRestart().defineInRange("normalConsumption", 10, 1, 4000);
