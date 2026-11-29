@@ -16,14 +16,22 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 @EventBusSubscriber(modid=CopperDynamics.ID)
 public final class HandheldPackageOpening {
     private HandheldPackageOpening() {}
+    private static boolean canUseHands(Player player) {
+        return !player.isSpectator()
+            && dev.ccd.CCDFeatures.enabled(player.getMainHandItem().getItem())
+            && dev.ccd.CCDFeatures.enabled(player.getOffhandItem().getItem());
+    }
     public static boolean applies(Player player) {
-        if(!player.isShiftKeyDown()) return false;
+        if(!player.isShiftKeyDown() || !canUseHands(player)) return false;
         return FluidPackageItem.isFluidPackage(player.getMainHandItem())
             && player.getOffhandItem().getCapability(Capabilities.FluidHandler.ITEM)!=null
             || FluidPackageItem.isFluidPackage(player.getOffhandItem())
             && player.getMainHandItem().getCapability(Capabilities.FluidHandler.ITEM)!=null;
     }
     public static boolean unpack(Player player) {
+        // This event runs before CCDFeatureEvents and cancels the normal item
+        // path. Enforce the same restrictions here, including direct callers.
+        if(!canUseHands(player)) return false;
         InteractionHand parcelHand=FluidPackageItem.isFluidPackage(player.getMainHandItem())?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
         InteractionHand vesselHand=parcelHand==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
         ItemStack parcel=player.getItemInHand(parcelHand),vessels=player.getItemInHand(vesselHand);

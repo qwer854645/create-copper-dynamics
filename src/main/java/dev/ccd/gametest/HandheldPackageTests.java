@@ -14,6 +14,34 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("ccd")
 @PrefixGameTestTemplate(false)
 public class HandheldPackageTests {
+    @GameTest(template="empty") public static void disabledFluidParcelsCannotBeOpenedThroughEitherHand(GameTestHelper h) {
+        var player=h.makeMockPlayer(GameType.SURVIVAL);player.setShiftKeyDown(true);
+        var setting=dev.ccd.CCDFeatures.CONTENT.get("fluid_package");boolean previous=setting.get();
+        try{
+            for(var parcelHand:InteractionHand.values()){
+                var vesselHand=parcelHand==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
+                var parcel=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,1000));
+                var bucket=new ItemStack(Items.BUCKET);
+                player.setItemInHand(parcelHand,parcel.copy());player.setItemInHand(vesselHand,bucket.copy());
+                setting.set(false);setting.clearCache();
+                h.assertTrue(!HandheldPackageOpening.applies(player),"Disabled parcel still intercepted interaction");
+                h.assertTrue(!HandheldPackageOpening.unpack(player),"Direct opening bypassed the parcel switch");
+                h.assertTrue(ItemStack.matches(parcel,player.getItemInHand(parcelHand))&&ItemStack.matches(bucket,player.getItemInHand(vesselHand)),"Disabled opening changed cargo or container");
+                setting.set(true);setting.clearCache();
+                h.assertTrue(HandheldPackageOpening.applies(player)&&HandheldPackageOpening.unpack(player),"Re-enabled parcel remained locked");
+                h.assertTrue(player.getItemInHand(parcelHand).isEmpty()&&player.getItemInHand(vesselHand).is(Items.WATER_BUCKET),"Re-enabled opening changed fluid quantity");
+            }
+        }finally{setting.set(previous);setting.clearCache();}
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void spectatorCannotOpenHeldFluidParcel(GameTestHelper h) {
+        var player=h.makeMockPlayer(GameType.SPECTATOR);player.setShiftKeyDown(true);
+        var parcel=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,1000));var bucket=new ItemStack(Items.BUCKET);
+        player.setItemInHand(InteractionHand.MAIN_HAND,parcel.copy());player.setItemInHand(InteractionHand.OFF_HAND,bucket.copy());
+        h.assertTrue(!HandheldPackageOpening.applies(player)&&!HandheldPackageOpening.unpack(player),"Spectator opened a physical parcel");
+        h.assertTrue(ItemStack.matches(parcel,player.getMainHandItem())&&ItemStack.matches(bucket,player.getOffhandItem()),"Spectator interaction changed cargo");
+        h.succeed();
+    }
     @GameTest(template="empty")
     public static void brassBucketHoldsEightBucketsAndAcceptsTwoParcels(GameTestHelper h) {
         var player=h.makeMockPlayer(GameType.SURVIVAL);player.setShiftKeyDown(true);
