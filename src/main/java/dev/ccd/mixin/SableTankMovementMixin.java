@@ -20,13 +20,9 @@ abstract class SableTankMovementMixin {
         var parts=new ArrayList<BlockPos>();positions.forEach(p->parts.add(p.immutable()));
         var groups=new HashMap<BlockPos,List<BlockPos>>();
         var cargo=new HashMap<BlockPos,List<FluidStack>>();
-        var bridgeFilters=new HashMap<BlockPos,Map<net.minecraft.core.Direction,net.minecraft.nbt.CompoundTag>>();
+        var bridgeFilters=new HashMap<BlockPos,net.minecraft.nbt.CompoundTag>();
         for(var pos:parts)if(level.getBlockEntity(pos) instanceof dev.ccd.content.FluidAccessBlockEntity access&&access.filters!=null){
-            var saved=new EnumMap<net.minecraft.core.Direction,net.minecraft.nbt.CompoundTag>(net.minecraft.core.Direction.class);
-            for(var side:net.minecraft.core.Direction.values()){
-                var filter=access.filters.get(side);if(filter==null)continue;
-                var tag=new net.minecraft.nbt.CompoundTag();filter.write(tag,level.registryAccess(),false);saved.put(side,tag);
-            }
+            var saved=new net.minecraft.nbt.CompoundTag();access.filters.write(saved,level.registryAccess(),false);
             bridgeFilters.put(pos,saved);
         }
         for(var pos:parts)if(level.getBlockEntity(pos) instanceof SmartFluidTankBlockEntity tank){
@@ -46,11 +42,8 @@ abstract class SableTankMovementMixin {
             var apply=transform.getClass().getMethod("apply",BlockPos.class);
             var rotation=(net.minecraft.world.level.block.Rotation)transform.getClass().getMethod("getRotation").invoke(transform);
             for(var entry:bridgeFilters.entrySet())if(targetLevel.getBlockEntity((BlockPos)apply.invoke(transform,entry.getKey())) instanceof dev.ccd.content.FluidAccessBlockEntity access&&access.filters!=null){
-                for(var filter:entry.getValue().entrySet()){
-                    var targetFilter=access.filters.get(rotation.rotate(filter.getKey()));
-                    if(targetFilter!=null)targetFilter.read(filter.getValue(),targetLevel.registryAccess(),false);
-                }
-                access.notifyUpdate();targetLevel.invalidateCapabilities(access.getBlockPos());
+                access.restoreTransformedFilters(entry.getValue(),new com.simibubi.create.content.contraptions.StructureTransform(
+                    BlockPos.ZERO,net.minecraft.core.Direction.Axis.Y,rotation,net.minecraft.world.level.block.Mirror.NONE));
             }
             if(rotation!=net.minecraft.world.level.block.Rotation.NONE)for(var pos:parts){
                 if(targetLevel.getBlockEntity((BlockPos)apply.invoke(transform,pos)) instanceof dev.ccd.content.FluidArmBlockEntity arm)

@@ -1,6 +1,7 @@
 package dev.ccd.content;
 
 import com.mojang.serialization.MapCodec;
+import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import dev.ccd.CopperDynamics;
@@ -8,7 +9,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
@@ -72,14 +75,31 @@ public final class FluidAccessBlock extends DirectionalBlock implements IBE<Flui
         Direction facing = transform.rotateFacing(state.getValue(FACING));
         return state.setValue(FACING, bridge ? axialFacing(facing) : facing);
     }
+    private static Direction wrenchRotationFace(BlockState state, Direction face) {
+        if (state.getValue(FACING).getAxis() == face.getAxis())
+            face=Direction.fromAxisAndDirection(face.getAxis()==Direction.Axis.Y?Direction.Axis.X:Direction.Axis.Y,Direction.AxisDirection.POSITIVE);
+        return face;
+    }
     @Override public BlockState getRotatedBlockState(BlockState state, Direction face) {
         Direction facing = state.getValue(FACING);
-        if (facing.getAxis() == face.getAxis())
-            face=Direction.fromAxisAndDirection(face.getAxis()==Direction.Axis.Y?Direction.Axis.X:Direction.Axis.Y,Direction.AxisDirection.POSITIVE);
+        face = wrenchRotationFace(state, face);
         Direction turned = facing.getClockWise(face.getAxis());
         if (!bridge && face.getAxis() != Direction.Axis.Y && face.getAxisDirection() == Direction.AxisDirection.NEGATIVE)
             turned = facing.getCounterClockWise(face.getAxis());
         return state.setValue(FACING, bridge ? axialFacing(turned) : turned);
+    }
+    @Override public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        InteractionResult result = IWrenchable.super.onWrenched(state, context);
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockState next = level.getBlockState(pos);
+        if (bridge && !level.isClientSide() && next.is(this)
+            && next.getValue(FACING).getAxis() != state.getValue(FACING).getAxis()
+            && level.getBlockEntity(pos) instanceof FluidAccessBlockEntity access) {
+            access.transform(access, new StructureTransform(BlockPos.ZERO,
+                wrenchRotationFace(state, context.getClickedFace()).getAxis(), Rotation.CLOCKWISE_90, Mirror.NONE));
+        }
+        return result;
     }
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         IBE.onRemove(state, level, pos, next);
