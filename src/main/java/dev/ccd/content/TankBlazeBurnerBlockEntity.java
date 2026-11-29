@@ -36,6 +36,8 @@ public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity imp
     @Override public void tick(){
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
         super.tick();
+        // Native creative fuel owns the selected heat level and never consumes fuel.
+        if (isCreative()) return;
         if(level!=null&&!level.isClientSide()&&!tank.isEmpty()){
             var fuel=dev.ccd.compat.LiquidFuelCompat.find(tank.getFluid().getFluid());
             if(fuel!=null){
