@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/** NeoForge block codec and Create IBE type selection only; behavior lives in CCD's smart faucet entity. */
 public final class SmartFaucetBlock extends FaucetBlock {
     public static final MapCodec<SmartFaucetBlock> CODEC = simpleCodec(SmartFaucetBlock::new);
     public SmartFaucetBlock(Properties properties) { super(properties); }

@@ -26,19 +26,6 @@ public final class ImproveFluidCompat {
         var fluid = FluidPackageItem.contents(box);
         if (!fluid.isEmpty()) result.add(fluid.copy());
         for (var entry : CompositePackageItem.fluids(box)) result.add(entry.copy());
-        if(result.isEmpty() && fluidLogisticsLoaded() && !CompositePackageItem.isSealed(box)) {
-            try {
-                var api=Class.forName("com.yision.fluidlogistics.api.packager.PackageResources");
-                var inspection=api.getMethod("inspectPackage",ItemStack.class).invoke(null,box);
-                var resources=(List<?>)call(inspection,"resources",new Class<?>[]{});
-                var ghosts=Class.forName("com.yision.fluidlogistics.compat.ghost.FluidGhostStacks");
-                for(var resource:resources) {
-                    var key=(ItemStack)call(resource,"key",new Class<?>[]{});
-                    var fluidKey=(FluidStack)ghosts.getMethod("getFluid",ItemStack.class).invoke(null,key);
-                    if(!fluidKey.isEmpty())result.add(fluidKey.copyWithAmount((Integer)call(resource,"amount",new Class<?>[]{})));
-                }
-            }catch(ReflectiveOperationException error){throw new IllegalStateException("Fluid Logistics contents",error);}
-        }
         return result;
     }
     public static Object call(Object receiver, String method, Class<?>[] types, Object... args) {
@@ -104,6 +91,10 @@ public final class ImproveFluidCompat {
     @SuppressWarnings("unchecked")
     public static List<BigItemStack> repack(List<ItemStack> fragments, int order, RandomSource random,
         Object batchHelper, IItemHandler inventory) {
+        // We deliberately do not decode the other mod's payload. Refuse ambiguous
+        // mixed orders before consuming input rather than dropping unknown fluid data.
+        if (fluidLogisticsLoaded() && fragments.stream().anyMatch(box -> !CompositePackageItem.isSealed(box)))
+            return List.of();
         int count = 0;
         for (int slot = 0; slot < inventory.getSlots(); slot++) {
             var box = inventory.extractItem(slot, 1, true);

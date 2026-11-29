@@ -13,30 +13,6 @@ import com.simibubi.create.content.logistics.box.PackageItem;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ImproveCompatTests {
-    @GameTest(template="empty") public static void fluidLogisticsMixedSourceOrderPreservesBothPayloads(GameTestHelper h) {
-        if(!Boolean.getBoolean("ccd.improveProbe")||!ImproveFluidCompat.fluidLogisticsLoaded()){h.succeed();return;}
-        try {
-            var water=new FluidStack(Fluids.WATER,1700);
-            var externalToken=(ItemStack)Class.forName("com.yision.fluidlogistics.compat.ghost.FluidGhostStacks").getMethod("fromFluid",FluidStack.class).invoke(null,water);
-            var helper=Class.forName("com.molox.createimp.compat.fluidlogistics.TemplateFluidDisplayHelper");
-            var normalized=(ItemStack)helper.getMethod("normalizeFluidDisplay",ItemStack.class).invoke(null,externalToken);
-            h.assertTrue(ItemStack.isSameItemSameComponents(normalized,FluidStockItem.of(water)),"Same fluid has different Improve identity");
-            var external=(ItemStack)helper.getMethod("createFluidPackageBox",FluidStack.class).invoke(null,water);
-            h.assertTrue(!(external.getItem() instanceof FluidPackageItem),"Test did not create external package");
-            var own=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,2300));
-            PackageItem.addAddress(own,"Mixed");PackageItem.addAddress(external,"Mixed");
-            PackageItem.setOrder(own,991,0,true,0,false,null);PackageItem.setOrder(external,991,0,true,1,true,null);
-            var pos=new net.minecraft.core.BlockPos(2,2,2);
-            h.setBlock(pos,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse("createimp:batch_repackager")));
-            var machine=h.getBlockEntity(pos);var input=new ItemStackHandler(2);input.setStackInSlot(0,own);input.setStackInSlot(1,external);
-            var attempt=machine.getClass().getDeclaredMethod("attemptToRepackage",net.neoforged.neoforge.items.IItemHandler.class);attempt.setAccessible(true);attempt.invoke(machine,input);
-            var queued=machine.getClass().getSuperclass().getDeclaredField("queuedExitingPackages");queued.setAccessible(true);
-            @SuppressWarnings("unchecked") var output=(List<com.simibubi.create.content.logistics.BigItemStack>)queued.get(machine);
-            int total=0;for(var entry:output)for(var fluid:ImproveFluidCompat.fluids(entry.stack))total+=fluid.getAmount()*entry.count;
-            h.assertTrue(total==4000&&input.getStackInSlot(0).isEmpty()&&input.getStackInSlot(1).isEmpty(),"Mixed source order lost cargo or stalled: "+total);
-            org.slf4j.LoggerFactory.getLogger("CCD-Improve-Test").info("PASS Fluid Logistics and CCD mixed order: 1700 + 2300 = 4000 mB");h.succeed();
-        }catch(ReflectiveOperationException e){throw new RuntimeException(e);}
-    }
     @GameTest(template="empty") public static void warehouseFullStorageAndChangedDemandRejectWholeParcel(GameTestHelper h) {
         if(!Boolean.getBoolean("ccd.improveProbe")){h.succeed();return;}
         try {

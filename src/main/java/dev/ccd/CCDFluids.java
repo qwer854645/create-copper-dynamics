@@ -66,9 +66,7 @@ public final class CCDFluids {
     public static Fluid powderSnow() {
         var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("createcraftedbeginning","slush");
         if(net.minecraft.core.registries.BuiltInRegistries.FLUID.containsKey(id))return net.minecraft.core.registries.BuiltInRegistries.FLUID.get(id);
-        var logistics=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("fluidlogistics","powder_snow");
-        return net.minecraft.core.registries.BuiltInRegistries.FLUID.containsKey(logistics)
-            ? net.minecraft.core.registries.BuiltInRegistries.FLUID.get(logistics) : POWDER_SNOW.get();
+        return POWDER_SNOW.get();
     }
     public static boolean isPowderSnow(Fluid fluid) {
         return fluid.getFluidType()==POWDER_SNOW_TYPE.get() || fluid.isSame(powderSnow());
