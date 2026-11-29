@@ -155,7 +155,7 @@ public class SableCompatTests {
         if(!net.neoforged.fml.ModList.get().isLoaded("sable")){h.succeed();return;}
         try{
             var origin=h.absolutePos(new BlockPos(3,3,3));var destination=origin.above(20);
-            var blocks=java.util.List.of(CopperDynamics.REDSTONE_FLUID_VALVE.get(),CopperDynamics.THREE_WAY_VALVE.get(),CopperDynamics.FLUID_ACCESS_PORT.get(),CopperDynamics.COPPER_WATER_SUPPLY.get());
+            var blocks=java.util.List.of(CopperDynamics.REDSTONE_FLUID_VALVE.get(),CopperDynamics.THREE_WAY_VALVE.get(),CopperDynamics.FLUID_ACCESS_PORT.get(),CopperDynamics.COPPER_WATER_SUPPLY.get(),CopperDynamics.REDSTONE_FLUID_PUMP.get());
             var positions=new java.util.ArrayList<BlockPos>();
             for(int i=0;i<blocks.size();i++){
                 var pos=origin.offset(i*3,0,0);positions.add(pos);

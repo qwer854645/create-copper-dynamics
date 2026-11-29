@@ -14,7 +14,12 @@ public final class RedstoneFluidPumpBlockEntity extends PumpBlockEntity {
     public final net.createmod.catnip.animation.LerpedFloat pointer=net.createmod.catnip.animation.LerpedFloat.linear().startWithValue(0);
     public RedstoneFluidPumpBlockEntity(BlockPos pos,BlockState state) { super(CopperDynamics.REDSTONE_FLUID_PUMP_BE.get(),pos,state); }
     @Override public boolean isPullingOnSide(boolean front) { return super.isPullingOnSide(front)^getBlockState().getValue(RedstoneFluidPumpBlock.POWERED); }
-    @Override public void initialize() { super.initialize();pointer.startWithValue(getBlockState().getValue(RedstoneFluidPumpBlock.POWERED)?1:0);if(level!=null && !level.isClientSide()) updatePressureChange(); }
+    @Override public void initialize() {
+        super.initialize();
+        if(level!=null)RedstoneFluidPumpBlock.updateSignal(level,worldPosition);
+        pointer.startWithValue(getBlockState().getValue(RedstoneFluidPumpBlock.POWERED)?1:0);
+        if(level!=null && !level.isClientSide())updatePressureChange();
+    }
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
         super.tick();

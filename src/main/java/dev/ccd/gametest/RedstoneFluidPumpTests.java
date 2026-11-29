@@ -10,6 +10,27 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class RedstoneFluidPumpTests {
+ @GameTest(template="empty") public static void movedPumpUsesDestinationRedstoneInsteadOfSavedSignal(GameTestHelper h){
+  var source=new BlockPos(2,2,2);var destination=new BlockPos(5,2,2);var block=CopperDynamics.REDSTONE_FLUID_PUMP.get();
+  try{
+   for(boolean powered:new boolean[]{true,false}){
+    h.setBlock(source,net.minecraft.world.level.block.Blocks.AIR);h.setBlock(destination,net.minecraft.world.level.block.Blocks.AIR);
+    h.setBlock(source.above(),powered?net.minecraft.world.level.block.Blocks.AIR:net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK);
+    h.setBlock(destination.above(),powered?net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK:net.minecraft.world.level.block.Blocks.AIR);
+    h.setBlock(source,block.defaultBlockState().setValue(RedstoneFluidPumpBlock.POWERED,!powered));
+    h.assertTrue(h.getBlockState(source).getValue(RedstoneFluidPumpBlock.POWERED)==!powered,"Source signal fixture incorrect");
+    var contraption=new com.simibubi.create.content.contraptions.bearing.BearingContraption(false,Direction.UP);
+    h.assertTrue(contraption.assemble(h.getLevel(),h.absolutePos(source).below()),"Redstone pump capture failed");
+    contraption.getStorage().initialize();contraption.removeBlocksFromWorld(h.getLevel(),BlockPos.ZERO);
+    var restored=com.simibubi.create.content.contraptions.Contraption.fromNBT(h.getLevel(),contraption.writeNBT(h.getLevel().registryAccess(),false),false);
+    restored.addBlocksToWorld(h.getLevel(),new com.simibubi.create.content.contraptions.StructureTransform(h.absolutePos(destination),Direction.Axis.Y,net.minecraft.world.level.block.Rotation.NONE,net.minecraft.world.level.block.Mirror.NONE));
+    var pump=(RedstoneFluidPumpBlockEntity)h.getBlockEntity(destination);pump.initialize();
+    h.assertTrue(pump.getBlockState().getValue(RedstoneFluidPumpBlock.POWERED)==powered,"Moved pump kept its source redstone signal");
+    h.assertTrue(pump.isPullingOnSide(true)==powered&&pump.isPullingOnSide(false)!=powered,"Moved pump did not rebuild its pull/push roles");
+   }
+   h.succeed();
+  }catch(com.simibubi.create.content.contraptions.AssemblyException error){throw new RuntimeException(error);}
+ }
  @GameTest(template="empty") public static void wrenchReachesAllSixFacings(GameTestHelper h) {
   var block=CopperDynamics.REDSTONE_FLUID_PUMP.get();
   var reached=java.util.EnumSet.noneOf(Direction.class);

@@ -31,6 +31,7 @@ public final class RedstoneFluidPumpBlock extends PumpBlock implements com.simib
     @Override public BlockState transform(BlockState state,com.simibubi.create.content.contraptions.StructureTransform transform){return PumpOrientation.transform(state,ROLL,transform);}
     @Override public void onPlace(BlockState state,Level level,BlockPos pos,BlockState old,boolean moving) {
         super.onPlace(state,level,pos,old,moving);
+        updateSignal(level,pos);
         if(!level.isClientSide()&&old.getBlock()==this&&(old.getValue(FACING)!=state.getValue(FACING)||old.getValue(ROLL)!=state.getValue(ROLL))) {
             for(Direction side:new Direction[]{old.getValue(FACING),old.getValue(FACING).getOpposite()}) {
                 var neighbor=pos.relative(side);
@@ -42,7 +43,12 @@ public final class RedstoneFluidPumpBlock extends PumpBlock implements com.simib
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return super.getStateForPlacement(context).setValue(POWERED,context.getLevel().hasNeighborSignal(context.getClickedPos())); }
     @Override public void neighborChanged(BlockState state,Level level,BlockPos pos,Block block,BlockPos from,boolean moving) {
         super.neighborChanged(state,level,pos,block,from,moving);
-        if(level.isClientSide()) return;
+        updateSignal(level,pos);
+    }
+    public static void updateSignal(Level level,BlockPos pos) {
+        if(level.isClientSide()||!level.hasChunkAt(pos))return;
+        var state=level.getBlockState(pos);
+        if(!(state.getBlock() instanceof RedstoneFluidPumpBlock))return;
         boolean powered=level.hasNeighborSignal(pos);
         if(powered!=state.getValue(POWERED)) {
             level.setBlockAndUpdate(pos,state.setValue(POWERED,powered));

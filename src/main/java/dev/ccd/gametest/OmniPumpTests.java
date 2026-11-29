@@ -17,6 +17,43 @@ import net.minecraft.world.level.material.Fluids;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class OmniPumpTests {
+    @GameTest(template="empty") public static void nativeStructureTransformsRemapEveryConfiguredFace(GameTestHelper h){
+        var state=transformFixture();
+        for(var axis:Direction.Axis.values())for(var rotation:net.minecraft.world.level.block.Rotation.values())for(var mirror:net.minecraft.world.level.block.Mirror.values()){
+            var transform=new com.simibubi.create.content.contraptions.StructureTransform(BlockPos.ZERO,axis,rotation,mirror);
+            var actual=transform.apply(state);
+            for(var side:Direction.values()){
+                var target=transform.rotateFacing(transform.mirrorFacing(side));
+                h.assertTrue(OmniPumpBlock.mode(actual,target)==OmniPumpBlock.mode(state,side),"Configured port lost: "+axis+"/"+rotation+"/"+mirror+"/"+side);
+            }
+        }
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void nativeContraptionRoundTripKeepsOmniPumpPorts(GameTestHelper h){
+        var pos=new BlockPos(3,3,3);var absolute=h.absolutePos(pos);var state=transformFixture();h.setBlock(pos,state);
+        try{
+            var contraption=new com.simibubi.create.content.contraptions.bearing.BearingContraption(false,Direction.UP);
+            h.assertTrue(contraption.assemble(h.getLevel(),absolute.below()),"Omni pump capture failed");
+            contraption.getStorage().initialize();contraption.removeBlocksFromWorld(h.getLevel(),BlockPos.ZERO);
+            var restored=com.simibubi.create.content.contraptions.Contraption.fromNBT(h.getLevel(),contraption.writeNBT(h.getLevel().registryAccess(),false),false);
+            var transform=new com.simibubi.create.content.contraptions.StructureTransform(absolute,Direction.Axis.X,net.minecraft.world.level.block.Rotation.CLOCKWISE_90,net.minecraft.world.level.block.Mirror.NONE);
+            restored.addBlocksToWorld(h.getLevel(),transform);
+            var actual=h.getBlockState(pos);var block=CopperDynamics.OMNI_PUMP.get();
+            for(var side:Direction.values()){
+                var target=transform.rotateFacing(side);
+                h.assertTrue(OmniPumpBlock.mode(actual,target)==OmniPumpBlock.mode(state,side),"Disassembly left a port on its old face");
+                h.assertTrue(block.hasShaftTowards(h.getLevel(),absolute,actual,target)==(OmniPumpBlock.mode(state,side)==OmniPumpBlock.SHAFT),"Shaft did not follow rotation");
+            }
+            h.succeed();
+        }catch(com.simibubi.create.content.contraptions.AssemblyException error){throw new RuntimeException(error);}
+    }
+    private static net.minecraft.world.level.block.state.BlockState transformFixture(){
+        return CopperDynamics.OMNI_PUMP.get().defaultBlockState()
+            .setValue(OmniPumpBlock.PORTS.get(Direction.WEST),OmniPumpBlock.INPUT)
+            .setValue(OmniPumpBlock.PORTS.get(Direction.NORTH),OmniPumpBlock.OUTPUT)
+            .setValue(OmniPumpBlock.PORTS.get(Direction.SOUTH),OmniPumpBlock.INPUT)
+            .setValue(OmniPumpBlock.PORTS.get(Direction.UP),OmniPumpBlock.SHAFT);
+    }
     @GameTest(template="empty") public static void cyclesOnlyClickedFace(GameTestHelper h){
         var pos=new BlockPos(2,2,2);var block=CopperDynamics.OMNI_PUMP.get();h.setBlock(pos,block.defaultBlockState());
         var player=net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());

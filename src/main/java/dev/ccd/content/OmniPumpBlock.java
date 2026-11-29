@@ -16,7 +16,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /** Every physical face is configured independently: closed, inlet, outlet, shaft. */
-public final class OmniPumpBlock extends KineticBlock implements IBE<OmniPumpBlockEntity>, IWrenchable {
+public final class OmniPumpBlock extends KineticBlock implements IBE<OmniPumpBlockEntity>, IWrenchable,
+    com.simibubi.create.api.contraption.transformable.TransformableBlock {
     public static final int CLOSED=0,INPUT=1,OUTPUT=2,SHAFT=3;
     public static final java.util.Map<Direction,IntegerProperty> PORTS=new java.util.EnumMap<>(Direction.class);
     static {for(var side:Direction.values())PORTS.put(side,IntegerProperty.create(side.getName(),0,3));}
@@ -43,6 +44,9 @@ public final class OmniPumpBlock extends KineticBlock implements IBE<OmniPumpBlo
     private BlockState mapped(BlockState state,java.util.function.UnaryOperator<Direction> mapping){var result=state;for(var side:Direction.values())result=result.setValue(PORTS.get(mapping.apply(side)),mode(state,side));return result;}
     @Override public BlockState rotate(BlockState state,net.minecraft.world.level.block.Rotation rotation){return mapped(state,rotation::rotate);}
     @Override public BlockState mirror(BlockState state,net.minecraft.world.level.block.Mirror mirror){return mapped(state,mirror::mirror);}
+    @Override public BlockState transform(BlockState state,com.simibubi.create.content.contraptions.StructureTransform transform){
+        return mapped(state,side->transform.rotateFacing(transform.mirrorFacing(side)));
+    }
     @Override public Class<OmniPumpBlockEntity> getBlockEntityClass(){return OmniPumpBlockEntity.class;}
     @Override public BlockEntityType<? extends OmniPumpBlockEntity> getBlockEntityType(){return CopperDynamics.OMNI_PUMP_BE.get();}
 }
