@@ -4,6 +4,9 @@
   "package": "dev.ccd.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "VaultPumpEndpointMixin",
+    "VaultFluidCapabilityMixin",
+    "VaultPipeEndpointMixin",
     "SableTankMovementMixin",
     "SmartTankContraptionPlacementMixin",
     "FluidBasinMovementInventoryMixin",

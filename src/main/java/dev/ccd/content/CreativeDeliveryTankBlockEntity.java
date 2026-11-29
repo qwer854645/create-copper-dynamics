@@ -48,6 +48,15 @@ public final class CreativeDeliveryTankBlockEntity extends SmartBlockEntity impl
     @Override public void tick(){
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
         super.tick();if(level==null||level.isClientSide())return;
+        // A direct capability endpoint need not have a block entity (vault shell).
+        // Native pipe discovery cannot represent that endpoint; use its sided API.
+        var outlet=getBlockState().getValue(CreativeDeliveryTankBlock.FACING);
+        var endpoint=worldPosition.relative(outlet);
+        if(!selected.isEmpty()&&level.hasChunkAt(endpoint)
+            &&com.simibubi.create.content.fluids.FluidPropagator.getPipe(level,endpoint)==null){
+            var target=level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,endpoint,outlet.getOpposite());
+            if(target!=null){target.fill(selected.copyWithAmount(RATE),IFluidHandler.FluidAction.EXECUTE);return;}
+        }
         if(!pressureDirty)return;
         pressureDirty=false;
         var side=getBlockState().getValue(CreativeDeliveryTankBlock.FACING);var next=worldPosition.relative(side);
