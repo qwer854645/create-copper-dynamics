@@ -186,21 +186,7 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
     /** Inspect declared recipe outputs without rolling random results during preflight. */
     public boolean acceptsFillingOutput(ItemStack item,FluidStack offered,int required) {
         if(!outputMode || filtering.getFilter().isEmpty())return true;
-        var input=new net.minecraft.world.item.crafting.SingleRecipeInput(item.copy());
-        var assembly=com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe.getRecipe(level,input,
-            com.simibubi.create.AllRecipeTypes.FILLING.getType(),com.simibubi.create.content.fluids.transfer.FillingRecipe.class,
-            holder->holder.value().matches(input,level)&&holder.value().getRequiredFluid().test(offered));
-        if(assembly.isPresent())return assembly.get().value().getRollableResults().stream()
-            .anyMatch(output->output.getChance()>0&&filtering.test(output.getStack()));
-        net.minecraft.world.item.crafting.RecipeType<com.simibubi.create.content.fluids.transfer.FillingRecipe> fillingType=com.simibubi.create.AllRecipeTypes.FILLING.getType();
-        var recipe=level.getRecipeManager().getAllRecipesFor(fillingType).stream()
-            .map(net.minecraft.world.item.crafting.RecipeHolder::value)
-            .filter(value->value.matches(input,level)&&value.getRequiredFluid().test(offered)).findFirst();
-        if(recipe.isPresent())return recipe.get().getRollableResults().stream()
-            .anyMatch(output->output.getChance()>0&&filtering.test(output.getStack()));
-        var copy=item.copy();var fluid=offered.copy();
-        var result=com.simibubi.create.content.fluids.transfer.GenericItemFilling.fillItem(level,required,copy,fluid);
-        return !result.isEmpty()&&filtering.test(result);
+        return dev.ccd.logistics.FillingOutputFilter.accepts(level,item,offered,required,filtering::test);
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
         super.addToGoggleTooltip(tooltip, sneaking);

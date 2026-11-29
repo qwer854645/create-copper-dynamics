@@ -11,6 +11,21 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class PortablePumpTests {
+    @GameTest(template="empty") public static void handDriveSaveReloadRestoresRemainingTimeAndDirection(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.PORTABLE_PUMP.get());
+        var pump=(PortableFluidPumpBlockEntity)h.getBlockEntity(pos);
+        pump.turn(true);
+        for(int i=0;i<3;i++)pump.tick();
+        var saved=pump.saveWithFullMetadata(h.getLevel().registryAccess());
+        h.assertTrue(saved.getInt("ManualTicks")==7&&saved.getBoolean("ManualBackwards"),"Manual source state was not saved");
+        pump.turn(false);pump.loadWithComponents(saved,h.getLevel().registryAccess());
+        h.assertTrue(pump.getGeneratedSpeed()==-32&&pump.getTheoreticalSpeed()==-32,"Reload changed hand-drive direction");
+        for(int i=0;i<6;i++)pump.tick();
+        h.assertTrue(pump.getGeneratedSpeed()==-32,"Reload discarded remaining hand-drive time");
+        pump.tick();
+        h.assertTrue(pump.getGeneratedSpeed()==0&&pump.getTheoreticalSpeed()==0,"Reloaded hand drive did not expire");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void allPortablePosesRotateShapeAndShaft(GameTestHelper h){
         var block=CopperDynamics.PORTABLE_PUMP.get();var pos=new BlockPos(2,2,2);
         for(var front:Direction.values())for(int roll=0;roll<4;roll++){

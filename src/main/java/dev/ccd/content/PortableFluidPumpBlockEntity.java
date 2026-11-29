@@ -66,11 +66,13 @@ public final class PortableFluidPumpBlockEntity extends PortablePumpBaseBlockEnt
     }
     @Override protected void write(CompoundTag tag,HolderLookup.Provider registries,boolean packet) {
         super.write(tag,registries,packet);
-        if(packet) { tag.putInt("ManualTicks",manualTicks);tag.putBoolean("ManualBackwards",backwards); }
+        // Like the native hand crank, persist the remaining source lifetime as
+        // well as its direction; the parent also persists its kinetic speed.
+        tag.putInt("ManualTicks",manualTicks);tag.putBoolean("ManualBackwards",backwards);
     }
     @Override protected void read(CompoundTag tag,HolderLookup.Provider registries,boolean packet) {
+        manualTicks=Math.clamp(tag.getInt("ManualTicks"),0,10);backwards=tag.getBoolean("ManualBackwards");
         super.read(tag,registries,packet);
-        if(packet) { manualTicks=tag.getInt("ManualTicks");backwards=tag.getBoolean("ManualBackwards"); }
     }
     @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip,boolean sneaking) {
         super.addToGoggleTooltip(tooltip,sneaking);
