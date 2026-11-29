@@ -70,6 +70,7 @@ public final class CCDClient {
     }
 
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(CopperDynamics.WIRE_MESH_LAVA_CAGE_BE.get(),LavaCageRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.TANK_BURNER_BE.get(),TankBlazeBurnerRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.FLOW_METER_BE.get(),FlowMeterRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.OMNI_PUMP_BE.get(),OmniPumpRenderer::new);
