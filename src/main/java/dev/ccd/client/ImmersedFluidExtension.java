@@ -62,6 +62,8 @@ public class ImmersedFluidExtension implements IClientFluidTypeExtensions {
         if (entity == null) return 0;
         var pos = camera.getBlockPosition();
         var state = entity.level().getFluidState(pos);
+        if (state.isEmpty() || IClientFluidTypeExtensions.of(state) != this) return 0;
+        if (state.getType().isSame(entity.level().getFluidState(pos.above()).getType())) return 1;
         return Mth.clamp((float) (pos.getY() + state.getHeight(entity.level(), pos) - camera.getPosition().y) * 4, 0, 1);
     }
 
