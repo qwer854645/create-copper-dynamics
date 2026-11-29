@@ -7,6 +7,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class FluidRepackagerBlockEntity extends RepackagerBlockEntity {
+    private final net.neoforged.neoforge.items.IItemHandler externalItems=new dev.ccd.logistics.LiveItemPort(this,()->inventory);
+    public net.neoforged.neoforge.items.IItemHandler externalItems(){return externalItems;}
     @Override protected void attemptToRepackage(net.neoforged.neoforge.items.IItemHandler inventory) {
         if(!dev.ccd.CCDFeatures.enabled(getBlockState()) || !dev.ccd.CCDFeatures.enabled("composite_package"))return;
         var plan=dev.ccd.logistics.DirectFluidPacking.plan(inventory);

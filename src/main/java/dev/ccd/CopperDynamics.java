@@ -572,9 +572,9 @@ public final class CopperDynamics {
             (stack, context) -> CCDFeatures.enabled("brass_bucket") ? new FluidHandlerItemStack(COPPER_BUCKET_FLUID, stack, CopperBucketItem.BRASS_CAPACITY) : null, BRASS_BUCKET.get());
         // Use the native handler so frogports also recognize the direct packager path.
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FLUID_PACKAGER_BE.get(),
-            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.inventory : null);
+            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.externalItems() : null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FLUID_REPACKAGER_BE.get(),
-            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.inventory : null);
+            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.externalItems() : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SMART_FLUID_TANK_BE.get(),
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.inventory : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COPPER_WATER_BASIN_BE.get(),

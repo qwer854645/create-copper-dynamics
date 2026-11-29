@@ -34,6 +34,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import org.jetbrains.annotations.Nullable;
 
 public final class FluidPackagerBlockEntity extends PackagerBlockEntity implements IHaveGoggleInformation {
+    private final net.neoforged.neoforge.items.IItemHandler externalItems=new dev.ccd.logistics.LiveItemPort(this,()->inventory);
+    public net.neoforged.neoforge.items.IItemHandler externalItems(){return externalItems;}
     private FluidStack filter = FluidStack.EMPTY;
     private FluidStack recovery = FluidStack.EMPTY;
     private ItemStack compositeRecovery = ItemStack.EMPTY;
