@@ -8,6 +8,54 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class AtomizerConsumptionTests {
+    @GameTest(template="empty") public static void forcedCostsTakePrecedenceAndUnlistedFluidsKeepMultipliers(GameTestHelper h){
+        var global=CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER;
+        var multipliers=CCDConfig.ATOMIZER_FLUID_MULTIPLIERS;
+        var overrides=CCDConfig.ATOMIZER_FLUID_OVERRIDES;
+        double oldGlobal=global.get();var oldMultipliers=multipliers.get();var oldOverrides=overrides.get();
+        try{
+            global.set(0d);global.clearCache();
+            multipliers.set(java.util.List.of("minecraft:water=100"));multipliers.clearCache();
+            overrides.set(java.util.List.of("minecraft:water=3","minecraft:water=7","minecraft:lava=0"));overrides.clearCache();
+            var water=new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,1000);
+            var lava=new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.LAVA,1000);
+            h.assertTrue(FluidAtomizerBlockEntity.consumptionAmount(4000,water)==7,"Override must beat global zero and use last entry");
+            global.set(2d);global.clearCache();
+            h.assertTrue(FluidAtomizerBlockEntity.consumptionAmount(1,water)==7,"Base cost or multipliers changed forced cost");
+            h.assertTrue(FluidAtomizerBlockEntity.consumptionAmount(4000,lava)==0,"Zero override ignored");
+            var slime=new net.neoforged.neoforge.fluids.FluidStack(CCDFluids.SLIME.get(),1);
+            h.assertTrue(FluidAtomizerBlockEntity.consumptionAmount(10,slime)==20,"Unlisted fluid did not retain normal cost");
+        }finally{
+            global.set(oldGlobal);global.clearCache();multipliers.set(oldMultipliers);multipliers.clearCache();
+            overrides.set(oldOverrides);overrides.clearCache();
+        }h.succeed();
+    }
+    @GameTest(template="empty") public static void forcedCostDrainsOncePerIntervalAndStillRequiresMedium(GameTestHelper h) throws Exception {
+        var global=CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER;var overrides=CCDConfig.ATOMIZER_FLUID_OVERRIDES;
+        double oldGlobal=global.get();var oldOverrides=overrides.get();
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.FLUID_ATOMIZER.get());
+        var atomizer=(FluidAtomizerBlockEntity)h.getBlockEntity(pos);
+        var prepare=FluidAtomizerBlockEntity.class.getDeclaredMethod("prepareMist");prepare.setAccessible(true);
+        var paidUntil=FluidAtomizerBlockEntity.class.getDeclaredField("paidUntil");paidUntil.setAccessible(true);
+        try{
+            global.set(0d);global.clearCache();
+            overrides.set(java.util.List.of("ccd:smoking_fluid=7"));overrides.clearCache();atomizer.setSpeed(32);
+            prepare.invoke(atomizer);h.assertTrue(!atomizer.mistActive(),"Override enabled empty atomizer");
+            var medium=dev.ccd.compat.ProcessingMedia.ALL.stream().filter(m->m.id.equals("smoking_fluid")).findFirst().orElseThrow();
+            var handler=atomizer.fluidHandler(null);
+            handler.fill(new net.neoforged.neoforge.fluids.FluidStack(medium.source.get(),1000),net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            prepare.invoke(atomizer);
+            h.assertTrue(atomizer.mistActive()&&handler.getFluidInTank(0).getAmount()==993,"Forced cost did not drain despite global zero");
+            h.assertTrue(paidUntil.getLong(atomizer)==h.getLevel().getGameTime()+20,"Override changed native interval");
+            prepare.invoke(atomizer);h.assertTrue(handler.getFluidInTank(0).getAmount()==993,"Consumed twice within paid interval");
+            handler.drain(1000,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            prepare.invoke(atomizer);h.assertTrue(!atomizer.mistActive(),"Override continued with no medium");
+            overrides.set(java.util.List.of("ccd:smoking_fluid=0"));overrides.clearCache();
+            handler.fill(new net.neoforged.neoforge.fluids.FluidStack(medium.source.get(),1),net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            prepare.invoke(atomizer);h.assertTrue(atomizer.mistActive()&&handler.getFluidInTank(0).getAmount()==1,"Zero override consumed required medium");
+        }finally{global.set(oldGlobal);global.clearCache();overrides.set(oldOverrides);overrides.clearCache();}
+        h.succeed();
+    }
     @GameTest(template="empty") public static void perFluidCostsMultiplyGlobalAndRoundOnce(GameTestHelper h){
         var global=CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER;var fluids=CCDConfig.ATOMIZER_FLUID_MULTIPLIERS;
         double oldGlobal=global.get();var oldFluids=fluids.get();

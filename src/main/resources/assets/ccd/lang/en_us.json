@@ -1,6 +1,8 @@
 {
+  "ccd.configuration.atomizer.fluidConsumptionOverrides": "Forced Per-Fluid Consumption",
+  "ccd.configuration.atomizer.fluidConsumptionOverrides.tooltip": "Final mB per consumption interval by fluid ID, e.g. minecraft:water=5. Overrides recipe/base costs and all multipliers, including a zero global multiplier. Range 0–4000; interval unchanged and matching fluid required.",
   "ccd.configuration.atomizer.fluidConsumptionMultipliers": "Per-Fluid Consumption Multipliers",
-  "ccd.configuration.atomizer.fluidConsumptionMultipliers.tooltip": "Fluid ID multipliers, e.g. minecraft:water=0.5. Multiplies the global consumption multiplier; unlisted fluids use 1. A zero global multiplier still consumes nothing.",
+  "ccd.configuration.atomizer.fluidConsumptionMultipliers.tooltip": "Fluid ID multipliers, e.g. minecraft:water=0.5. Multiplies the global consumption multiplier; unlisted fluids use 1. A zero global multiplier consumes nothing unless a forced cost is configured. Forced costs take precedence over all multipliers.",
   "ccd.goggles.output_mode_label": "Output Mode:",
   "ccd.valve.state": "Valve State:",
   "ccd.valve.route": "Current Route:",

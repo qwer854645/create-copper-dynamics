@@ -1,6 +1,8 @@
 {
+  "ccd.configuration.atomizer.fluidConsumptionOverrides": "各流体强制消耗量",
+  "ccd.configuration.atomizer.fluidConsumptionOverrides.tooltip": "按流体 ID 强制指定每次消耗量，单位 mB，例如 minecraft:water=5。最高优先级，覆盖配方、基础消耗和全部倍率，全局为 0 时仍生效。范围 0–4000；不改变消耗间隔，仍需匹配流体。",
   "ccd.configuration.atomizer.fluidConsumptionMultipliers": "各流体消耗倍率",
-  "ccd.configuration.atomizer.fluidConsumptionMultipliers.tooltip": "按流体 ID 设置消耗倍率，例如 minecraft:water=0.5。与全局消耗倍率相乘，未列出的流体按 1 倍计算；全局为 0 时仍不消耗。",
+  "ccd.configuration.atomizer.fluidConsumptionMultipliers.tooltip": "按流体 ID 设置消耗倍率，例如 minecraft:water=0.5。与全局消耗倍率相乘，未列出的流体按 1 倍计算；未设置强制消耗量时，全局为 0 则不消耗。强制消耗量优先于所有倍率。",
   "ccd.goggles.output_mode_label": "输出模式：",
   "ccd.valve.state": "阀门状态：",
   "ccd.valve.route": "当前通路：",

@@ -14,6 +14,7 @@ public final class CCDConfig {
     public static final ModConfigSpec.IntValue ATOMIZER_NORMAL_COST, ATOMIZER_POTION_COST;
     public static final ModConfigSpec.DoubleValue ATOMIZER_CONSUMPTION_MULTIPLIER;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ATOMIZER_FLUID_MULTIPLIERS;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ATOMIZER_FLUID_OVERRIDES;
     public static final ModConfigSpec.IntValue PORTABLE_FLOW, PORTABLE_RANGE;
 
     static {
@@ -53,7 +54,7 @@ public final class CCDConfig {
         ATOMIZER_CONSUMPTION_MULTIPLIER = builder.comment(
             "Multiplier for all atomizer fluid consumption, including custom recipe costs.",
             "0 consumes no fluid but still requires a matching fluid in the tank. 1 uses the configured/recipe cost.",
-            "Positive fractional costs round up to one mB per consumption interval.")
+            "Positive fractional costs round up to one mB per consumption interval. Per-fluid forced overrides take precedence.")
             .translation("ccd.configuration.atomizer.consumptionMultiplier")
             .worldRestart().defineInRange("consumptionMultiplier", 0.0, 0.0, 100.0);
         ATOMIZER_FLUID_MULTIPLIERS = builder.comment(
@@ -61,9 +62,17 @@ public final class CCDConfig {
             "Final cost = configured/recipe cost * consumptionMultiplier * matching fluid multiplier, rounded up.",
             "Unlisted fluids use 1.0. Values range from 0 to 100. The last entry for an ID wins.",
             "Matches the exact registered fluid ID; potion variants share the potion fluid's multiplier.",
-            "A zero global multiplier still makes every fluid free. A matching fluid is always required.")
+            "A zero global multiplier makes fluids free unless a forced override is present. A matching fluid is always required.")
             .translation("ccd.configuration.atomizer.fluidConsumptionMultipliers")
             .worldRestart().defineListAllowEmpty("fluidConsumptionMultipliers",java.util.List.of(),()->"minecraft:water=1.0",CCDConfig::validFluidMultiplier);
+        ATOMIZER_FLUID_OVERRIDES = builder.comment(
+            "Forced per-fluid final costs, in mB per consumption interval: [\"minecraft:water=5\", \"create:potion=20\"].",
+            "Highest priority: replaces recipe/base costs and bypasses global and per-fluid multipliers, even when global is 0.",
+            "Does not change the consumption interval: native processing uses 20 ticks; custom recipes keep their interval.",
+            "Exact registered fluid ID. Unlisted fluids keep normal rules. Integer values 0..4000; last matching entry wins.",
+            "0 is free but still requires matching fluid. Does not enable unavailable processing or disabled fluids.")
+            .translation("ccd.configuration.atomizer.fluidConsumptionOverrides")
+            .worldRestart().defineListAllowEmpty("fluidConsumptionOverrides",java.util.List.of(),()->"minecraft:water=5",CCDConfig::validFluidOverride);
         ATOMIZER_NORMAL_COST = builder.comment("[in mB per second] Fluid consumed when atomizing a fan-processing medium. Custom recipes may override this.")
             .translation("ccd.configuration.atomizer.normalConsumption")
             .worldRestart().defineInRange("normalConsumption", 10, 1, 4000);
@@ -92,6 +101,22 @@ public final class CCDConfig {
         for(String entry:ATOMIZER_FLUID_MULTIPLIERS.get()){
             int split=entry.indexOf('=');
             if(split>0&&entry.substring(0,split).trim().equals(id)&&validFluidMultiplier(entry))result=Double.parseDouble(entry.substring(split+1).trim());
+        }
+        return result;
+    }
+    private static boolean validFluidOverride(Object value){
+        if(!(value instanceof String entry))return false;
+        int split=entry.indexOf('=');
+        if(split<=0||net.minecraft.resources.ResourceLocation.tryParse(entry.substring(0,split).trim())==null)return false;
+        try{int amount=Integer.parseInt(entry.substring(split+1).trim());return amount>=0&&amount<=4000;}
+        catch(NumberFormatException error){return false;}
+    }
+    public static java.util.OptionalInt atomizerFluidOverride(net.minecraft.world.level.material.Fluid fluid){
+        String id=net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid).toString();
+        var result=java.util.OptionalInt.empty();
+        for(String entry:ATOMIZER_FLUID_OVERRIDES.get()){
+            int split=entry.indexOf('=');
+            if(split>0&&entry.substring(0,split).trim().equals(id)&&validFluidOverride(entry))result=java.util.OptionalInt.of(Integer.parseInt(entry.substring(split+1).trim()));
         }
         return result;
     }

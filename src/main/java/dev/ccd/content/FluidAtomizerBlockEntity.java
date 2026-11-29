@@ -163,6 +163,10 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         return (int) Math.min(Integer.MAX_VALUE, Math.ceil(baseAmount * dev.ccd.CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER.get()));
     }
     public static int consumptionAmount(int baseAmount,FluidStack fluid) {
+        if(!fluid.isEmpty()){
+            var override=dev.ccd.CCDConfig.atomizerFluidOverride(fluid.getFluid());
+            if(override.isPresent())return override.getAsInt();
+        }
         double perFluid=fluid.isEmpty()?1:dev.ccd.CCDConfig.atomizerFluidMultiplier(fluid.getFluid());
         return (int)Math.min(Integer.MAX_VALUE,Math.ceil(baseAmount*dev.ccd.CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER.get()*perFluid));
     }
