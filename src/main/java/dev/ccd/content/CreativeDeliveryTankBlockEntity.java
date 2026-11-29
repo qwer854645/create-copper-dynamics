@@ -34,13 +34,17 @@ public final class CreativeDeliveryTankBlockEntity extends SmartBlockEntity impl
     }
     private static net.minecraft.network.chat.MutableComponent modeName(int value){return net.minecraft.network.chat.Component.translatable(value==0?"ccd.creative_delivery.containers_only":"ccd.creative_delivery.allow_world");}
     public void select(FluidStack fluid){invalidatePressure();selected=fluid.isEmpty()?FluidStack.EMPTY:fluid.copyWithAmount(1000);notifyUpdate();if(level!=null)level.invalidateCapabilities(worldPosition);}
+    private boolean sourceAvailable(){
+        return level!=null&&!isRemoved()&&level.hasChunkAt(worldPosition)
+            &&level.getBlockEntity(worldPosition)==this&&dev.ccd.CCDFeatures.enabled(getBlockState());
+    }
     public final IFluidHandler handler=new IFluidHandler(){
         public int getTanks(){return 1;}
         public FluidStack getFluidInTank(int tank){return selected.isEmpty()?FluidStack.EMPTY:selected.copyWithAmount(Integer.MAX_VALUE);}
         public int getTankCapacity(int tank){return Integer.MAX_VALUE;}
         public boolean isFluidValid(int tank,FluidStack fluid){return false;}
         public int fill(FluidStack fluid,FluidAction action){return 0;}
-        public FluidStack drain(int amount,FluidAction action){return amount<=0||selected.isEmpty()?FluidStack.EMPTY:selected.copyWithAmount(amount);}
+        public FluidStack drain(int amount,FluidAction action){return !sourceAvailable()||amount<=0||selected.isEmpty()?FluidStack.EMPTY:selected.copyWithAmount(amount);}
         public FluidStack drain(FluidStack fluid,FluidAction action){return FluidStack.isSameFluidSameComponents(fluid,selected)?drain(fluid.getAmount(),action):FluidStack.EMPTY;}
     };
     private boolean pressureDirty=true;
