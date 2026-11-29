@@ -6,7 +6,7 @@
 		"1": "ccd:block/copper_basin/basin",
 		"2": "ccd:block/copper_basin/basin_canal_glass",
 		"3": "ccd:block/copper_basin/basin_canal",
-		"particle": "ccd:block/copper_basin/basin_canal_glass"
+		"particle": "ccd:block/copper_basin/basin"
 	},
 	"elements": [
 		{

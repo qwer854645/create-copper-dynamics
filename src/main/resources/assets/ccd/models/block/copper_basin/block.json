@@ -3,7 +3,8 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-		"12": "ccd:block/copper_basin/basin"
+		"12": "ccd:block/copper_basin/basin",
+		"particle": "ccd:block/copper_basin/basin"
 	},
 	"elements": [
 		{
