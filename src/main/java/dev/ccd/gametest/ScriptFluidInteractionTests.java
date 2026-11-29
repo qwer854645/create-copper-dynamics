@@ -12,6 +12,20 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ScriptFluidInteractionTests {
+    @GameTest(template="empty") public static void reciprocalPairRulesDoNotReenterDuringPlacement(GameTestHelper h){
+        String first="ccd:test_pair_cycle_water",second="ccd:test_pair_cycle_slime";
+        var pos=new BlockPos(2,2,2);
+        h.setBlock(pos,Blocks.WATER);h.setBlock(pos.east(),dev.ccd.CopperDynamics.HAUNTING_BLOCK.get());
+        try{
+            FluidWorldScripts.interaction(first,"minecraft:water","ccd:haunting","ccd:slime","ccd:slime",null);
+            FluidWorldScripts.interaction(second,"ccd:slime","ccd:haunting","minecraft:water","minecraft:water",null);
+            h.assertTrue(FluidWorldScripts.adjacent(h.getLevel(),h.absolutePos(pos)),"First pair reaction did not run");
+            h.assertTrue(h.getBlockState(pos).is(dev.ccd.CopperDynamics.SLIME_BLOCK.get()),"Replacement reentered the reverse rule synchronously");
+            h.assertTrue(FluidWorldScripts.adjacent(h.getLevel(),h.absolutePos(pos)),"Recursion guard leaked into a later independent reaction");
+            h.assertTrue(h.getBlockState(pos).is(Blocks.WATER),"Reverse rule did not run independently");
+            h.succeed();
+        }finally{FluidWorldScripts.remove(first);FluidWorldScripts.remove(second);}
+    }
     @GameTest(template="empty") public static void blockRulesChangeEitherOrBothPositions(GameTestHelper h){
         var id="ccd:test_block_contact";
         try{

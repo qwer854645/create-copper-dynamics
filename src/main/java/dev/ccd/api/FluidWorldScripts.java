@@ -116,8 +116,13 @@ public final class FluidWorldScripts {
     }
     private static java.util.List<Rule> rules(){return orderedRules;}
     private static void replace(LevelAccessor level,BlockPos pos,BlockPos origin,BlockState result){
-        level.setBlock(pos,net.neoforged.neoforge.event.EventHooks.fireFluidPlaceBlockEvent(level,pos,origin,result),3);
-        level.levelEvent(1501,pos,0);
+        // LiquidBlock.onPlace/neighborChanged synchronously calls canInteract.
+        // Pair rules need the same recursion boundary as blockContact rules.
+        APPLYING.set(true);
+        try{
+            level.setBlock(pos,net.neoforged.neoforge.event.EventHooks.fireFluidPlaceBlockEvent(level,pos,origin,result),3);
+            level.levelEvent(1501,pos,0);
+        }finally{APPLYING.remove();}
     }
     public static boolean adjacent(net.minecraft.world.level.Level level,BlockPos pos){
         if(level.isClientSide()||RULES.isEmpty()||APPLYING.get())return false;

@@ -7,6 +7,41 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ContentSwitchTests {
+    @GameTest(template="empty") public static void mountedTanksKeepTheirOwnContentSwitchAfterReload(GameTestHelper h){
+        for(String id:java.util.List.of("smart_fluid_tank","horizontal_smart_fluid_tank")){
+            var otherId=id.equals("smart_fluid_tank")?"horizontal_smart_fluid_tank":"smart_fluid_tank";
+            var setting=CCDFeatures.CONTENT.get(id);var other=CCDFeatures.CONTENT.get(otherId);
+            boolean previous=setting.get(),previousOther=other.get();
+            try{
+                setting.set(true);setting.clearCache();other.set(true);other.clearCache();
+                var block=id.equals("smart_fluid_tank")?CopperDynamics.SMART_FLUID_TANK.get():CopperDynamics.HORIZONTAL_SMART_TANK.get();
+                var pos=new BlockPos(2,2,2);h.setBlock(pos,block);
+                var tank=(dev.ccd.content.SmartFluidTankBlockEntity)h.getBlockEntity(pos);
+                var water=new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,1000);
+                tank.inventory.fill(water,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                var type=com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType.REGISTRY.get(block);
+                var mounted=type.mount(h.getLevel(),h.getBlockState(pos),h.absolutePos(pos),tank);
+                h.assertTrue(mounted!=null,"Mounted tank missing");
+                var ops=net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE,h.getLevel().registryAccess());
+                var encoded=com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorage.CODEC.encodeStart(ops,mounted).getOrThrow();
+                setting.set(false);setting.clearCache();
+                var restored=com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorage.CODEC.parse(ops,encoded).getOrThrow();
+                for(var action:net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.values()){
+                    h.assertTrue(restored.fill(water,action)==0,"Disabled mounted tank accepted fluid: "+id);
+                    h.assertTrue(restored.drain(500,action).isEmpty()&&restored.drain(water,action).isEmpty(),"Disabled mounted tank released fluid: "+id);
+                }
+                h.assertTrue(restored.getFluidInTank(0).getAmount()==1000,"Disabled mounted tank lost cargo");
+                var sibling=new dev.ccd.logistics.SmartTankMountedStorage(8000,8,java.util.List.of(water),otherId);
+                h.assertTrue(sibling.drain(500,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE).getAmount()==500,"Independent tank switch disabled another type");
+                restored.unmount(h.getLevel(),h.getBlockState(pos),h.absolutePos(pos),tank);
+                h.assertTrue(tank.inventory.amount()==1000,"Disabled mounted tank could not restore cargo on landing");
+                setting.set(true);setting.clearCache();
+                h.assertTrue(restored.drain(500,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE).getAmount()==500,"Re-enabled mounted tank remained locked");
+                h.getLevel().removeBlockEntity(h.absolutePos(pos));h.setBlock(pos,net.minecraft.world.level.block.Blocks.AIR);
+            }finally{setting.set(previous);setting.clearCache();other.set(previousOther);other.clearCache();}
+        }
+        h.succeed();
+    }
     @GameTest(template="empty") public static void disabledGratesStopAutomaticTransferAndEnvironmentalCollection(GameTestHelper h) {
         for(String id:java.util.List.of("copper_collection_grate","smart_collection_grate")) {
             var block=id.equals("copper_collection_grate")?CopperDynamics.COPPER_COLLECTION_GRATE.get():CopperDynamics.SMART_COLLECTION_GRATE.get();
