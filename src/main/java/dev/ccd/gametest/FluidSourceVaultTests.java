@@ -12,6 +12,70 @@ import net.minecraft.world.item.ItemStack;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidSourceVaultTests {
+    @GameTest(template="empty") public static void stackedBucketsKeepUnusedContainers(GameTestHelper h){
+        var pos=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+        h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));
+        var be=(FluidSourceVaultBlockEntity)h.getBlockEntity(pos);
+        be.tank.fill(new FluidStack(Fluids.WATER,2000),FluidAction.EXECUTE);
+        var player=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.getInventory().clearContent();
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.BUCKET,16));
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos)),net.minecraft.core.Direction.UP,h.absolutePos(pos),false);
+        var result=h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
+        h.assertTrue(result==net.minecraft.world.ItemInteractionResult.SUCCESS,"Vault did not handle bucket filling");
+        h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)&&player.getMainHandItem().getCount()==15,"Unused buckets were lost");
+        h.assertTrue(player.getInventory().countItem(net.minecraft.world.item.Items.WATER_BUCKET)==1&&be.tank.getFluidAmount()==1000,"Filled bucket or source volume is incorrect");
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void creativeVaultExchangeKeepsHeldContainer(GameTestHelper h){
+        var pos=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+        h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));
+        var be=(FluidSourceVaultBlockEntity)h.getBlockEntity(pos);
+        var player=h.makeMockPlayer(net.minecraft.world.level.GameType.CREATIVE);
+        player.getInventory().clearContent();player.setShiftKeyDown(true);
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos)),net.minecraft.core.Direction.UP,h.absolutePos(pos),false);
+        h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
+        h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.WATER_BUCKET)&&be.tank.getFluidAmount()==1000,"Creative pouring consumed its container or did not transfer");
+        player.setShiftKeyDown(false);player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.BUCKET,16));
+        h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
+        h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)&&player.getMainHandItem().getCount()==16&&be.tank.isEmpty(),"Creative filling changed its held stack or did not transfer");
+        h.assertTrue(player.getInventory().countItem(net.minecraft.world.item.Items.WATER_BUCKET)==0,"Creative filling created an extra item");
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void rejectedVaultTransferDoesNotFallThrough(GameTestHelper h){
+        var pos=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+        h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));
+        var be=(FluidSourceVaultBlockEntity)h.getBlockEntity(pos);
+        be.tank.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);
+        var player=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);player.setShiftKeyDown(true);
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos)),net.minecraft.core.Direction.UP,h.absolutePos(pos),false);
+        var result=h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
+        h.assertTrue(result==net.minecraft.world.ItemInteractionResult.SUCCESS,"Rejected fluid allowed the bucket's default world placement");
+        h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.LAVA_BUCKET)&&be.tank.getFluidAmount()==1000&&be.tank.getFluid().getFluid()==Fluids.WATER,"Rejected transfer changed cargo");
+        player.setItemInHand(hand,com.simibubi.create.AllItems.WRENCH.asStack());
+        h.assertTrue(h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit)==net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION,"Vault swallowed wrench interaction");
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void vaultShellCannotBePlacedInsideEntity(GameTestHelper h){
+        var pos=new BlockPos(3,1,3);h.setBlock(pos.below(),net.minecraft.world.level.block.Blocks.STONE);
+        var cow=h.spawn(net.minecraft.world.entity.EntityType.COW,pos.east().above());cow.setNoAi(true);
+        var player=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var away=net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos.offset(-3,0,-3)));player.setPos(away.x,away.y,away.z);
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;var stack=new ItemStack(CopperDynamics.FLUID_SOURCE_VAULT_ITEM.get());player.setItemInHand(hand,stack);
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos.below())),net.minecraft.core.Direction.UP,h.absolutePos(pos.below()),false);
+        var context=new net.minecraft.world.item.context.BlockPlaceContext(player,hand,stack,hit);
+        h.assertTrue(!CopperDynamics.FLUID_SOURCE_VAULT_ITEM.get().place(context).consumesAction(),"Vault shell intersected an entity");
+        h.assertTrue(stack.getCount()==1,"Rejected placement consumed the item");
+        for(var part:FluidSourceVaultBlock.volume(h.absolutePos(pos)))h.assertTrue(h.getLevel().getBlockState(part).isAir(),"Rejected placement left part of the structure");
+        cow.discard();
+        h.assertTrue(CopperDynamics.FLUID_SOURCE_VAULT_ITEM.get().place(context).consumesAction(),"Unobstructed fixture could not be placed");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void vaultRejectsNonBottomlessFluids(GameTestHelper h){
         var pos=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
         h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));

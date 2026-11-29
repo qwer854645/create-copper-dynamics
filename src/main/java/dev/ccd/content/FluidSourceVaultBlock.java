@@ -68,10 +68,20 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
     }
     @Override public BlockState playerWillDestroy(Level level,BlockPos pos,BlockState state,net.minecraft.world.entity.player.Player player){var be=controller(level,pos);if(be!=null)be.creativeRemoval=player.isCreative();return super.playerWillDestroy(level,pos,state,player);}
     @Override protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,net.minecraft.world.phys.BlockHitResult hit){
+        if(stack.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_WRENCH)
+            || stack.copyWithCount(1).getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM)==null)
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         var be=controller(level,pos);if(be==null)return net.minecraft.world.ItemInteractionResult.FAIL;
         if(level.isClientSide)return net.minecraft.world.ItemInteractionResult.SUCCESS;
-        var result=player.isShiftKeyDown()?net.neoforged.neoforge.fluids.FluidUtil.tryEmptyContainer(stack,be.tank,Integer.MAX_VALUE,player,true):net.neoforged.neoforge.fluids.FluidUtil.tryFillContainer(stack,be.tank,Integer.MAX_VALUE,player,true);
-        if(result.isSuccess()){player.setItemInHand(hand,result.getResult());return net.minecraft.world.ItemInteractionResult.SUCCESS;}
-        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        var inventory=player.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ENTITY);
+        if(inventory==null)return net.minecraft.world.ItemInteractionResult.FAIL;
+        // Native stowing preserves the untouched containers in a stacked input,
+        // handles a full player inventory, and retains creative-mode containers.
+        var result=player.isShiftKeyDown()
+            ?net.neoforged.neoforge.fluids.FluidUtil.tryEmptyContainerAndStow(stack,be.tank,inventory,Integer.MAX_VALUE,player,true)
+            :net.neoforged.neoforge.fluids.FluidUtil.tryFillContainerAndStow(stack,be.tank,inventory,Integer.MAX_VALUE,player,true);
+        if(result.isSuccess())player.setItemInHand(hand,result.getResult());
+        // A rejected transfer must not fall through to the bucket's world placement.
+        return net.minecraft.world.ItemInteractionResult.SUCCESS;
     }
 }

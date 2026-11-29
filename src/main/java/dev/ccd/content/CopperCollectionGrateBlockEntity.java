@@ -54,7 +54,7 @@ public class CopperCollectionGrateBlockEntity extends SmartBlockEntity implement
         inventory().setValidator(this::acceptsFluid);
         behaviours.add(drainer = new FluidDrainingBehaviour(this) {
             @Override public void tick() {
-        if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
+                if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
                 // Preserve Create's incremental search budget, but run it only on scheduled work ticks with room available.
                 if (workTick() && canCollectArea() && worldPosition.above().equals(sourcePos)
                     && sourceFluid.isSame(FluidHelper.convertToStill(level.getFluidState(worldPosition.above()).getType()))) super.tick();
@@ -79,11 +79,12 @@ public class CopperCollectionGrateBlockEntity extends SmartBlockEntity implement
             || inventory().getFluid().getFluid().isSame(FluidHelper.convertToStill(source.getType())));
     }
     public void collectEnvironmental(Fluid fluid, int amount) {
-        if (!automaticEnabled() || amount <= 0 || amount > CAPACITY) return;
+        if (!dev.ccd.CCDFeatures.enabled(getBlockState()) || !automaticEnabled() || amount <= 0 || amount > CAPACITY) return;
         var sample = new FluidStack(fluid, amount);
         if (inventory().fill(sample, FluidAction.SIMULATE) == amount) inventory().fill(sample, FluidAction.EXECUTE);
     }
     @Override public void tick() {
+        if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
         super.tick();
         if (!workTick() || isRemoved() || transferring) return;
         pushDown();

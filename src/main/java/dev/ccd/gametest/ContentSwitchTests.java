@@ -7,6 +7,31 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ContentSwitchTests {
+    @GameTest(template="empty") public static void disabledGratesStopAutomaticTransferAndEnvironmentalCollection(GameTestHelper h) {
+        for(String id:java.util.List.of("copper_collection_grate","smart_collection_grate")) {
+            var block=id.equals("copper_collection_grate")?CopperDynamics.COPPER_COLLECTION_GRATE.get():CopperDynamics.SMART_COLLECTION_GRATE.get();
+            var pos=new BlockPos(1,2,2);
+            // Select a position scheduled to work now, so the test exercises the
+            // actual transfer path instead of passing because of its cooldown.
+            while(Math.floorMod(h.getLevel().getGameTime()+h.absolutePos(pos).asLong(),5)!=0)pos=pos.east();
+            h.setBlock(pos,block);h.setBlock(pos.below(),com.simibubi.create.AllBlocks.FLUID_TANK.get());
+            var grate=(dev.ccd.content.CopperCollectionGrateBlockEntity)h.getBlockEntity(pos);
+            var target=(com.simibubi.create.content.fluids.tank.FluidTankBlockEntity)h.getBlockEntity(pos.below());
+            grate.inventory().fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,1000),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            var setting=CCDFeatures.CONTENT.get(id);boolean previous=setting.get();
+            try {
+                setting.set(false);setting.clearCache();
+                grate.tick();
+                grate.collectEnvironmental(net.minecraft.world.level.material.Fluids.WATER,250);
+                h.assertTrue(grate.inventory().getFluidAmount()==1000,"Disabled grate changed its inventory: "+id);
+                h.assertTrue(target.getTankInventory().getFluidInTank(0).isEmpty(),"Disabled grate still pushed fluid downward: "+id);
+            }finally{setting.set(previous);setting.clearCache();}
+            h.setBlock(pos,net.minecraft.world.level.block.Blocks.AIR);
+            h.setBlock(pos.below(),net.minecraft.world.level.block.Blocks.AIR);
+        }
+        h.succeed();
+    }
     @GameTest(template="empty") public static void originalBurnerPipeSwitchKeepsArmFallback(GameTestHelper h){
         var pos=new BlockPos(2,1,2);h.setBlock(pos,com.simibubi.create.AllBlocks.BLAZE_BURNER.getDefaultState()
             .setValue(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL,
