@@ -12,6 +12,34 @@ import net.minecraft.world.item.ItemStack;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidSourceVaultTests {
+    @GameTest(template="empty") public static void cancelledWrenchPickupKeepsVaultAndAllowsRetry(GameTestHelper h){
+        var pos=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+        h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));
+        var be=(FluidSourceVaultBlockEntity)h.getBlockEntity(pos);be.tank.fill(new FluidStack(Fluids.WATER,4321),FluidAction.EXECUTE);
+        var player=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);player.setShiftKeyDown(true);player.getInventory().clearContent();
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;var wrench=com.simibubi.create.AllItems.WRENCH.asStack();player.setItemInHand(hand,wrench);
+        var shell=h.absolutePos(pos.east());
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(shell),net.minecraft.core.Direction.EAST,shell,false);
+        var context=new net.minecraft.world.item.context.UseOnContext(h.getLevel(),player,hand,wrench,hit);
+        var seen=new java.util.concurrent.atomic.AtomicBoolean();
+        java.util.function.Consumer<net.neoforged.neoforge.event.level.BlockEvent.BreakEvent> cancel=event->{
+            if(event.getLevel()==h.getLevel()&&event.getPos().equals(shell)){seen.set(true);event.setCanceled(true);}
+        };
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(cancel);
+        try{
+            block.onSneakWrenched(h.getLevel().getBlockState(shell),context);
+            h.assertTrue(seen.get(),"Vault pickup did not post native break event");
+            for(var part:FluidSourceVaultBlock.volume(h.absolutePos(pos)))h.assertTrue(h.getLevel().getBlockState(part).is(block),"Cancelled pickup removed a shell part");
+            h.assertTrue(be.tank.getFluidAmount()==4321&&!be.creativeRemoval&&!be.dismantling,"Cancelled pickup modified cargo or removal state");
+            h.assertTrue(player.getInventory().countItem(block.asItem())==0,"Cancelled pickup granted an item");
+        }finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(cancel);}
+        block.onSneakWrenched(h.getLevel().getBlockState(shell),context);
+        for(var part:FluidSourceVaultBlock.volume(h.absolutePos(pos)))h.assertTrue(h.getLevel().getBlockState(part).isAir(),"Retry left a shell part");
+        h.assertTrue(player.getInventory().countItem(block.asItem())==1,"Retry did not return exactly one vault");
+        var item=player.getInventory().items.stream().filter(stack->stack.is(block.asItem())).findFirst().orElseThrow();
+        h.assertTrue(item.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA).copyTag().getInt("Amount")==4321,"Retry lost portable fluid progress");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void stackedBucketsKeepUnusedContainers(GameTestHelper h){
         var pos=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
         h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));

@@ -38,10 +38,20 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public net.minecraft.world.InteractionResult onSneakWrenched(BlockState state,net.minecraft.world.item.context.UseOnContext context){
         if(!context.getLevel().isClientSide){
-            var pos=context.getClickedPos();var origin=root(pos,state);
+            var level=context.getLevel();var pos=context.getClickedPos();
+            // Match native IWrenchable before touching any structure or cargo.
+            if(net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(
+                level,pos,level.getBlockState(pos),context.getPlayer())).isCanceled())return net.minecraft.world.InteractionResult.SUCCESS;
+            if(level.getBlockState(pos)!=state)return net.minecraft.world.InteractionResult.PASS;
+            var origin=root(pos,state);
             if(context.getLevel().getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be){
-                var stack=be.portable();be.creativeRemoval=true;context.getLevel().destroyBlock(pos,false);
+                var stack=be.portable();boolean previous=be.creativeRemoval;be.creativeRemoval=true;
+                if(!level.destroyBlock(pos,false)){
+                    be.creativeRemoval=previous;
+                    return net.minecraft.world.InteractionResult.FAIL;
+                }
                 if(context.getPlayer()!=null)net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer(context.getPlayer(),stack);else Block.popResource(context.getLevel(),pos,stack);
+                com.simibubi.create.content.equipment.wrench.IWrenchable.playRemoveSound(level,pos);
             }
         }
         return net.minecraft.world.InteractionResult.SUCCESS;
