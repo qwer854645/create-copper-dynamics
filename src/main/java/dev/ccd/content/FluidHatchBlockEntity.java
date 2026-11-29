@@ -67,7 +67,7 @@ public class FluidHatchBlockEntity extends ItemHatchBlockEntity implements IHave
     }
 
     private <T> T access(@Nullable Direction side, Function<IFluidHandler, T> operation, T unavailable) {
-        if (level == null || isRemoved() || !accessible(side) || !level.hasChunkAt(worldPosition)
+        if (level == null || isRemoved() || !dev.ccd.CCDFeatures.enabled(getBlockState()) || !accessible(side) || !level.hasChunkAt(worldPosition)
             || level.getBlockEntity(worldPosition) != this) return unavailable;
         Set<FluidHatchBlockEntity> active = ACTIVE.get();
         // Also handles loops through another mod's forwarding capability; never force-load the target chunk.

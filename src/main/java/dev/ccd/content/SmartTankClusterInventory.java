@@ -66,6 +66,7 @@ public final class SmartTankClusterInventory implements IFluidHandler {
             && view.fluids.stream().noneMatch(stored -> FluidStack.isSameFluidSameComponents(stored, fluid));
     }
     @Override public int fill(FluidStack resource, FluidAction action) {
+        if (!dev.ccd.CCDFeatures.enabled(owner.getBlockState())) return 0;
         var view = snapshot();
         var controller = owner.getControllerBE();
         if (view == null || controller == null || controller.storageBusy || resource.isEmpty()) return 0;
@@ -75,6 +76,7 @@ public final class SmartTankClusterInventory implements IFluidHandler {
         } finally { controller.storageBusy = false; }
     }
     @Override public FluidStack drain(FluidStack resource, FluidAction action) {
+        if (!dev.ccd.CCDFeatures.enabled(owner.getBlockState())) return FluidStack.EMPTY;
         var view = snapshot();
         var controller = owner.getControllerBE();
         if (view == null || controller == null || controller.storageBusy || resource.isEmpty()) return FluidStack.EMPTY;

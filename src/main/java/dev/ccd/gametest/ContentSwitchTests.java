@@ -7,6 +7,47 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ContentSwitchTests {
+    @GameTest(template="empty") public static void cachedHatchInteractionStopsWhenDisabled(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);var side=net.minecraft.core.Direction.NORTH;
+        h.setBlock(pos.relative(side),com.simibubi.create.AllBlocks.FLUID_TANK.get());
+        h.setBlock(pos,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(dev.ccd.content.FluidHatchBlock.FACING,side));
+        var hatch=(dev.ccd.content.FluidHatchBlockEntity)h.getBlockEntity(pos);
+        var cached=hatch.interactionHandler(null);
+        var water=new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,1000);
+        h.assertTrue(cached.fill(water,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)==1000,"Hatch fixture could not fill");
+        var setting=CCDFeatures.CONTENT.get("fluid_hatch");boolean before=setting.get();
+        try{
+            setting.set(false);setting.clearCache();
+            for(var action:net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.values()){
+                h.assertTrue(cached.fill(water,action)==0,"Disabled hatch accepted fluid");
+                h.assertTrue(cached.drain(water,action).isEmpty()&&cached.drain(1000,action).isEmpty(),"Disabled hatch drained fluid");
+            }
+            setting.set(true);setting.clearCache();
+            h.assertTrue(cached.drain(1000,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE).getAmount()==1000,"Hatch did not preserve cargo or recover");
+        }finally{setting.set(before);setting.clearCache();}h.succeed();
+    }
+    @GameTest(template="empty") public static void cachedSmartTankHandlerStopsTransfersWhenDisabled(GameTestHelper h){
+        var water=new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,1000);
+        for(String id:java.util.List.of("smart_fluid_tank","horizontal_smart_fluid_tank")){
+            var setting=CCDFeatures.CONTENT.get(id);boolean before=setting.get();
+            var pos=new BlockPos(2,2,2);
+            try{
+                setting.set(true);setting.clearCache();
+                h.setBlock(pos,id.equals("smart_fluid_tank")?CopperDynamics.SMART_FLUID_TANK.get():CopperDynamics.HORIZONTAL_SMART_TANK.get());
+                var tank=(dev.ccd.content.SmartFluidTankBlockEntity)h.getBlockEntity(pos);
+                var cached=tank.inventory;
+                h.assertTrue(cached.fill(water,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)==1000,"Enabled fixture did not fill");
+                setting.set(false);setting.clearCache();
+                for(var action:net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.values()){
+                    h.assertTrue(cached.fill(water,action)==0,"Cached disabled tank still accepted fluid");
+                    h.assertTrue(cached.drain(water,action).isEmpty()&&cached.drain(1000,action).isEmpty(),"Cached disabled tank released cargo");
+                }
+                h.assertTrue(cached.amount()==1000,"Disabling tank lost cargo");
+                setting.set(true);setting.clearCache();
+                h.assertTrue(cached.drain(1000,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE).getAmount()==1000,"Re-enabled cached tank stayed locked");
+            }finally{setting.set(before);setting.clearCache();h.setBlock(pos,net.minecraft.world.level.block.Blocks.AIR);}
+        }h.succeed();
+    }
     @GameTest(template="empty") public static void mountedTanksKeepTheirOwnContentSwitchAfterReload(GameTestHelper h){
         for(String id:java.util.List.of("smart_fluid_tank","horizontal_smart_fluid_tank")){
             var otherId=id.equals("smart_fluid_tank")?"horizontal_smart_fluid_tank":"smart_fluid_tank";
