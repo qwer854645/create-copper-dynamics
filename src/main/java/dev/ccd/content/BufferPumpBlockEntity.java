@@ -11,19 +11,22 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /** Finite buffer supplied externally; rotational power only pumps stored fluid outward. */
 public final class BufferPumpBlockEntity extends PumpBlockEntity implements dev.ccd.api.OpenFluidPort {
     @Override public Direction openFluidFace(){return Direction.UP;}
-    @Override public IFluidHandler openFluidHandler(){return buffer;}
+    @Override public IFluidHandler openFluidHandler(){return handler(null);}
     public static final int CAPACITY=2000;
     public com.simibubi.create.foundation.fluid.SmartFluidTank buffer;
     public BufferPumpBlockEntity(BlockPos pos,BlockState state){super(CopperDynamics.BUFFER_PUMP_BE.get(),pos,state);}
+    private boolean storageAvailable(){
+        return level!=null&&!isRemoved()&&level.hasChunkAt(worldPosition)
+            &&level.getBlockEntity(worldPosition)==this&&dev.ccd.CCDFeatures.enabled(getBlockState());
+    }
     public IFluidHandler handler(Direction side){
-        if(side==null)return buffer;
         return new IFluidHandler(){
             public int getTanks(){return 1;}
             public FluidStack getFluidInTank(int tank){return buffer.getFluid().copy();}
             public int getTankCapacity(int tank){return CAPACITY;}
             public boolean isFluidValid(int tank,FluidStack fluid){return true;}
-            public int fill(FluidStack fluid,FluidAction action){return buffer.fill(fluid,action);}
-            public FluidStack drain(int amount,FluidAction action){return side==getBlockState().getValue(BufferPumpBlock.FACING)&&getSpeed()!=0&&!isOverStressed()?buffer.drain(amount,action):FluidStack.EMPTY;}
+            public int fill(FluidStack fluid,FluidAction action){return storageAvailable()?buffer.fill(fluid,action):0;}
+            public FluidStack drain(int amount,FluidAction action){return storageAvailable()&&(side==null||side==getBlockState().getValue(BufferPumpBlock.FACING)&&getSpeed()!=0&&!isOverStressed())?buffer.drain(amount,action):FluidStack.EMPTY;}
             public FluidStack drain(FluidStack fluid,FluidAction action){return FluidStack.isSameFluidSameComponents(fluid,buffer.getFluid())?drain(fluid.getAmount(),action):FluidStack.EMPTY;}
         };
     }

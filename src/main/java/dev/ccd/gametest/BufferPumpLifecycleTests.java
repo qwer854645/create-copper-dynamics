@@ -12,6 +12,28 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class BufferPumpLifecycleTests {
+    @GameTest(template="empty") public static void cachedBufferPortsStopAfterDisableAndRemoval(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.BUFFER_PUMP.get());
+        var pump=(BufferPumpBlockEntity)h.getBlockEntity(pos);
+        var water=new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,1000);
+        var manual=pump.handler(null);var pipe=pump.handler(Direction.NORTH);var open=pump.openFluidHandler();
+        h.assertTrue(manual.fill(water,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)==1000,"Buffer fixture did not fill");
+        var setting=dev.ccd.CCDFeatures.CONTENT.get("buffer_pump");boolean before=setting.get();
+        try{
+            setting.set(false);setting.clearCache();
+            for(var port:java.util.List.of(manual,pipe,open))for(var action:net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.values()){
+                h.assertTrue(port.fill(water,action)==0,"Disabled cached port accepted fluid");
+                h.assertTrue(port.drain(500,action).isEmpty()&&port.drain(water,action).isEmpty(),"Disabled cached port released fluid");
+            }
+            h.assertTrue(pump.buffer.getFluidAmount()==1000,"Disabled buffer lost cargo");
+            setting.set(true);setting.clearCache();
+            h.assertTrue(manual.drain(500,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE).getAmount()==500,"Manual access failed after enabling");
+            h.setBlock(pos,net.minecraft.world.level.block.Blocks.AIR);h.setBlock(pos,CopperDynamics.BUFFER_PUMP.get());
+            for(var port:java.util.List.of(manual,pipe,open))for(var action:net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.values()){
+                h.assertTrue(port.fill(water,action)==0&&port.drain(500,action).isEmpty(),"Removed buffer port remained usable");
+            }
+        }finally{setting.set(before);setting.clearCache();}h.succeed();
+    }
     @GameTest(template="empty") public static void survivalBucketFillsBufferAndReturnsEmptyBucket(GameTestHelper h){
         var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.BUFFER_PUMP.get().defaultBlockState());
         var player=net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
