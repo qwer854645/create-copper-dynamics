@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "create:honey",
+    "create:flowing_honey",
+    "create:chocolate",
+    "create:flowing_chocolate",
+    "ccd:slime",
+    "ccd:flowing_slime"
+  ]
+}

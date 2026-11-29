@@ -1,0 +1,17 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {"tag": "c:plates/iron"},
+    {
+      "type": "neoforge:single",
+      "amount": 200,
+      "fluid": "ccd:slime"
+    }
+  ],
+  "results": [
+    {"id": "create:super_glue", "count": 1}
+  ],
+  "neoforge:conditions": [
+    {"type": "ccd:content_enabled", "feature": "slime"}
+  ]
+}
