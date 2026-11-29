@@ -1,0 +1,148 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout_mipped",
+	"textures": {
+		"5": "create:block/item_drain_top",
+		"7": "ccd:block/copper_water_basin/bottom",
+		"8": "ccd:block/copper_water_basin/side",
+		"particle": "ccd:block/copper_water_basin/bottom",
+		"inner": "ccd:block/copper_water_basin/inner",
+		"floor": "ccd:block/copper_water_basin/floor",
+		"rim": "create:block/shadow_steel_casing"
+	},
+	"elements": [
+		{
+			"name": "recessed_plinth",
+			"from": [1, 0, 1],
+			"to": [15, 1, 15],
+			"faces": {
+				"north": {"uv": [1, 15, 15, 16], "texture": "#inner"},
+				"east": {"uv": [1, 15, 15, 16], "texture": "#inner"},
+				"south": {"uv": [1, 15, 15, 16], "texture": "#inner"},
+				"west": {"uv": [1, 15, 15, 16], "texture": "#inner"},
+				"up": {"uv": [1, 1, 15, 15], "texture": "#inner"},
+				"down": {"uv": [1, 1, 15, 15], "texture": "#inner"}
+			}
+		},
+		{
+			"name": "plain_cabinet_and_bowl_floor",
+			"from": [0, 1, 0],
+			"to": [16, 9, 16],
+			"faces": {
+				"north": {"uv": [0, 7, 16, 15], "texture": "#8"},
+				"east": {"uv": [0, 7, 16, 15], "texture": "#8"},
+				"south": {"uv": [0, 7, 16, 15], "texture": "#8"},
+				"west": {"uv": [0, 7, 16, 15], "texture": "#8"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#floor"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#7"}
+			}
+		},
+		{
+			"name": "top",
+			"from": [2, 15, 2],
+			"to": [14, 15, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 6, 0]},
+			"faces": {
+				"up": {"uv": [2, 2, 14, 14], "texture": "#5"}
+			}
+		},
+		{
+			"name": "back_wall",
+			"from": [0, 9, 0],
+			"to": [16, 15, 2],
+			"faces": {
+				"north": {"uv": [0, 1, 16, 7], "texture": "#8"},
+				"east": {"uv": [14, 1, 16, 7], "texture": "#8"},
+				"south": {"uv": [0, 1, 16, 7], "texture": "#inner"},
+				"west": {"uv": [0, 1, 2, 7], "texture": "#8"}
+			}
+		},
+		{
+			"name": "front_wall",
+			"from": [0, 9, 14],
+			"to": [16, 15, 16],
+			"faces": {
+				"north": {"uv": [0, 1, 16, 7], "texture": "#inner"},
+				"east": {"uv": [0, 1, 2, 7], "texture": "#8"},
+				"south": {"uv": [0, 1, 16, 7], "texture": "#8"},
+				"west": {"uv": [14, 1, 16, 7], "texture": "#8"}
+			}
+		},
+		{
+			"name": "left_wall",
+			"from": [0, 9, 2],
+			"to": [2, 15, 14],
+			"faces": {
+				"north": {"uv": [14, 1, 16, 7], "texture": "#8"},
+				"east": {"uv": [2, 1, 14, 7], "texture": "#inner"},
+				"south": {"uv": [0, 1, 2, 7], "texture": "#8"},
+				"west": {"uv": [2, 1, 14, 7], "texture": "#8"}
+			}
+		},
+		{
+			"name": "right_wall",
+			"from": [14, 9, 2],
+			"to": [16, 15, 14],
+			"faces": {
+				"north": {"uv": [0, 1, 2, 7], "texture": "#8"},
+				"east": {"uv": [2, 1, 14, 7], "texture": "#8"},
+				"south": {"uv": [14, 1, 16, 7], "texture": "#8"},
+				"west": {"uv": [2, 1, 14, 7], "texture": "#inner"}
+			}
+		},
+		{
+			"name": "counter_back",
+			"from": [0, 15, 0],
+			"to": [16, 16, 2],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 1], "texture": "#rim"},
+				"east": {"uv": [0, 15, 2, 16], "texture": "#rim"},
+				"south": {"uv": [0, 0, 16, 1], "texture": "#rim"},
+				"west": {"uv": [0, 15, 2, 16], "texture": "#rim"},
+				"up": {"uv": [0, 0, 16, 2], "texture": "#rim"},
+				"down": {"uv": [0, 0, 16, 2], "texture": "#rim"}
+			}
+		},
+		{
+			"name": "counter_front",
+			"from": [0, 15, 14],
+			"to": [16, 16, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 1], "texture": "#rim"},
+				"east": {"uv": [14, 15, 16, 16], "texture": "#rim"},
+				"south": {"uv": [0, 0, 16, 1], "texture": "#rim"},
+				"west": {"uv": [14, 15, 16, 16], "texture": "#rim"},
+				"up": {"uv": [0, 14, 16, 16], "texture": "#rim"},
+				"down": {"uv": [0, 14, 16, 16], "texture": "#rim"}
+			}
+		},
+		{
+			"name": "counter_left",
+			"from": [0, 15, 2],
+			"to": [2, 16, 14],
+			"faces": {
+				"north": {"uv": [0, 0, 2, 1], "texture": "#rim"},
+				"east": {"uv": [2, 15, 14, 16], "texture": "#rim"},
+				"south": {"uv": [0, 0, 2, 1], "texture": "#rim"},
+				"west": {"uv": [2, 15, 14, 16], "texture": "#rim"},
+				"up": {"uv": [0, 2, 2, 14], "texture": "#rim"},
+				"down": {"uv": [0, 2, 2, 14], "texture": "#rim"}
+			}
+		},
+		{
+			"name": "counter_right",
+			"from": [14, 15, 2],
+			"to": [16, 16, 14],
+			"faces": {
+				"north": {"uv": [14, 0, 16, 1], "texture": "#rim"},
+				"east": {"uv": [2, 15, 14, 16], "texture": "#rim"},
+				"south": {"uv": [14, 0, 16, 1], "texture": "#rim"},
+				"west": {"uv": [2, 15, 14, 16], "texture": "#rim"},
+				"up": {"uv": [14, 2, 16, 14], "texture": "#rim"},
+				"down": {"uv": [14, 2, 16, 14], "texture": "#rim"}
+			}
+		}
+	]
+}
