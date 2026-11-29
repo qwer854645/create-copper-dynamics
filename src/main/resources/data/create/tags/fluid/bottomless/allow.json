@@ -6,6 +6,12 @@
     "create:chocolate",
     "create:flowing_chocolate",
     "ccd:slime",
-    "ccd:flowing_slime"
+    "ccd:flowing_slime",
+    "ccd:smoking_fluid",
+    "ccd:flowing_smoking_fluid",
+    "ccd:haunting",
+    "ccd:flowing_haunting",
+    "ccd:quicksand",
+    "ccd:flowing_quicksand"
   ]
 }

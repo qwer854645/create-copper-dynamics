@@ -1,4 +1,6 @@
 {
+  "ccd.configuration.atomizer.fluidConsumptionMultipliers": "Per-Fluid Consumption Multipliers",
+  "ccd.configuration.atomizer.fluidConsumptionMultipliers.tooltip": "Fluid ID multipliers, e.g. minecraft:water=0.5. Multiplies the global consumption multiplier; unlisted fluids use 1. A zero global multiplier still consumes nothing.",
   "ccd.goggles.output_mode_label": "Output Mode:",
   "ccd.valve.state": "Valve State:",
   "ccd.valve.route": "Current Route:",

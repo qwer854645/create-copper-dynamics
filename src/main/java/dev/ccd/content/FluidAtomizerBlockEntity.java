@@ -142,7 +142,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
             lookupRevision = AtomizingRules.revision();
             selected = chooseProcessing(available);
         }
-        int consumption = selected == null ? 0 : consumptionAmount(selected.amount());
+        int consumption = selected == null ? 0 : consumptionAmount(selected.amount(),available);
         if (available.isEmpty() || selected == null || !selected.hasAction()
             || selected.recipe() != null && Math.abs(getSpeed()) < selected.recipe().minimumRpm()
             || available.getAmount() < consumption) { stopMist(); return; }
@@ -161,6 +161,10 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     }
     public static int consumptionAmount(int baseAmount) {
         return (int) Math.min(Integer.MAX_VALUE, Math.ceil(baseAmount * dev.ccd.CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER.get()));
+    }
+    public static int consumptionAmount(int baseAmount,FluidStack fluid) {
+        double perFluid=fluid.isEmpty()?1:dev.ccd.CCDConfig.atomizerFluidMultiplier(fluid.getFluid());
+        return (int)Math.min(Integer.MAX_VALUE,Math.ceil(baseAmount*dev.ccd.CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER.get()*perFluid));
     }
     private void stopMist() {
         boolean changed = mistActive;

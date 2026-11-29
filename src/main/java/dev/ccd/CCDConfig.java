@@ -13,6 +13,7 @@ public final class CCDConfig {
     public static final ModConfigSpec.IntValue WATER_SUPPLY_RATE;
     public static final ModConfigSpec.IntValue ATOMIZER_NORMAL_COST, ATOMIZER_POTION_COST;
     public static final ModConfigSpec.DoubleValue ATOMIZER_CONSUMPTION_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ATOMIZER_FLUID_MULTIPLIERS;
     public static final ModConfigSpec.IntValue PORTABLE_FLOW, PORTABLE_RANGE;
 
     static {
@@ -55,6 +56,14 @@ public final class CCDConfig {
             "Positive fractional costs round up to one mB per consumption interval.")
             .translation("ccd.configuration.atomizer.consumptionMultiplier")
             .worldRestart().defineInRange("consumptionMultiplier", 0.0, 0.0, 100.0);
+        ATOMIZER_FLUID_MULTIPLIERS = builder.comment(
+            "Per-fluid atomizer consumption multipliers: [\"minecraft:water=0.5\", \"create:potion=2.0\"].",
+            "Final cost = configured/recipe cost * consumptionMultiplier * matching fluid multiplier, rounded up.",
+            "Unlisted fluids use 1.0. Values range from 0 to 100. The last entry for an ID wins.",
+            "Matches the exact registered fluid ID; potion variants share the potion fluid's multiplier.",
+            "A zero global multiplier still makes every fluid free. A matching fluid is always required.")
+            .translation("ccd.configuration.atomizer.fluidConsumptionMultipliers")
+            .worldRestart().defineListAllowEmpty("fluidConsumptionMultipliers",java.util.List.of(),()->"minecraft:water=1.0",CCDConfig::validFluidMultiplier);
         ATOMIZER_NORMAL_COST = builder.comment("[in mB per second] Fluid consumed when atomizing a fan-processing medium. Custom recipes may override this.")
             .translation("ccd.configuration.atomizer.normalConsumption")
             .worldRestart().defineInRange("normalConsumption", 10, 1, 4000);
@@ -71,6 +80,20 @@ public final class CCDConfig {
 
     public static int boosterRange(int nativeRange) {
         return (int) Math.min(Integer.MAX_VALUE, (long) nativeRange * PUMP_RANGE_MULTIPLIER.get());
+    }
+    private static boolean validFluidMultiplier(Object value){
+        if(!(value instanceof String entry))return false;
+        int split=entry.indexOf('=');if(split<=0||net.minecraft.resources.ResourceLocation.tryParse(entry.substring(0,split).trim())==null)return false;
+        try{double number=Double.parseDouble(entry.substring(split+1).trim());return Double.isFinite(number)&&number>=0&&number<=100;}
+        catch(NumberFormatException error){return false;}
+    }
+    public static double atomizerFluidMultiplier(net.minecraft.world.level.material.Fluid fluid){
+        String id=net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid).toString();double result=1;
+        for(String entry:ATOMIZER_FLUID_MULTIPLIERS.get()){
+            int split=entry.indexOf('=');
+            if(split>0&&entry.substring(0,split).trim().equals(id)&&validFluidMultiplier(entry))result=Double.parseDouble(entry.substring(split+1).trim());
+        }
+        return result;
     }
 
     private CCDConfig() {}

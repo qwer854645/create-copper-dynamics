@@ -1,4 +1,6 @@
 {
+  "ccd.configuration.atomizer.fluidConsumptionMultipliers": "各流体消耗倍率",
+  "ccd.configuration.atomizer.fluidConsumptionMultipliers.tooltip": "按流体 ID 设置消耗倍率，例如 minecraft:water=0.5。与全局消耗倍率相乘，未列出的流体按 1 倍计算；全局为 0 时仍不消耗。",
   "ccd.goggles.output_mode_label": "输出模式：",
   "ccd.valve.state": "阀门状态：",
   "ccd.valve.route": "当前通路：",
