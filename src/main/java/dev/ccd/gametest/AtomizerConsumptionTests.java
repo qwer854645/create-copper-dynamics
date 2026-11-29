@@ -49,11 +49,64 @@ public class AtomizerConsumptionTests {
             h.assertTrue(paidUntil.getLong(atomizer)==h.getLevel().getGameTime()+20,"Override changed native interval");
             prepare.invoke(atomizer);h.assertTrue(handler.getFluidInTank(0).getAmount()==993,"Consumed twice within paid interval");
             handler.drain(1000,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-            prepare.invoke(atomizer);h.assertTrue(!atomizer.mistActive(),"Override continued with no medium");
+            prepare.invoke(atomizer);h.assertTrue(atomizer.mistActive(),"Removing stored fluid cancelled an already paid interval");
+            paidUntil.setLong(atomizer,h.getLevel().getGameTime());
+            prepare.invoke(atomizer);h.assertTrue(!atomizer.mistActive(),"Override started an unpaid interval with no medium");
             overrides.set(java.util.List.of("ccd:smoking_fluid=0"));overrides.clearCache();
             handler.fill(new net.neoforged.neoforge.fluids.FluidStack(medium.source.get(),1),net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
             prepare.invoke(atomizer);h.assertTrue(atomizer.mistActive()&&handler.getFluidInTank(0).getAmount()==1,"Zero override consumed required medium");
         }finally{global.set(oldGlobal);global.clearCache();overrides.set(oldOverrides);overrides.clearCache();}
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void lastForcedQuantumKeepsItsPaidInterval(GameTestHelper h) throws Exception {
+        var global=CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER;var overrides=CCDConfig.ATOMIZER_FLUID_OVERRIDES;
+        double oldGlobal=global.get();var oldOverrides=overrides.get();
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.FLUID_ATOMIZER.get());
+        var atomizer=(FluidAtomizerBlockEntity)h.getBlockEntity(pos);
+        var prepare=FluidAtomizerBlockEntity.class.getDeclaredMethod("prepareMist");prepare.setAccessible(true);
+        var paidUntil=FluidAtomizerBlockEntity.class.getDeclaredField("paidUntil");paidUntil.setAccessible(true);
+        try{
+            global.set(0d);global.clearCache();
+            overrides.set(java.util.List.of("ccd:smoking_fluid=7"));overrides.clearCache();
+            var medium=dev.ccd.compat.ProcessingMedia.ALL.stream().filter(m->m.id.equals("smoking_fluid")).findFirst().orElseThrow();
+            var handler=atomizer.fluidHandler(null);atomizer.setSpeed(32);
+            handler.fill(new net.neoforged.neoforge.fluids.FluidStack(medium.source.get(),7),net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            prepare.invoke(atomizer);
+            long deadline=paidUntil.getLong(atomizer);
+            h.assertTrue(atomizer.mistActive()&&handler.getFluidInTank(0).isEmpty(),"Last quantum was not paid");
+            prepare.invoke(atomizer);
+            h.assertTrue(atomizer.mistActive()&&paidUntil.getLong(atomizer)==deadline,"Last paid quantum ended early");
+            paidUntil.setLong(atomizer,h.getLevel().getGameTime());
+            prepare.invoke(atomizer);
+            h.assertTrue(!atomizer.mistActive(),"Empty tank started another paid interval");
+        }finally{global.set(oldGlobal);global.clearCache();overrides.set(oldOverrides);overrides.clearCache();}
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void freeFluidOverridesAndMultipliersRequireMediumImmediately(GameTestHelper h) throws Exception {
+        var global=CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER;var overrides=CCDConfig.ATOMIZER_FLUID_OVERRIDES;
+        var multipliers=CCDConfig.ATOMIZER_FLUID_MULTIPLIERS;
+        double oldGlobal=global.get();var oldOverrides=overrides.get();var oldMultipliers=multipliers.get();
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.FLUID_ATOMIZER.get());
+        var atomizer=(FluidAtomizerBlockEntity)h.getBlockEntity(pos);
+        var prepare=FluidAtomizerBlockEntity.class.getDeclaredMethod("prepareMist");prepare.setAccessible(true);
+        try{
+            global.set(1d);global.clearCache();atomizer.setSpeed(32);
+            var medium=dev.ccd.compat.ProcessingMedia.ALL.stream().filter(m->m.id.equals("smoking_fluid")).findFirst().orElseThrow();
+            var handler=atomizer.fluidHandler(null);
+            for(boolean forced:new boolean[]{true,false}){
+                overrides.set(forced?java.util.List.of("ccd:smoking_fluid=0"):java.util.List.of());overrides.clearCache();
+                multipliers.set(forced?java.util.List.of():java.util.List.of("ccd:smoking_fluid=0"));multipliers.clearCache();
+                handler.fill(new net.neoforged.neoforge.fluids.FluidStack(medium.source.get(),1),net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                prepare.invoke(atomizer);
+                h.assertTrue(atomizer.mistActive()&&handler.getFluidInTank(0).getAmount()==1,"Free route consumed its medium");
+                handler.drain(1000,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                prepare.invoke(atomizer);
+                h.assertTrue(!atomizer.mistActive(),"Free mist continued after its medium was removed");
+            }
+        }finally{
+            global.set(oldGlobal);global.clearCache();overrides.set(oldOverrides);overrides.clearCache();
+            multipliers.set(oldMultipliers);multipliers.clearCache();
+        }
         h.succeed();
     }
     @GameTest(template="empty") public static void perFluidCostsMultiplyGlobalAndRoundOnce(GameTestHelper h){

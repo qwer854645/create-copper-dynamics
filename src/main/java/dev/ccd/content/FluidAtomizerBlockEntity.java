@@ -41,7 +41,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     private AtomizingRules.Selection selected, active;
     private FanProcessingType clientType;
     private long lookupRevision = -1, activeRevision = -1, paidUntil, nextEntityPulse;
-    private boolean mistActive;
+    private boolean mistActive, paidMist;
     private String processingContext = "";
     private com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour outputFilter;
     private long filterRevision;
@@ -134,7 +134,8 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         if (getSpeed() == 0) { stopMist(); return; }
         if (activeRevision == AtomizingRules.revision() && active != null && active.recipe() != null && Math.abs(getSpeed()) < active.recipe().minimumRpm()) { stopMist(); return; }
         FluidStack available = tank.getPrimaryHandler().getFluid();
-        if (dev.ccd.CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER.get() == 0 && available.isEmpty()) { stopMist(); return; }
+        // A paid interval owns its withdrawn medium; free mist still needs fluid in the tank.
+        if (available.isEmpty() && !paidMist) { stopMist(); return; }
         if (mistActive && !available.isEmpty() && !FluidStack.isSameFluidSameComponents(available, activeFluid)) stopMist();
         if (mistActive && activeRevision == AtomizingRules.revision() && level.getGameTime() < paidUntil) return;
         if (lookupRevision != AtomizingRules.revision() || !FluidStack.isSameFluidSameComponents(available, lookupFluid)) {
@@ -151,6 +152,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         if (consumption > 0 && paid.getAmount() != consumption) { stopMist(); return; }
         boolean changed = !mistActive || active != selected || !FluidStack.isSameFluidSameComponents(activeFluid, paid);
         mistActive = true;
+        paidMist = consumption > 0;
         active = selected;
         activeRevision = lookupRevision;
         activeFluid = paid;
@@ -173,6 +175,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     private void stopMist() {
         boolean changed = mistActive;
         mistActive = false;
+        paidMist = false;
         active = null;
         activeFluid = FluidStack.EMPTY;
         paidUntil = 0;
@@ -184,7 +187,6 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         for (var entity : entities) if (entity instanceof LivingEntity living && entity.isAlive() && dev.ccd.compat.SableAirflow.bounds(airCurrent,entity).intersects(airCurrent.bounds)) {
             var recipe = active.recipe();
             if (recipe != null && !recipe.entityTypes().isEmpty() && !recipe.entityTypes().contains(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()))) continue;
-            dev.ccd.compat.FluidWorldEffects.applyMist(living,activeFluid.getFluidType());
             AtomizerScripts.EntityResult scripted = null;
             if (recipe != null && !recipe.entityScript().isEmpty()) {
                 scripted = AtomizerScripts.processEntity(recipe.entityScript(), new AtomizerScripts.EntityContext(
@@ -192,6 +194,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
                     getSpeed(), worldPosition, level.dimension().location()));
                 if (scripted == null) continue;
             }
+            dev.ccd.compat.FluidWorldEffects.applyMist(living,activeFluid.getFluidType());
             if (active.potion()) for (var effect : activeFluid.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects()) {
                 applyEffect(living, mistPotionEffect(effect), 1);
             }
@@ -226,6 +229,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         super.read(tag, registries, clientPacket);
         selectedProcessing=tag.getString("SelectedProcessing");
         mistActive = clientPacket && tag.getBoolean("MistActive");
+        paidMist = false;
         activeFluid = mistActive ? FluidStack.parseOptional(registries, tag.getCompound("MistFluid")) : FluidStack.EMPTY;
         clientType = tag.getString("MistType").isEmpty() ? null : FanProcessingType.parse(tag.getString("MistType"));
         if (clientPacket) airCurrent.rebuild();
