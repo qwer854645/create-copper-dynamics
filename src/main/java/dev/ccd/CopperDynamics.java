@@ -587,8 +587,8 @@ public final class CopperDynamics {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COPPER_WATER_SUPPLY_BE.get(),
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.getTankInventory() : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COPPER_COLLECTION_GRATE_BE.get(),
-            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.tankBehaviour().getCapability() : null);
+            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.openFluidHandler() : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SMART_COLLECTION_GRATE_BE.get(),
-            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.tankBehaviour().getCapability() : null);
+            (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.openFluidHandler() : null);
     }
 }

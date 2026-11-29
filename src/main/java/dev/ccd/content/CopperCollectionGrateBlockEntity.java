@@ -31,10 +31,11 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /** Floor collector: native incremental world drainage, native tank behaviour and gravity output. */
 public class CopperCollectionGrateBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation,dev.ccd.api.OpenFluidPort {
     @Override public Direction openFluidFace(){return Direction.UP;}
-    @Override public IFluidHandler openFluidHandler(){return inventory();}
+    @Override public IFluidHandler openFluidHandler(){return externalPort;}
     public static final int CAPACITY = 2000;
     private static final int INTERVAL = 5;
     private SmartFluidTankBehaviour tank;
+    private final IFluidHandler externalPort=new dev.ccd.logistics.LiveFluidPort(this,()->tank.getCapability());
     private FluidDrainingBehaviour drainer;
     private Fluid sourceFluid = Fluids.EMPTY;
     private BlockPos sourcePos;
