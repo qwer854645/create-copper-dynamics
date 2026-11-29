@@ -15,9 +15,8 @@ public final class WireMeshLavaCageBlock extends CopperWaterBasinBlock {
         Block.box(0, 9, 14, 16, 16, 16),
         Block.box(0, 9, 2, 2, 16, 14),
         Block.box(14, 9, 2, 16, 16, 14),
-        // The model's center cover is a plane at y=15. Give it a thin solid
-        // underside so collision and ray tests retain that exact upper surface.
-        Block.box(2, 14.9375, 2, 14, 15, 14)).optimize();
+        // Match the half-pixel-thick grate, below the one-pixel-high outer rim.
+        Block.box(2, 15, 2, 14, 15.5, 14)).optimize();
     public WireMeshLavaCageBlock(Properties properties) { super(properties); }
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }
     @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(net.minecraft.world.level.block.state.BlockState state,
