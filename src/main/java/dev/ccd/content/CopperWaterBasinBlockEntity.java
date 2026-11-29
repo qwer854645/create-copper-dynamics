@@ -32,7 +32,11 @@ public class CopperWaterBasinBlockEntity extends FluidTankBlockEntity implements
     }
     // Keep the regular native entity: FluidHelper deliberately duplicates containers for creative-tank entities.
     // Only the inventory needs creative behavior; survival buckets and bottles must still be consumed normally.
-    @Override protected SmartFluidTank createInventory() { return new FixedSourceTank(Fluids.WATER, this::onFluidStackChanged); }
+    @Override protected SmartFluidTank createInventory() { return new FixedSourceTank(Fluids.WATER, this::onFluidStackChanged, this::sourceAvailable); }
+    protected final boolean sourceAvailable() {
+        return level != null && !isRemoved() && level.hasChunkAt(worldPosition)
+            && level.getBlockEntity(worldPosition) == this && dev.ccd.CCDFeatures.enabled(getBlockState());
+    }
     // This container is always one block; skip native multiblock formation rather than creating zero-height tanks.
     @Override protected void updateConnectivity() { updateConnectivity = false; }
     @Override public int getMaxWidth() { return 1; }
@@ -47,9 +51,12 @@ public class CopperWaterBasinBlockEntity extends FluidTankBlockEntity implements
 
     protected static final class FixedSourceTank extends CreativeSmartFluidTank {
         private final net.minecraft.world.level.material.Fluid source;
-        protected FixedSourceTank(net.minecraft.world.level.material.Fluid source, Consumer<FluidStack> changed) {
+        private final java.util.function.BooleanSupplier available;
+        protected FixedSourceTank(net.minecraft.world.level.material.Fluid source, Consumer<FluidStack> changed,
+            java.util.function.BooleanSupplier available) {
             super(CAPACITY, changed);
             this.source = source;
+            this.available = available;
             // The native entity calls createInventory from its constructor, before its other fields exist.
             fluid = sourceStack();
         }
@@ -67,7 +74,15 @@ public class CopperWaterBasinBlockEntity extends FluidTankBlockEntity implements
             fluid = sourceStack();
             return this;
         }
-        // fill and both drain overloads deliberately use Create's unchanged creative-tank implementation.
+        @Override public int fill(FluidStack resource, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction action) {
+            return available.getAsBoolean() ? super.fill(resource, action) : 0;
+        }
+        @Override public FluidStack drain(int amount, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction action) {
+            return available.getAsBoolean() ? super.drain(amount, action) : FluidStack.EMPTY;
+        }
+        @Override public FluidStack drain(FluidStack resource, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction action) {
+            return available.getAsBoolean() ? super.drain(resource, action) : FluidStack.EMPTY;
+        }
     }
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;

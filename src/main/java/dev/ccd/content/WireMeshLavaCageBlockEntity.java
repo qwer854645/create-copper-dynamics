@@ -10,7 +10,7 @@ public final class WireMeshLavaCageBlockEntity extends CopperWaterBasinBlockEnti
     public WireMeshLavaCageBlockEntity(BlockPos pos, BlockState state) {
         super(CopperDynamics.WIRE_MESH_LAVA_CAGE_BE.get(), pos, state);
     }
-    @Override protected SmartFluidTank createInventory() { return new FixedSourceTank(Fluids.LAVA, this::onFluidStackChanged); }
+    @Override protected SmartFluidTank createInventory() { return new FixedSourceTank(Fluids.LAVA, this::onFluidStackChanged, this::sourceAvailable); }
     @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip, boolean sneaking) {
         dev.ccd.CCDTooltip.infiniteContainer(tooltip, sneaking, getTankInventory());
         return true;
