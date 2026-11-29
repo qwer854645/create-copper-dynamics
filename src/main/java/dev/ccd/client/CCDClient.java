@@ -105,26 +105,15 @@ public final class CCDClient {
             com.simibubi.create.content.processing.basin.BasinRenderer::new);
     }
     @SubscribeEvent public static void fluidExtensions(RegisterClientExtensionsEvent event) {
-        event.registerFluidType(new IClientFluidTypeExtensions(){
-            @Override public ResourceLocation getStillTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/haunting/still");}
-            @Override public ResourceLocation getFlowingTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/haunting/flow");}
-        },CCDFluids.HAUNTING_TYPE.get());
-        event.registerFluidType(new IClientFluidTypeExtensions(){
-            @Override public ResourceLocation getStillTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/slime/still");}
-            @Override public ResourceLocation getFlowingTexture(){return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/slime/flow");}
-        },CCDFluids.SLIME_TYPE.get());
-        for(var medium:dev.ccd.compat.ProcessingMedia.ALL) event.registerFluidType(new IClientFluidTypeExtensions() {
-            @Override public ResourceLocation getStillTexture() { return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/"+medium.id+"/still"); }
-            @Override public ResourceLocation getFlowingTexture() { return ResourceLocation.fromNamespaceAndPath("ccd","block/fluid/"+medium.id+"/flow"); }
-        },medium.type.get());
-        event.registerFluidType(new IClientFluidTypeExtensions() {
-            @Override public ResourceLocation getStillTexture() { return ResourceLocation.fromNamespaceAndPath("ccd","block/quicksand_still"); }
-            @Override public ResourceLocation getFlowingTexture() { return ResourceLocation.fromNamespaceAndPath("ccd","block/quicksand_flow"); }
-        },CCDFluids.QUICKSAND_TYPE.get());
-        event.registerFluidType(new IClientFluidTypeExtensions() {
-            private static final ResourceLocation SNOW = ResourceLocation.withDefaultNamespace("block/powder_snow");
-            @Override public ResourceLocation getStillTexture() { return SNOW; }
-            @Override public ResourceLocation getFlowingTexture() { return SNOW; }
+        event.registerFluidType(new ImmersedFluidExtension("block/fluid/haunting/still", "block/fluid/haunting/flow", "haunting"), CCDFluids.HAUNTING_TYPE.get());
+        event.registerFluidType(new ImmersedFluidExtension("block/fluid/slime/still", "block/fluid/slime/flow", "slime"), CCDFluids.SLIME_TYPE.get());
+        for (var medium : dev.ccd.compat.ProcessingMedia.ALL)
+            event.registerFluidType(new ImmersedFluidExtension("block/fluid/" + medium.id + "/still",
+                "block/fluid/" + medium.id + "/flow", medium.id), medium.type.get());
+        event.registerFluidType(new ImmersedFluidExtension("block/quicksand_still", "block/quicksand_flow", "quicksand"), CCDFluids.QUICKSAND_TYPE.get());
+        event.registerFluidType(new ImmersedFluidExtension("block/powder_snow", "block/powder_snow", "powder_snow") {
+            @Override public ResourceLocation getStillTexture() { return ResourceLocation.withDefaultNamespace("block/powder_snow"); }
+            @Override public ResourceLocation getFlowingTexture() { return getStillTexture(); }
         }, CCDFluids.POWDER_SNOW_TYPE.get());
     }
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
