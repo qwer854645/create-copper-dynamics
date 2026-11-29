@@ -14,6 +14,7 @@ public class AtomizerApiTests {
     @GameTest(template="empty") public static void declinedEntityScriptDoesNotCommitBuiltInMistEffects(GameTestHelper h) throws Exception {
         var pos=new net.minecraft.core.BlockPos(2,2,2);h.setBlock(pos,dev.ccd.CopperDynamics.FLUID_ATOMIZER.get());
         var atomizer=(dev.ccd.content.FluidAtomizerBlockEntity)h.getBlockEntity(pos);
+        atomizer.getAirCurrent().tick();
         AtomizerScripts.entityHandler("ccd:test_mist_commit",context->context.entityType().equals(
             net.minecraft.resources.ResourceLocation.withDefaultNamespace("pig"))?null:AtomizerScripts.damage(0));
         var recipe=new dev.ccd.atomizing.AtomizingRecipe(
@@ -41,6 +42,7 @@ public class AtomizerApiTests {
     @GameTest(template="empty") public static void entityWhitelistAlsoRestrictsBuiltInMistEffects(GameTestHelper h) throws Exception {
         var pos=new net.minecraft.core.BlockPos(2,2,2);h.setBlock(pos,dev.ccd.CopperDynamics.FLUID_ATOMIZER.get());
         var atomizer=(dev.ccd.content.FluidAtomizerBlockEntity)h.getBlockEntity(pos);
+        atomizer.getAirCurrent().tick();
         var recipe=new dev.ccd.atomizing.AtomizingRecipe(
             net.neoforged.neoforge.fluids.crafting.FluidIngredient.of(dev.ccd.CCDFluids.SLIME.get()),"",
             new dev.ccd.atomizing.AtomizingRecipe.Consumption(10,20),0,0,java.util.List.of(),
