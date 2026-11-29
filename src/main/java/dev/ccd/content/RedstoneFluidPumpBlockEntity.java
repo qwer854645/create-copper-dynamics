@@ -17,6 +17,7 @@ public final class RedstoneFluidPumpBlockEntity extends PumpBlockEntity {
     @Override public void initialize() {
         super.initialize();
         if(level!=null)RedstoneFluidPumpBlock.updateSignal(level,worldPosition);
+        if(level!=null)refreshBlockState();
         pointer.startWithValue(getBlockState().getValue(RedstoneFluidPumpBlock.POWERED)?1:0);
         if(level!=null && !level.isClientSide())updatePressureChange();
     }

@@ -61,12 +61,13 @@ public class FluidSourceVaultTests {
         h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));
         var be=(FluidSourceVaultBlockEntity)h.getBlockEntity(pos);
         var player=h.makeMockPlayer(net.minecraft.world.level.GameType.CREATIVE);
+        player.getAbilities().instabuild=true;
         player.getInventory().clearContent();player.setShiftKeyDown(true);
         var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
         player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
         var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos)),net.minecraft.core.Direction.UP,h.absolutePos(pos),false);
         h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
-        h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.WATER_BUCKET)&&be.tank.getFluidAmount()==1000,"Creative pouring consumed its container or did not transfer");
+        h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.WATER_BUCKET)&&be.tank.getFluidAmount()==1000,"Creative pouring consumed its container or did not transfer: held="+player.getMainHandItem()+", amount="+be.tank.getFluidAmount()+", creative="+player.getAbilities().instabuild);
         player.setShiftKeyDown(false);player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.BUCKET,16));
         h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
         h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)&&player.getMainHandItem().getCount()==16&&be.tank.isEmpty(),"Creative filling changed its held stack or did not transfer");

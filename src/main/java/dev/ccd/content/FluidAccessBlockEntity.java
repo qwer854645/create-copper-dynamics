@@ -88,6 +88,13 @@ public final class FluidAccessBlockEntity extends SmartBlockEntity implements IH
         notifyUpdate();
         level.invalidateCapabilities(worldPosition);
     }
+    public CompoundTag takeFilterSnapshotForRotation() {
+        var snapshot = new CompoundTag();
+        filters.write(snapshot, level.registryAccess(), false);
+        clearFilters(level.registryAccess());
+        loadedFilters = null;
+        return snapshot;
+    }
     public boolean accepts(Direction end, FluidStack fluid) {
         if (filters == null) return true;
         var own = filters.get(end);

@@ -25,7 +25,7 @@ public class RedstoneFluidPumpTests {
     var restored=com.simibubi.create.content.contraptions.Contraption.fromNBT(h.getLevel(),contraption.writeNBT(h.getLevel().registryAccess(),false),false);
     restored.addBlocksToWorld(h.getLevel(),new com.simibubi.create.content.contraptions.StructureTransform(h.absolutePos(destination),Direction.Axis.Y,net.minecraft.world.level.block.Rotation.NONE,net.minecraft.world.level.block.Mirror.NONE));
     var pump=(RedstoneFluidPumpBlockEntity)h.getBlockEntity(destination);pump.initialize();
-    h.assertTrue(pump.getBlockState().getValue(RedstoneFluidPumpBlock.POWERED)==powered,"Moved pump kept its source redstone signal");
+    h.assertTrue(pump.getBlockState().getValue(RedstoneFluidPumpBlock.POWERED)==powered,"Moved pump kept its source redstone signal: expected="+powered+", signal="+h.getLevel().hasNeighborSignal(h.absolutePos(destination))+", actual="+pump.getBlockState());
     h.assertTrue(pump.isPullingOnSide(true)==powered&&pump.isPullingOnSide(false)!=powered,"Moved pump did not rebuild its pull/push roles");
    }
    h.succeed();

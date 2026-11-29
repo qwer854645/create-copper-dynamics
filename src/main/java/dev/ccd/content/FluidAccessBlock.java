@@ -89,15 +89,21 @@ public final class FluidAccessBlock extends DirectionalBlock implements IBE<Flui
         return state.setValue(FACING, bridge ? axialFacing(turned) : turned);
     }
     @Override public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-        InteractionResult result = IWrenchable.super.onWrenched(state, context);
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
+        FluidAccessBlockEntity original = bridge && !level.isClientSide()
+            && level.getBlockEntity(pos) instanceof FluidAccessBlockEntity access ? access : null;
+        var snapshot = original == null ? null : original.takeFilterSnapshotForRotation();
+        InteractionResult result = IWrenchable.super.onWrenched(state, context);
         BlockState next = level.getBlockState(pos);
         if (bridge && !level.isClientSide() && next.is(this)
             && next.getValue(FACING).getAxis() != state.getValue(FACING).getAxis()
             && level.getBlockEntity(pos) instanceof FluidAccessBlockEntity access) {
-            access.transform(access, new StructureTransform(BlockPos.ZERO,
+            access.restoreTransformedFilters(snapshot, new StructureTransform(BlockPos.ZERO,
                 wrenchRotationFace(state, context.getClickedFace()).getAxis(), Rotation.CLOCKWISE_90, Mirror.NONE));
+        } else if (original != null && level.getBlockEntity(pos) == original) {
+            original.restoreTransformedFilters(snapshot, new StructureTransform(BlockPos.ZERO,
+                Direction.Axis.Y, Rotation.NONE, Mirror.NONE));
         }
         return result;
     }

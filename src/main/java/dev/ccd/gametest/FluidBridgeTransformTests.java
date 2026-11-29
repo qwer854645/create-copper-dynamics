@@ -95,11 +95,13 @@ public final class FluidBridgeTransformTests {
         var filter = new ItemStack(CopperDynamics.FLUID_FILTER.get());
         filter.set(DataComponents.CUSTOM_NAME, Component.literal("Bridge rotation ownership"));
         access.filters.setFilter(Direction.WEST, filter);
+        filter = access.filters.getFilter(Direction.WEST).copy();
         wrench(h, pos, Direction.UP);
         h.assertTrue(ItemStack.isSameItemSameComponents(access.filters.getFilter(Direction.NORTH), filter),
             "Real filter or its components were lost during wrench rotation");
+        var installed = filter;
         h.assertTrue(h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(pos)).inflate(2))
-            .stream().noneMatch(entity -> ItemStack.isSameItemSameComponents(entity.getItem(), filter)),
+            .stream().noneMatch(entity -> ItemStack.isSameItemSameComponents(entity.getItem(), installed)),
             "Rotating the bridge refunded a filter that is still installed");
         h.succeed();
     }

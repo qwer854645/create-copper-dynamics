@@ -18,8 +18,9 @@ public class PortablePumpTests {
         for(int i=0;i<3;i++)pump.tick();
         var saved=pump.saveWithFullMetadata(h.getLevel().registryAccess());
         h.assertTrue(saved.getInt("ManualTicks")==7&&saved.getBoolean("ManualBackwards"),"Manual source state was not saved");
-        pump.turn(false);pump.loadWithComponents(saved,h.getLevel().registryAccess());
-        h.assertTrue(pump.getGeneratedSpeed()==-32&&pump.getTheoreticalSpeed()==-32,"Reload changed hand-drive direction");
+        pump=new PortableFluidPumpBlockEntity(h.absolutePos(pos),h.getBlockState(pos));
+        pump.setLevel(h.getLevel());pump.loadWithComponents(saved,h.getLevel().registryAccess());
+        h.assertTrue(pump.getGeneratedSpeed()==-32&&pump.getTheoreticalSpeed()==-32,"Reload changed hand-drive direction: generated="+pump.getGeneratedSpeed()+", theoretical="+pump.getTheoreticalSpeed()+", saved="+saved);
         for(int i=0;i<6;i++)pump.tick();
         h.assertTrue(pump.getGeneratedSpeed()==-32,"Reload discarded remaining hand-drive time");
         pump.tick();
