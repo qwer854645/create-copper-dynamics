@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 
-/** Fixed source surface at the underside of the downward-thickened grate. */
+/** Raised lava surface intersects the lower half of the solid grate bars. */
 public final class LavaCageRenderer implements BlockEntityRenderer<WireMeshLavaCageBlockEntity> {
     public LavaCageRenderer(BlockEntityRendererProvider.Context context) {}
     @Override public void render(WireMeshLavaCageBlockEntity entity, float partialTicks, PoseStack pose,
