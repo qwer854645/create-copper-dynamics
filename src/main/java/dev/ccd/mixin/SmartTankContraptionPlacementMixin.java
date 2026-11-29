@@ -18,6 +18,10 @@ abstract class SmartTankContraptionPlacementMixin {
     @Unique private Map<BlockPos,List<BlockPos>> ccd$groups;
     @Inject(method="addBlocksToWorld",at=@At("HEAD"))
     private void ccd$captureGroups(Level level,StructureTransform transform,CallbackInfo ci){
+        ccd$groups=null;
+        // The native method returns immediately after its first disassembly.
+        // Its RETURN injections still run, so never replay the mounted snapshot.
+        if(((Contraption)(Object)this).disassembled)return;
         ccd$groups=new HashMap<>();
         if(transform.rotationAxis==null||transform.rotationAxis==net.minecraft.core.Direction.Axis.Y||transform.rotation==net.minecraft.world.level.block.Rotation.NONE)return;
         for(var info:((Contraption)(Object)this).getBlocks().values()){
@@ -28,6 +32,7 @@ abstract class SmartTankContraptionPlacementMixin {
     }
     @Inject(method="addBlocksToWorld",at=@At("RETURN"))
     private void ccd$restoreGroups(Level level,StructureTransform transform,CallbackInfo ci){
+        if(ccd$groups==null)return;
         var storages=((Contraption)(Object)this).getStorage().getFluids().storages;
         for(var group:ccd$groups.entrySet()){
             var storage=storages.get(group.getKey());if(!(storage instanceof dev.ccd.logistics.SmartTankMountedStorage))continue;

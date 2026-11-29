@@ -11,6 +11,29 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class AtomizerApiTests {
+    @GameTest(template="empty") public static void entityWhitelistAlsoRestrictsBuiltInMistEffects(GameTestHelper h) throws Exception {
+        var pos=new net.minecraft.core.BlockPos(2,2,2);h.setBlock(pos,dev.ccd.CopperDynamics.FLUID_ATOMIZER.get());
+        var atomizer=(dev.ccd.content.FluidAtomizerBlockEntity)h.getBlockEntity(pos);
+        var recipe=new dev.ccd.atomizing.AtomizingRecipe(
+            net.neoforged.neoforge.fluids.crafting.FluidIngredient.of(dev.ccd.CCDFluids.SLIME.get()),"",
+            new dev.ccd.atomizing.AtomizingRecipe.Consumption(10,20),0,0,java.util.List.of(),
+            java.util.List.of(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING,100)),2,
+            java.util.List.of(net.minecraft.resources.ResourceLocation.withDefaultNamespace("cow")),"",20,true);
+        var selection=new AtomizingRules.Selection("ccd:test_entity_whitelist",recipe,null,10,20,false);
+        var fluid=new net.neoforged.neoforge.fluids.FluidStack(dev.ccd.CCDFluids.SLIME.get(),1000);
+        for(var entry:java.util.Map.of("active",(Object)selection,"activeFluid",fluid,"mistActive",true).entrySet()){
+            var field=dev.ccd.content.FluidAtomizerBlockEntity.class.getDeclaredField(entry.getKey());field.setAccessible(true);field.set(atomizer,entry.getValue());
+        }
+        atomizer.getAirCurrent().bounds=new net.minecraft.world.phys.AABB(h.absolutePos(pos)).inflate(4);
+        var pig=h.spawn(net.minecraft.world.entity.EntityType.PIG,pos.east());pig.setNoAi(true);
+        var cow=h.spawn(net.minecraft.world.entity.EntityType.COW,pos.west());cow.setNoAi(true);
+        float pigHealth=pig.getHealth(),cowHealth=cow.getHealth();
+        var pulse=dev.ccd.content.FluidAtomizerBlockEntity.class.getDeclaredMethod("pulseEntities",java.util.List.class);pulse.setAccessible(true);
+        pulse.invoke(atomizer,java.util.List.of(pig,cow));
+        h.assertTrue(!pig.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN)&&!pig.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING)&&pig.getHealth()==pigHealth,"Excluded entity received built-in or custom mist effects");
+        h.assertTrue(cow.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN)&&cow.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING)&&cow.getHealth()<cowHealth,"Allowed entity missed built-in or custom mist effects");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void scriptContextCopiesAndUnknownProcessingType(GameTestHelper h){
         var input=new ItemStack(Items.DIRT,12);
         var context=new AtomizerScripts.ItemContext(input,new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,10),32,net.minecraft.core.BlockPos.ZERO,net.minecraft.resources.ResourceLocation.withDefaultNamespace("overworld"));

@@ -29,6 +29,31 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(CopperDynamics.ID)
 @PrefixGameTestTemplate(false)
 public final class FluidPackagingTests {
+    @GameTest(template="empty") public static void sameNetworkLinksSettleEachArrivalOnce(GameTestHelper h) throws Exception {
+        var pos=new BlockPos(3,2,3);h.setBlock(pos,CopperDynamics.FLUID_PACKAGER.get());
+        var packager=(FluidPackagerBlockEntity)h.getBlockEntity(pos);
+        var network=java.util.UUID.randomUUID();
+        for(var side:java.util.List.of(Direction.UP,Direction.DOWN)){
+            var linkPos=pos.relative(side);
+            var attach=side==Direction.UP?net.minecraft.world.level.block.state.properties.AttachFace.FLOOR:net.minecraft.world.level.block.state.properties.AttachFace.CEILING;
+            h.setBlock(linkPos,AllBlocks.STOCK_LINK.getDefaultState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE,attach));
+            var link=(com.simibubi.create.content.logistics.packagerLink.PackagerLinkBlockEntity)h.getBlockEntity(linkPos);
+            link.behaviour.freqId=network;
+            h.assertTrue(link.getPackager()==packager,"Link fixture does not target the packager");
+        }
+        com.simibubi.create.Create.LOGISTICS.linkAdded(network,net.minecraft.core.GlobalPos.of(h.getLevel().dimension(),h.absolutePos(pos.above())),java.util.UUID.randomUUID());
+        var token=dev.ccd.content.FluidStockItem.of(new FluidStack(Fluids.WATER,1));
+        var queue=com.simibubi.create.Create.LOGISTICS.getQueuedPromises(network);
+        try{
+            queue.add(new com.simibubi.create.content.logistics.packagerLink.RequestPromise(new com.simibubi.create.content.logistics.BigItemStack(token,4000)));
+            var before=new com.simibubi.create.content.logistics.packager.InventorySummary();
+            var after=new com.simibubi.create.content.logistics.packager.InventorySummary();after.add(token,1000);
+            var notify=FluidPackagerBlockEntity.class.getDeclaredMethod("notifyFluidArrivals",before.getClass(),before.getClass());notify.setAccessible(true);
+            notify.invoke(packager,before,after);
+            h.assertTrue(queue.getTotalPromisedAndRemoveExpired(token,10000)==3000,"Same-network links deducted one arrival more than once");
+        }finally{queue.forceClear(token);}
+        h.succeed();
+    }
     @GameTest(template="empty") public static void sharedTankBatchCapacityIsReservedOnce(GameTestHelper h) {
         var pos=new BlockPos(2,1,2);
         h.setBlock(pos.north(),CopperDynamics.SMART_FLUID_TANK.get());

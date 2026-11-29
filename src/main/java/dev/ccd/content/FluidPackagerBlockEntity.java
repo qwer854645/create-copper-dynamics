@@ -82,19 +82,23 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
         }
     }
     private void notifyFluidArrivals(InventorySummary before, InventorySummary after) {
+        // Match native submitNewArrivals: several links may share one network
+        // promise queue, so an arrival is counted once per queue, not per link.
+        var queues = new java.util.HashSet<com.simibubi.create.content.logistics.packagerLink.RequestPromiseQueue>();
+        for (Direction side : Direction.values()) {
+            BlockPos pos = worldPosition.relative(side);
+            if (!level.hasChunkAt(pos)) continue;
+            if (level.getBlockEntity(pos) instanceof FluidGaugeBlockEntity gauge && gauge.getRestockedPackager() == this)
+                for (var panel : gauge.panels.values()) if (panel.isActive()) queues.add(panel.restockerPromises);
+            if (level.getBlockEntity(pos) instanceof PackagerLinkBlockEntity link && link.getPackager() == this) {
+                var promises = Create.LOGISTICS.getQueuedPromises(link.behaviour.freqId);
+                if (promises != null) queues.add(promises);
+            }
+        }
         for (BigItemStack entry : after.getStacks()) {
             int added = entry.count - before.getCountOf(entry.stack);
             if (added <= 0) continue;
-            for (Direction side : Direction.values()) {
-                BlockPos pos = worldPosition.relative(side);
-                if (!level.hasChunkAt(pos)) continue;
-                if (level.getBlockEntity(pos) instanceof FluidGaugeBlockEntity gauge && gauge.getRestockedPackager() == this)
-                    for (var panel : gauge.panels.values()) panel.restockerPromises.itemEnteredSystem(entry.stack, added);
-                if (level.getBlockEntity(pos) instanceof PackagerLinkBlockEntity link && link.getPackager() == this) {
-                    var promises = Create.LOGISTICS.getQueuedPromises(link.behaviour.freqId);
-                    if (promises != null) promises.itemEnteredSystem(entry.stack, added);
-                }
-            }
+            for (var queue : queues) queue.itemEnteredSystem(entry.stack, added);
         }
     }
     @Override public boolean isTargetingSameInventory(@Nullable IdentifiedInventory other) {

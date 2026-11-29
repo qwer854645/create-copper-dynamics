@@ -47,7 +47,7 @@
 - `items`：自定义物品规则列表，按列表顺序取首个匹配项。若物品未匹配任何自定义项，回退到 `processing_type`；没有回退类型就不加工该物品。
 - `effects`：原版 `MobEffectInstance` 列表，例如 `[{"id":"minecraft:speed","duration":60,"amplifier":0}]`。持续时间为 tick，等级从 0 开始。这里使用配置原值，不应用默认药液的 60 tick 截断。
 - `damage`：每次生物作用时的魔法伤害，默认 0，不能为负值。
-- `entity_types`：可选实体类型 ID 列表，空列表表示全部生物；例如 `["minecraft:player"]`。
+- `entity_types`：可选实体类型 ID 列表，空列表表示全部生物；例如 `["minecraft:player"]`。限制 CCD 雾化附加的媒介内置效果、配方效果与脚本回调，不改变实体接触真实世界流体或原生气流媒介的行为。
 - `entity_interval`：1～1200 tick，默认 20。生物规则和回调只按此间隔运行。
 - `entity_script`：可选 KubeJS 生物处理器 ID，见后文。
 

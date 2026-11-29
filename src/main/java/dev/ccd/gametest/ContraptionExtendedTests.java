@@ -15,6 +15,29 @@ import com.simibubi.create.content.contraptions.bearing.BearingContraption;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ContraptionExtendedTests {
+    @GameTest(template="empty") public static void repeatedSidewaysDisassemblyDoesNotReplayTankContents(GameTestHelper h){
+        try{
+            for(var block:java.util.List.of(CopperDynamics.SMART_FLUID_TANK.get(),CopperDynamics.HORIZONTAL_SMART_TANK.get())){
+                var pos=new BlockPos(3,4,3);var absolute=h.absolutePos(pos);h.setBlock(pos,block);
+                var original=(SmartFluidTankBlockEntity)h.getBlockEntity(pos);
+                original.inventory.fill(new FluidStack(Fluids.WATER,4000),FluidAction.EXECUTE);
+                var contraption=new BearingContraption(false,Direction.UP);
+                h.assertTrue(contraption.assemble(h.getLevel(),absolute.below()),"Tank capture failed");
+                contraption.getStorage().initialize();contraption.removeBlocksFromWorld(h.getLevel(),BlockPos.ZERO);
+                var restored=Contraption.fromNBT(h.getLevel(),contraption.writeNBT(h.getLevel().registryAccess(),false),false);
+                var transform=new StructureTransform(absolute,Direction.Axis.Z,Rotation.CLOCKWISE_90,Mirror.NONE);
+                restored.addBlocksToWorld(h.getLevel(),transform);
+                var landed=(SmartFluidTankBlockEntity)h.getBlockEntity(pos);
+                h.assertTrue(landed.inventory.drain(new FluidStack(Fluids.WATER,1500),FluidAction.EXECUTE).getAmount()==1500,"Landed water missing");
+                h.assertTrue(landed.inventory.fill(new FluidStack(Fluids.LAVA,1000),FluidAction.EXECUTE)==1000,"Landed inventory could not be edited");
+                restored.addBlocksToWorld(h.getLevel(),transform);
+                h.assertTrue(landed.inventory.drain(new FluidStack(Fluids.WATER,10000),FluidAction.SIMULATE).getAmount()==2500,"Repeated landing recreated withdrawn water");
+                h.assertTrue(landed.inventory.drain(new FluidStack(Fluids.LAVA,10000),FluidAction.SIMULATE).getAmount()==1000,"Repeated landing overwrote new fluid");
+                h.getLevel().removeBlockEntity(absolute);h.setBlock(pos,Blocks.AIR);
+            }
+            h.succeed();
+        }catch(AssemblyException error){throw new RuntimeException(error);}
+    }
     @GameTest(template="empty",timeoutTicks=120) public static void partialSidewaysLandingUsesRemainingTankCapacity(GameTestHelper h){
         var pos=new BlockPos(3,4,3);h.setBlock(pos,CopperDynamics.SMART_FLUID_TANK.get());h.setBlock(pos.above(),CopperDynamics.SMART_FLUID_TANK.get());
         h.runAfterDelay(10,()->{
