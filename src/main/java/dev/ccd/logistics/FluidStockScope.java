@@ -36,6 +36,10 @@ public final class FluidStockScope implements AutoCloseable {
             && id.dimension().equals(level.dimension()) ? id.sources() : Set.of();
         var sources=FluidAccess.resolve(level,packager.targetFluidPos(),packager.getBlockState().getValue(
             com.simibubi.create.content.logistics.packager.PackagerBlock.FACING));
+        if (sources.isEmpty()) {
+            scope.summaries.put(packager,summary);
+            return summary;
+        }
         // Aggregate slots within a source before applying traversal-level overlap suppression.
         var current=new HashMap<Stock,Integer>(); var samples=new HashMap<Stock,FluidStack>();
         for(var source:sources) {
@@ -46,7 +50,8 @@ public final class FluidStockScope implements AutoCloseable {
                 if(fluid.isEmpty() || !source.filter().test(fluid)) continue;
                 var key=new Stock(level.dimension(),source.identity(),fluid.getFluid(),fluid.getComponentsPatch());
                 endpoint.merge(key,fluid.getAmount(),(a,b)->(int)Math.min(BigItemStack.INF,(long)a+b));
-                samples.put(key,fluid.copy());
+                // Only identity is needed for the token; quantities are aggregated separately.
+                if (!samples.containsKey(key)) samples.put(key,fluid.copyWithAmount(1));
             }
             endpoint.forEach((key,amount)->current.merge(key,amount,Math::max));
         }

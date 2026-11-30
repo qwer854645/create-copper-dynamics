@@ -20,12 +20,27 @@ public final class SmartTankInventory implements IFluidHandler {
     }
     public int capacity() { return capacity.getAsInt(); }
     public void restoreMounted(List<FluidStack> fluids){contents.clear();for(var fluid:fluids)if(!fluid.isEmpty())contents.add(fluid.copy());changed.run();}
-    public long amount() { return contents.stream().mapToLong(FluidStack::getAmount).sum(); }
+    public long amount() {
+        long amount = 0;
+        for (var fluid : contents) amount += fluid.getAmount();
+        return amount;
+    }
     public int kinds() {
-        List<FluidStack> identities = new ArrayList<>();
-        for (var fluid : contents) if (!fluid.isEmpty()
-            && identities.stream().noneMatch(known -> FluidStack.isSameFluidSameComponents(known, fluid))) identities.add(fluid);
-        return identities.size();
+        int kinds = 0;
+        for (int i = 0; i < contents.size(); i++) {
+            var fluid = contents.get(i);
+            if (fluid.isEmpty()) continue;
+            boolean known = false;
+            for (int j = 0; j < i; j++) {
+                var previous = contents.get(j);
+                if (!previous.isEmpty() && FluidStack.isSameFluidSameComponents(previous, fluid)) {
+                    known = true;
+                    break;
+                }
+            }
+            if (!known) kinds++;
+        }
+        return kinds;
     }
     private int free() { return (int) Math.max(0, (long) capacity() - amount()); }
     @Override public int getTanks() { return Math.max(maxTypes.getAsInt(), contents.size()); }
@@ -73,26 +88,32 @@ public final class SmartTankInventory implements IFluidHandler {
         int taken = 0;
         for (int tank = 0; tank < contents.size(); tank++) {
             if (FluidStack.isSameFluidSameComponents(contents.get(tank), resource))
-                taken += drainSlot(tank, resource.getAmount() - taken, action).getAmount();
+                taken += drainSlotAmount(tank, resource.getAmount() - taken, action);
             if (taken == resource.getAmount()) break;
         }
         return taken == 0 ? FluidStack.EMPTY : resource.copyWithAmount(taken);
     }
     @Override public FluidStack drain(int amount, FluidAction action) {
         if (amount <= 0) return FluidStack.EMPTY;
-        for (int tank = 0; tank < contents.size(); tank++) if (!contents.get(tank).isEmpty()) return drainSlot(tank, amount, action);
+        for (int tank = 0; tank < contents.size(); tank++) {
+            var stored = contents.get(tank);
+            if (stored.isEmpty()) continue;
+            // Capture identity and components before mutation and its change callback.
+            var result = stored.copyWithAmount(Math.min(amount, stored.getAmount()));
+            drainSlotAmount(tank, amount, action);
+            return result;
+        }
         return FluidStack.EMPTY;
     }
-    private FluidStack drainSlot(int tank, int amount, FluidAction action) {
+    private int drainSlotAmount(int tank, int amount, FluidAction action) {
         FluidStack stored = contents.get(tank);
         int taken = Math.min(amount, stored.getAmount());
-        FluidStack result = stored.copyWithAmount(taken);
         if (action.execute()) {
             stored.shrink(taken);
             if (stored.isEmpty()) contents.set(tank, FluidStack.EMPTY);
             changed.run();
         }
-        return result;
+        return taken;
     }
     public ListTag save(HolderLookup.Provider registries) {
         ListTag list = new ListTag();
