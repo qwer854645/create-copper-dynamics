@@ -79,3 +79,20 @@ tasks.named('processResources') {
     inputs.property 'version', project.version
     filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
 }
+// Keep development tests available to runClient/GameTest, but never ship them.
+tasks.named('jar', Jar) {
+    exclude 'dev/ccd/gametest/**'
+    exclude 'dev/ccd/client/ImproveClientValidation*.class'
+    exclude 'dev/ccd/client/TankModelValidation*.class'
+    exclude 'dev/ccd/logistics/DeviceMeasurements*.class'
+    exclude 'dev/ccd/mixin/PerformanceGameTestPacingMixin*.class'
+    exclude 'dev/ccd/mixin/DeviceMeasurementMixin*.class'
+    exclude 'dev/ccd/mixin/DeviceSyncMeasurementMixin*.class'
+    exclude 'data/ccd/structure/empty.nbt', 'data/ccd_opt/**', 'data/ccd_perf/**'
+    filesMatching('ccd.mixins.json') {
+        filter { line ->
+            ['PerformanceGameTestPacingMixin', 'DeviceMeasurementMixin', 'DeviceSyncMeasurementMixin']
+                .any { name -> line.contains('"' + name + '"') } ? null : line
+        }
+    }
+}

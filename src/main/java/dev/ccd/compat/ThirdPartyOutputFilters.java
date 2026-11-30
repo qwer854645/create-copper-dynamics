@@ -39,14 +39,6 @@ public final class ThirdPartyOutputFilters {
         // Let the upstream implementation choose compat callbacks and their order.
         return true;
     }
-    @SuppressWarnings({"rawtypes","unchecked"})
-    private static Recipe<?> find(Level level,String namespace,String path,ItemStack input){
-        var key=ResourceLocation.fromNamespaceAndPath(namespace,path);
-        if(!BuiltInRegistries.RECIPE_TYPE.containsKey(key))return null;
-        RecipeType type=BuiltInRegistries.RECIPE_TYPE.get(key);
-        return (Recipe<?>)level.getRecipeManager().getRecipeFor(type,new SingleRecipeInput(input.copy()),level)
-            .map(holder->((RecipeHolder<?>)holder).value()).orElse(null);
-    }
     private static final class ColoringPreview {
         static final java.lang.reflect.Method PREVIEW,OUTPUTS;
         static {
