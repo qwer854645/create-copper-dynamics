@@ -103,14 +103,15 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
-            12,
+            0,
             0,
             16,
-            16
+            4
           ],
-          "cullface": "north"
+          "cullface": "north",
+          "rotation": 90
         },
         "west": {
           "texture": "#side",
@@ -148,14 +149,15 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
-            0,
-            12,
-            8
+            4,
+            8,
+            16
           ],
-          "cullface": "north"
+          "cullface": "north",
+          "rotation": 90
         },
         "east": {
           "texture": "#side",
@@ -340,14 +342,15 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
-            0,
-            4,
+            12,
+            16,
             16
           ],
-          "cullface": "south"
+          "cullface": "south",
+          "rotation": 90
         },
         "west": {
           "texture": "#side",
@@ -385,14 +388,15 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
-            4,
             0,
-            16,
-            8
+            0,
+            8,
+            12
           ],
-          "cullface": "south"
+          "cullface": "south",
+          "rotation": 90
         },
         "east": {
           "texture": "#side",
@@ -576,14 +580,15 @@
           "cullface": "east"
         },
         "west": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "cullface": "east"
+          "cullface": "east",
+          "rotation": 90
         }
       }
     }
