@@ -69,9 +69,8 @@ public final class FanCompat {
     public static FanProcessingType select(FluidStack fluid) {
         if(!dev.ccd.CCDFeatures.enabled(fluid.getFluid()))return null;
         if(CCDFluids.isPowderSnow(fluid.getFluid())) return freezing();
-        for(var rule:RULES) if(tagged(fluid,rule.mod(),rule.fluidTag())) {
-            var type=find(rule.mod(),rule.type()); if(type!=null) return type;
-        }
+        var defaults=dev.ccd.api.FluidProcessingMappings.defaultCandidates(fluid);
+        if(!defaults.isEmpty())return defaults.getFirst();
         // Vanilla dye variants only; excluded dye expansions are not inferred.
         for(var color:DyeColor.values()) if(tagged(fluid,"c","dyes/"+color.getName()) || tagged(fluid,"garnished","fan_processing_catalysts/dye/"+color.getName())) {
             var type=coloring(color);
@@ -89,18 +88,13 @@ public final class FanCompat {
         if(fluid.isEmpty() || !dev.ccd.CCDFeatures.enabled(fluid.getFluid()))return List.of();
         var result=new java.util.LinkedHashSet<FanProcessingType>();
         var first=select(fluid);if(first!=null)result.add(first);
-        for(var rule:RULES)if(tagged(fluid,rule.mod(),rule.fluidTag())){
-            var type=find(rule.mod(),rule.type());if(type!=null)result.add(type);
-        }
+        result.addAll(dev.ccd.api.FluidProcessingMappings.defaultCandidates(fluid));
         for(var color:DyeColor.values())if(tagged(fluid,"c","dyes/"+color.getName()) || tagged(fluid,"garnished","fan_processing_catalysts/dye/"+color.getName())){
             var dragon=find("create_dragons_plus","coloring_"+color.getName());if(dragon!=null)result.add(dragon);
             var garnished=find("garnished",color.getName()+"_dye_blowing");if(garnished!=null)result.add(garnished);
         }
         // The same documented tag convention also supports types from future addons.
-        fluid.getFluid().builtInRegistryHolder().tags().map(TagKey::location).sorted()
-            .filter(id->id.getPath().startsWith("fan_processing_catalysts/"))
-            .map(id->find(id.getNamespace(),id.getPath().substring("fan_processing_catalysts/".length())))
-            .filter(java.util.Objects::nonNull).forEach(result::add);
+        result.addAll(dev.ccd.api.FluidProcessingMappings.discoveredCandidates(fluid));
         return List.copyOf(result);
     }
     private static FanProcessingType coloring(DyeColor color) {

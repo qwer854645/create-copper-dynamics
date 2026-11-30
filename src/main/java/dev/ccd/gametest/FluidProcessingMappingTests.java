@@ -10,6 +10,26 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidProcessingMappingTests {
+    @GameTest(template="empty") public static void defaultMappingsPreserveLegacyRuleOrder(GameTestHelper h){
+        int checked=0;
+        for(var fluid:net.minecraft.core.registries.BuiltInRegistries.FLUID){
+            if(fluid==Fluids.EMPTY)continue;
+            var stack=new FluidStack(fluid,1000);
+            var expected=new java.util.LinkedHashSet<com.simibubi.create.content.kinetics.fan.processing.FanProcessingType>();
+            for(var rule:dev.ccd.compat.FanCompat.RULES){
+                if(!dev.ccd.compat.FanCompat.tagged(stack,rule.mod(),rule.fluidTag()))continue;
+                var type=dev.ccd.compat.FanCompat.find(rule.mod(),rule.type());
+                if(type!=null)expected.add(type);
+            }
+            h.assertTrue(FluidProcessingMappings.defaultCandidates(stack).equals(java.util.List.copyOf(expected)),"Default mapping order changed for "+fluid);
+            if(!expected.isEmpty())checked++;
+        }
+        // Also verify the shipped data exists when optional processing providers are absent.
+        long resources=h.getLevel().getServer().getResourceManager().listResources("ccd/fluid_processing_defaults",id->id.getPath().endsWith(".json")).size();
+        h.assertTrue(resources>=dev.ccd.compat.FanCompat.RULES.size(),"Default mapping resources missing");
+        org.slf4j.LoggerFactory.getLogger("CCD-MappingTests").info("Default mapping parity checked {} matching fluids",checked);
+        h.succeed();
+    }
     @GameTest(template="empty") public static void mappingsPrioritizeReplaceAndRemove(GameTestHelper h){
         try{
             FluidProcessingMappings.register("ccd:mapping_low","#minecraft:water","create:smoking",10);
