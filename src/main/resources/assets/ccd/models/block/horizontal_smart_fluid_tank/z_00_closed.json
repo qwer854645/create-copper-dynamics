@@ -32,7 +32,7 @@
           "cullface": "up"
         },
         "down": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
@@ -66,7 +66,7 @@
           "cullface": "down"
         },
         "up": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
@@ -101,15 +101,14 @@
           "rotation": 90
         },
         "east": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "cullface": "west",
-          "rotation": 90
+          "cullface": "west"
         }
       }
     },
@@ -137,15 +136,14 @@
           "rotation": 90
         },
         "west": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "cullface": "east",
-          "rotation": 90
+          "cullface": "east"
         }
       }
     }

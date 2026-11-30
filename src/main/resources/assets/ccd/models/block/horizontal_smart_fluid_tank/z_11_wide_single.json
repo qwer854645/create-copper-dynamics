@@ -32,7 +32,7 @@
           "cullface": "up"
         },
         "down": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
@@ -66,7 +66,7 @@
           "cullface": "down"
         },
         "up": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
@@ -101,15 +101,14 @@
           "rotation": 90
         },
         "east": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
-            12,
             0,
+            12,
             16,
             16
           ],
-          "cullface": "west",
-          "rotation": 90
+          "cullface": "west"
         },
         "up": {
           "texture": "#side",
@@ -147,15 +146,14 @@
           "rotation": 90
         },
         "east": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
-            4,
-            16
+            16,
+            4
           ],
-          "cullface": "west",
-          "rotation": 90
+          "cullface": "west"
         },
         "down": {
           "texture": "#side",
@@ -193,15 +191,14 @@
           "rotation": 90
         },
         "east": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
-            4,
-            0,
             12,
-            4
+            4,
+            16,
+            12
           ],
-          "cullface": "west",
-          "rotation": 90
+          "cullface": "west"
         },
         "down": {
           "texture": "#side",
@@ -259,15 +256,14 @@
           "rotation": 90
         },
         "east": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
+            0,
             4,
-            12,
-            12,
-            16
+            4,
+            12
           ],
-          "cullface": "west",
-          "rotation": 90
+          "cullface": "west"
         },
         "down": {
           "texture": "#side",
@@ -631,15 +627,14 @@
           "rotation": 90
         },
         "west": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
-            12,
             0,
+            12,
             16,
             16
           ],
-          "cullface": "east",
-          "rotation": 90
+          "cullface": "east"
         },
         "up": {
           "texture": "#side",
@@ -677,15 +672,14 @@
           "rotation": 90
         },
         "west": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
-            4,
-            16
+            16,
+            4
           ],
-          "cullface": "east",
-          "rotation": 90
+          "cullface": "east"
         },
         "down": {
           "texture": "#side",
@@ -723,15 +717,14 @@
           "rotation": 90
         },
         "west": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
+            0,
             4,
-            12,
-            12,
-            16
+            4,
+            12
           ],
-          "cullface": "east",
-          "rotation": 90
+          "cullface": "east"
         },
         "down": {
           "texture": "#side",
@@ -789,15 +782,14 @@
           "rotation": 90
         },
         "west": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
-            4,
-            0,
             12,
-            4
+            4,
+            16,
+            12
           ],
-          "cullface": "east",
-          "rotation": 90
+          "cullface": "east"
         },
         "down": {
           "texture": "#side",
@@ -1160,7 +1152,7 @@
           "cullface": "north"
         },
         "south": {
-          "texture": "#top",
+          "texture": "#inner",
           "uv": [
             0,
             0,
@@ -1194,7 +1186,7 @@
           "cullface": "south"
         },
         "north": {
-          "texture": "#top",
+          "texture": "#inner",
           "uv": [
             0,
             0,

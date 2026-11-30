@@ -72,10 +72,10 @@ for axis in ['x','z']:
       return
      for direction in [face,opposite]:
       uv=face_uv(direction)
-      # Both sides of each wall share the same exterior material.
-      material=texture
+      # Interior-facing metal uses the dedicated inner material; glass stays unchanged.
+      material='#inner' if direction==opposite else texture
       faces[direction]={'texture':material,'uv':uv,'cullface':face}
-      if not glass and texture=='#side' and face not in ('up','down'):
+      if material=='#side' and face not in ('up','down'):
        # Preserve the sideways orientation of the original tank material.
        u,v,U,V=uv
        faces[direction]['uv']=[v,16-U,V,16-u]
