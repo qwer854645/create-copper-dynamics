@@ -6,3 +6,4 @@ runs/
 *.iml
 __pycache__/
 *.pyc
+outputs/performance/

@@ -1,0 +1,125 @@
+{
+  "java": "21.0.7+6-LTS",
+  "vm": "OpenJDK 64-Bit Server VM",
+  "jvm_args": [
+    "-Dfml.modFolders\u003dccd%%F:\\others\\create-copper-dynamics\\build\\classes\\java\\main;ccd%%F:\\others\\create-copper-dynamics\\build\\resources\\main",
+    "--module-path\u003dC:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\net.neoforged\\\\JarJarFileSystems\\\\0.4.1\\\\78f59f89defcd032ed788b151ca6a0d40ace796a\\\\JarJarFileSystems-0.4.1.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\cpw.mods\\\\bootstraplauncher\\\\2.0.2\\\\1a2d076cbc33b0520cbacd591224427b2a20047d\\\\bootstraplauncher-2.0.2.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\cpw.mods\\\\securejarhandler\\\\3.0.8\\\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\\\securejarhandler-3.0.8.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\org.ow2.asm\\\\asm-commons\\\\9.8\\\\36e4d212970388e5bd2c5180292012502df461bb\\\\asm-commons-9.8.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\org.ow2.asm\\\\asm-util\\\\9.8\\\\395f1c1f035258511f27bc9b2583d76e4b143f59\\\\asm-util-9.8.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\org.ow2.asm\\\\asm-analysis\\\\9.8\\\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\\\asm-analysis-9.8.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\org.ow2.asm\\\\asm-tree\\\\9.8\\\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\\\asm-tree-9.8.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\org.ow2.asm\\\\asm\\\\9.8\\\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\\\asm-9.8.jar",
+    "--add-modules\u003dALL-MODULE-PATH",
+    "--add-opens\u003djava.base/java.util.jar\u003dcpw.mods.securejarhandler",
+    "--add-opens\u003djava.base/java.lang.invoke\u003dcpw.mods.securejarhandler",
+    "--add-exports\u003djava.base/sun.security.util\u003dcpw.mods.securejarhandler",
+    "--add-exports\u003djdk.naming.dns/com.sun.jndi.dns\u003djava.naming",
+    "-Xms2G",
+    "-Xmx4G",
+    "-Dlog4j2.configurationFile\u003dF:\\\\others\\\\create-copper-dynamics\\\\build\\\\moddev\\\\performanceServerLog4j2.xml",
+    "-Djava.net.preferIPv6Addresses\u003dsystem",
+    "-DignoreList\u003dmixinextras-neoforge-0.5.0.jar,client-extra,neoforge-",
+    "-DlegacyClassPath.file\u003dF:\\\\others\\\\create-copper-dynamics\\\\build\\\\moddev\\\\performanceServerLegacyClasspath.txt",
+    "-Dneoforge.enableGameTest\u003dtrue",
+    "-Dneoforge.gameTestServer\u003dtrue",
+    "-Dccd.perf.groups\u003dtransport,storage,logistics",
+    "-Dccd.perf.sizes\u003d256",
+    "-Dccd.perf.warmup\u003d1200",
+    "-Dccd.perf.repeats\u003d1",
+    "-Dccd.perf.enabled\u003dtrue",
+    "-Dccd.perf.modes\u003dactive",
+    "-Dneoforge.enabledGameTestNamespaces\u003dccd_perf",
+    "-Dccd.perf.ticks\u003d12000",
+    "-Dccd.perf.seed\u003d20261130",
+    "-Dccd.perf.output\u003dF:\\\\others\\\\create-copper-dynamics\\\\outputs\\\\performance\\\\native-profile-20261130",
+    "-Dccd.perf.jfr\u003dtrue",
+    "-Dfile.encoding\u003dUTF-8",
+    "-Duser.country\u003dCN",
+    "-Duser.language\u003dzh",
+    "-Duser.variant"
+  ],
+  "os": "Windows 10",
+  "processors": 24,
+  "max_heap_bytes": 4294967296,
+  "seed": 20261130,
+  "fixture_origin": "-41021, -60, 5937106",
+  "warmup_ticks": 1200,
+  "sample_ticks": 12000,
+  "cases": [
+    {
+      "group": "control",
+      "variant": "empty",
+      "units": 0,
+      "mode": "idle",
+      "repeat": 1
+    },
+    {
+      "group": "storage",
+      "variant": "smart_single",
+      "units": 256,
+      "mode": "active",
+      "repeat": 1
+    },
+    {
+      "group": "storage",
+      "variant": "smart_four",
+      "units": 256,
+      "mode": "active",
+      "repeat": 1
+    },
+    {
+      "group": "storage",
+      "variant": "native_single",
+      "units": 256,
+      "mode": "active",
+      "repeat": 1
+    },
+    {
+      "group": "logistics",
+      "variant": "direct",
+      "units": 256,
+      "mode": "active",
+      "repeat": 1
+    },
+    {
+      "group": "transport",
+      "variant": "omni_pump",
+      "units": 256,
+      "mode": "active",
+      "repeat": 1
+    },
+    {
+      "group": "transport",
+      "variant": "booster_pump",
+      "units": 256,
+      "mode": "active",
+      "repeat": 1
+    },
+    {
+      "group": "transport",
+      "variant": "native_pump",
+      "units": 256,
+      "mode": "active",
+      "repeat": 1
+    },
+    {
+      "group": "storage",
+      "variant": "smart_cube_four",
+      "units": 256,
+      "mode": "active",
+      "repeat": 1
+    },
+    {
+      "group": "logistics",
+      "variant": "bridge",
+      "units": 256,
+      "mode": "active",
+      "repeat": 1
+    }
+  ],
+  "mods": [
+    "ccd:0.3.0-alpha.36",
+    "create:6.0.10",
+    "flywheel:1.0.6",
+    "minecraft:1.21.1",
+    "neoforge:21.1.219",
+    "ponder:1.0.82+mc1.21.1"
+  ],
+  "timing": "ServerTickEvent.Pre to Post including fixture maintenance, excluding sleep, setup, export; accelerated GameTest, not wall TPS",
+  "network": "No clients; no packet/byte measurement. Logistics uses native links and request distribution, collects packages at machine output."
+}

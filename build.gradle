@@ -28,6 +28,20 @@ neoForge {
             if (project.hasProperty('thirdPartyFilterProbe')) systemProperty 'ccd.thirdPartyFilterProbe', 'true'
             if (project.hasProperty('mappingFixture')) systemProperty 'ccd.mappingFixture', 'true'
         }
+        performanceServer {
+            type = 'gameTestServer'
+            gameDirectory = project.layout.projectDirectory.dir((findProperty('perfGameDirectory') ?: 'runs/performance-base').toString())
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'ccd_perf'
+            systemProperty 'ccd.perf.enabled', 'true'
+            systemProperty 'ccd.perf.output', project.file(findProperty('perfOutput') ?: 'outputs/performance/latest').absolutePath
+            ['Sizes':'16,64,256', 'Modes':'idle,active,starved,blocked', 'Groups':'transport,storage,logistics',
+             'Warmup':'1200', 'Ticks':'6000', 'Repeats':'3', 'Seed':'20261130', 'Jfr':'false'].each { key, fallback ->
+                systemProperty "ccd.perf.${key.toLowerCase()}", (findProperty("perf${key}") ?: fallback).toString()
+            }
+            jvmArgument '-Xms2G'
+            jvmArgument '-Xmx4G'
+            loggingConfigFile = project.layout.projectDirectory.file('tools/performance-log4j2.xml')
+        }
     }
     mods { ccd { sourceSet sourceSets.main } }
 }
