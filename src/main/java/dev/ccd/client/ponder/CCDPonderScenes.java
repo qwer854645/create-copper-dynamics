@@ -90,7 +90,7 @@ public final class CCDPonderScenes {
             var recipe=be.getLevel().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("create","mixing/tea"));
             recipe.ifPresent(holder->com.simibubi.create.content.processing.basin.BasinRecipe.apply(be,holder.value()));
         });s.idle(40);
-        say(s,u,basin,"Input and output each provide three item slots and three independent fluid tanks");
+        say(s,u,basin,"Input and output each provide five item slots and three independent fluid tanks");
         var pipe=basin.east();place(s,u,pipe,AllBlocks.MECHANICAL_PUMP.getDefaultState().setValue(com.simibubi.create.content.fluids.pump.PumpBlock.FACING,Direction.EAST));
         s.world().setKineticSpeed(u.select().position(pipe),32);
         var destination=basin.east(2);tank(s,u,destination,0);

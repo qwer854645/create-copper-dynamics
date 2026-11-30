@@ -5,6 +5,7 @@ import dev.ccd.content.*;
 import net.minecraft.core.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
@@ -120,13 +121,17 @@ public class ContraptionStorageTests {
             h.assertTrue(lava==600&&water==2000,"Native unmount did not restore changed totals");h.succeed();
         }catch(ReflectiveOperationException|AssemblyException error){throw new RuntimeException(error);}
     }
-    @GameTest(template="empty") public static void basinMovingInventoryKeepsThreeSlots(GameTestHelper h){
+    @GameTest(template="empty") public static void basinMovingInventoryKeepsFiveSlots(GameTestHelper h){
         var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.FLUID_BASIN.get());
         var be=(FluidBasinBlockEntity)h.getBlockEntity(pos);
+        h.assertTrue(be.getInputInventory().getSlots()==5&&be.getOutputInventory().getSlots()==5,"World basin slot count incorrect");
+        be.getInputInventory().setStackInSlot(4,new ItemStack(Items.IRON_INGOT,7));
+        be.getOutputInventory().setStackInSlot(4,new ItemStack(Items.GOLD_INGOT,9));
         var info=new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo(BlockPos.ZERO,h.getBlockState(pos),be.saveWithFullMetadata(h.getLevel().registryAccess()));
         var context=new com.simibubi.create.content.contraptions.behaviour.MovementContext(h.getLevel(),info,new BearingContraption(false,Direction.UP));
         var inventories=new com.simibubi.create.content.processing.basin.BasinMovementBehaviour().getOrReadInventory(context);
-        h.assertTrue(inventories.get("InputItems").getSlots()==3&&inventories.get("OutputItems").getSlots()==3,"Moving basin changed slot count");h.succeed();
+        h.assertTrue(inventories.get("InputItems").getSlots()==5&&inventories.get("OutputItems").getSlots()==5,"Moving basin changed slot count");
+        h.assertTrue(inventories.get("InputItems").getStackInSlot(4).getCount()==7&&inventories.get("OutputItems").getStackInSlot(4).getCount()==9,"Moving basin lost fifth-slot cargo");h.succeed();
     }
     @GameTest(template="empty") public static void allSingleBlockDevicesSurviveNativeCaptureAndPlacement(GameTestHelper h){
         var pos=new BlockPos(3,3,3);var absolute=h.absolutePos(pos);
