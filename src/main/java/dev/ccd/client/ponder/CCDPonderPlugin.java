@@ -20,8 +20,8 @@ public final class CCDPonderPlugin implements PonderPlugin {
         scene(helper,"tanks",CCDPonderScenes::horizontalTanks,"horizontal_smart_fluid_tank");
         scene(helper,"faucets",CCDPonderScenes::faucets,"faucet");
         scene(helper,"faucets",CCDPonderScenes::smartFaucet,"smart_faucet");
-        scene(helper,"atomizing",CCDPonderScenes::atomizing,"fluid_atomizer");
-        scene(helper,"atomizing",CCDPonderScenes::outputFiltering,"fluid_atomizer");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_atomizer_1"),"fluid_atomizer");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_atomizer_2"),"fluid_atomizer");
         scene(helper,"hatches",CCDPonderScenes::fluidArm,"fluid_arm");
         scene(helper,"hatches",CCDPonderScenes::armFilling,"fluid_arm");
         scene(helper,"packaging",CCDPonderScenes::repackaging,"fluid_repackager");
@@ -30,16 +30,15 @@ public final class CCDPonderPlugin implements PonderPlugin {
         scene(helper,"collection",CCDPonderScenes::smartCollection,"smart_collection_grate");
         scene(helper,"collection",CCDPonderScenes::waterSupply,"copper_water_supply");
         scene(helper,"transfer",CCDPonderScenes::transfer,"fluid_transmitter");
-        scene(helper,"pumping",CCDPonderScenes::pumping,"booster_pump");
-        scene(helper,"pumping",CCDPonderScenes::turningPump,"turning_booster_pump");
-        scene(helper,"pumping",CCDPonderScenes::verticalTurningPump,"vertical_turning_booster_pump");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"booster_pump_1"),"booster_pump");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"turning_booster_pump_1"),"turning_booster_pump","vertical_turning_booster_pump");
         scene(helper,"pumping",CCDPonderScenes::redstonePump,"redstone_fluid_pump");
-        scene(helper,"pumping",CCDPonderScenes::bidirectionalPump,"bidirectional_fluid_pump");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"bidirectional_fluid_pump_1"),"bidirectional_fluid_pump");
         scene(helper,"pumping",CCDPonderScenes::portablePump,"portable_fluid_pump");
         scene(helper,"tanks",CCDPonderScenes::buffering,"buffer_pump");
         scene(helper,"tanks",CCDPonderScenes::creativeSupply,"creative_delivery_fluid_tank");
         scene(helper,"pumping",CCDPonderScenes::omniPumping,"omni_pump");
-        scene(helper,"pumping",CCDPonderScenes::metering,"flow_meter");
+        scene(helper,"imported/aaa",(b,u)->ImportedPonderScenes.play(b,u,"flow_meter_1"),"flow_meter");
         scene(helper,"valves",CCDPonderScenes::redstoneValve,"redstone_fluid_valve");
         scene(helper,"packaging",CCDPonderScenes::ordering,"fluid_gauge");
     }

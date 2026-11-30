@@ -1,0 +1,303 @@
+{
+  "id": "exported_bidirectional_fluid_pump_1",
+  "title": {
+    "en_us": "New Scene - bidirectional_fluid_pump",
+    "zh_cn": "双向泵"
+  },
+  "steps": [
+    {
+      "id": "legacy_0",
+      "type": "show_structure",
+      "structure": "ponderer:basic"
+    },
+    {
+      "id": "legacy_1_",
+      "type": "show_extra_structure",
+      "structure": "ponderer:shuangxiangbeng",
+      "rotation": 0.0,
+      "direction": "down",
+      "blockPos": [
+        0,
+        1,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "east",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "blocks": [
+        {
+          "pos": [
+            0,
+            1,
+            2
+          ],
+          "block": "create:fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "up": "false",
+            "west": "true",
+            "east": "true",
+            "south": "false",
+            "down": "false",
+            "north": "false"
+          },
+          "rotation": 0,
+          "nbt": "{west: {Pressure: [0.0f, 16.0f]}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_pipe\", east: {Pressure: [16.0f, 0.0f]}}"
+        },
+        {
+          "pos": [
+            1,
+            1,
+            2
+          ],
+          "block": "create:glass_fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "x",
+            "alt": "false"
+          },
+          "rotation": 0,
+          "nbt": "{west: {Pressure: [0.0f, 16.0f]}, id: \"create:glass_fluid_pipe\", east: {Pressure: [16.0f, 0.0f]}}"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            2
+          ],
+          "block": "ccd:bidirectional_fluid_pump",
+          "properties": {
+            "reversed": "true",
+            "waterlogged": "false",
+            "facing": "east",
+            "roll": "0"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 6, Id: 7421703729152L, Stress: 64.0f, Capacity: 262144.0f, AddedStress: 4.0f}, west: {Pressure: [0.0f, 16.0f]}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"ccd:bidirectional_fluid_pump\", Speed: -16.0f, east: {Pressure: [16.0f, 0.0f]}, ConnectedToExtraKinetics: 0b, Source: [I; 27, 1, 62], south: {Pressure: [0.0f, 16.0f]}, north: {Pressure: [0.0f, 16.0f]}}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            2
+          ],
+          "block": "create:glass_fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "x",
+            "alt": "false"
+          },
+          "rotation": 0,
+          "nbt": "{west: {Pressure: [0.0f, 16.0f]}, id: \"create:glass_fluid_pipe\", east: {Pressure: [16.0f, 0.0f]}}"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            2
+          ],
+          "block": "create:fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "up": "false",
+            "west": "true",
+            "east": "true",
+            "south": "false",
+            "down": "false",
+            "north": "false"
+          },
+          "rotation": 0,
+          "nbt": "{west: {Pressure: [0.0f, 16.0f]}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_pipe\", east: {Pressure: [16.0f, 0.0f]}}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_2",
+      "type": "show_extra_structure",
+      "structure": "ponderer:2chuandong_redstone",
+      "rotation": 0.0,
+      "direction": "down",
+      "blockPos": [
+        1,
+        0,
+        -1
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "up",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "blocks": [
+        {
+          "pos": [
+            1,
+            1,
+            0
+          ],
+          "block": "minecraft:lever",
+          "properties": {
+            "powered": "false",
+            "facing": "west",
+            "face": "wall"
+          },
+          "rotation": 0,
+          "nbt": "{}"
+        },
+        {
+          "pos": [
+            2,
+            0,
+            -1
+          ],
+          "block": "create:cogwheel",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "z"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 2, Id: 7421703729152L, Stress: 64.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: 16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 27, 0, 59]}"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            -1
+          ],
+          "block": "create:cogwheel",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "z"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 3, Id: 7421703729152L, Stress: 64.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: -16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 27, 0, 60]}"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            0
+          ],
+          "block": "create:gearshift",
+          "properties": {
+            "powered": "false",
+            "axis": "z"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 6, Id: 7421703729152L, Stress: 64.0f, Capacity: 262144.0f}, id: \"create:gearshift\", Speed: -16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 27, 1, 60]}"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            1
+          ],
+          "block": "create:shaft",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "z"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 5, Id: 7421703729152L, Stress: 64.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: -16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 27, 1, 61]}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_3",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_4",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "双向动力泵的泵送方向由应力方向决定"
+      },
+      "point": [
+        2.5,
+        2.0,
+        2.5
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_1",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_7_",
+      "type": "toggle_redstone_power",
+      "blockPos": [
+        2,
+        1,
+        0
+      ],
+      "blockPos2": [
+        1,
+        1,
+        0
+      ],
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_7__",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "waterlogged": "false",
+        "axis": "z"
+      },
+      "blockPos": [
+        2,
+        1,
+        1
+      ],
+      "nbt": "{ConnectedToExtraKinetics:0b,Network:{Capacity:262144.0f,Id:7421703729152L,Size:5,Stress:64.0f},Source:[I;27,1,61],Speed:16.0f}"
+    },
+    {
+      "id": "legacy_8",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "waterlogged": "false",
+        "roll": "0",
+        "facing": "east",
+        "reversed": "false"
+      },
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "nbt": "{ConnectedToExtraKinetics:0b,Network:{AddedStress:4.0f,Capacity:262144.0f,Id:7421703729152L,Size:6,Stress:64.0f},Owner:[I;-1922951152,402277206,-1642373715,466121764],Source:[I;27,1,62],Speed:16.0f,east:{Pressure:[0.0f,16.0f]},west:{Pressure:[16.0f,0.0f]}}"
+    },
+    {
+      "id": "legacy_9_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_9",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "应力反转后，泵送方向也随之反转"
+      },
+      "point": [
+        2.5,
+        2.0,
+        2.5
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_7",
+      "type": "idle",
+      "duration": 20
+    }
+  ]
+}

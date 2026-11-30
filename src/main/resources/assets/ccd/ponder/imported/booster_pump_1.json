@@ -1,0 +1,619 @@
+{
+  "id": "exported_booster_pump_1",
+  "title": {
+    "en_us": "New Scene - booster_pump",
+    "zh_cn": "增压泵"
+  },
+  "steps": [
+    {
+      "id": "legacy_0",
+      "type": "show_structure",
+      "structure": "ponderer:basic"
+    },
+    {
+      "id": "legacy_1",
+      "type": "show_extra_structure",
+      "structure": "ponderer:beng",
+      "rotation": 0.0,
+      "direction": "down",
+      "blockPos": [
+        0,
+        1,
+        1
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "simultaneous",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "blocks": [
+        {
+          "pos": [
+            0,
+            1,
+            3
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Size: 1, TankContent: {}, LastKnownPos: [I; 28, 1, 56], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
+        },
+        {
+          "pos": [
+            1,
+            1,
+            1
+          ],
+          "block": "create:fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "up": "false",
+            "west": "false",
+            "east": "true",
+            "south": "true",
+            "down": "false",
+            "north": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_pipe\", east: {}, south: {}, north: {}}"
+        },
+        {
+          "pos": [
+            1,
+            1,
+            2
+          ],
+          "block": "create:glass_fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "z",
+            "alt": "false"
+          },
+          "rotation": 0,
+          "nbt": "{id: \"create:glass_fluid_pipe\", south: {}, north: {}}"
+        },
+        {
+          "pos": [
+            1,
+            1,
+            3
+          ],
+          "block": "create:fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "up": "false",
+            "west": "true",
+            "east": "false",
+            "south": "false",
+            "down": "false",
+            "north": "true"
+          },
+          "rotation": 0,
+          "nbt": "{west: {}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_pipe\", east: {}, north: {}}"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            1
+          ],
+          "block": "create:mechanical_pump",
+          "properties": {
+            "waterlogged": "false",
+            "facing": "west"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, west: {}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:mechanical_pump\", Speed: 0.0f, east: {}}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            1
+          ],
+          "block": "create:fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "up": "false",
+            "west": "true",
+            "east": "false",
+            "south": "true",
+            "down": "false",
+            "north": "false"
+          },
+          "rotation": 0,
+          "nbt": "{west: {}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_pipe\", east: {}, south: {}, north: {}}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            2
+          ],
+          "block": "create:glass_fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "z",
+            "alt": "false"
+          },
+          "rotation": 0,
+          "nbt": "{id: \"create:glass_fluid_pipe\", south: {}, north: {}}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            3
+          ],
+          "block": "create:fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "up": "false",
+            "west": "false",
+            "east": "true",
+            "south": "false",
+            "down": "false",
+            "north": "true"
+          },
+          "rotation": 0,
+          "nbt": "{west: {}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_pipe\", east: {}, north: {}}"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            3
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Size: 1, TankContent: {Fluid: {amount: 16000, id: \"minecraft:water\"}}, LastKnownPos: [I; 32, 1, 56], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
+        },
+        {
+          "pos": [
+            0,
+            2,
+            3
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 28, 1, 56], LastKnownPos: [I; 28, 2, 56], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            4,
+            2,
+            3
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 32, 1, 56], LastKnownPos: [I; 32, 2, 56], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_2__",
+      "type": "idle",
+      "duration": 40
+    },
+    {
+      "id": "legacy_2_",
+      "type": "replace_blocks",
+      "block": "ccd:booster_pump",
+      "blockProperties": {
+        "facing": "north"
+      },
+      "blockPos": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "legacy_4",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "waterlogged": "false",
+        "facing": "west"
+      },
+      "blockPos": [
+        2,
+        1,
+        1
+      ],
+      "nbt": "{Owner:[I;-1922951152,402277206,-1642373715,466121764],Speed:0.0f,east:{},west:{}}"
+    },
+    {
+      "id": "legacy_2",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_3",
+      "type": "text",
+      "duration": 30,
+      "text": {
+        "zh_cn": "与动力泵类似"
+      },
+      "point": [
+        2.5,
+        1.5,
+        1.0
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_7",
+      "type": "idle",
+      "duration": 35
+    },
+    {
+      "id": "legacy_8",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "增压泵可以控制管道网络中的流体"
+      },
+      "point": [
+        2.5,
+        1.5,
+        1.0
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_13__",
+      "type": "idle",
+      "duration": 90
+    },
+    {
+      "id": "legacy_9",
+      "type": "show_extra_structure",
+      "structure": "ponderer:-1chaundong",
+      "rotation": 270.0,
+      "direction": "down",
+      "blockPos": [
+        2,
+        0,
+        -1
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": true,
+      "entranceAnimation": "up",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "attachKeyFrame": true,
+      "blocks": [
+        {
+          "pos": [
+            2,
+            0,
+            -1
+          ],
+          "block": "create:cogwheel",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "x"
+          },
+          "rotation": 270,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 6, Id: 6597070028800L, Stress: 96.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: -16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 24, 0, 64]}"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            0
+          ],
+          "block": "create:shaft",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "x"
+          },
+          "rotation": 270,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 6, Id: 6597070028800L, Stress: 96.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: 16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 23, 1, 64]}"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            -1
+          ],
+          "block": "create:cogwheel",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "x"
+          },
+          "rotation": 270,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 6, Id: 6597070028800L, Stress: 96.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: 16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 23, 0, 64]}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_13_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_13",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "waterlogged": "false",
+        "facing": "west"
+      },
+      "blockPos": [
+        2,
+        1,
+        1
+      ],
+      "nbt": "{ConnectedToExtraKinetics:0b,Network:{AddedStress:6.0f,Capacity:262144.0f,Id:7421703720960L,Size:5,Stress:96.0f},Owner:[I;-1922951152,402277206,-1642373715,466121764],Source:[I;27,1,59],Speed:16.0f,east:{OpenEnd:{Location:{Face:\"EAST\",Pos:[I;27,1,60]},Pulling:1b},Pressure:[32.0f,0.0f]},west:{OpenEnd:{Location:{Face:\"WEST\",Pos:[I;27,1,60]},Pulling:1b},Pressure:[0.0f,32.0f]}}",
+      "reDrawBlocks": true
+    },
+    {
+      "id": "403c8269-6a60-4fee-8b6e-854b83351e47",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_14",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "waterlogged": "false",
+        "alt": "false",
+        "axis": "z"
+      },
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{north:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:0b},Pressure:[0.0f,32.0f]},south:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:1b},Pressure:[32.0f,0.0f]}}"
+    },
+    {
+      "id": "legacy_19",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "waterlogged": "false",
+        "alt": "false",
+        "axis": "z"
+      },
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{north:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:1b},Pressure:[32.0f,0.0f]},south:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:0b},Pressure:[0.0f,32.0f]}}"
+    },
+    {
+      "id": "legacy_15_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "1991c533-b844-417e-8797-99435f2c4230",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "其上的箭头指示流体流向"
+      },
+      "point": [
+        2.5,
+        2.0,
+        1.5
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_15",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_20_",
+      "type": "highlight_section",
+      "duration": 40,
+      "color": "input",
+      "blockPos": [
+        3,
+        1,
+        3
+      ],
+      "blockPos2": [
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "d82e027a-ce24-4183-b0d5-4961e7bddf19",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_22",
+      "type": "highlight_section",
+      "duration": 20,
+      "color": "output",
+      "blockPos": [
+        1,
+        1,
+        1
+      ],
+      "blockPos2": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "legacy_20",
+      "type": "idle",
+      "duration": 40
+    },
+    {
+      "id": "legacy_21",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "增压泵有更强的泵送压力和更远的输送距离，但需要消耗更多应力"
+      },
+      "point": [
+        2.5,
+        2.0,
+        1.5
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "48a422e4-1523-4123-bc9c-710111460588",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_12__",
+      "type": "show_controls",
+      "duration": 60,
+      "point": [
+        2.5,
+        2.0,
+        1.5
+      ],
+      "direction": "down",
+      "action": "right",
+      "item": "create:wrench",
+      "attachKeyFrame": true
+    },
+    {
+      "id": "0664bed0-cc68-4fe1-bc00-6d258c6b28b0",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "可以使用扳手来反转方向"
+      },
+      "point": [
+        2.5,
+        2.0,
+        1.5
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_29_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_29",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "waterlogged": "false",
+        "facing": "east"
+      },
+      "blockPos": [
+        2,
+        1,
+        1
+      ],
+      "nbt": "{ConnectedToExtraKinetics:0b,Network:{AddedStress:6.0f,Capacity:262144.0f,Id:7421703720960L,Size:2,Stress:96.0f},Owner:[I;-1922951152,402277206,-1642373715,466121764],Source:[I;27,0,57],Speed:-16.0f,east:{OpenEnd:{Location:{Face:\"EAST\",Pos:[I;27,0,58]},Pulling:0b},Pressure:[0.0f,32.0f]},west:{OpenEnd:{Location:{Face:\"WEST\",Pos:[I;27,0,58]},Pulling:1b},Pressure:[32.0f,0.0f]}}"
+    },
+    {
+      "id": "legacy_30",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "waterlogged": "false",
+        "alt": "false",
+        "axis": "z"
+      },
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{north:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:0b},Pressure:[0.0f,32.0f]},south:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:1b},Pressure:[32.0f,0.0f]}}"
+    },
+    {
+      "id": "legacy_33",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "waterlogged": "false",
+        "alt": "false",
+        "axis": "z"
+      },
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{north:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:1b},Pressure:[32.0f,0.0f]},south:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:0b},Pressure:[0.0f,32.0f]}}"
+    },
+    {
+      "id": "169512d7-2a95-4748-96b6-8946de9b597e",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "45232c9f-e7d1-4e06-9d17-dab0b04c4c7d",
+      "type": "highlight_section",
+      "duration": 40,
+      "color": "input",
+      "blockPos": [
+        1,
+        1,
+        3
+      ],
+      "blockPos2": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "156fc7bf-cc59-4b6c-b07f-248e3db5ad9d",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "91338f5a-a20c-46f8-8d70-b12932b9729f",
+      "type": "highlight_section",
+      "duration": 20,
+      "color": "output",
+      "blockPos": [
+        3,
+        1,
+        3
+      ],
+      "blockPos2": [
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "legacy_35",
+      "type": "idle",
+      "duration": 40
+    }
+  ]
+}

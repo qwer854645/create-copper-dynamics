@@ -1,0 +1,145 @@
+{
+  "id": "exported_flow_meter_1",
+  "title": {
+    "zh_cn": "流量计",
+    "en_us": "New Scene - flow_meter"
+  },
+  "steps": [
+    {
+      "id": "legacy_0",
+      "type": "show_structure",
+      "structure": "ponderer:aaa"
+    },
+    {
+      "id": "legacy_2_",
+      "type": "set_block",
+      "direction": "down",
+      "block": "create:fluid_pipe",
+      "blockProperties": {
+        "east": "true",
+        "waterlogged": "false",
+        "south": "false",
+        "north": "false",
+        "west": "true",
+        "up": "false",
+        "down": "false"
+      },
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "blockPos2": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{Owner:[I;-1922951152,402277206,-1642373715,466121764],east:{},west:{OpenEnd:{Location:{Face:\"WEST\",Pos:[I;29,1,55]},Pulling:0b}}}",
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1
+    },
+    {
+      "id": "legacy_3",
+      "type": "set_block",
+      "direction": "down",
+      "block": "create:fluid_pipe",
+      "blockProperties": {
+        "east": "true",
+        "waterlogged": "false",
+        "south": "false",
+        "north": "false",
+        "west": "true",
+        "up": "false",
+        "down": "false"
+      },
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{Owner:[I;-1922951152,402277206,-1642373715,466121764],east:{},west:{OpenEnd:{Location:{Face:\"WEST\",Pos:[I;29,1,55]},Pulling:0b}}}",
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1
+    },
+    {
+      "id": "legacy_3_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_2",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "将流量计串接在两根流体管道之间。"
+      },
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "54e8463e-a50d-4d7a-b5b2-89f0130d55f1",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_5",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "指针随实际输送量变化，停止流动时归零"
+      },
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_7",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_7__",
+      "type": "show_controls",
+      "duration": 60,
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "direction": "down",
+      "item": "create:goggles"
+    },
+    {
+      "id": "legacy_7_",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "佩戴工程师护目镜可查看流速，单位为mB/t。"
+      },
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    }
+  ]
+}
