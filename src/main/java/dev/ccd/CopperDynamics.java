@@ -352,7 +352,7 @@ public final class CopperDynamics {
             CopperWaterBasinBlockEntity::new, COPPER_WATER_BASIN.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, FluidSourceVaultBlock> FLUID_SOURCE_VAULT =
-        BLOCKS.register("fluid_source_vault",()->new FluidSourceVaultBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.COPPER)));
+        BLOCKS.register("fluid_source_vault",()->new FluidSourceVaultBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().noOcclusion().sound(net.minecraft.world.level.block.SoundType.COPPER)));
     public static final DeferredHolder<Item,FluidSourceVaultItem> FLUID_SOURCE_VAULT_ITEM =
         ITEMS.register("fluid_source_vault",()->new FluidSourceVaultItem(FLUID_SOURCE_VAULT.get(),new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<FluidSourceVaultBlockEntity>> FLUID_SOURCE_VAULT_BE =

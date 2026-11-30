@@ -3,6 +3,7 @@
 	"credit": "Made with Blockbench",
 	"parent": "minecraft:block/block",
 	"render_type": "minecraft:cutout_mipped",
+	"ambientocclusion": false,
 	"textures": {
 		"0": "ccd:block/fluid_source_vault/fluid_source_vault_side",
 		"1": "ccd:block/fluid_source_vault/fluid_source_vault_top",
