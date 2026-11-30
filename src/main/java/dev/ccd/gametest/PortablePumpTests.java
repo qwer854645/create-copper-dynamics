@@ -11,6 +11,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class PortablePumpTests {
+    @GameTest(template="empty") public static void handBoostKeepsShaftSpeedAndDoesNotStack(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.PORTABLE_PUMP.get());
+        var pump=(PortableFluidPumpBlockEntity)h.getBlockEntity(pos);
+        pump.turn(false);
+        h.assertTrue(pump.getGeneratedSpeed()==32&&pump.getTheoreticalSpeed()==32,"Boost changed shaft RPM");
+        h.assertTrue(pump.targetFlow()==128&&pump.flowPressure()==256,"Hand boost missing");
+        pump.turn(false);h.assertTrue(pump.targetFlow()==128,"Repeated turn stacked boost");
+        pump.turn(true);h.assertTrue(pump.getGeneratedSpeed()==-32&&pump.targetFlow()==128,"Reverse hand boost differs");
+        for(int i=0;i<10;i++)pump.tick();
+        h.assertTrue(pump.targetFlow()==0&&pump.getGeneratedSpeed()==0,"Hand boost did not expire");
+        pump.turn(false);
+        pump.setSource(h.absolutePos(pos.east()));pump.setSpeed(64);
+        h.assertTrue(pump.targetFlow()==64,"External drive received hand boost");
+        pump.setSpeed(512);h.assertTrue(pump.targetFlow()==256,"External drive exceeded cap");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void flowScalesWithRpmAndCapsAt256(GameTestHelper h){
         var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.PORTABLE_PUMP.get());
         var pump=(PortableFluidPumpBlockEntity)h.getBlockEntity(pos);

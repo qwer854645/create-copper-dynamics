@@ -1,7 +1,6 @@
 package dev.ccd.content;
 
 import dev.ccd.CopperDynamics;
-import dev.ccd.CCDConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.nbt.CompoundTag;
@@ -13,6 +12,11 @@ public final class PortableFluidPumpBlockEntity extends PortablePumpBaseBlockEnt
     private boolean backwards;
     public PortableFluidPumpBlockEntity(BlockPos pos,BlockState state) { super(CopperDynamics.PORTABLE_PUMP_BE.get(),pos,state); }
     @Override public float pumpingSpeed() { return getSpeed(); }
+    @Override public int targetFlow() {
+        int flow=super.targetFlow();
+        boolean handDriven=manualTicks>0&&!hasSource()&&pumpingSpeed()==getGeneratedSpeed();
+        return handDriven?Math.min(MAX_FLOW,flow*4):flow;
+    }
     @Override public boolean isPullingOnSide(boolean front) {
         return super.isPullingOnSide(front)^(pumpingSpeed()<0);
     }

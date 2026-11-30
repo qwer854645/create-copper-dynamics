@@ -455,7 +455,7 @@
   "item.ccd.brass_bucket.tooltip.behaviour2": "逐渐受到_烫伤_；放下后逐渐恢复。",
   "block.ccd.portable_fluid_pump.tooltip.summary": "以_较大流量_在_短距离_内泵送流体，可由_手动操作_或_旋转力_驱动。",
   "block.ccd.portable_fluid_pump.tooltip.condition1": "手动驱动时",
-  "block.ccd.portable_fluid_pump.tooltip.behaviour1": "短时间泵送流体，并通过轴口输出_旋转力_。",
+  "block.ccd.portable_fluid_pump.tooltip.behaviour1": "短时间泵送流体，并通过轴口输出_旋转力_。自身泵送效率提高至同转速的 _4 倍_，不提高传动轴转速。",
   "block.ccd.portable_fluid_pump.tooltip.control1": "右击时",
   "block.ccd.portable_fluid_pump.tooltip.action1": "短暂_驱动泵_。潜行右击可_反向驱动_。",
   "block.ccd.buffer_pump.tooltip.summary": "带有 _2000 mB 储罐_的动力泵。",

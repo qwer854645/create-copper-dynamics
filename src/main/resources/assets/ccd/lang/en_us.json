@@ -455,7 +455,7 @@
   "item.ccd.brass_bucket.tooltip.behaviour2": "Gradually causes _scalding_. Recovery begins after putting it away.",
   "block.ccd.portable_fluid_pump.tooltip.summary": "A _high-flow_, _short-range_ pump driven by hand or with _Rotational Force_.",
   "block.ccd.portable_fluid_pump.tooltip.condition1": "When driven by hand",
-  "block.ccd.portable_fluid_pump.tooltip.behaviour1": "Briefly pumps fluid and supplies _Rotational Force_ through its shaft connections.",
+  "block.ccd.portable_fluid_pump.tooltip.behaviour1": "Briefly pumps fluid and supplies _Rotational Force_ through its shaft connections. Its own flow is _quadrupled_ without increasing shaft speed.",
   "block.ccd.portable_fluid_pump.tooltip.control1": "R-Click",
   "block.ccd.portable_fluid_pump.tooltip.action1": "Briefly _drives the pump_. Sneak-R-Click to _reverse the drive_.",
   "block.ccd.buffer_pump.tooltip.summary": "A Mechanical Pump with a _2000 mB tank_.",
