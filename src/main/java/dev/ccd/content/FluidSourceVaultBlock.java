@@ -91,18 +91,20 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
         if(stack.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_WRENCH)
             || stack.copyWithCount(1).getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM)==null)
             return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        var be=controller(level,pos);if(be==null)return net.minecraft.world.ItemInteractionResult.FAIL;
-        if(!isFluidPort(pos,state,hit.getDirection()))return net.minecraft.world.ItemInteractionResult.SUCCESS;
-        if(level.isClientSide)return net.minecraft.world.ItemInteractionResult.SUCCESS;
+        var be=controller(level,pos);if(be==null)return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(!isFluidPort(pos,state,hit.getDirection()))return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         var inventory=player.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ENTITY);
-        if(inventory==null)return net.minecraft.world.ItemInteractionResult.FAIL;
+        if(inventory==null)return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         // Native stowing preserves the untouched containers in a stacked input,
         // handles a full player inventory, and retains creative-mode containers.
-        var result=player.isShiftKeyDown()
-            ?net.neoforged.neoforge.fluids.FluidUtil.tryEmptyContainerAndStow(stack,be.tank,inventory,Integer.MAX_VALUE,player,true)
-            :net.neoforged.neoforge.fluids.FluidUtil.tryFillContainerAndStow(stack,be.tank,inventory,Integer.MAX_VALUE,player,true);
-        if(result.isSuccess())player.setItemInHand(hand,result.getResult());
-        // A rejected transfer must not fall through to the bucket's world placement.
+        var container=stack.copyWithCount(1).getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM);
+        boolean filled=false;
+        for(int slot=0;slot<container.getTanks();slot++)if(!container.getFluidInTank(slot).isEmpty()){filled=true;break;}
+        var result=filled
+            ?net.neoforged.neoforge.fluids.FluidUtil.tryEmptyContainerAndStow(stack,be.tank,inventory,Integer.MAX_VALUE,player,!level.isClientSide)
+            :net.neoforged.neoforge.fluids.FluidUtil.tryFillContainerAndStow(stack,be.tank,inventory,Integer.MAX_VALUE,player,!level.isClientSide);
+        if(!result.isSuccess())return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(!level.isClientSide)player.setItemInHand(hand,result.getResult());
         return net.minecraft.world.ItemInteractionResult.SUCCESS;
     }
 }

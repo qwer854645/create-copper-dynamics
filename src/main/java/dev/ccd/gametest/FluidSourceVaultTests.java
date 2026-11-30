@@ -12,6 +12,23 @@ import net.minecraft.world.item.ItemStack;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidSourceVaultTests {
+    @GameTest(template="empty") public static void filledAndEmptyContainersChooseTransferWithoutSneaking(GameTestHelper h){
+        var pos=new BlockPos(3,1,3);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+        h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));
+        var be=(FluidSourceVaultBlockEntity)h.getBlockEntity(pos);
+        var player=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;var port=pos.west();
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(port)),net.minecraft.core.Direction.WEST,h.absolutePos(port),false);
+        for(boolean sneak:new boolean[]{false,true})for(var item:java.util.List.of(net.minecraft.world.item.Items.WATER_BUCKET,dev.ccd.CopperDynamics.COPPER_BUCKET.get(),dev.ccd.CopperDynamics.BRASS_BUCKET.get())){
+            be.tank.drain(Integer.MAX_VALUE,FluidAction.EXECUTE);player.setShiftKeyDown(sneak);
+            var filled=new ItemStack(item);
+            if(item!=net.minecraft.world.item.Items.WATER_BUCKET)filled.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM).fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);
+            player.setItemInHand(hand,filled);
+            h.assertTrue(h.getBlockState(port).useItemOn(filled,h.getLevel(),player,hand,hit).consumesAction()&&be.tank.getFluidAmount()==1000,"Filled container did not insert, sneak="+sneak);
+            var empty=player.getItemInHand(hand);
+            h.assertTrue(h.getBlockState(port).useItemOn(empty,h.getLevel(),player,hand,hit).consumesAction()&&be.tank.isEmpty(),"Empty container did not extract, sneak="+sneak);
+        }h.succeed();
+    }
     @GameTest(template="empty") public static void cancelledWrenchPickupKeepsVaultAndAllowsRetry(GameTestHelper h){
         var pos=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
         h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));
@@ -74,7 +91,7 @@ public class FluidSourceVaultTests {
         h.assertTrue(player.getInventory().countItem(net.minecraft.world.item.Items.WATER_BUCKET)==0,"Creative filling created an extra item");
         h.succeed();
     }
-    @GameTest(template="empty") public static void rejectedVaultTransferDoesNotFallThrough(GameTestHelper h){
+    @GameTest(template="empty") public static void rejectedVaultTransferUsesDefaultInteraction(GameTestHelper h){
         var pos=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
         h.setBlock(pos,block);block.setPlacedBy(h.getLevel(),h.absolutePos(pos),h.getBlockState(pos),null,new ItemStack(block));
         var be=(FluidSourceVaultBlockEntity)h.getBlockEntity(pos);
@@ -84,7 +101,7 @@ public class FluidSourceVaultTests {
         player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
         var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos.west())),net.minecraft.core.Direction.WEST,h.absolutePos(pos.west()),false);
         var result=h.getBlockState(pos.west()).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
-        h.assertTrue(result==net.minecraft.world.ItemInteractionResult.SUCCESS,"Rejected fluid allowed the bucket's default world placement");
+        h.assertTrue(result==net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION,"Rejected transfer did not allow default interaction");
         h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.LAVA_BUCKET)&&be.tank.getFluidAmount()==1000&&be.tank.getFluid().getFluid()==Fluids.WATER,"Rejected transfer changed cargo");
         player.setItemInHand(hand,com.simibubi.create.AllItems.WRENCH.asStack());
         h.assertTrue(h.getBlockState(pos.west()).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit)==net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION,"Vault swallowed wrench interaction");

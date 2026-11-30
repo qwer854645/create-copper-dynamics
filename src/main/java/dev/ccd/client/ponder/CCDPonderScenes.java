@@ -55,8 +55,8 @@ public final class CCDPonderScenes {
         tank(s,u,output,0);
         for(int i=1;i<=4;i++){water(s,output,i*1000);vaultLevel(s,root,1);s.idle(12);}
         say(s,u,root,"Once filled, the vault supplies this fluid indefinitely without lowering its level");
-        s.overlay().showControls(u.vector().blockSurface(root.west(),Direction.WEST),Pointing.DOWN,45).rightClick().whileSneaking().withItem(new ItemStack(Items.WATER_BUCKET));
-        say(s,u,root.west(),"Use a container at a port to extract fluid, or sneak to insert it");
+        s.overlay().showControls(u.vector().blockSurface(root.west(),Direction.WEST),Pointing.DOWN,45).rightClick().withItem(new ItemStack(Items.WATER_BUCKET));
+        say(s,u,root.west(),"Right-click a port: empty containers extract fluid, filled containers insert it");
         s.overlay().showControls(u.vector().centerOf(root),Pointing.DOWN,45).rightClick().whileSneaking().withItem(AllItems.WRENCH.asStack());
         s.world().hideSection(u.select().fromTo(1,1,1,3,3,3),Direction.UP);s.idle(25);
         s.world().showSection(u.select().fromTo(1,1,1,3,3,3),Direction.DOWN);vaultLevel(s,root,1);

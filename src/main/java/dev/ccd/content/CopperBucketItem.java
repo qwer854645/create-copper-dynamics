@@ -80,11 +80,13 @@ public final class CopperBucketItem extends Item {
         ItemStack stack = context.getItemInHand();
         if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), stack)) return InteractionResult.FAIL;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        FluidActionResult result = player.isShiftKeyDown()
+        boolean insert=level.getBlockState(pos).getBlock() instanceof FluidSourceVaultBlock
+            ? !contents(stack).isEmpty() : player.isShiftKeyDown();
+        FluidActionResult result = insert
             ? FluidUtil.tryEmptyContainer(stack, target, capacity, player, true)
             : FluidUtil.tryFillContainer(stack, target, capacity, player, true);
-        if (!result.isSuccess()) return InteractionResult.FAIL;
-        player.setItemInHand(context.getHand(), player.isCreative() && player.isShiftKeyDown() ? stack : result.getResult());
+        if (!result.isSuccess()) return level.getBlockState(pos).getBlock() instanceof FluidSourceVaultBlock?InteractionResult.PASS:InteractionResult.FAIL;
+        player.setItemInHand(context.getHand(), result.getResult());
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResult.CONSUME;
     }
@@ -126,7 +128,7 @@ public final class CopperBucketItem extends Item {
         BlockPos pos = hit.getBlockPos();
         var state = level.getBlockState(pos);
         // A rejected machine interaction must never turn into pouring beside that machine.
-        if (!(state.getBlock() instanceof LiquidBlock) && level.getCapability(Capabilities.FluidHandler.BLOCK, pos, hit.getDirection()) != null)
+        if (!(state.getBlock() instanceof LiquidBlock) && !(state.getBlock() instanceof FluidSourceVaultBlock) && level.getCapability(Capabilities.FluidHandler.BLOCK, pos, hit.getDirection()) != null)
             return new PlacementTarget(pos, true);
         boolean waterlog = state.getBlock() instanceof LiquidBlockContainer container
             && container.canPlaceLiquid(player, level, pos, state, fluid.getFluid());
