@@ -208,7 +208,7 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "储罐烈焰人能直接享用储罐里的液体燃料",
+        "zh_cn": "储罐烈焰人燃烧室能直接享用储罐里的液体燃料",
         "en_us": "Tank Blaze Burners can use liquid fuel from their tank"
       },
       "point": [
@@ -293,7 +293,7 @@
       "duration": 60,
       "text": {
         "zh_cn": "高热熔岩能使其进入超级加热状态",
-        "en_us": "Super Lava brings the burner to a superheated state"
+        "en_us": "Superheated Lava brings the burner to a superheated state"
       },
       "point": [
         3.5,

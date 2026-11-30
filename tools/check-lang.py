@@ -56,6 +56,15 @@ def main() -> int:
                 if text.rstrip().endswith((".", "。")):
                     problems.append(f"condition/control ends with a period ({lang}): {key}")
 
+    # Configuration labels must use the same names as their blocks/items.
+    for locale, entries in data.items():
+        for key, value in entries.items():
+            if key.startswith('ccd.configuration.content.') and not key.endswith('.tooltip'):
+                ident = key.rsplit('.', 1)[-1]
+                name = entries.get('block.ccd.' + ident, entries.get('item.ccd.' + ident))
+                if name is not None and name != value:
+                    problems.append(f'configuration name differs from item ({locale}): {key}: {value} != {name}')
+
     # 5. tooltip structure: every condition/control needs its counterpart
     for key in en:
         m = PAIR.match(key)
@@ -84,6 +93,21 @@ def main() -> int:
             problems.append(f"ponder scene without header: {scene}")
         if nums != list(range(1, len(nums) + 1)):
             problems.append(f"ponder text numbering has a gap: {scene} -> {sorted(nums)}")
+
+    # Imported fallback captions and translations must agree.
+    for path in (LANG.parent / 'ponder/imported').glob('*.json'):
+        scene = json.loads(path.read_text(encoding='utf-8'))
+        fields = [('header', scene['title'])] + [
+            (f'text_{i}', step['text'])
+            for i, step in enumerate((s for s in scene['steps'] if s['type'] == 'text'), 1)
+        ]
+        for suffix, text in fields:
+            if not isinstance(text, dict):
+                continue
+            key = f"ccd.ponder.{scene['id']}.{suffix}"
+            for locale, entries in data.items():
+                if locale in text and entries.get(key) != text[locale]:
+                    problems.append(f'imported caption differs from language ({locale}): {path.name}: {key}')
 
     # 7. informational: length budget from docs/text-voice.md
     for key, limit in ((k, 80) for k in en if k.endswith(".tooltip.summary")):

@@ -380,8 +380,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "缠魂流体和烟熏流体分别用于缠魂加工和烟熏加工",
-        "en_us": "Soul Fluid is used for haunting, while Smoking Fluid is used for smoking"
+        "zh_cn": "缠魂熔火和熏制热油分别用于缠魂加工和烟熏加工",
+        "en_us": "Molten Soulfire is used for haunting, while Hot Smoking Oil is used for smoking"
       },
       "point": [
         4.5,

@@ -205,10 +205,10 @@ public final class CCDPonderScenes {
         say(s,u,SINK,"The tank below lets this Blaze Burner drink its fuel instead");
         s.world().modifyBlock(SINK,state->state.setValue(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL,com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED),true);
         say(s,u,SINK,"Pump liquid fuel into the tank; the burner lights up as it uses the fuel");
-        click(s,u,SINK,new ItemStack(Items.COAL));say(s,u,SINK,"Solid fuel still works, and a Fluid Arm can fill the tank too");s.markAsFinished();
+        click(s,u,SINK,new ItemStack(Items.COAL));say(s,u,SINK,"Solid fuel still works, and a Mechanical Pipetting Arm can fill the tank too");s.markAsFinished();
     }
     public static void redstonePump(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"redstone_pump","Using a Redstone Pump");
+        var s=start(b,"redstone_pump","Using a Redstone Bidirectional Mechanical Pump");
         tank(s,u,SOURCE,6000);tank(s,u,SINK,0);
         place(s,u,MACHINE,CopperDynamics.REDSTONE_FLUID_PUMP.get().defaultBlockState().setValue(RedstoneFluidPumpBlock.FACING,Direction.EAST));drive(s,u,MACHINE,32);
         say(s,u,MACHINE,"This pump uses a Redstone Signal to choose which way the fluid goes");
@@ -342,7 +342,7 @@ public final class CCDPonderScenes {
         s.markAsFinished();
     }
     public static void waterSupply(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"water_supply","Letting Water Come to You");place(s,u,MACHINE,CopperDynamics.COPPER_WATER_SUPPLY.get().defaultBlockState());tank(s,u,SINK,0);water(s,SINK,8000);say(s,u,MACHINE,"The Water Supply Box fills adjacent containers with an unlimited supply of water");signal(s,u,MACHINE.north(),true);s.world().modifyBlock(MACHINE,state->state.setValue(CopperWaterSupplyBlock.POWERED,true),true);say(s,u,MACHINE,"Power the box to pause automatic supply; buckets and pipes can still draw water");s.markAsFinished();
+        var s=start(b,"water_supply","Letting Water Come to You");place(s,u,MACHINE,CopperDynamics.COPPER_WATER_SUPPLY.get().defaultBlockState());tank(s,u,SINK,0);water(s,SINK,8000);say(s,u,MACHINE,"The Conduit Box fills adjacent containers with an unlimited supply of water");signal(s,u,MACHINE.north(),true);s.world().modifyBlock(MACHINE,state->state.setValue(CopperWaterSupplyBlock.POWERED,true),true);say(s,u,MACHINE,"Power the box to pause automatic supply; buckets and pipes can still draw water");s.markAsFinished();
     }
     public static void packaging(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"fluid_packaging","Putting Fluid in a Package");tank(s,u,SOURCE,4000);place(s,u,MACHINE,CopperDynamics.FLUID_PACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.EAST));
@@ -409,9 +409,9 @@ public final class CCDPonderScenes {
     }
     public static void fluidArm(SceneBuilder b,SceneBuildingUtil u){
         var SOURCE=new BlockPos(3,1,2);var SINK=new BlockPos(1,1,2);
-        var s=start(b,"fluid_arm_setup","Teaching a Fluid Arm Where to Go");tank(s,u,SOURCE,3000);tank(s,u,SINK,0);var in=SOURCE.north();var out=SINK.north();var arm=MACHINE.north(2);
+        var s=start(b,"fluid_arm_setup","Teaching a Mechanical Pipetting Arm Where to Go");tank(s,u,SOURCE,3000);tank(s,u,SINK,0);var in=SOURCE.north();var out=SINK.north();var arm=MACHINE.north(2);
         for(var p:java.util.List.of(in,out))place(s,u,p,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.SOUTH));
-        clickFace(s,u,in,Direction.NORTH,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,in,"Hold the Fluid Arm and select the entrance it should take fluid from");clickFace(s,u,out,Direction.NORTH,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,out,"Click the other Hatch again to make it an output");
+        clickFace(s,u,in,Direction.NORTH,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,in,"Hold the Mechanical Pipetting Arm and select the entrance it should take fluid from");clickFace(s,u,out,Direction.NORTH,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,out,"Click the other Hatch again to make it an output");
         place(s,u,arm,CopperDynamics.FLUID_ARM.get().defaultBlockState().rotate(Rotation.CLOCKWISE_180));drive(s,u,arm,32);
         s.world().modifyBlockEntity(arm,FluidArmBlockEntity.class,be->{var w=be.getLevel();be.configure(java.util.List.of(new dev.ccd.logistics.FluidArmPoint(w,in,w.getBlockState(in),Direction.NORTH,com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.TAKE),new dev.ccd.logistics.FluidArmPoint(w,out,w.getBlockState(out),Direction.NORTH,com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.DEPOSIT)));});
         armMove(s,arm,false,ItemStack.EMPTY);water(s,SOURCE,2000);armMove(s,arm,true,FluidArmCargoItem.containing(new FluidStack(Fluids.WATER,1000)));water(s,SINK,1000);
@@ -419,7 +419,7 @@ public final class CCDPonderScenes {
     }
     public static void armFilling(SceneBuilder b,SceneBuildingUtil u){
         var SOURCE=new BlockPos(3,1,2);var SINK=new BlockPos(1,1,2);
-        var s=start(b,"arm_filling","Filling Items with a Fluid Arm");tank(s,u,SOURCE,3000);var hatch=SOURCE.north();place(s,u,hatch,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.SOUTH));
+        var s=start(b,"arm_filling","Filling Items with a Mechanical Pipetting Arm");tank(s,u,SOURCE,3000);var hatch=SOURCE.north();place(s,u,hatch,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.SOUTH));
         var arm=MACHINE.north(2);var p=SINK.north();depot(s,u,p,new ItemStack(Items.GLASS_BOTTLE));place(s,u,arm,CopperDynamics.FLUID_ARM.get().defaultBlockState().rotate(Rotation.CLOCKWISE_180));
         click(s,u,p,new ItemStack(CopperDynamics.FLUID_ARM_ITEM.get()));say(s,u,p,"Select a Depot or Belt as the Arm's output");s.world().modifyBlockEntity(arm,FluidArmBlockEntity.class,be->be.setFillingMode(true));s.world().setFilterData(u.select().position(arm),FluidArmBlockEntity.class,new ItemStack(Items.POTION));say(s,u,arm,"Hold R-Click on a filter slot to choose Fill Items; the same slot now filters products");
         armPoints(s,arm,hatch,p);drive(s,u,arm,32);armMove(s,arm,false,ItemStack.EMPTY);water(s,SOURCE,2000);

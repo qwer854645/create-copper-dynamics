@@ -1,7 +1,7 @@
 {
   "id": "exported_fluid_access_port_1",
   "title": {
-    "zh_cn": "流体拓展端口",
+    "zh_cn": "流体扩展端口",
     "en_us": "Extending Fluid Access"
   },
   "steps": [
@@ -101,7 +101,7 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "流体拓展端口可以扩展容器的交互面",
+        "zh_cn": "流体扩展端口可以扩展容器的交互面",
         "en_us": "Fluid Access Ports provide additional interaction faces for a container"
       },
       "point": [
@@ -173,7 +173,7 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "一个容器可以连接多个拓展端口",
+        "zh_cn": "一个容器可以连接多个扩展端口",
         "en_us": "Multiple Access Ports can connect to the same container"
       },
       "point": [
