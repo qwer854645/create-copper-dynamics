@@ -12,7 +12,6 @@ public final class PortableFluidPumpBlockEntity extends PortablePumpBaseBlockEnt
     private int manualTicks;
     private boolean backwards;
     public PortableFluidPumpBlockEntity(BlockPos pos,BlockState state) { super(CopperDynamics.PORTABLE_PUMP_BE.get(),pos,state); }
-    @Override public int targetRange() { return CCDConfig.PORTABLE_RANGE.get(); }
     @Override public float pumpingSpeed() { return getSpeed(); }
     @Override public boolean isPullingOnSide(boolean front) {
         return super.isPullingOnSide(front)^(pumpingSpeed()<0);

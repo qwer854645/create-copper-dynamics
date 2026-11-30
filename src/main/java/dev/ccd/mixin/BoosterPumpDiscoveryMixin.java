@@ -13,6 +13,6 @@ abstract class BoosterPumpDiscoveryMixin {
         target = "Lcom/simibubi/create/content/fluids/FluidPropagator;getPumpRange()I"))
     private static int ccd$extendedPumpDiscovery() {
         return Math.max(CCDConfig.boosterRange(FluidPropagator.getPumpRange()),
-            CCDConfig.PORTABLE_RANGE.get());
+            dev.ccd.content.PortablePumpBaseBlockEntity.PIPE_RANGE);
     }
 }

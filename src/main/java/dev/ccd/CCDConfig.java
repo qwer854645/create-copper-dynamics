@@ -15,7 +15,6 @@ public final class CCDConfig {
     public static final ModConfigSpec.DoubleValue ATOMIZER_CONSUMPTION_MULTIPLIER;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ATOMIZER_FLUID_MULTIPLIERS;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ATOMIZER_FLUID_OVERRIDES;
-    public static final ModConfigSpec.IntValue PORTABLE_FLOW, PORTABLE_RANGE;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -80,10 +79,6 @@ public final class CCDConfig {
             .translation("ccd.configuration.atomizer.potionConsumption")
             .worldRestart().defineInRange("potionConsumption", 25, 1, 4000);
         builder.pop();
-        builder.push("portablePump");
-        PORTABLE_FLOW=builder.comment("Maximum portable pump flow in mB/t. Flow scales at 1 mB/t per RPM, capped at this value.").worldRestart().defineInRange("flow",256,1,256);
-        PORTABLE_RANGE=builder.comment("Pipe range per side in blocks.").worldRestart().defineInRange("range",4,1,256);
-        builder.pop();
         SPEC = builder.build();
     }
 
@@ -126,10 +121,6 @@ public final class CCDConfig {
     public static int bufferPumpRange(int nativeRange) {
         return nativeRange + (boosterRange(nativeRange) - nativeRange) / 2;
     }
-    public static int quantizePumpFlow(int flow) {
-        return (int)(Math.round(flow / 100.0) * 100);
-    }
-    public static int portableFlow() { return Math.clamp(PORTABLE_FLOW.get(),1,256); }
 
 
 }

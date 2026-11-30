@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class PortablePumpBaseBlockEntity extends PumpBlockEntity {
+    public static final int MAX_FLOW = 256, PIPE_RANGE = 6;
     public float previousStroke,stroke;
 
     private double phase;
@@ -17,8 +18,8 @@ public class PortablePumpBaseBlockEntity extends PumpBlockEntity {
         return getSpeed();
     }
     protected double strokePhaseStep() { return Math.abs(pumpingSpeed())/1200.0; }
-    public int targetFlow() { return Math.min(CCDConfig.portableFlow(),(int)Math.ceil(Math.abs(pumpingSpeed()))); }
-    public int targetRange() { return CCDConfig.PORTABLE_RANGE.get(); }
+    public int targetFlow() { return Math.min(MAX_FLOW,(int)Math.ceil(Math.abs(pumpingSpeed()))); }
+    public int targetRange() { return PIPE_RANGE; }
     public float flowPressure() { return !dev.ccd.CCDFeatures.enabled(getBlockState())||pumpingSpeed()==0||isOverStressed()||targetRange()==0?0:targetFlow()*2f; }
     @Override protected void distributePressureTo(net.minecraft.core.Direction side) {
         if(flowPressure()>0)super.distributePressureTo(side);

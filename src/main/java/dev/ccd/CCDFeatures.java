@@ -95,7 +95,7 @@ public final class CCDFeatures {
             case "booster_pump" -> "Enable the extended-pressure pump. Pressure, range and stress multipliers are configured in ccd-server.toml.";
             case "redstone_fluid_pump" -> "Enable the pump whose flow direction is reversed by a redstone signal.";
             case "bidirectional_fluid_pump" -> "Enable the pump whose flow follows its shaft rotation direction.";
-            case "portable_fluid_pump" -> "Enable manually or mechanically driven pumping. Flow and range are configured in ccd-server.toml.";
+            case "portable_fluid_pump" -> "Enable manually or mechanically driven pumping. Flow follows RPM up to 256 mB/t, with a pipe range of 6 blocks per side.";
             case "buffer_pump" -> "Enable the 2000 mB buffer and powered outlet; this pump does not actively extract from adjacent storage.";
             case "tank_blaze_burner" -> "Enable the Blaze Burner with a 4000 mB liquid-fuel reservoir and optional Liquid Fuel support.";
             case "fluid_filter" -> "Enable fluid sample filters. Disabled filters reject fluid instead of silently allowing everything.";
