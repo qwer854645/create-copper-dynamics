@@ -1,7 +1,8 @@
 {
   "id": "exported_fluid_atomizer_2",
   "title": {
-    "zh_cn": "用流体雾化器处理物品"
+    "zh_cn": "使用流体加工",
+    "en_us": "Processing with Fluids"
   },
   "steps": [
     {
@@ -284,7 +285,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "可右键往里加入液体触媒"
+        "zh_cn": "手持流体容器右击，为流体雾化器添加加工介质",
+        "en_us": "Right-click with a fluid container to supply the Fluid Atomizer with a processing medium"
       },
       "point": [
         4.5,
@@ -378,7 +380,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "也可加入本模组添加的流体进行批量烟熏或缠魂的操作"
+        "zh_cn": "缠魂流体和烟熏流体分别用于缠魂加工和烟熏加工",
+        "en_us": "Soul Fluid is used for haunting, while Smoking Fluid is used for smoking"
       },
       "point": [
         4.5,

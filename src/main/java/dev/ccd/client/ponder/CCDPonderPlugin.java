@@ -25,6 +25,7 @@ public final class CCDPonderPlugin implements PonderPlugin {
         scene(helper,"hatches",CCDPonderScenes::fluidArm,"fluid_arm");
         scene(helper,"hatches",CCDPonderScenes::armFilling,"fluid_arm");
         scene(helper,"packaging",CCDPonderScenes::repackaging,"fluid_repackager");
+        scene(helper,"packaging",CCDPonderScenes::mergingPackages,"fluid_repackager");
         scene(helper,"valves",CCDPonderScenes::valves,"three_way_valve");
         scene(helper,"collection",CCDPonderScenes::collection,"copper_collection_grate");
         scene(helper,"collection",CCDPonderScenes::smartCollection,"smart_collection_grate");

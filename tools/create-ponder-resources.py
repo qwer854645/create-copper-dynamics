@@ -72,9 +72,9 @@ for locale in ['zh_cn','en_us']:
             lang[f'ccd.ponder.{id}.{suffix}']=translations[text] if locale=='zh_cn' else text
     path.write_text(json.dumps(lang,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 for name in ['packaging','hatches','access','tanks','faucets','atomizing','valves','collection','transfer','pumping']:
-    blocks=[Compound({'pos':List[Int]([x,y,z]),'state':Int(0 if y==0 else 1)}) for x in range(5) for z in range(5) for y in range(5)]
+    blocks=[Compound({'pos':List[Int]([x,y,z]),'state':Int((x+z)%2 if y==0 else 2)}) for x in range(5) for z in range(5) for y in range(5)]
     root=Compound({'DataVersion':Int(3955),'size':List[Int]([5,5,5]),
-        'palette':List[Compound]([Compound({'Name':String('minecraft:andesite')}),Compound({'Name':String('minecraft:air')})]),
+        'palette':List[Compound]([Compound({'Name':String('minecraft:white_concrete')}),Compound({'Name':String('minecraft:snow_block')}),Compound({'Name':String('minecraft:air')})]),
         'blocks':List[Compound](blocks),'entities':List[Compound]([])})
     path=R/f'assets/ccd/ponder/{name}.nbt'; path.parent.mkdir(parents=True,exist_ok=True)
     nbtlib.File(root,gzipped=True).save(path)
