@@ -86,7 +86,9 @@ for axis in ['x','z']:
         # Rotating the side material places its gold top/bottom rows at the
         # long wall ends. Sample only the interior rows, as on a vertical tank.
         u,v,U,V=faces[direction]['uv']
-        faces[direction]['uv']=[u,1+v*14/16,U,1+V*14/16]
+        # Gold occupies rows 1 and 14 as well: stay inside gray rows 2..13,
+        # with a small inset to keep filtering away from the colored border.
+        faces[direction]['uv']=[u,2.25+v*11.5/16,U,2.25+V*11.5/16]
      # A wall is a one-pixel slab. Its front/back alone leave the reveal
      # between recessed glass and the outer frame invisible at oblique angles.
      for dimension in axes:
