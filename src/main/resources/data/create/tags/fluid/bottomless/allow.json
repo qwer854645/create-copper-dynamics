@@ -12,6 +12,10 @@
     "ccd:haunting",
     "ccd:flowing_haunting",
     "ccd:quicksand",
-    "ccd:flowing_quicksand"
+    "ccd:flowing_quicksand",
+    "ccd:powder_snow",
+    "ccd:flowing_powder_snow",
+    {"id": "createcraftedbeginning:slush", "required": false},
+    {"id": "createcraftedbeginning:flowing_slush", "required": false}
   ]
 }

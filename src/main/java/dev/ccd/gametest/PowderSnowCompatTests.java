@@ -16,6 +16,14 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public final class PowderSnowCompatTests {
+    @GameTest(template="empty") public static void snowMediaHaveBottomlessOptIn(GameTestHelper h){
+        var tag=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.FLUID,ResourceLocation.parse("create:bottomless/allow"));
+        h.assertTrue(CCDFluids.POWDER_SNOW.get().is(tag)&&CCDFluids.FLOWING_POWDER_SNOW.get().is(tag),"CCD snow not opted into bottomless sources");
+        for(var name:java.util.List.of("slush","flowing_slush")){
+            var id=ResourceLocation.fromNamespaceAndPath("createcraftedbeginning",name);
+            if(BuiltInRegistries.FLUID.containsKey(id))h.assertTrue(BuiltInRegistries.FLUID.get(id).is(tag),"Compatible snow missing bottomless tag");
+        }h.succeed();
+    }
     @GameTest(template="empty")
     public static void bucketAndWorldPickupUseSelectedSnowFluid(GameTestHelper h){
         var external=ResourceLocation.fromNamespaceAndPath("createcraftedbeginning","slush");
