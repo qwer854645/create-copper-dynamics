@@ -958,5 +958,11 @@
   "ccd.ponder.exported_tank_blaze_burner_1.text_1": "通常情况下，烈焰人燃烧室无法直接使用流体形式的燃料",
   "ccd.ponder.exported_tank_blaze_burner_1.text_2": "储罐烈焰人能直接享用储罐里的液体燃料",
   "ccd.ponder.exported_tank_blaze_burner_1.text_3": "高热熔岩能使其进入超级加热状态",
-  "ccd.ponder.exported_three_way_valve_1.header": "新场景 - three_way_valve"
+  "ccd.ponder.exported_three_way_valve_1.header": "新场景 - three_way_valve",
+  "ccd.ponder.buffer_basin_output.header": "接收工作盆的流体输出",
+  "ccd.ponder.buffer_basin_output.text_1": "加工完成后，工作盆可以向侧面下方输出流体",
+  "ccd.ponder.buffer_basin_output.text_2": "在此处放置缓存泵，即可接收工作盆输出的流体",
+  "ccd.ponder.buffer_basin_output.text_3": "接收流体无需旋转动力，泵内最多可暂存 2000 mB 流体",
+  "ccd.ponder.buffer_basin_output.text_4": "让侧面入口朝向工作盆；出口及其正对面无法接收工作盆输出",
+  "ccd.ponder.buffer_basin_output.text_5": "接入旋转动力后，暂存的流体便会从出口送出"
 }

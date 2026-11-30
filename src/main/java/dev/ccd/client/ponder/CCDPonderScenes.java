@@ -364,6 +364,27 @@ public final class CCDPonderScenes {
         s.world().modifyBlockEntity(SOURCE,net.minecraft.world.level.block.entity.BarrelBlockEntity.class,be->be.clearContent());var output=CompositePackageItem.containing(items,java.util.List.of(new FluidStack(Fluids.WATER,1000)));com.simibubi.create.content.logistics.box.PackageItem.addAddress(output,"Workshop");
         s.world().modifyBlockEntity(MACHINE,PackagerBlockEntity.class,be->{be.heldBox=output;be.animationTicks=PackagerBlockEntity.CYCLE;be.animationInward=false;});say(s,u,MACHINE,"Once the order is complete, its items and fluids can travel together in Brass Packages");say(s,u,MACHINE,"The packages keep their delivery address for the rest of the journey");s.markAsFinished();
     }
+    public static void bufferBasinOutput(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"buffer_basin_output","Receiving Fluids from a Basin");
+        var basin=new BlockPos(1,2,2);var pump=basin.east().below();var output=pump.south();
+        place(s,u,basin,AllBlocks.BASIN.getDefaultState());
+        say(s,u,basin,"After processing, Basins can output fluids below and to the side");
+        place(s,u,pump,CopperDynamics.BUFFER_PUMP.get().defaultBlockState().setValue(BufferPumpBlock.FACING,Direction.SOUTH));
+        s.world().modifyBlock(basin,state->state.setValue(com.simibubi.create.content.processing.basin.BasinBlock.FACING,Direction.EAST),false);
+        s.overlay().showOutline(PonderPalette.GREEN,"basin_receiver",u.select().position(pump),70);
+        say(s,u,pump,"Place a Buffer Pump here to receive the Basin's fluid output");
+        s.world().modifyBlockEntity(basin,com.simibubi.create.content.processing.basin.BasinBlockEntity.class,be->
+            be.acceptOutputs(java.util.List.of(),java.util.List.of(new FluidStack(Fluids.WATER,1000)),false));
+        for(int i=0;i<25;i++){
+            s.world().modifyBlockEntity(basin,com.simibubi.create.content.processing.basin.BasinBlockEntity.class,be->be.tick());s.idle(1);
+        }
+        say(s,u,pump,"The pump receives fluid without rotation and stores up to 2000 mB");
+        s.overlay().showOutline(PonderPalette.BLUE,"basin_inlet",u.select().fromTo(basin,pump),70);
+        say(s,u,pump,"Use a side inlet; the outlet and its opposite face cannot receive Basin output");
+        tank(s,u,output,0);drive(s,u,pump,32);
+        for(int i=1;i<=4;i++){liquid(s,pump,new FluidStack(Fluids.WATER,1000-i*250));water(s,output,i*250);s.idle(10);}
+        say(s,u,output,"Supply Rotational Force to send the stored fluid through the outlet");s.markAsFinished();
+    }
     public static void mergingPackages(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"merging_fluid_packages","Combining Packages without an Order");
         place(s,u,SOURCE,Blocks.BARREL.defaultBlockState());
