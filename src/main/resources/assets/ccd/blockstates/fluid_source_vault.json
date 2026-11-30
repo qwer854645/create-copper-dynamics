@@ -1,1 +1,497 @@
-{"variants":{"":{"model":"create:block/copper_casing"}}}
+{
+  "variants": {
+    "x=0,y=0,z=0,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=0,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=0,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=0,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=0,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=0,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=1,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=1,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=1,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=1,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=1,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=1,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=2,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=2,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=2,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=2,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=2,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=0,z=2,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=0,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=0,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=0,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=0,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=0,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=0,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=1,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=1,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=1,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=1,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=1,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=1,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=2,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=2,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=2,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=2,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=2,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=1,z=2,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=0,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=0,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=0,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=0,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=0,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=0,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=1,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=1,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=1,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=1,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=1,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=1,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=2,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=2,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=2,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=2,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=2,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=0,y=2,z=2,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=0,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=0,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=0,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=0,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=0,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=0,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=1,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=1,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=1,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=1,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=1,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=1,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=2,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=2,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=2,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=2,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=2,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=0,z=2,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=0,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=0,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=0,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=0,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=0,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=0,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=1,facing=up": {
+      "model": "ccd:block/fluid_source_vault"
+    },
+    "x=1,y=1,z=1,facing=down": {
+      "model": "ccd:block/fluid_source_vault",
+      "x": 180
+    },
+    "x=1,y=1,z=1,facing=north": {
+      "model": "ccd:block/fluid_source_vault",
+      "x": 90
+    },
+    "x=1,y=1,z=1,facing=south": {
+      "model": "ccd:block/fluid_source_vault",
+      "x": 270
+    },
+    "x=1,y=1,z=1,facing=east": {
+      "model": "ccd:block/fluid_source_vault",
+      "x": 90,
+      "y": 90
+    },
+    "x=1,y=1,z=1,facing=west": {
+      "model": "ccd:block/fluid_source_vault",
+      "x": 90,
+      "y": 270
+    },
+    "x=1,y=1,z=2,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=2,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=2,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=2,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=2,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=1,z=2,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=0,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=0,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=0,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=0,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=0,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=0,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=1,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=1,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=1,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=1,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=1,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=1,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=2,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=2,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=2,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=2,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=2,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=1,y=2,z=2,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=0,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=0,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=0,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=0,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=0,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=0,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=1,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=1,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=1,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=1,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=1,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=1,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=2,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=2,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=2,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=2,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=2,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=0,z=2,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=0,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=0,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=0,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=0,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=0,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=0,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=1,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=1,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=1,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=1,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=1,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=1,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=2,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=2,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=2,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=2,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=2,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=1,z=2,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=0,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=0,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=0,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=0,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=0,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=0,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=1,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=1,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=1,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=1,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=1,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=1,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=2,facing=up": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=2,facing=down": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=2,facing=north": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=2,facing=south": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=2,facing=east": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    },
+    "x=2,y=2,z=2,facing=west": {
+      "model": "ccd:block/fluid_source_vault_empty"
+    }
+  }
+}

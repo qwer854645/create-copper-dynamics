@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "ccd:block/fluid_source_vault/fluid_source_vault_side"
+  },
+  "elements": []
+}
