@@ -69,7 +69,9 @@ public final class ImportedPonderScenes {
         // One block must have one visible section owner. Otherwise loading a second
         // structure over an existing one renders the same position twice.
         s.addInstruction(scene->scene.forEach(net.createmod.ponder.api.element.WorldSectionElement.class,section->{
-            section.erase(selection);section.queueRedraw();
+            // Ponder retains empty/uninitialized sections during playback and seek.
+            // erase() requires a selection; isEmpty() is the native null-safe guard.
+            if(!section.isEmpty()){section.erase(selection);section.queueRedraw();}
         }));
     }
     private static void replace(CreateSceneBuilder s,BlockPos p,BlockState state){
