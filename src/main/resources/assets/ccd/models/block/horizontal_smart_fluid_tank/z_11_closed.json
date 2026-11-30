@@ -32,12 +32,12 @@
           "cullface": "up"
         },
         "down": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
-            0,
+            2.25,
             16,
-            16
+            13.75
           ],
           "cullface": "up"
         }
@@ -66,12 +66,12 @@
           "cullface": "down"
         },
         "up": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
-            0,
+            2.25,
             16,
-            16
+            13.75
           ],
           "cullface": "down"
         }

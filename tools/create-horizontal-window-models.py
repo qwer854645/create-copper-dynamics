@@ -72,10 +72,10 @@ for axis in ['x','z']:
       return
      for direction in [face,opposite]:
       uv=face_uv(direction)
-      # Only the two long inner walls use the vertical tank side material.
-      # Floor, ceiling and both end caps retain the user's new inner texture.
+      # Long inner walls, floor and ceiling share the side material.
+      # Only the two inward end caps retain the user's dedicated inner texture.
       long_side=face in (['north','south'] if axis=='x' else ['west','east'])
-      material=('#side' if long_side else '#inner') if direction==opposite else texture
+      material=('#side' if long_side or face in ('up','down') else '#inner') if direction==opposite else texture
       faces[direction]={'texture':material,'uv':uv,'cullface':face}
       if material=='#side' and face not in ('up','down'):
        # Preserve the sideways orientation of the original tank material.

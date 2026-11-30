@@ -33,14 +33,15 @@
           "rotation": 90
         },
         "down": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
-            0,
+            2.25,
             16,
-            16
+            13.75
           ],
-          "cullface": "up"
+          "cullface": "up",
+          "rotation": 90
         }
       }
     },
@@ -68,14 +69,15 @@
           "rotation": 90
         },
         "up": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
-            0,
+            2.25,
             16,
-            16
+            13.75
           ],
-          "cullface": "down"
+          "cullface": "down",
+          "rotation": 90
         }
       }
     },
