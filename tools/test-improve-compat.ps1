@@ -1,7 +1,8 @@
 param([switch]$WithoutImprove,[switch]$WithSable,[switch]$WithFanProviders)
 $env:JAVA_HOME='C:\Program Files\Java\jdk-21'
 $previousOptions=$env:JAVA_TOOL_OPTIONS
-$env:JAVA_TOOL_OPTIONS=if($WithoutImprove){''}else{'-Dccd.improveProbe=true'}
+$improvePresent=@(Get-ChildItem run/mods -Filter 'createimp-*.jar').Count -gt 0
+$env:JAVA_TOOL_OPTIONS=if($WithoutImprove -or !$improvePresent){''}else{'-Dccd.improveProbe=true'}
 $hold='C:\Users\Administrator\AppData\Local\Temp\opencode\improve-test-mods'
 New-Item -ItemType Directory -Path $hold -Force | Out-Null
 $config=Join-Path $PWD 'run/config/ccd-content.toml'
