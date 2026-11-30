@@ -83,14 +83,15 @@ for axis in ['x','z']:
        faces[direction]['uv']=[v,16-U,V,16-u]
        faces[direction]['rotation']=90
       if direction==opposite and long_side:
-        # Retain the existing sample rectangle; turn only the long inner wall
-        # texture by a quarter turn relative to its previous orientation.
-       x,y,z=a;X,Y,Z=b
+       # Crop the globally rotated full-face UV, not a rotated rectangle whose
+       # width/height belong to the other axis. Every frame piece must retain
+       # the same affine mapping as an unsplit wall.
+       u,v,U,V=face_uv(direction)
        if axis=='x':
-        faces[direction]['uv']=[16-Y,16-X,16-y,16-x]
+        faces[direction]['uv']=[16-U,16-V,16-u,16-v]
         faces[direction]['rotation']=180
        else:
-        faces[direction]['uv']=[16-Y,z,16-y,Z]
+        faces[direction]['uv']=[v,16-U,V,16-u]
         faces[direction]['rotation']=90
      # A wall is a one-pixel slab. Its front/back alone leave the reveal
      # between recessed glass and the outer frame invisible at oblique angles.
@@ -99,25 +100,23 @@ for axis in ['x','z']:
       for direction,coordinate in [(negative,a[dimension]),(positive,b[dimension])]:
        if coordinate<=0 or coordinate>=16:continue
        faces[direction]={'texture':'#side','uv':face_uv(direction),'cullface':face}
-      # Match the closed side walls' material orientation on both axes.
-      # Derive cropped UVs from geometry so window reveals are not rotated twice.
-      for direction,spec in faces.items():
-       if direction in ('up','down') and spec['texture']=='#side':
-        u,v,U,V=face_uv(direction)
-        if axis=='x':
-         spec['uv']=[v,16-U,V,16-u]
-         spec['rotation']=90
-        else:
-         spec['uv']=[u,v,U,V]
-         spec.pop('rotation',None)
-      # Apply after all UV rotations, including window reveals visible inside.
-      # Both base and every connected tile reserve rows 2..13 for gray metal.
-      for direction,spec in faces.items():
-       if direction!=face and spec['texture']=='#side':
-        u,v,U,V=spec['uv']
-        spec['uv']=[u,2.25+v*11.5/16,U,2.25+V*11.5/16]
-        assert 2.25<=spec['uv'][1]<=spec['uv'][3]<=13.75
-      assert 1 <= len(faces) <= 6
+     # Resolve all reveal faces first, then orient and crop each face once.
+     for direction,spec in faces.items():
+      if direction in ('up','down') and spec['texture']=='#side':
+       u,v,U,V=face_uv(direction)
+       if axis=='x':
+        spec['uv']=[v,16-U,V,16-u]
+        spec['rotation']=90
+       else:
+        spec['uv']=[u,v,U,V]
+        spec.pop('rotation',None)
+     # Both base and connected tiles reserve rows 2..13 for gray metal.
+     for direction,spec in faces.items():
+      if direction!=face and spec['texture']=='#side':
+       u,v,U,V=spec['uv']
+       spec['uv']=[u,2.25+v*11.5/16,U,2.25+V*11.5/16]
+       assert 2.25<=spec['uv'][1]<=spec['uv'][3]<=13.75
+     assert 1 <= len(faces) <= 6
      elements.append({'from':a,'to':b,'faces':faces})
     sides=['north','south'] if axis=='x' else ['west','east']
     for face in ['up','down',*sides]:

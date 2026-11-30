@@ -107,10 +107,10 @@
         "south": {
           "texture": "#side",
           "uv": [
-            8,
-            3.8671875,
+            0,
+            2.25,
             16,
-            12.1328125
+            8.0
           ],
           "cullface": "north",
           "rotation": 180
@@ -222,10 +222,10 @@
         "north": {
           "texture": "#side",
           "uv": [
-            8,
-            3.8671875,
+            0,
+            2.25,
             16,
-            12.1328125
+            8.0
           ],
           "cullface": "south",
           "rotation": 180
