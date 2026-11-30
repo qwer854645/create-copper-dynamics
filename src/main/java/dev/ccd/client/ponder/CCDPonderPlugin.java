@@ -9,6 +9,8 @@ public final class CCDPonderPlugin implements PonderPlugin {
     @Override public String getModId() { return CopperDynamics.ID; }
     @Override public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         scene(helper,"tanks",CCDPonderScenes::tankBurner,"tank_blaze_burner");
+        scene(helper,"tanks",CCDPonderScenes::infiniteVault,"fluid_source_vault");
+        scene(helper,"tanks",CCDPonderScenes::fluidBasin,"fluid_basin");
         scene(helper,"packaging",CCDPonderScenes::packaging,"fluid_packager");
         scene(helper,"hatches",CCDPonderScenes::hatches,"fluid_hatch");
         scene(helper,"hatches",CCDPonderScenes::smartHatch,"smart_fluid_hatch");

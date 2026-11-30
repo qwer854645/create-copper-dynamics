@@ -21,6 +21,85 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 /** Authored demonstrations: each operation is followed by its visible result. */
 public final class CCDPonderScenes {
+    private static void vaultLevel(CreateSceneBuilder s,BlockPos root,float ratio){
+        s.world().modifyBlockEntity(root,FluidSourceVaultBlockEntity.class,be->{
+            var tag=new net.minecraft.nbt.CompoundTag();
+            var tank=new net.neoforged.neoforge.fluids.capability.templates.FluidTank(Integer.MAX_VALUE);
+            tank.setFluid(new FluidStack(Fluids.WATER,Math.max(1,(int)(FluidSourceVaultBlockEntity.threshold()*ratio))));
+            tag.put("Tank",tank.writeToNBT(be.getLevel().registryAccess(),new net.minecraft.nbt.CompoundTag()));
+            tag.putBoolean("Infinite",ratio>=1);be.loadWithComponents(tag,be.getLevel().registryAccess());
+        });
+    }
+    public static void infiniteVault(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"infinite_vault","Establishing an Unlimited Fluid Supply");
+        var root=new BlockPos(2,1,2);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
+        s.overlay().showOutline(PonderPalette.BLUE,"vault_space",u.select().fromTo(1,1,1,3,3,3),60);
+        say(s,u,root,"Leave a 3 by 3 by 3 space for the Infinite Fluid Vault");
+        click(s,u,root,new ItemStack(block));
+        for(var part:FluidSourceVaultBlock.volume(root)){
+            var state=block.defaultBlockState().setValue(FluidSourceVaultBlock.X,part.getX()-root.getX()+1)
+                .setValue(FluidSourceVaultBlock.Y,part.getY()-root.getY()).setValue(FluidSourceVaultBlock.Z,part.getZ()-root.getZ()+1);
+            s.world().setBlock(part,state,false);
+        }
+        s.world().showSection(u.select().fromTo(1,1,1,3,3,3),Direction.DOWN);s.idle(20);
+        for(var direction:java.util.List.of(Direction.NORTH,Direction.SOUTH,Direction.WEST,Direction.EAST))
+            s.overlay().showOutline(PonderPalette.GREEN,"port_"+direction,u.select().position(root.relative(direction)),70);
+        say(s,u,root.west(),"Transfer fluid through the four ports along the bottom sides");
+        clickFace(s,u,root.west(),Direction.WEST,new ItemStack(Items.WATER_BUCKET));
+        for(int i=1;i<=5;i++){vaultLevel(s,root,i*.1f);s.idle(8);}
+        say(s,u,root,"Store one eligible fluid; the required volume follows the Hose Pulley configuration");
+        vaultLevel(s,root,.3f);
+        say(s,u,root,"Before the vault is full, extracting fluid reduces its stored contents");
+        for(int i=4;i<=10;i++){vaultLevel(s,root,i*.1f);s.idle(8);}
+        var output=new BlockPos(0,1,2);
+        tank(s,u,output,0);
+        for(int i=1;i<=4;i++){water(s,output,i*1000);vaultLevel(s,root,1);s.idle(12);}
+        say(s,u,root,"Once filled, the vault supplies this fluid indefinitely without lowering its level");
+        s.overlay().showControls(u.vector().blockSurface(root.west(),Direction.WEST),Pointing.DOWN,45).rightClick().whileSneaking().withItem(new ItemStack(Items.WATER_BUCKET));
+        say(s,u,root.west(),"Use a container at a port to extract fluid, or sneak to insert it");
+        s.overlay().showControls(u.vector().centerOf(root),Pointing.DOWN,45).rightClick().whileSneaking().withItem(AllItems.WRENCH.asStack());
+        s.world().hideSection(u.select().fromTo(1,1,1,3,3,3),Direction.UP);s.idle(25);
+        s.world().showSection(u.select().fromTo(1,1,1,3,3,3),Direction.DOWN);vaultLevel(s,root,1);
+        say(s,u,root,"Collecting the vault preserves its fluid and unlimited supply state");s.markAsFinished();
+    }
+    public static void fluidBasin(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_basin","Working with Multiple Fluids");
+        var basin=new BlockPos(2,2,2);var mixer=basin.above(2);
+        place(s,u,basin,CopperDynamics.FLUID_BASIN.get().defaultBlockState());
+        say(s,u,basin,"The Fluid Basin works with the same processing machines as a regular Basin");
+        for(var fluid:java.util.List.of(Fluids.WATER,net.neoforged.neoforge.common.NeoForgeMod.MILK.get(),com.simibubi.create.AllFluids.HONEY.get())){
+            s.world().modifyBlockEntity(basin,FluidBasinBlockEntity.class,be->be.inputTank.getCapability().fill(new FluidStack(fluid,1000),FluidAction.EXECUTE));s.idle(20);
+        }
+        say(s,u,basin,"The input section has three independent fluid tanks, each holding 2000 mB");
+        s.world().modifyBlockEntity(basin,FluidBasinBlockEntity.class,be->be.inputTank.getCapability().fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE));
+        click(s,u,basin,new ItemStack(Items.WATER_BUCKET));
+        say(s,u,basin,"A fluid occupies one tank; unused tanks cannot increase its individual capacity");
+        s.world().modifyBlockEntity(basin,FluidBasinBlockEntity.class,be->{
+            be.inputTank.getCapability().drain(new FluidStack(Fluids.WATER,2000),FluidAction.EXECUTE);
+            be.inputTank.getCapability().drain(new FluidStack(net.neoforged.neoforge.common.NeoForgeMod.MILK.get(),2000),FluidAction.EXECUTE);
+            be.inputTank.getCapability().drain(new FluidStack(com.simibubi.create.AllFluids.HONEY.get(),2000),FluidAction.EXECUTE);
+            be.inputTank.getCapability().fill(new FluidStack(Fluids.WATER,250),FluidAction.EXECUTE);
+            be.inputTank.getCapability().fill(new FluidStack(net.neoforged.neoforge.common.NeoForgeMod.MILK.get(),250),FluidAction.EXECUTE);
+            be.inputInventory.setStackInSlot(0,new ItemStack(Items.OAK_LEAVES));
+        });
+        place(s,u,basin.below(),AllBlocks.BLAZE_BURNER.getDefaultState().setValue(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL,com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED));
+        place(s,u,mixer,AllBlocks.MECHANICAL_MIXER.getDefaultState());s.world().setKineticSpeed(u.select().position(mixer),64);
+        s.world().modifyBlockEntity(mixer,com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity.class,be->{be.running=true;be.runningTicks=0;});
+        say(s,u,basin,"Mix water, milk and leaves over heat to make Builders Tea");
+        s.world().modifyBlockEntity(basin,FluidBasinBlockEntity.class,be->{
+            var recipe=be.getLevel().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("create","mixing/tea"));
+            recipe.ifPresent(holder->com.simibubi.create.content.processing.basin.BasinRecipe.apply(be,holder.value()));
+        });s.idle(40);
+        say(s,u,basin,"Input and output each provide three item slots and three independent fluid tanks");
+        var pipe=basin.east();place(s,u,pipe,AllBlocks.MECHANICAL_PUMP.getDefaultState().setValue(com.simibubi.create.content.fluids.pump.PumpBlock.FACING,Direction.EAST));
+        s.world().setKineticSpeed(u.select().position(pipe),32);
+        var destination=basin.east(2);tank(s,u,destination,0);
+        s.world().modifyBlockEntity(basin,FluidBasinBlockEntity.class,be->{
+            var target=be.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,destination,Direction.WEST);
+            if(target!=null)net.neoforged.neoforge.fluids.FluidUtil.tryFluidTransfer(target,be.getTanks().getSecond().getCapability(),500,true);
+        });
+        say(s,u,basin,"Extract finished fluid products through pipes, just as with a regular Basin");s.markAsFinished();
+    }
     private static final BlockPos SOURCE=new BlockPos(1,1,2), MACHINE=new BlockPos(2,1,2), SINK=new BlockPos(3,1,2);
     private static CreateSceneBuilder start(SceneBuilder builder,String id,String title){
         var s=new CreateSceneBuilder(builder);s.title(id,title);s.configureBasePlate(0,0,5);s.showBasePlate();s.idle(10);return s;
