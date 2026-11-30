@@ -1,0 +1,226 @@
+{
+  "environment": {
+    "java": "21.0.7+6-LTS",
+    "vm": "OpenJDK 64-Bit Server VM",
+    "jvm_args": [
+      "-Dfml.modFolders=ccd%%F:\\others\\create-copper-dynamics\\build\\classes\\java\\main;ccd%%F:\\others\\create-copper-dynamics\\build\\resources\\main",
+      "--module-path=C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\net.neoforged\\\\JarJarFileSystems\\\\0.4.1\\\\78f59f89defcd032ed788b151ca6a0d40ace796a\\\\JarJarFileSystems-0.4.1.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\cpw.mods\\\\bootstraplauncher\\\\2.0.2\\\\1a2d076cbc33b0520cbacd591224427b2a20047d\\\\bootstraplauncher-2.0.2.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\cpw.mods\\\\securejarhandler\\\\3.0.8\\\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\\\securejarhandler-3.0.8.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\org.ow2.asm\\\\asm-commons\\\\9.8\\\\36e4d212970388e5bd2c5180292012502df461bb\\\\asm-commons-9.8.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\org.ow2.asm\\\\asm-util\\\\9.8\\\\395f1c1f035258511f27bc9b2583d76e4b143f59\\\\asm-util-9.8.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\org.ow2.asm\\\\asm-analysis\\\\9.8\\\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\\\asm-analysis-9.8.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\org.ow2.asm\\\\asm-tree\\\\9.8\\\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\\\asm-tree-9.8.jar;C:\\\\Users\\\\Administrator\\\\.gradle\\\\caches\\\\modules-2\\\\files-2.1\\\\org.ow2.asm\\\\asm\\\\9.8\\\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\\\asm-9.8.jar",
+      "--add-modules=ALL-MODULE-PATH",
+      "--add-opens=java.base/java.util.jar=cpw.mods.securejarhandler",
+      "--add-opens=java.base/java.lang.invoke=cpw.mods.securejarhandler",
+      "--add-exports=java.base/sun.security.util=cpw.mods.securejarhandler",
+      "--add-exports=jdk.naming.dns/com.sun.jndi.dns=java.naming",
+      "-Xms2G",
+      "-Xmx4G",
+      "-Dlog4j2.configurationFile=F:\\\\others\\\\create-copper-dynamics\\\\build\\\\moddev\\\\performanceServerLog4j2.xml",
+      "-Djava.net.preferIPv6Addresses=system",
+      "-DignoreList=mixinextras-neoforge-0.5.0.jar,client-extra,neoforge-",
+      "-DlegacyClassPath.file=F:\\\\others\\\\create-copper-dynamics\\\\build\\\\moddev\\\\performanceServerLegacyClasspath.txt",
+      "-Dneoforge.enableGameTest=true",
+      "-Dneoforge.gameTestServer=true",
+      "-Dccd.perf.groups=storage,logistics",
+      "-Dccd.perf.sizes=256",
+      "-Dccd.perf.realtime=true",
+      "-Dccd.perf.enabled=true",
+      "-Dccd.perf.seed=20261130",
+      "-Dccd.perf.jfr=false",
+      "-Dccd.perf.warmup=200",
+      "-Dccd.perf.repeats=1",
+      "-Dccd.perf.modes=active",
+      "-Dccd.perf.variants=smart_four,direct,bridge",
+      "-Dneoforge.enabledGameTestNamespaces=ccd_perf",
+      "-Dccd.perf.ticks=1200",
+      "-Dccd.perf.output=F:\\\\others\\\\create-copper-dynamics\\\\outputs\\\\performance\\\\fixed-paced-before-20261130",
+      "-Dfile.encoding=UTF-8",
+      "-Duser.country=CN",
+      "-Duser.language=zh",
+      "-Duser.variant"
+    ],
+    "os": "Windows 10",
+    "processors": 24,
+    "max_heap_bytes": 4294967296,
+    "seed": 20261130,
+    "fixture_origin": "0, -60, 0",
+    "warmup_ticks": 200,
+    "sample_ticks": 1200,
+    "cases": [
+      {
+        "group": "control",
+        "variant": "empty",
+        "units": 0,
+        "mode": "idle",
+        "repeat": 1
+      },
+      {
+        "group": "storage",
+        "variant": "smart_four",
+        "units": 256,
+        "mode": "active",
+        "repeat": 1
+      },
+      {
+        "group": "logistics",
+        "variant": "direct",
+        "units": 256,
+        "mode": "active",
+        "repeat": 1
+      },
+      {
+        "group": "logistics",
+        "variant": "bridge",
+        "units": 256,
+        "mode": "active",
+        "repeat": 1
+      }
+    ],
+    "realtime": true,
+    "mods": [
+      "ccd:0.3.0-alpha.36",
+      "create:6.0.10",
+      "flywheel:1.0.6",
+      "minecraft:1.21.1",
+      "neoforge:21.1.219",
+      "ponder:1.0.82+mc1.21.1"
+    ],
+    "timing": "ServerTickEvent.Pre to Post including fixture maintenance, excluding sleep, setup, export; see realtime flag and observed tick-start intervals; not a dedicated multiplayer server",
+    "network": "No clients; no packet/byte measurement. Logistics uses native links and request distribution, collects packages at machine output."
+  },
+  "case_count": 4,
+  "sampled_ticks": 4800,
+  "aggregate_method": "Median of per-repeat means/percentiles, not a pooled percentile; ranges retain repeat variation",
+  "scope": "20 Hz paced single-server GameTest, no clients. MSPT is Pre/Post event window incl fixture work. Not a dedicated multiplayer server or client performance.",
+  "cases": [
+    {
+      "group": "control",
+      "variant": "empty",
+      "units": 0,
+      "mode": "idle",
+      "repeats": 1,
+      "mean_ms": 0.5168289166666666,
+      "mean_ms_range": [
+        0.5168289166666666,
+        0.5168289166666666
+      ],
+      "p95_ms": 1.0396,
+      "p95_ms_range": [
+        1.0396,
+        1.0396
+      ],
+      "p99_ms": 1.5332,
+      "p99_ms_range": [
+        1.5332,
+        1.5332
+      ],
+      "max_ms": 11.7293,
+      "max_ms_range": [
+        11.7293,
+        11.7293
+      ],
+      "mb_per_tick": 0.0,
+      "allocated_bytes_per_tick": 16170.893333333333,
+      "gc_count": 0,
+      "pending_packages": 0,
+      "ops_per_tick": 0.0,
+      "observed_tick_hz": 19.999524944617484
+    },
+    {
+      "group": "logistics",
+      "variant": "bridge",
+      "units": 256,
+      "mode": "active",
+      "repeats": 1,
+      "mean_ms": 2.290771,
+      "mean_ms_range": [
+        2.290771,
+        2.290771
+      ],
+      "p95_ms": 9.9386,
+      "p95_ms_range": [
+        9.9386,
+        9.9386
+      ],
+      "p99_ms": 14.7044,
+      "p99_ms_range": [
+        14.7044,
+        14.7044
+      ],
+      "max_ms": 19.1137,
+      "max_ms_range": [
+        19.1137,
+        19.1137
+      ],
+      "mb_per_tick": 6400.0,
+      "allocated_bytes_per_tick": 369041.93333333335,
+      "gc_count": 0,
+      "pending_packages": 0,
+      "ops_per_tick": 6.4,
+      "observed_tick_hz": 20.000101033843723
+    },
+    {
+      "group": "logistics",
+      "variant": "direct",
+      "units": 256,
+      "mode": "active",
+      "repeats": 1,
+      "mean_ms": 1.6203634166666667,
+      "mean_ms_range": [
+        1.6203634166666667,
+        1.6203634166666667
+      ],
+      "p95_ms": 6.2794,
+      "p95_ms_range": [
+        6.2794,
+        6.2794
+      ],
+      "p99_ms": 11.4302,
+      "p99_ms_range": [
+        11.4302,
+        11.4302
+      ],
+      "max_ms": 25.3724,
+      "max_ms_range": [
+        25.3724,
+        25.3724
+      ],
+      "mb_per_tick": 6400.0,
+      "allocated_bytes_per_tick": 285824.0133333333,
+      "gc_count": 1,
+      "pending_packages": 0,
+      "ops_per_tick": 6.4,
+      "observed_tick_hz": 20.000013566675868
+    },
+    {
+      "group": "storage",
+      "variant": "smart_four",
+      "units": 256,
+      "mode": "active",
+      "repeats": 1,
+      "mean_ms": 1.1687874166666667,
+      "mean_ms_range": [
+        1.1687874166666667,
+        1.1687874166666667
+      ],
+      "p95_ms": 4.3955,
+      "p95_ms_range": [
+        4.3955,
+        4.3955
+      ],
+      "p99_ms": 8.8314,
+      "p99_ms_range": [
+        8.8314,
+        8.8314
+      ],
+      "max_ms": 19.8466,
+      "max_ms_range": [
+        19.8466,
+        19.8466
+      ],
+      "mb_per_tick": 102400.0,
+      "allocated_bytes_per_tick": 215704.02666666667,
+      "gc_count": 0,
+      "pending_packages": 0,
+      "ops_per_tick": 102.4,
+      "observed_tick_hz": 20.000233202719144
+    }
+  ]
+}

@@ -31,7 +31,8 @@ neoForge {
         performanceServer {
             type = 'gameTestServer'
             gameDirectory = project.layout.projectDirectory.dir((findProperty('perfGameDirectory') ?: 'runs/performance-base').toString())
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'ccd_perf'
+            systemProperty 'neoforge.enabledGameTestNamespaces', (findProperty('perfNamespaces') ?: 'ccd_perf').toString()
+            if (findProperty('perfNamespaces') == 'ccd_opt') systemProperty 'ccd.perf.testLogLevel', 'INFO'
             systemProperty 'ccd.perf.enabled', 'true'
             systemProperty 'ccd.perf.output', project.file(findProperty('perfOutput') ?: 'outputs/performance/latest').absolutePath
             ['Sizes':'16,64,256', 'Modes':'idle,active,starved,blocked', 'Groups':'transport,storage,logistics',
@@ -64,6 +65,16 @@ dependencies {
     runtimeOnly 'dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.6'
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+// Compile explicitly selected baseline files without replacing the user's working sources.
+if (project.hasProperty('perfBaselineSources')) {
+    def baselineRoot = project.file(project.property('perfBaselineSources')).toPath()
+    def currentRoot = project.file('src/main/java').toPath()
+    sourceSets.main.java.srcDir(baselineRoot.toFile())
+    sourceSets.main.java.exclude { entry ->
+        def path = entry.file.toPath()
+        path.startsWith(currentRoot) && baselineRoot.resolve(currentRoot.relativize(path)).toFile().isFile()
+    }
+}
 tasks.named('processResources') {
     inputs.property 'version', project.version
     filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }

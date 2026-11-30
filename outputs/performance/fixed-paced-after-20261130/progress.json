@@ -1,0 +1,23 @@
+{
+  "observations": [
+    {
+      "ticks": 600,
+      "wall_seconds": 30.0007853,
+      "heap_bytes": 698251152,
+      "gc_count": 0,
+      "gc_ms": 0,
+      "recent_p99_ms": 15.2454,
+      "recent_mean_ms": 2.8206378333333335,
+      "delivered_mb": 3840000,
+      "pending_packages": 0,
+      "conservation": true
+    }
+  ],
+  "case": {
+    "group": "logistics",
+    "variant": "bridge",
+    "units": 256,
+    "mode": "active",
+    "repeat": 1
+  }
+}

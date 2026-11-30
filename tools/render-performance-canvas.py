@@ -57,7 +57,7 @@ if a.baseline:
         payload['comparison'].append(dict(group=row['group'],variant=row['variant'],units=row['units'],mode=row['mode'],metrics=metrics))
     (root/'comparison.json').write_text(json.dumps(dict(baseline=payload['baseline_path'],current=payload['path'],
         baseline_fingerprint=payload['baseline_fingerprint'],current_fingerprint=payload['fingerprint'],
-        scope='Separate JVM runs with identical benchmark snapshots, workload and generated configs; one repeat each is not a confidence interval',
+        scope='Separate JVM runs with identical benchmark snapshots, workload and generated configs; repeats within a JVM are not independent processes or a confidence interval',
         origin_warning=payload['origin_warning'],
         cases=payload['comparison']),ensure_ascii=False,indent=2),encoding='utf-8')
 page='''import { H1, H2, Text, Row, Select, Table, BarChart, LineChart, useState, useHostTheme } from "cursor/canvas";
@@ -80,6 +80,7 @@ export default function PerformanceBaseline(){
  const t=useHostTheme();
  const [group,setGroup]=useState("all"),[mode,setMode]=useState(availableModes[0].value),[units,setUnits]=useState(String(Math.max(...data.cases.map(r=>r.units))));
  const rows=data.cases.filter(r=>r.units===Number(units)&&r.mode===mode&&(group==="all"||r.group===group));
+ const comparedRows=comparisons.filter(r=>r.group==="control"||(r.units===Number(units)&&r.mode===mode&&(group==="all"||r.group===group)));
  const baseline=data.cases.find(r=>r.group==="control")!;
  const hasCadence=data.cases.every(r=>"observed_tick_hz" in r);
  const timelines: {variant:string;points:{ticks:number;heap_bytes:number;recent_p99_ms?:number}[];ticks:number;end_heap:number}[]=data.timelines.filter(r=>r.points.length>0);
@@ -94,18 +95,18 @@ export default function PerformanceBaseline(){
    <div><strong style={{fontSize:22}}>{Math.max(...data.cases.map(r=>r.repeats))} 轮</strong><div>同 JVM，固定种子打乱场景顺序</div></div>
  </div>
  <p style={{color:t.text.secondary}}>{data.realtime?"这是按 20 Hz 节拍运行的 GameTest，等待置于工作计时之外；实际节拍经逐 tick 间隔校验。它仍不是多人专用服务器，也不代表客户端或真实网络表现。":"这是加速 GameTest，不能把采样 tick 数换算成同长度墙钟长时测试，不能把加速速度当作正常 TPS。"} 工作窗口包含周期供料、库存读取与原生接口取货，不等于完整 tickServer 方法计时。每组预热 {data.warmup} tick、采样 {data.ticks} tick。</p>
+ <Row gap={12} wrap><Select value={group} onChange={setGroup} options={availableGroups}/><Select value={mode} onChange={setMode} options={availableModes}/><Select value={units} onChange={setUnits} options={sizes.map(n=>({value:String(n),label:`${n} 组`} ))}/></Row>
  {comparisons.length>0&&<section>
  <H2>优化前后：工作窗口与线程分配</H2>
- <Text>两次独立 JVM 运行，测试与节拍实现、场景参数、CCD/Create 配置一致。各一轮五分钟；百分比为（优化后 / 优化前 − 1），不代表统计置信区间。空场景单独列出，未从设备耗时中扣除。</Text>
+ <Text>两次独立 JVM 运行，测试与节拍实现、场景参数、CCD/Create 配置一致。每组合各 {Math.max(...data.cases.map(r=>r.repeats))} 轮，每轮采样 {data.ticks} tick；{data.realtime?`20 Hz 下每轮约 ${data.ticks/20} 秒` : "加速运行，实际墙钟见结果 JSON"}。百分比为（优化后 / 优化前 − 1），不代表统计置信区间。空场景单独列出，未从设备耗时中扣除。</Text>
  {data.origin_warning&&<p style={{color:t.text.primary}}><strong>{data.origin_warning}</strong></p>}
  <Text size="small">横轴：场景；纵轴：P99 工作窗口耗时（ms）。来源：两次 summary.json；前次 {data.baseline_path.split("/").pop()}，本次 {data.path.split("/").pop()}，2026-11-30。</Text>
- <BarChart categories={comparisons.map(r=>labels[r.variant])} series={[{name:"优化前 P99 / ms",data:comparisons.map(r=>r.metrics.p99_ms.before!),tone:"neutral"},{name:"优化后 P99 / ms",data:comparisons.map(r=>r.metrics.p99_ms.after!),tone:"info"}]} height={280} valueSuffix=" ms"/>
+ <BarChart categories={comparedRows.map(r=>labels[r.variant])} series={[{name:"优化前 P99 / ms",data:comparedRows.map(r=>r.metrics.p99_ms.before!),tone:"neutral"},{name:"优化后 P99 / ms",data:comparedRows.map(r=>r.metrics.p99_ms.after!),tone:"info"}]} height={280} valueSuffix=" ms"/>
  <Table headers={["场景","均值 前→后 ms","均值变化","P99 前→后 ms","P99变化","分配 前→后 kB/t","分配变化","产出 前→后 mB/t"]}
- rows={comparisons.map(r=>[labels[r.variant],`${f(r.metrics.mean_ms.before!)} → ${f(r.metrics.mean_ms.after!)}`,delta(r.metrics.mean_ms),`${f(r.metrics.p99_ms.before!)} → ${f(r.metrics.p99_ms.after!)}`,delta(r.metrics.p99_ms),r.metrics.allocated_bytes_per_tick.before===null||r.metrics.allocated_bytes_per_tick.after===null?"未测量":`${(r.metrics.allocated_bytes_per_tick.before/1000).toFixed(1)} → ${(r.metrics.allocated_bytes_per_tick.after/1000).toFixed(1)}`,delta(r.metrics.allocated_bytes_per_tick),`${r.metrics.mb_per_tick.before} → ${r.metrics.mb_per_tick.after}`])} striped/>
+ rows={comparedRows.map(r=>[labels[r.variant],`${f(r.metrics.mean_ms.before!)} → ${f(r.metrics.mean_ms.after!)}`,delta(r.metrics.mean_ms),`${f(r.metrics.p99_ms.before!)} → ${f(r.metrics.p99_ms.after!)}`,delta(r.metrics.p99_ms),r.metrics.allocated_bytes_per_tick.before===null||r.metrics.allocated_bytes_per_tick.after===null?"未测量":`${(r.metrics.allocated_bytes_per_tick.before/1000).toFixed(1)} → ${(r.metrics.allocated_bytes_per_tick.after/1000).toFixed(1)}`,delta(r.metrics.allocated_bytes_per_tick),`${r.metrics.mb_per_tick.before} → ${r.metrics.mb_per_tick.after}`])} striped/>
  <Text size="small">优化前源码指纹：{data.baseline_fingerprint}。本次指纹及范围限制见下方；两次均包含启动时工作区已有修改。</Text>
  </section>}
  <H2>同规模场景：耗时与吞吐量</H2>
- <Row gap={12} wrap><Select value={group} onChange={setGroup} options={availableGroups}/><Select value={mode} onChange={setMode} options={availableModes}/><Select value={units} onChange={setUnits} options={sizes.map(n=>({value:String(n),label:`${n} 组`} ))}/></Row>
  <p style={{color:t.text.secondary}}>横轴：设备与负载变体；纵轴：服务端工作窗口耗时（ms）。图中为重复结果的中位数；P99 是各轮 P99 的中位数。空场景均值 {f(baseline.mean_ms)} ms，仅作背景参考，未从设备结果直接扣除。</p>
  <BarChart categories={rows.map(r=>labels[r.variant])} series={[{name:"平均窗口耗时 / ms",data:rows.map(r=>r.mean_ms),tone:"info"},{name:"P99 窗口耗时 / ms",data:rows.map(r=>r.p99_ms),tone:"neutral"}]} height={330} valueSuffix=" ms"/>
  <Text size="small">来源：{data.path.split("/").pop()}；起始 UTC {data.started}；采样时段见每组 CSV 与 results.json；组数、配置、原始数据均已归档。</Text>
@@ -114,14 +115,14 @@ export default function PerformanceBaseline(){
  columnAlign={["left","right","right","right","right","right","right","right","right"]} striped/>
  {data.realtime&&latencyTimelines.length>0&&<section>
  <H2>滚动尾延迟：每 600 tick 的 P99 工作窗口</H2>
- <Text size="small">横轴：采样 tick；纵轴：对应 600 tick 窗口内的 P99（ms）。不同于上表五分钟整段 P99；只显示完整的中途检查窗口。</Text>
+ <Text size="small">横轴：采样 tick；纵轴：对应 600 tick 窗口内的 P99（ms）。不同于上表整段 P99；只显示完整的中途检查窗口。</Text>
  <LineChart categories={latencyTimelines[0].points.map(o=>String(o.ticks))}
  series={latencyTimelines.map(r=>({name:labels[r.variant],data:r.points.map(o=>o.recent_p99_ms!)}))} height={280} valueSuffix=" ms"/>
  <Text size="small">来源：本次 results.json 的 recent_p99_ms，按相同 tick 对齐；各场景顺序执行，不代表同一时刻。</Text>
  </section>}
  {data.realtime&&timelines.length>0&&<section>
  <H2>堆用量趋势：周期回收与库存稳定性</H2>
- <Text size="small">横轴：采样 tick（20 Hz 下每 600 tick 约 30 秒）；纵轴：JVM 堆用量 MiB。按相同 tick 对齐，实际墙钟见记录。采样末尾补入最终堆读数。GC 前后锯齿不等于泄漏，单轮五分钟不能证明长期稳定性。</Text>
+ <Text size="small">横轴：采样 tick（20 Hz 下每 600 tick 约 30 秒）；纵轴：JVM 堆用量 MiB。按相同 tick 对齐，实际墙钟见记录。采样末尾补入最终堆读数。GC 前后锯齿不等于泄漏，短时采样不能证明长期稳定性。</Text>
  <LineChart categories={[...timelines[0].points.map(o=>String(o.ticks)),String(timelines[0].ticks)]}
  series={timelines.map(r=>({name:labels[r.variant],data:[...r.points.map(o=>o.heap_bytes/1048576),r.end_heap/1048576]}))} height={280} valueSuffix=" MiB"/>
  <Text size="small">来源：本次 results.json 的每 600 tick 观察记录及期末值；各场景顺序执行，曲线不是同时运行的数据。</Text>

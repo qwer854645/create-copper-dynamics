@@ -13,6 +13,8 @@ py -3 tools/run-performance.py --java-home 'C:/Program Files/Java/jdk-21'
 
 Python 启动器为每次运行创建新的 `runs/performance/<运行名>` 世界与配置目录，拒绝覆盖已有输出或重用世界。Gradle 固定运行 JVM 的堆为初始 2 GiB、最大 4 GiB，使用项目指定的 Java 21 工具链和 NeoForge/Create 版本。可选模组不从 `run/mods` 导入。没有编辑 NeoForge 版本或正式运行配置。
 
+当前套件仅在 `ccd.perf.enabled` 时将原生 GameTest 的结构生成器起点固定为 `(0,-59,0)`，本套件实际场景原点为 `(0,-60,0)`。原生控制台可能仍打印替换前的随机位置；以 `environment.json` 的实际原点为准。普通客户端、服务器及默认功能测试不修改位置。
+
 默认规模 16、64、256 **组**，四种状态：空闲、活动、缺料、堵塞。每个组合预热 1,200 tick，采样 6,000 tick，在同一 JVM 内按种子打乱顺序并重复三轮；每轮先测相同强制加载范围的空场景对照，共 327 个组合。轮次不是三个独立 JVM，不能据此宣称跨进程稳定性。
 
 可用 `--sizes`、`--groups`、`--modes`、`--warmup`、`--ticks`、`--repeats`、`--seed` 缩小范围。参数值为逗号分隔；组名为 `transport,storage,logistics`，模式为 `idle,active,starved,blocked`。规模限定为 1～256。`--smoke` 固定 1 组、预热 100 tick、采样 200 tick、重复一次，只验证套件，不发布性能结论。
@@ -85,3 +87,15 @@ py -3 tools/render-performance-canvas.py <优化后输出目录> <托管画布�
 两次各一轮的独立 JVM 测量没有置信区间。需要结合空场景波动、实际吞吐量、批次负载和分配量判断，不能将某一轮较低的 P99 当作稳定收益，也不能将两个不同进程的起止堆差直接比较为泄漏变化。
 
 原生 GameTestServer 随机选择测试位置。原点不同时默认拒绝对照；若仅作探索性参考，可显式添加 `--allow-origin-shift`。此时图表和 `comparison.json` 必须保留原点差异警告：相同相对布局不保证相同区块边界或位置哈希成本，百分比不能全部归因于代码改动。严格对照需先固定场景原点，再重测两侧。
+
+### 隔离功能回归与业务源码基线
+
+```powershell
+py -3 tools/run-performance.py --verification --java-home 'C:/Program Files/Java/jdk-21'
+```
+
+该参数使用单独的 `ccd_opt` 命名空间，执行 `OptimizationRegressionTests` 中的 14 项针对性回归，包含直接调用既有过滤、红石、去重、拆合罐和旋转用例，以及组件区分、重复槽、逐槽通知和回调顺序用例。只记录功能测试通过数，不生成性能分数；成功退出但未找到非零通过数也判为无效。
+
+性能或功能运行均可用 `--baseline-commit <提交> --baseline-file src/main/java/<文件>.java` 替换指定业务源码；`--baseline-file` 可重复。启动器将该提交的文件导出到本次输出目录的 `baseline-sources`，Gradle 排除对应当前文件并编译导出文件，不回退或覆盖工作区。其余源码、资源和构建配置沿用当前工作区。它是指定文件的基线，不是整个旧提交的发布构建。
+
+`source-manifest.json` 逐文件记录实际生效源码、资源和构建配置的 SHA-256，源码总指纹也使用替换后的内容。前后对照应确认清单只差预期业务文件，同时核对四份业务快照与测试快照。改变业务版本的运行必须串行编译、执行，避免共用编译目录被覆盖；最后运行当前版本。

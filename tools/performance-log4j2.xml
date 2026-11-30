@@ -5,7 +5,7 @@
     <File name="File" fileName="logs/latest.log" append="false"><PatternLayout pattern="[%d{HH:mm:ss}] [%t/%level] [%logger]: %msg%n"/></File>
   </Appenders>
   <Loggers>
-    <Logger name="net.minecraft.gametest.framework.GameTestServer" level="WARN"/>
+    <Logger name="net.minecraft.gametest.framework.GameTestServer" level="${sys:ccd.perf.testLogLevel:-WARN}"/>
     <Root level="INFO"><AppenderRef ref="Console"/><AppenderRef ref="File"/></Root>
   </Loggers>
 </Configuration>

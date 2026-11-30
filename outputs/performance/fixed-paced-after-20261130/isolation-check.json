@@ -1,0 +1,52 @@
+[
+  {
+    "kind": "functional",
+    "before": "fixed-functional-before-20261130",
+    "after": "fixed-functional-after-v2-20261130",
+    "changed_effective_sources": [
+      "src/main/java/dev/ccd/content/SmartTankClusterInventory.java",
+      "src/main/java/dev/ccd/content/SmartTankInventory.java",
+      "src/main/java/dev/ccd/logistics/FluidAccess.java",
+      "src/main/java/dev/ccd/logistics/FluidStockScope.java"
+    ],
+    "both_exit_and_validation_codes_zero": true,
+    "tests_passed_each": [
+      14,
+      14
+    ]
+  },
+  {
+    "kind": "matrix",
+    "before": "fixed-matrix-before-20261130",
+    "after": "fixed-matrix-after-20261130",
+    "changed_effective_sources": [
+      "src/main/java/dev/ccd/content/SmartTankClusterInventory.java",
+      "src/main/java/dev/ccd/content/SmartTankInventory.java",
+      "src/main/java/dev/ccd/logistics/FluidAccess.java",
+      "src/main/java/dev/ccd/logistics/FluidStockScope.java"
+    ],
+    "both_exit_and_validation_codes_zero": true,
+    "all_corresponding_outputs_operations_queues_identical": true,
+    "maximum_work_windows_ms": [
+      32.3719,
+      25.194
+    ]
+  },
+  {
+    "kind": "paced",
+    "before": "fixed-paced-before-20261130",
+    "after": "fixed-paced-after-20261130",
+    "changed_effective_sources": [
+      "src/main/java/dev/ccd/content/SmartTankClusterInventory.java",
+      "src/main/java/dev/ccd/content/SmartTankInventory.java",
+      "src/main/java/dev/ccd/logistics/FluidAccess.java",
+      "src/main/java/dev/ccd/logistics/FluidStockScope.java"
+    ],
+    "both_exit_and_validation_codes_zero": true,
+    "all_corresponding_outputs_operations_queues_identical": true,
+    "maximum_work_windows_ms": [
+      25.3724,
+      26.2236
+    ]
+  }
+]
