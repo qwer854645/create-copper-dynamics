@@ -82,6 +82,16 @@ for axis in ['x','z']:
        u,v,U,V=uv
        faces[direction]['uv']=[v,16-U,V,16-u]
        faces[direction]['rotation']=90
+      if direction==opposite and long_side:
+       # Match floor/ceiling texel coverage in the local (cross-section,length)
+       # frame, rather than rotating every vertical wall as if its axis were X.
+       x,y,z=a;X,Y,Z=b
+       if axis=='x':
+        faces[direction]['uv']=[16-Y,16-X,16-y,16-x]
+        faces[direction]['rotation']=90
+       else:
+        faces[direction]['uv']=[16-Y,z,16-y,Z]
+        faces[direction].pop('rotation',None)
      # A wall is a one-pixel slab. Its front/back alone leave the reveal
      # between recessed glass and the outer frame invisible at oblique angles.
      for dimension in axes:
