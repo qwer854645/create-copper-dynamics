@@ -106,9 +106,9 @@
           "texture": "#side",
           "uv": [
             0,
-            0,
+            1.0,
             8,
-            16
+            15.0
           ],
           "cullface": "north",
           "rotation": 90
@@ -221,9 +221,9 @@
           "texture": "#side",
           "uv": [
             0,
-            0,
+            1.0,
             8,
-            16
+            15.0
           ],
           "cullface": "south",
           "rotation": 90

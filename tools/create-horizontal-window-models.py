@@ -72,15 +72,21 @@ for axis in ['x','z']:
       return
      for direction in [face,opposite]:
       uv=face_uv(direction)
-      # World-horizontal inner surfaces use the new inner texture; vertical
-      # inner walls use the same side material as the native vertical tank.
-      material=('#inner' if face in ('up','down') else '#side') if direction==opposite else texture
+      # Only the two long inner walls use the vertical tank side material.
+      # Floor, ceiling and both end caps retain the user's new inner texture.
+      long_side=face in (['north','south'] if axis=='x' else ['west','east'])
+      material=('#side' if long_side else '#inner') if direction==opposite else texture
       faces[direction]={'texture':material,'uv':uv,'cullface':face}
       if material=='#side' and face not in ('up','down'):
        # Preserve the sideways orientation of the original tank material.
        u,v,U,V=uv
        faces[direction]['uv']=[v,16-U,V,16-u]
        faces[direction]['rotation']=90
+       if direction==opposite and long_side:
+        # Rotating the side material places its gold top/bottom rows at the
+        # long wall ends. Sample only the interior rows, as on a vertical tank.
+        u,v,U,V=faces[direction]['uv']
+        faces[direction]['uv']=[u,1+v*14/16,U,1+V*14/16]
      # A wall is a one-pixel slab. Its front/back alone leave the reveal
      # between recessed glass and the outer frame invisible at oblique angles.
      for dimension in axes:

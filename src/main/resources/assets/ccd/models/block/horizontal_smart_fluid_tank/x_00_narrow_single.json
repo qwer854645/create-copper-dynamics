@@ -106,9 +106,9 @@
           "texture": "#side",
           "uv": [
             0,
-            12,
+            11.5,
             16,
-            16
+            15.0
           ],
           "cullface": "north",
           "rotation": 90
@@ -152,9 +152,9 @@
           "texture": "#side",
           "uv": [
             0,
-            0,
+            1.0,
             16,
-            4
+            4.5
           ],
           "cullface": "north",
           "rotation": 90
@@ -198,9 +198,9 @@
           "texture": "#side",
           "uv": [
             12,
-            4,
+            4.5,
             16,
-            12
+            11.5
           ],
           "cullface": "north",
           "rotation": 90
@@ -265,9 +265,9 @@
           "texture": "#side",
           "uv": [
             0,
+            4.5,
             4,
-            4,
-            12
+            11.5
           ],
           "cullface": "north",
           "rotation": 90
@@ -638,9 +638,9 @@
           "texture": "#side",
           "uv": [
             0,
-            0,
+            1.0,
             16,
-            4
+            4.5
           ],
           "cullface": "south",
           "rotation": 90
@@ -684,9 +684,9 @@
           "texture": "#side",
           "uv": [
             0,
-            12,
+            11.5,
             16,
-            16
+            15.0
           ],
           "cullface": "south",
           "rotation": 90
@@ -730,9 +730,9 @@
           "texture": "#side",
           "uv": [
             12,
-            4,
+            4.5,
             16,
-            12
+            11.5
           ],
           "cullface": "south",
           "rotation": 90
@@ -797,9 +797,9 @@
           "texture": "#side",
           "uv": [
             0,
+            4.5,
             4,
-            4,
-            12
+            11.5
           ],
           "cullface": "south",
           "rotation": 90
