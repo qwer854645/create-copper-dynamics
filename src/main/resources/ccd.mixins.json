@@ -78,6 +78,7 @@
   },
   "client": [
     "FluidStockAmountUnitMixin",
+    "StockKeeperFluidUnitMixin",
     "FluidStockQuickTransferMixin",
     "ImproveTerminalFluidMixin",
     "BiotechAllayPackageMixin",
