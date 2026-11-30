@@ -11,6 +11,22 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class PortablePumpTests {
+    @GameTest(template="empty") public static void flowScalesWithRpmAndCapsAt256(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.PORTABLE_PUMP.get());
+        var pump=(PortableFluidPumpBlockEntity)h.getBlockEntity(pos);
+        var setting=dev.ccd.CCDConfig.PORTABLE_FLOW;int previous=setting.get();
+        try{
+            setting.set(256);setting.clearCache();
+            for(int rpm:new int[]{0,16,32,64,128,256,512,-32,-256}){
+                pump.setSpeed(rpm);int expected=Math.min(256,Math.abs(rpm));
+                h.assertTrue(pump.targetFlow()==expected,"Flow did not follow RPM: "+rpm);
+                h.assertTrue(pump.flowPressure()==expected*2f,"Native pressure conversion mismatch");
+            }
+            setting.set(100);setting.clearCache();pump.setSpeed(256);
+            h.assertTrue(pump.targetFlow()==100,"Configured cap ignored");
+            pump.setSpeed(32);h.assertTrue(pump.targetFlow()==32,"Configured cap became fixed flow");
+        }finally{setting.set(previous);setting.clearCache();}h.succeed();
+    }
     @GameTest(template="empty") public static void handDriveSaveReloadRestoresRemainingTimeAndDirection(GameTestHelper h){
         var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.PORTABLE_PUMP.get());
         var pump=(PortableFluidPumpBlockEntity)h.getBlockEntity(pos);

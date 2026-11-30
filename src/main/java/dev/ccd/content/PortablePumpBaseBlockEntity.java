@@ -17,7 +17,7 @@ public class PortablePumpBaseBlockEntity extends PumpBlockEntity {
         return getSpeed();
     }
     protected double strokePhaseStep() { return Math.abs(pumpingSpeed())/1200.0; }
-    public int targetFlow() { return CCDConfig.portableFlow(); }
+    public int targetFlow() { return Math.min(CCDConfig.portableFlow(),(int)Math.ceil(Math.abs(pumpingSpeed()))); }
     public int targetRange() { return CCDConfig.PORTABLE_RANGE.get(); }
     public float flowPressure() { return !dev.ccd.CCDFeatures.enabled(getBlockState())||pumpingSpeed()==0||isOverStressed()||targetRange()==0?0:targetFlow()*2f; }
     @Override protected void distributePressureTo(net.minecraft.core.Direction side) {

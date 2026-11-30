@@ -81,7 +81,7 @@ public final class CCDConfig {
             .worldRestart().defineInRange("potionConsumption", 25, 1, 4000);
         builder.pop();
         builder.push("portablePump");
-        PORTABLE_FLOW=builder.comment("Target flow in mB/t with manual or rotational power. Rounded to the nearest 100 mB/t, minimum 100.").worldRestart().defineInRange("flow",1000,100,1000000);
+        PORTABLE_FLOW=builder.comment("Maximum portable pump flow in mB/t. Flow scales at 1 mB/t per RPM, capped at this value.").worldRestart().defineInRange("flow",256,1,256);
         PORTABLE_RANGE=builder.comment("Pipe range per side in blocks.").worldRestart().defineInRange("range",4,1,256);
         builder.pop();
         SPEC = builder.build();
@@ -129,7 +129,7 @@ public final class CCDConfig {
     public static int quantizePumpFlow(int flow) {
         return (int)(Math.round(flow / 100.0) * 100);
     }
-    public static int portableFlow() { return Math.max(100,quantizePumpFlow(PORTABLE_FLOW.get())); }
+    public static int portableFlow() { return Math.clamp(PORTABLE_FLOW.get(),1,256); }
 
 
 }
