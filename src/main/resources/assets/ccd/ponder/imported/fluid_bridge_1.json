@@ -1,0 +1,537 @@
+{
+  "id": "exported_fluid_bridge_1",
+  "title": {
+    "zh_cn": "桥接器",
+    "en_us": "Connecting Two Containers"
+  },
+  "steps": [
+    {
+      "id": "legacy_0",
+      "type": "show_structure",
+      "structure": "ponderer:basic"
+    },
+    {
+      "id": "legacy_1_",
+      "type": "show_extra_structure",
+      "structure": "ponderer:qiaojieqi",
+      "rotation": 0.0,
+      "direction": "down",
+      "blockPos": [
+        3,
+        1,
+        0
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "up",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "blocks": [
+        {
+          "pos": [
+            3,
+            1,
+            0
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window_nw",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Size: 2, TankContent: {}, LastKnownPos: [I; 77, 0, 59], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            1
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window_sw",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 77, 0, 60], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            3
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window_nw",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Size: 2, TankContent: {}, LastKnownPos: [I; 77, 0, 62], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            4
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window_sw",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 77, 0, 63], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            0
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window_ne",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 78, 0, 59], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            1
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window_se",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 78, 0, 60], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            3
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window_ne",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 78, 0, 62], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            4,
+            1,
+            4
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window_se",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 78, 0, 63], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            3,
+            2,
+            0
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window_nw",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 77, 1, 59], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            3,
+            2,
+            1
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window_sw",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 77, 1, 60], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            3,
+            2,
+            2
+          ],
+          "block": "ccd:fluid_bridge",
+          "properties": {
+            "attached_positive": "true",
+            "powered": "false",
+            "facing": "north",
+            "attached_negative": "true"
+          },
+          "rotation": 0,
+          "nbt": "{id: \"ccd:fluid_bridge\", FilterAmount: 64, UpTo: 1b, Filter: {}, Filters: [{FilterAmount: 64, Side: 3, UpTo: 1b, Filter: {}}, {FilterAmount: 64, Side: 2, UpTo: 1b, Filter: {}}]}"
+        },
+        {
+          "pos": [
+            3,
+            2,
+            3
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window_nw",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 77, 1, 62], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            3,
+            2,
+            4
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window_sw",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 77, 1, 63], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            4,
+            2,
+            0
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window_ne",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 78, 1, 59], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            4,
+            2,
+            1
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window_se",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 78, 1, 60], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            4,
+            2,
+            3
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window_ne",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 78, 1, 62], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            4,
+            2,
+            4
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window_se",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 78, 1, 63], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_1",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_3",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "流体桥接器可以提供一个同时连接两个容器的接口",
+        "en_us": "A Fluid Bridge provides an interface to two containers at once"
+      },
+      "point": [
+        3.0,
+        2.5,
+        2.5
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_4",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_5",
+      "type": "set_block",
+      "direction": "down",
+      "block": "ccd:fluid_bridge",
+      "blockProperties": {
+        "attached_positive": "true",
+        "powered": "false",
+        "attached_negative": "true",
+        "facing": "north"
+      },
+      "blockPos": [
+        4,
+        2,
+        2
+      ],
+      "nbt": "{Filter:{},FilterAmount:64,Filters:[{Filter:{},FilterAmount:64,Side:3,UpTo:1b},{Filter:{},FilterAmount:64,Side:2,UpTo:1b}],UpTo:1b}",
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_6_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_6",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "同一组容器可以连接多个桥接器",
+        "en_us": "Multiple bridges can connect to the same pair of containers"
+      },
+      "point": [
+        4.5,
+        3.0,
+        2.5
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_8",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_9",
+      "type": "destroy_block",
+      "blockPos": [
+        4,
+        2,
+        2
+      ],
+      "destroyParticles": false
+    },
+    {
+      "id": "legacy_10",
+      "type": "set_block",
+      "direction": "down",
+      "block": "ccd:fluid_bridge",
+      "blockProperties": {
+        "attached_positive": "true",
+        "powered": "false",
+        "attached_negative": "false",
+        "facing": "down"
+      },
+      "blockPos": [
+        3,
+        3,
+        2
+      ],
+      "nbt": "{Filter:{},FilterAmount:64,Filters:[{Filter:{},FilterAmount:64,Side:0,UpTo:1b},{Filter:{},FilterAmount:64,Side:1,UpTo:1b}],UpTo:1b}",
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_11",
+      "type": "set_block",
+      "direction": "down",
+      "block": "create:fluid_tank",
+      "blockProperties": {
+        "shape": "window",
+        "top": "true",
+        "bottom": "true"
+      },
+      "blockPos": [
+        3,
+        4,
+        2
+      ],
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Height:1,LastKnownPos:[I;77,3,61],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{},Window:1b}",
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1
+    },
+    {
+      "id": "legacy_12_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_12",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "但桥接器无法串联连接",
+        "en_us": "Fluid Bridges cannot be connected in series"
+      },
+      "point": [
+        3.0,
+        3.5,
+        2.5
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_13",
+      "type": "highlight_section",
+      "duration": 40,
+      "color": "red",
+      "blockPos": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "legacy_15",
+      "type": "idle",
+      "duration": 50
+    },
+    {
+      "id": "legacy_16",
+      "type": "destroy_block",
+      "blockPos": [
+        3,
+        4,
+        2
+      ],
+      "blockPos2": [
+        3,
+        3,
+        2
+      ],
+      "destroyParticles": false
+    },
+    {
+      "id": "legacy_17_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_17",
+      "type": "set_block",
+      "direction": "down",
+      "block": "minecraft:lever",
+      "blockProperties": {
+        "face": "wall",
+        "powered": "false",
+        "facing": "west"
+      },
+      "blockPos": [
+        2,
+        2,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": true,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_18",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_19",
+      "type": "toggle_redstone_power",
+      "blockPos": [
+        3,
+        2,
+        2
+      ],
+      "blockPos2": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "legacy_20",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "可以使用红石信号禁用桥接器",
+        "en_us": "A Redstone Signal disables the bridge"
+      },
+      "point": [
+        2.5,
+        2.5,
+        2.0
+      ],
+      "color": "red",
+      "placeNearTarget": true
+    }
+  ]
+}

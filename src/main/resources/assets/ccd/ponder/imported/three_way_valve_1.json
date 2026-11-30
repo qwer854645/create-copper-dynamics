@@ -1,0 +1,127 @@
+{
+  "id": "exported_three_way_valve_1",
+  "title": {
+    "zh_cn": "新场景 - three_way_valve",
+    "en_us": "Three-Way Fluid Valve"
+  },
+  "steps": [
+    {
+      "id": "legacy_0",
+      "type": "show_structure",
+      "structure": "ponderer:basic"
+    },
+    {
+      "id": "legacy_1_",
+      "type": "show_extra_structure",
+      "structure": "ponderer:santong",
+      "rotation": 0.0,
+      "direction": "down",
+      "blockPos": [
+        1,
+        1,
+        1
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "simultaneous",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "blocks": [
+        {
+          "pos": [
+            2,
+            1,
+            1
+          ],
+          "block": "minecraft:lever",
+          "properties": {
+            "powered": "false",
+            "facing": "south",
+            "face": "floor"
+          },
+          "rotation": 0,
+          "nbt": "{}"
+        },
+        {
+          "pos": [
+            1,
+            1,
+            2
+          ],
+          "block": "create:fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "up": "false",
+            "west": "true",
+            "east": "true",
+            "south": "false",
+            "down": "false",
+            "north": "false"
+          },
+          "rotation": 0,
+          "nbt": "{west: {}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_pipe\", east: {}}"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            2
+          ],
+          "block": "ccd:three_way_valve",
+          "properties": {
+            "waterlogged": "false",
+            "powered": "false",
+            "facing": "west",
+            "roll": "0"
+          },
+          "rotation": 0,
+          "nbt": "{up: {}, west: {}, id: \"ccd:three_way_valve\", east: {}, down: {}}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            2
+          ],
+          "block": "create:fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "up": "false",
+            "west": "true",
+            "east": "true",
+            "south": "false",
+            "down": "false",
+            "north": "false"
+          },
+          "rotation": 0,
+          "nbt": "{west: {}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_pipe\", east: {}}"
+        },
+        {
+          "pos": [
+            2,
+            2,
+            2
+          ],
+          "block": "create:fluid_pipe",
+          "properties": {
+            "waterlogged": "false",
+            "up": "true",
+            "west": "false",
+            "east": "false",
+            "south": "false",
+            "down": "true",
+            "north": "false"
+          },
+          "rotation": 0,
+          "nbt": "{up: {}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_pipe\", down: {}}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_1",
+      "type": "idle",
+      "duration": 20
+    }
+  ]
+}

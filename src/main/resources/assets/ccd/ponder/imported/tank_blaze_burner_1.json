@@ -1,0 +1,311 @@
+{
+  "id": "exported_tank_blaze_burner_1",
+  "title": {
+    "zh_cn": "储罐烈焰人燃烧室",
+    "en_us": "Liquid Fuel for Blaze Burners"
+  },
+  "steps": [
+    {
+      "id": "legacy_0",
+      "type": "show_structure",
+      "structure": "ponderer:basic"
+    },
+    {
+      "id": "legacy_1_",
+      "type": "show_extra_structure",
+      "structure": "ponderer:lieyanren1",
+      "rotation": 0.0,
+      "direction": "down",
+      "blockPos": [
+        -1,
+        0,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "simultaneous",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "blocks": [
+        {
+          "pos": [
+            -1,
+            0,
+            3
+          ],
+          "block": "create:cogwheel",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "x"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 7, Id: 21165599068160L, Stress: 64.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: 16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 77, 0, 57]}"
+        },
+        {
+          "pos": [
+            -1,
+            1,
+            3
+          ],
+          "block": "create:cogwheel",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "x"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 7, Id: 21165599068160L, Stress: 64.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: -16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 78, 0, 57]}"
+        },
+        {
+          "pos": [
+            0,
+            1,
+            3
+          ],
+          "block": "create:shaft",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "x"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 7, Id: 21165599068160L, Stress: 64.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: -16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 78, 1, 57]}"
+        },
+        {
+          "pos": [
+            1,
+            1,
+            2
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Size: 1, TankContent: {Fluid: {amount: 8000, id: \"minecraft:lava\"}}, LastKnownPos: [I; 80, 1, 56], Window: 1b, Luminosity: 12, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 1}"
+        },
+        {
+          "pos": [
+            1,
+            1,
+            3
+          ],
+          "block": "create:shaft",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "x"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 7, Id: 21165599068160L, Stress: 64.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: -16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 79, 1, 57]}"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            2
+          ],
+          "block": "create:mechanical_pump",
+          "properties": {
+            "waterlogged": "false",
+            "facing": "east"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 7, Id: 21165599068160L, Stress: 64.0f, Capacity: 262144.0f, AddedStress: 4.0f}, west: {Flow: {Fluid: {amount: 1, id: \"minecraft:lava\"}, In: 1b}, Pressure: [16.0f, 0.0f]}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:mechanical_pump\", Speed: 16.0f, east: {Flow: {Fluid: {amount: 1, id: \"minecraft:lava\"}, In: 0b}, Pressure: [0.0f, 16.0f]}, ConnectedToExtraKinetics: 0b, Source: [I; 81, 1, 57]}"
+        },
+        {
+          "pos": [
+            2,
+            1,
+            3
+          ],
+          "block": "create:cogwheel",
+          "properties": {
+            "waterlogged": "false",
+            "axis": "x"
+          },
+          "rotation": 0,
+          "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 7, Id: 21165599068160L, Stress: 64.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: -16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 80, 1, 57]}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            2
+          ],
+          "block": "create:blaze_burner",
+          "properties": {
+            "facing": "north",
+            "blaze": "smouldering"
+          },
+          "rotation": 0,
+          "nbt": "{fuelLevel: 0, burnTimeRemaining: 0, id: \"create:blaze_heater\"}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_2_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_2",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "通常情况下，烈焰人燃烧室无法直接使用流体形式的燃料",
+        "en_us": "Blaze Burners normally cannot use fluid fuels directly"
+      },
+      "point": [
+        2.5,
+        2.0,
+        2.5
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_4_",
+      "type": "idle",
+      "duration": 80
+    },
+    {
+      "id": "legacy_4",
+      "type": "replace_blocks",
+      "block": "ccd:tank_blaze_burner",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_1",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_7",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "blaze": "kindled",
+        "facing": "north"
+      },
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{Tanks:[{Level:{Speed:0.25f,Target:0.022f,Value:0.035744492f},TankContent:{Fluid:{amount:88,id:\"minecraft:lava\"}}}],burnTimeRemaining:19991,fuelLevel:1}"
+    },
+    {
+      "id": "legacy_8",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_9",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "储罐烈焰人能直接享用储罐里的液体燃料",
+        "en_us": "Tank Blaze Burners can use liquid fuel from their tank"
+      },
+      "point": [
+        3.5,
+        2.0,
+        2.5
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_10",
+      "type": "idle",
+      "duration": 80
+    },
+    {
+      "id": "legacy_11",
+      "type": "replace_blocks",
+      "block": "create:fluid_tank",
+      "blockPos": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "legacy_12",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "shape": "window",
+        "top": "true",
+        "bottom": "true"
+      },
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Height:1,LastKnownPos:[I;80,1,56],Luminosity:12,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{Fluid:{amount:7999,id:\"ccd:seething_reagent\"}},Window:1b}",
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_13",
+      "type": "show_controls",
+      "duration": 40,
+      "point": [
+        1.5,
+        2.0,
+        2.5
+      ],
+      "direction": "down",
+      "action": "right",
+      "item": "ccd:seething_reagent_bucket"
+    },
+    {
+      "id": "legacy_14_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_15",
+      "type": "modify_block_entity_nbt",
+      "blockProperties": {
+        "blaze": "seething",
+        "facing": "north"
+      },
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{Tanks:[{Level:{Speed:0.25f,Target:1.0f,Value:1.0f},TankContent:{Fluid:{amount:4000,id:\"ccd:seething_reagent\"}}}],burnTimeRemaining:2990,fuelLevel:2}"
+    },
+    {
+      "id": "legacy_14",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_17",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "高热熔岩能使其进入超级加热状态",
+        "en_us": "Super Lava brings the burner to a superheated state"
+      },
+      "point": [
+        3.5,
+        2.0,
+        2.5
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_18",
+      "type": "idle",
+      "duration": 20
+    }
+  ]
+}

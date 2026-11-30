@@ -1,0 +1,350 @@
+{
+  "id": "exported_copper_collection_grate_1",
+  "title": {
+    "zh_cn": "集液栅",
+    "en_us": "Collecting Fluids"
+  },
+  "steps": [
+    {
+      "id": "legacy_0",
+      "type": "show_structure",
+      "structure": "ponderer:basic"
+    },
+    {
+      "id": "legacy_1_",
+      "type": "set_block",
+      "direction": "down",
+      "block": "create:fluid_tank",
+      "blockProperties": {
+        "shape": "window",
+        "top": "true",
+        "bottom": "true"
+      },
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Height:1,LastKnownPos:[I;79,0,57],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{},Window:1b}",
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1
+    },
+    {
+      "id": "legacy_2",
+      "type": "set_block",
+      "direction": "down",
+      "block": "ccd:copper_collection_grate",
+      "blockPos": [
+        2,
+        2,
+        2
+      ],
+      "nbt": "{Tanks:[{Level:{Speed:0.25f,Target:0.0f,Value:0.0f},TankContent:{}}]}",
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1
+    },
+    {
+      "id": "legacy_3",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "铜集液栅能吸收其上方接触的流体",
+        "en_us": "Copper Collection Grates collect fluid touching their top face"
+      },
+      "point": [
+        2.5,
+        2.5,
+        2.0
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_1",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_5",
+      "type": "show_extra_structure",
+      "structure": "ponderer:water",
+      "rotation": 0.0,
+      "direction": "down",
+      "blockPos": [
+        2,
+        3,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "simultaneous",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "blocks": [
+        {
+          "pos": [
+            2,
+            3,
+            2
+          ],
+          "block": "minecraft:water",
+          "properties": {
+            "level": "0"
+          },
+          "rotation": 0,
+          "nbt": "{}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_6",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_7",
+      "type": "destroy_block",
+      "blockPos": [
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "legacy_8",
+      "type": "destroy_block",
+      "blockPos": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "legacy_9_",
+      "type": "set_block",
+      "block": "create:fluid_tank",
+      "blockProperties": {
+        "shape": "window",
+        "top": "true",
+        "bottom": "true"
+      },
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Height:1,LastKnownPos:[I;79,0,57],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{Fluid:{amount:1000,id:\"minecraft:water\"}},Window:1b}",
+      "immediateDisplay": true,
+      "entranceAnimation": "none"
+    },
+    {
+      "id": "legacy_9",
+      "type": "idle",
+      "duration": 40
+    },
+    {
+      "id": "legacy_11",
+      "type": "replace_blocks",
+      "block": "ccd:smart_collection_grate",
+      "blockPos": [
+        2,
+        2,
+        2
+      ],
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_12_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_12",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "过滤槽可以使集液栅仅吸收指定的流体",
+        "en_us": "The filter slot restricts collection to the selected fluid"
+      },
+      "point": [
+        2.5,
+        2.75,
+        2.0
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_13",
+      "type": "show_controls",
+      "duration": 60,
+      "point": [
+        2.5,
+        2.75,
+        2.0
+      ],
+      "direction": "down",
+      "action": "right",
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "id": "legacy_15",
+      "type": "destroy_block",
+      "blockPos": [
+        2,
+        2,
+        2
+      ],
+      "destroyParticles": false
+    },
+    {
+      "id": "legacy_16",
+      "type": "show_extra_structure",
+      "structure": "ponderer:jiyeshan2",
+      "rotation": 0.0,
+      "blockPos": [
+        2,
+        2,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": true,
+      "entranceAnimation": "none",
+      "blocks": [
+        {
+          "pos": [
+            2,
+            2,
+            2
+          ],
+          "block": "ccd:smart_collection_grate",
+          "properties": {
+            "powered": "false",
+            "facing": "east"
+          },
+          "rotation": 0,
+          "nbt": "{Tanks: [{TankContent: {}, Level: {Target: 0.0f, Value: 0.0f, Speed: 0.25f}}], id: \"ccd:smart_collection_grate\", FilterAmount: 64, UpTo: 1b, Filter: {count: 1, id: \"minecraft:lava_bucket\"}}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_17_",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_18__",
+      "type": "destroy_block",
+      "blockPos": [
+        2,
+        2,
+        2
+      ],
+      "destroyParticles": false
+    },
+    {
+      "id": "legacy_19",
+      "type": "set_block",
+      "block": "ccd:smart_collection_grate",
+      "blockProperties": {
+        "powered": "false",
+        "facing": "east"
+      },
+      "blockPos": [
+        2,
+        2,
+        2
+      ],
+      "nbt": "{Filter:{},FilterAmount:64,Tanks:[{Level:{Speed:0.25f,Target:0.0f,Value:0.0f},TankContent:{}}],UpTo:1b}",
+      "immediateDisplay": true,
+      "entranceAnimation": "none"
+    },
+    {
+      "id": "legacy_17",
+      "type": "set_block",
+      "direction": "down",
+      "block": "create:copper_casing",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1
+    },
+    {
+      "id": "legacy_18",
+      "type": "set_block",
+      "direction": "down",
+      "block": "minecraft:lever",
+      "blockProperties": {
+        "face": "floor",
+        "powered": "false",
+        "facing": "west"
+      },
+      "blockPos": [
+        1,
+        2,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1
+    },
+    {
+      "id": "legacy_22",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_23",
+      "type": "toggle_redstone_power",
+      "blockPos": [
+        1,
+        2,
+        2
+      ],
+      "blockPos2": [
+        2,
+        2,
+        2
+      ],
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_24",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "通入红石信号能使智能集液栅停止工作",
+        "en_us": "A Redstone Signal stops the Smart Collection Grate"
+      },
+      "point": [
+        2.5,
+        2.5,
+        2.0
+      ],
+      "color": "red",
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_25",
+      "type": "idle",
+      "duration": 60
+    }
+  ]
+}

@@ -8,29 +8,30 @@ import net.minecraft.resources.ResourceLocation;
 public final class CCDPonderPlugin implements PonderPlugin {
     @Override public String getModId() { return CopperDynamics.ID; }
     @Override public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
-        scene(helper,"tanks",CCDPonderScenes::tankBurner,"tank_blaze_burner");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"tank_blaze_burner_1"),"tank_blaze_burner");
         scene(helper,"tanks",CCDPonderScenes::infiniteVault,"fluid_source_vault");
         scene(helper,"tanks",CCDPonderScenes::fluidBasin,"fluid_basin");
         scene(helper,"packaging",CCDPonderScenes::packaging,"fluid_packager");
         scene(helper,"hatches",CCDPonderScenes::hatches,"fluid_hatch");
         scene(helper,"hatches",CCDPonderScenes::smartHatch,"smart_fluid_hatch");
-        scene(helper,"access",CCDPonderScenes::access,"fluid_access_port");
-        scene(helper,"access",CCDPonderScenes::bridge,"fluid_bridge");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_access_port_1"),"fluid_access_port");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_bridge_1"),"fluid_bridge");
         scene(helper,"tanks",CCDPonderScenes::tanks,"smart_fluid_tank");
         scene(helper,"tanks",CCDPonderScenes::horizontalTanks,"horizontal_smart_fluid_tank");
         scene(helper,"faucets",CCDPonderScenes::faucets,"faucet");
         scene(helper,"faucets",CCDPonderScenes::smartFaucet,"smart_faucet");
         scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_atomizer_1"),"fluid_atomizer");
         scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_atomizer_2"),"fluid_atomizer");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_atomizer_3"),"fluid_atomizer");
         scene(helper,"hatches",CCDPonderScenes::fluidArm,"fluid_arm");
         scene(helper,"hatches",CCDPonderScenes::armFilling,"fluid_arm");
         scene(helper,"packaging",CCDPonderScenes::repackaging,"fluid_repackager");
         scene(helper,"packaging",CCDPonderScenes::mergingPackages,"fluid_repackager");
         scene(helper,"valves",CCDPonderScenes::valves,"three_way_valve");
-        scene(helper,"collection",CCDPonderScenes::collection,"copper_collection_grate");
-        scene(helper,"collection",CCDPonderScenes::smartCollection,"smart_collection_grate");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"three_way_valve_1"),"three_way_valve");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"copper_collection_grate_1"),"copper_collection_grate","smart_collection_grate");
         scene(helper,"collection",CCDPonderScenes::waterSupply,"copper_water_supply");
-        scene(helper,"transfer",CCDPonderScenes::transfer,"fluid_transmitter");
+        scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_transmitter_1"),"fluid_transmitter");
         scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"booster_pump_1"),"booster_pump");
         scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"turning_booster_pump_1"),"turning_booster_pump","vertical_turning_booster_pump");
         scene(helper,"pumping",CCDPonderScenes::redstonePump,"redstone_fluid_pump");

@@ -1,0 +1,309 @@
+{
+  "id": "exported_fluid_transmitter_1",
+  "title": {
+    "zh_cn": "流体传输器",
+    "en_us": "Transferring Fluids"
+  },
+  "steps": [
+    {
+      "id": "legacy_0",
+      "type": "show_structure",
+      "structure": "ponderer:basic"
+    },
+    {
+      "id": "legacy_1_",
+      "type": "show_extra_structure",
+      "structure": "ponderer:chuanshuqi",
+      "rotation": 0.0,
+      "direction": "down",
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": true,
+      "entranceAnimation": "simultaneous",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "blocks": [
+        {
+          "pos": [
+            2,
+            1,
+            2
+          ],
+          "block": "ccd:fluid_transmitter",
+          "properties": {
+            "powered": "false",
+            "facing": "east"
+          },
+          "rotation": 0,
+          "nbt": "{id: \"ccd:fluid_transmitter\", FilterAmount: 64, UpTo: 1b, Filter: {}}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            2
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Size: 1, TankContent: {}, LastKnownPos: [I; 80, 0, 59], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
+        },
+        {
+          "pos": [
+            3,
+            2,
+            2
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 80, 0, 59], LastKnownPos: [I; 80, 1, 59], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_2_",
+      "type": "set_block",
+      "direction": "down",
+      "block": "create:fluid_tank",
+      "blockProperties": {
+        "shape": "window",
+        "top": "false",
+        "bottom": "true"
+      },
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:1b,Whistles:0},Height:2,LastKnownPos:[I;78,0,59],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{Fluid:{amount:4000,id:\"create:honey\"}},Window:1b}",
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1
+    },
+    {
+      "id": "legacy_3_",
+      "type": "set_block",
+      "direction": "down",
+      "block": "create:fluid_tank",
+      "blockProperties": {
+        "shape": "window",
+        "top": "true",
+        "bottom": "false"
+      },
+      "blockPos": [
+        1,
+        2,
+        2
+      ],
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Controller:[I;78,0,59],LastKnownPos:[I;78,1,59],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764]}",
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1
+    },
+    {
+      "id": "legacy_1",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_5",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "流体传输器能直接传输流体",
+        "en_us": "Fluid Transmitters transfer fluid directly"
+      },
+      "point": [
+        2.5,
+        2.0,
+        2.5
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_6_",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_8__",
+      "type": "show_controls",
+      "duration": 60,
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "direction": "down",
+      "action": "right",
+      "item": "create:chocolate_bucket",
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_8___",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_7_",
+      "type": "destroy_block",
+      "blockPos": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "legacy_9_",
+      "type": "set_block",
+      "block": "ccd:fluid_transmitter",
+      "blockProperties": {
+        "powered": "false",
+        "facing": "east"
+      },
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "nbt": "{Filter:{count:1,id:\"create:chocolate_bucket\"},FilterAmount:64,UpTo:1b}",
+      "immediateDisplay": true,
+      "entranceAnimation": "none"
+    },
+    {
+      "id": "legacy_8_",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "过滤槽可以使流体传输器仅传输指定的流体",
+        "en_us": "The filter slot restricts transfer to the selected fluid"
+      },
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_10_",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_13",
+      "type": "destroy_block",
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "destroyParticles": false
+    },
+    {
+      "id": "legacy_14",
+      "type": "set_block",
+      "block": "ccd:fluid_transmitter",
+      "blockProperties": {
+        "powered": "false",
+        "facing": "east"
+      },
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "nbt": "{Filter:{},FilterAmount:64,UpTo:1b}",
+      "immediateDisplay": true,
+      "entranceAnimation": "none"
+    },
+    {
+      "id": "legacy_7",
+      "type": "set_block",
+      "direction": "down",
+      "block": "minecraft:lever",
+      "blockProperties": {
+        "face": "floor",
+        "powered": "false",
+        "facing": "south"
+      },
+      "blockPos": [
+        2,
+        1,
+        1
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": true,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_8",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_9",
+      "type": "toggle_redstone_power",
+      "blockPos": [
+        2,
+        1,
+        1
+      ],
+      "blockPos2": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "legacy_10",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_11",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "通入红石信号能使传输器暂停工作",
+        "en_us": "A Redstone Signal pauses the transmitter"
+      },
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "color": "red",
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_19",
+      "type": "idle",
+      "duration": 70
+    }
+  ]
+}

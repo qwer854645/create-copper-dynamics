@@ -41,6 +41,10 @@ public final class ImportedPonderScenes {
     private static <T extends Comparable<T>> BlockState set(BlockState state,Property<T> property,String value){return property.getValue(value).map(v->state.setValue(property,v)).orElse(state);}
     private static CompoundTag clean(String snbt){
         try{
+            // The export used an optional snow medium; use CCD's registered
+            // equivalent when that provider is absent.
+            if(!BuiltInRegistries.FLUID.containsKey(ResourceLocation.parse("createcraftedbeginning:slush")))
+                snbt=snbt.replace("createcraftedbeginning:slush","ccd:powder_snow");
             var tag=TagParser.parseTag(snbt);
             for(var key:List.of("id","x","y","z","Source","Network","Owner","ConnectedToExtraKinetics"))tag.remove(key);
             cleanLocations(tag);return tag;
@@ -105,6 +109,7 @@ public final class ImportedPonderScenes {
                 case "idle"->s.idle(num(step,"duration",20));
                 case "text"->{
                     var text=s.overlay().showText(num(step,"duration",60)).text(english(step.get("text")));
+                    if(str(step,"color","").equals("red"))text.colored(PonderPalette.RED);
                     if(step.has("point"))text.pointAt(vector(step,"point"));
                     if(step.has("placeNearTarget")&&step.get("placeNearTarget").getAsBoolean())text.placeNearTarget();
                 }

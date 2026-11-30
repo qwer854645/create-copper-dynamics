@@ -1,0 +1,351 @@
+{
+  "id": "exported_fluid_access_port_1",
+  "title": {
+    "zh_cn": "流体拓展端口",
+    "en_us": "Extending Fluid Access"
+  },
+  "steps": [
+    {
+      "id": "legacy_0",
+      "type": "show_structure",
+      "structure": "ponderer:basic"
+    },
+    {
+      "id": "legacy_1_",
+      "type": "show_extra_structure",
+      "structure": "ponderer:kuozhanduankou",
+      "rotation": 0.0,
+      "direction": "down",
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "simultaneous",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "blocks": [
+        {
+          "pos": [
+            2,
+            1,
+            2
+          ],
+          "block": "ccd:fluid_access_port",
+          "properties": {
+            "attached_positive": "false",
+            "powered": "false",
+            "facing": "west",
+            "attached_negative": "true"
+          },
+          "rotation": 0,
+          "nbt": "{id: \"ccd:fluid_access_port\"}"
+        },
+        {
+          "pos": [
+            3,
+            1,
+            2
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "true",
+            "shape": "window",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Size: 1, TankContent: {}, LastKnownPos: [I; 77, 0, 60], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 3}"
+        },
+        {
+          "pos": [
+            3,
+            2,
+            2
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window",
+            "top": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 60], LastKnownPos: [I; 77, 1, 60], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        },
+        {
+          "pos": [
+            3,
+            3,
+            2
+          ],
+          "block": "create:fluid_tank",
+          "properties": {
+            "bottom": "false",
+            "shape": "window",
+            "top": "true"
+          },
+          "rotation": 0,
+          "nbt": "{Controller: [I; 77, 0, 60], LastKnownPos: [I; 77, 2, 60], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+        }
+      ]
+    },
+    {
+      "id": "legacy_2",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_3",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "流体拓展端口可以扩展容器的交互面",
+        "en_us": "Fluid Access Ports provide additional interaction faces for a container"
+      },
+      "point": [
+        2.0,
+        1.5,
+        2.5
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_1",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_5",
+      "type": "set_block",
+      "direction": "down",
+      "block": "ccd:fluid_access_port",
+      "blockProperties": {
+        "attached_positive": "false",
+        "powered": "false",
+        "attached_negative": "true",
+        "facing": "north"
+      },
+      "blockPos": [
+        3,
+        2,
+        1
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_6",
+      "type": "set_block",
+      "direction": "down",
+      "block": "ccd:fluid_access_port",
+      "blockProperties": {
+        "attached_positive": "false",
+        "powered": "false",
+        "attached_negative": "true",
+        "facing": "up"
+      },
+      "blockPos": [
+        3,
+        4,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1
+    },
+    {
+      "id": "legacy_7",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_8",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "一个容器可以连接多个拓展端口",
+        "en_us": "Multiple Access Ports can connect to the same container"
+      },
+      "point": [
+        3.5,
+        2.5,
+        1.0
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_9_",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_9",
+      "type": "destroy_block",
+      "blockPos": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "legacy_10",
+      "type": "destroy_block",
+      "blockPos": [
+        3,
+        4,
+        2
+      ]
+    },
+    {
+      "id": "legacy_12",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_13",
+      "type": "set_block",
+      "direction": "down",
+      "block": "ccd:fluid_access_port",
+      "blockProperties": {
+        "attached_positive": "false",
+        "powered": "false",
+        "attached_negative": "false",
+        "facing": "west"
+      },
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "blockPos2": [
+        0,
+        1,
+        2
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": false,
+      "entranceAnimation": "west",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_14",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_15",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "端口无法串联连接",
+        "en_us": "Access Ports cannot be connected in series"
+      },
+      "point": [
+        0.5,
+        1.5,
+        2.0
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "legacy_16_",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "legacy_16",
+      "type": "destroy_block",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "blockPos2": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "legacy_18_",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_18",
+      "type": "set_block",
+      "direction": "down",
+      "block": "minecraft:lever",
+      "blockProperties": {
+        "face": "floor",
+        "powered": "false",
+        "facing": "south"
+      },
+      "blockPos": [
+        2,
+        1,
+        1
+      ],
+      "spawnParticles": false,
+      "immediateDisplay": false,
+      "smartDisplay": true,
+      "entranceAnimation": "down",
+      "entranceDuration": 20,
+      "entranceInterval": 1,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "legacy_19",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_21",
+      "type": "toggle_redstone_power",
+      "blockPos": [
+        2,
+        1,
+        1
+      ],
+      "blockPos2": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "legacy_22",
+      "type": "idle",
+      "duration": 20
+    },
+    {
+      "id": "legacy_23",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "它可以通过红石信号禁用",
+        "en_us": "A Redstone Signal disables the port"
+      },
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "color": "red",
+      "placeNearTarget": true
+    }
+  ]
+}
