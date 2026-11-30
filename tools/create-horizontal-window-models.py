@@ -72,9 +72,9 @@ for axis in ['x','z']:
       return
      for direction in [face,opposite]:
       uv=face_uv(direction)
-      # Native tanks reserve the inner material for the inward cap faces.
-      # Side walls keep their shell material and sideways UV orientation on both sides.
-      material='#inner' if direction==opposite and texture=='#top' else texture
+      # All inward metal surfaces use the user's dedicated inner material.
+      # Exterior shell/end materials and the separate glass geometry stay unchanged.
+      material='#inner' if direction==opposite else texture
       faces[direction]={'texture':material,'uv':uv,'cullface':face}
       if material=='#side' and face not in ('up','down'):
        # Preserve the sideways orientation of the original tank material.

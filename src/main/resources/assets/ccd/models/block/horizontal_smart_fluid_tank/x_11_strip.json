@@ -33,15 +33,14 @@
           "rotation": 90
         },
         "down": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "cullface": "up",
-          "rotation": 90
+          "cullface": "up"
         }
       }
     },
@@ -69,15 +68,14 @@
           "rotation": 90
         },
         "up": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "cullface": "down",
-          "rotation": 90
+          "cullface": "down"
         }
       }
     },
@@ -105,15 +103,14 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
-            12,
-            16,
+            0,
+            4,
             16
           ],
-          "cullface": "north",
-          "rotation": 90
+          "cullface": "north"
         },
         "east": {
           "texture": "#side",
@@ -151,15 +148,14 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
-            0,
+            12,
             0,
             16,
-            4
+            16
           ],
-          "cullface": "north",
-          "rotation": 90
+          "cullface": "north"
         },
         "west": {
           "texture": "#side",
@@ -197,15 +193,14 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
-            12,
             4,
-            16,
-            12
+            12,
+            12,
+            16
           ],
-          "cullface": "north",
-          "rotation": 90
+          "cullface": "north"
         },
         "west": {
           "texture": "#side",
@@ -264,15 +259,14 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
+            4,
             0,
-            4,
-            4,
-            12
+            12,
+            4
           ],
-          "cullface": "north",
-          "rotation": 90
+          "cullface": "north"
         },
         "west": {
           "texture": "#side",
@@ -637,15 +631,14 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
-            0,
+            12,
             0,
             16,
-            4
+            16
           ],
-          "cullface": "south",
-          "rotation": 90
+          "cullface": "south"
         },
         "east": {
           "texture": "#side",
@@ -683,15 +676,14 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
             0,
-            12,
-            16,
+            0,
+            4,
             16
           ],
-          "cullface": "south",
-          "rotation": 90
+          "cullface": "south"
         },
         "west": {
           "texture": "#side",
@@ -729,15 +721,14 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
-            12,
             4,
-            16,
-            12
+            12,
+            12,
+            16
           ],
-          "cullface": "south",
-          "rotation": 90
+          "cullface": "south"
         },
         "west": {
           "texture": "#side",
@@ -796,15 +787,14 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#side",
+          "texture": "#inner",
           "uv": [
+            4,
             0,
-            4,
-            4,
-            12
+            12,
+            4
           ],
-          "cullface": "south",
-          "rotation": 90
+          "cullface": "south"
         },
         "west": {
           "texture": "#side",
