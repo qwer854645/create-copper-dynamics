@@ -18,10 +18,10 @@ abstract class StockKeeperFluidUnitMixin {
     private void ccd$amount(StockKeeperRequestScreen screen,GuiGraphics graphics,int stock,int amount,
         Operation<Void> original,@Local(argsOnly=true) BigItemStack entry){
         if(!(entry.stack.getItem() instanceof FluidStockItem)){original.call(screen,graphics,stock,amount);return;}
-        String text=(amount>=BigItemStack.INF?"∞":Integer.toString(amount))+" mB";
+        String text=(amount>=BigItemStack.INF?"∞":Integer.toString(amount))+"mB";
         var font=Minecraft.getInstance().font;
         graphics.pose().pushPose();
-        graphics.pose().translate(14,10,0);
+        graphics.pose().translate(8,10,0);
         graphics.pose().scale(.5f,.5f,.5f);
         graphics.drawString(font,text,-font.width(text)/2,0,0xffffff,true);
         graphics.pose().popPose();
