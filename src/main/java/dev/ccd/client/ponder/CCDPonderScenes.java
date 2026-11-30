@@ -249,8 +249,8 @@ public final class CCDPonderScenes {
     public static void redstoneValve(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"redstone_valving","Closing a Fluid Connection");
         s.world().setBlock(MACHINE,CopperDynamics.REDSTONE_FLUID_VALVE.get().defaultBlockState()
-            .setValue(BlockStateProperties.FACING,Direction.UP)
-            .setValue(com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE,false),false);
+            .setValue(BlockStateProperties.FACING,Direction.WEST)
+            .setValue(com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE,true),false);
         for(var d:java.util.List.of(Direction.NORTH,Direction.SOUTH))s.world().setBlock(MACHINE.relative(d),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z),false);
         // Pipe rim models must see the valve state, not air outside their section mask.
         s.world().showSection(u.select().fromTo(MACHINE.north(),MACHINE.south()),Direction.DOWN);s.idle(24);
@@ -366,7 +366,7 @@ public final class CCDPonderScenes {
     }
     public static void bufferBasinOutput(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"buffer_basin_output","Receiving Fluids from a Basin");
-        var basin=new BlockPos(1,2,2);var pump=basin.east().below();var output=pump.south();
+        var basin=new BlockPos(1,2,3);var pump=basin.east().below();var output=pump.south();
         place(s,u,basin,AllBlocks.BASIN.getDefaultState());
         say(s,u,basin,"After processing, Basins can output fluids below and to the side");
         place(s,u,pump,CopperDynamics.BUFFER_PUMP.get().defaultBlockState().setValue(BufferPumpBlock.FACING,Direction.SOUTH));
