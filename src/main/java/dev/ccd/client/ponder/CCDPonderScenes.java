@@ -112,7 +112,20 @@ public final class CCDPonderScenes {
     }
     private static void say(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,String text){
         int duration=Math.max(65,Math.min(110,text.length()));
-        s.addKeyframe();s.overlay().showText(duration).text(text).pointAt(u.vector().centerOf(p)).placeNearTarget();s.idle(duration+8);
+        s.addKeyframe();var caption=s.overlay().showText(duration).text(text).pointAt(u.vector().centerOf(p)).placeNearTarget();
+        if(switch(text){
+            case "With a signal, fluid travels towards the red mark instead",
+                "A Redstone Signal switches the common mouth to the side branch",
+                "Power the valve to close the connection",
+                "A Redstone Signal pauses the transfer",
+                "Power the port to disconnect these connections",
+                "Close it by hand, or pause it with a Redstone Signal",
+                "Lit red marks mean a signal has paused collection and draining",
+                "Power the box to pause automatic supply; buckets and pipes can still draw water",
+                "A Redstone Signal packs the fluid into a Copper Package"->true;
+            default->false;
+        })caption.colored(PonderPalette.RED);
+        s.idle(duration+8);
     }
     private static void click(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,ItemStack item){
         s.overlay().showControls(u.vector().topOf(p),Pointing.DOWN,40).rightClick().withItem(item);

@@ -292,7 +292,8 @@
         2.0,
         2.5
       ],
-      "placeNearTarget": true
+      "placeNearTarget": true,
+      "color": "red"
     },
     {
       "id": "legacy_7",

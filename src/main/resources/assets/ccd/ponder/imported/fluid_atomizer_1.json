@@ -454,7 +454,8 @@
         2.0,
         3.5
       ],
-      "placeNearTarget": true
+      "placeNearTarget": true,
+      "color": "red"
     },
     {
       "id": "340b970c-2758-4e3f-a69a-4920a0c90c5b",
