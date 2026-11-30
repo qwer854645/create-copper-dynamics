@@ -108,7 +108,8 @@
             16,
             12.1328125
           ],
-          "cullface": "west"
+          "cullface": "west",
+          "rotation": 90
         }
       }
     },
@@ -143,7 +144,8 @@
             16,
             12.1328125
           ],
-          "cullface": "east"
+          "cullface": "east",
+          "rotation": 90
         }
       }
     },

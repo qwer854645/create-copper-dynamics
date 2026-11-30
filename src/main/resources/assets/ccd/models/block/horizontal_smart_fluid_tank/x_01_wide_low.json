@@ -113,7 +113,7 @@
             5.93359375
           ],
           "cullface": "north",
-          "rotation": 90
+          "rotation": 180
         },
         "west": {
           "texture": "#side",
@@ -159,7 +159,7 @@
             12.1328125
           ],
           "cullface": "north",
-          "rotation": 90
+          "rotation": 180
         },
         "east": {
           "texture": "#side",
@@ -352,7 +352,7 @@
             5.93359375
           ],
           "cullface": "south",
-          "rotation": 90
+          "rotation": 180
         },
         "west": {
           "texture": "#side",
@@ -398,7 +398,7 @@
             12.1328125
           ],
           "cullface": "south",
-          "rotation": 90
+          "rotation": 180
         },
         "east": {
           "texture": "#side",

@@ -113,7 +113,7 @@
             12.1328125
           ],
           "cullface": "north",
-          "rotation": 90
+          "rotation": 180
         },
         "down": {
           "texture": "#side",
@@ -228,7 +228,7 @@
             12.1328125
           ],
           "cullface": "south",
-          "rotation": 90
+          "rotation": 180
         },
         "down": {
           "texture": "#side",
