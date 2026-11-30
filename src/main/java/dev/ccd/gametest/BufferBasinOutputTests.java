@@ -1,0 +1,36 @@
+package dev.ccd.gametest;
+
+import dev.ccd.CopperDynamics;
+import dev.ccd.content.BufferPumpBlockEntity;
+import net.minecraft.core.*;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.gametest.*;
+
+@GameTestHolder("ccd") @PrefixGameTestTemplate(false)
+public class BufferBasinOutputTests {
+    @GameTest(template="empty",timeoutTicks=100)
+    public static void nativeBasinSpoutFillsBufferFromSide(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);var target=pos.east().below();
+        h.setBlock(target,CopperDynamics.BUFFER_PUMP.get());
+        h.setBlock(pos,com.simibubi.create.AllBlocks.BASIN.getDefaultState());
+        var basin=(com.simibubi.create.content.processing.basin.BasinBlockEntity)h.getBlockEntity(pos);
+        var pump=(BufferPumpBlockEntity)h.getBlockEntity(target);
+        var inlet=pump.getBehaviour(com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour.TYPE);
+        for(var facing:Direction.values()){
+            h.setBlock(target,h.getBlockState(target).setValue(dev.ccd.content.BufferPumpBlock.FACING,facing));
+            pump.refreshBlockState();
+            for(var side:Direction.values())h.assertTrue(inlet.canInsertFromSide(side)==(side.getAxis()!=facing.getAxis()),"Basin inlet must exclude output and opposite faces: "+facing+"/"+side);
+        }
+        h.setBlock(target,h.getBlockState(target).setValue(dev.ccd.content.BufferPumpBlock.FACING,Direction.NORTH));
+        pump.refreshBlockState();
+        h.assertTrue(com.simibubi.create.content.processing.basin.BasinBlock.canOutputTo(h.getLevel(),h.absolutePos(pos),Direction.EAST),"Native basin did not discover buffer");
+        h.runAfterDelay(3,()->{
+            h.assertTrue(basin.acceptOutputs(java.util.List.of(),java.util.List.of(new FluidStack(Fluids.WATER,500)),false),"Basin rejected fluid output");
+            h.runAfterDelay(25,()->{
+                h.assertTrue(pump.buffer.getFluidAmount()==500,"Basin spout did not deliver 500 mB to buffer");h.succeed();
+            });
+        });
+    }
+}

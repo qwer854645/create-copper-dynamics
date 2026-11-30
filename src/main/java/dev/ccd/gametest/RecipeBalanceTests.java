@@ -23,7 +23,7 @@ public class RecipeBalanceTests {
             h.assertTrue(!result.is(CopperDynamics.CREATIVE_DELIVERY_TANK_ITEM.get()),"Creative tank has a survival recipe: "+holder.id());
         }
         var lava=(com.simibubi.create.content.processing.recipe.ProcessingRecipe<?,?>)manager.byKey(ResourceLocation.fromNamespaceAndPath("ccd","mixing/seething_reagent")).orElseThrow().value();
-        h.assertTrue(lava.getIngredients().stream().anyMatch(i->i.test(com.simibubi.create.AllItems.BLAZE_CAKE.asStack())),"Super lava fuel loop is not gated by a blaze cake");
+        h.assertTrue(lava.getIngredients().stream().noneMatch(i->i.test(com.simibubi.create.AllItems.BLAZE_CAKE.asStack())),"Super lava recipe must not consume blaze cake as an ingredient");
         h.assertTrue(lava.getFluidResults().getFirst().getAmount()==500,"Super lava batch must be limited");
         h.succeed();
     }

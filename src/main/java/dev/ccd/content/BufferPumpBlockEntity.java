@@ -34,6 +34,10 @@ public final class BufferPumpBlockEntity extends PumpBlockEntity implements dev.
         super.addBehaviours(behaviours);
         var storage=com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour.single(this,CAPACITY);
         behaviours.add(storage);buffer=storage.getPrimaryHandler();
+        // Native basin spouts discover targets through this behaviour, then
+        // transfer fluid through the target's sided capability. No item storage.
+        behaviours.add(new com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour(this)
+            .onlyInsertWhen(side->side.getAxis()!=getBlockState().getValue(BufferPumpBlock.FACING).getAxis()&&storageAvailable()));
         // This device owns finite storage and delivers from it directly. Running
         // the native transparent pump transport creates an invalid empty-port lifecycle.
         behaviours.removeIf(behaviour->behaviour instanceof com.simibubi.create.content.fluids.FluidTransportBehaviour);
