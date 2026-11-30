@@ -7,6 +7,7 @@
   "ccd.valve.state": "Valve State:",
   "ccd.valve.route": "Current Route:",
   "block.ccd.fluid_source_vault": "Infinite Fluid Vault",
+  "item.ccd.incomplete_fluid_source_vault": "Incomplete Infinite Fluid Vault",
   "block.ccd.fluid_source_vault.tooltip.summary": "Stores _one fluid_. Once filled, provides an _unlimited supply_ of its contents.",
   "block.ccd.fluid_source_vault.tooltip.condition1": "When placed",
   "block.ccd.fluid_source_vault.tooltip.behaviour1": "Expands into a _3×3×3 structure_. Requires clear space.",

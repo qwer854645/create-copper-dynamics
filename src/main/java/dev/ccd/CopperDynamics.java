@@ -355,6 +355,8 @@ public final class CopperDynamics {
         BLOCKS.register("fluid_source_vault",()->new FluidSourceVaultBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().noOcclusion().sound(net.minecraft.world.level.block.SoundType.COPPER)));
     public static final DeferredHolder<Item,FluidSourceVaultItem> FLUID_SOURCE_VAULT_ITEM =
         ITEMS.register("fluid_source_vault",()->new FluidSourceVaultItem(FLUID_SOURCE_VAULT.get(),new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item,Item> INCOMPLETE_FLUID_SOURCE_VAULT =
+        ITEMS.register("incomplete_fluid_source_vault",()->new com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem(new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<FluidSourceVaultBlockEntity>> FLUID_SOURCE_VAULT_BE =
         BLOCK_ENTITIES.register("fluid_source_vault",()->BlockEntityType.Builder.of(FluidSourceVaultBlockEntity::new,FLUID_SOURCE_VAULT.get()).build(null));
 

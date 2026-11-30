@@ -107,6 +107,7 @@ public final class CCDFeatures {
         try{return REBIRTH_NAME.get();}catch(IllegalStateException beforeConfigLoad){return false;}
     }
     public static String feature(String path) {
+        if (path.equals("incomplete_fluid_source_vault")) return "fluid_source_vault";
         if (path.startsWith("flowing_")) path = path.substring(8);
         if (path.endsWith("_bucket") && !path.equals("copper_bucket") && !path.equals("brass_bucket"))
             path = path.substring(0, path.length() - 7);

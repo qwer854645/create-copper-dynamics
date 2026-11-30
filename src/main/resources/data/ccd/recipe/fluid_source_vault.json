@@ -1,0 +1,33 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {"item": "ccd:smart_fluid_tank"},
+  "transitional_item": {"id": "ccd:incomplete_fluid_source_vault"},
+  "loops": 99,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [{"item": "ccd:incomplete_fluid_source_vault"}, {"tag": "c:ingots/brass"}],
+      "results": [{"id": "ccd:incomplete_fluid_source_vault"}]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [{"item": "ccd:incomplete_fluid_source_vault"}, {"item": "create:fluid_pipe"}],
+      "results": [{"id": "ccd:incomplete_fluid_source_vault"}]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [{"item": "ccd:incomplete_fluid_source_vault"}, {"item": "minecraft:netherite_ingot"}],
+      "results": [{"id": "ccd:incomplete_fluid_source_vault"}]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [{"item": "ccd:incomplete_fluid_source_vault"}],
+      "results": [{"id": "ccd:incomplete_fluid_source_vault"}]
+    }
+  ],
+  "results": [{"id": "ccd:fluid_source_vault", "count": 1}],
+  "neoforge:conditions": [
+    {"type": "ccd:content_enabled", "feature": "fluid_source_vault"},
+    {"type": "ccd:content_enabled", "feature": "smart_fluid_tank"}
+  ]
+}
