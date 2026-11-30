@@ -82,13 +82,6 @@ for axis in ['x','z']:
        u,v,U,V=uv
        faces[direction]['uv']=[v,16-U,V,16-u]
        faces[direction]['rotation']=90
-       if direction==opposite and long_side:
-        # Rotating the side material places its gold top/bottom rows at the
-        # long wall ends. Sample only the interior rows, as on a vertical tank.
-        u,v,U,V=faces[direction]['uv']
-        # Gold occupies rows 1 and 14 as well: stay inside gray rows 2..13,
-        # with a small inset to keep filtering away from the colored border.
-        faces[direction]['uv']=[u,2.25+v*11.5/16,U,2.25+V*11.5/16]
      # A wall is a one-pixel slab. Its front/back alone leave the reveal
      # between recessed glass and the outer frame invisible at oblique angles.
      for dimension in axes:
@@ -107,6 +100,13 @@ for axis in ['x','z']:
         else:
          spec['uv']=[u,v,U,V]
          spec.pop('rotation',None)
+      # Apply after all UV rotations, including window reveals visible inside.
+      # Both base and every connected tile reserve rows 2..13 for gray metal.
+      for direction,spec in faces.items():
+       if direction!=face and spec['texture']=='#side':
+        u,v,U,V=spec['uv']
+        spec['uv']=[u,2.25+v*11.5/16,U,2.25+V*11.5/16]
+        assert 2.25<=spec['uv'][1]<=spec['uv'][3]<=13.75
       assert 1 <= len(faces) <= 6
      elements.append({'from':a,'to':b,'faces':faces})
     sides=['north','south'] if axis=='x' else ['west','east']

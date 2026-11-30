@@ -106,9 +106,9 @@
           "texture": "#side",
           "uv": [
             0,
-            2.25,
+            3.8671875,
             16,
-            5.125
+            5.93359375
           ],
           "cullface": "north",
           "rotation": 90
@@ -117,9 +117,9 @@
           "texture": "#side",
           "uv": [
             0,
-            0,
+            3.8671875,
             1,
-            16
+            12.1328125
           ],
           "cullface": "north"
         }
@@ -152,9 +152,9 @@
           "texture": "#side",
           "uv": [
             0,
-            5.125,
+            5.93359375,
             8,
-            13.75
+            12.1328125
           ],
           "cullface": "north",
           "rotation": 90
@@ -163,9 +163,9 @@
           "texture": "#side",
           "uv": [
             15,
-            0,
+            3.8671875,
             16,
-            8
+            8.0
           ],
           "cullface": "north"
         },
@@ -173,9 +173,9 @@
           "texture": "#side",
           "uv": [
             15,
-            4,
+            5.125,
             16,
-            16
+            13.75
           ],
           "cullface": "north",
           "rotation": 90
@@ -345,9 +345,9 @@
           "texture": "#side",
           "uv": [
             0,
-            10.875,
+            10.06640625,
             16,
-            13.75
+            12.1328125
           ],
           "cullface": "south",
           "rotation": 90
@@ -356,9 +356,9 @@
           "texture": "#side",
           "uv": [
             15,
-            0,
+            3.8671875,
             16,
-            16
+            12.1328125
           ],
           "cullface": "south"
         }
@@ -391,9 +391,9 @@
           "texture": "#side",
           "uv": [
             0,
-            2.25,
+            3.8671875,
             8,
-            10.875
+            10.06640625
           ],
           "cullface": "south",
           "rotation": 90
@@ -402,9 +402,9 @@
           "texture": "#side",
           "uv": [
             0,
-            0,
+            3.8671875,
             1,
-            8
+            8.0
           ],
           "cullface": "south"
         },
@@ -412,9 +412,9 @@
           "texture": "#side",
           "uv": [
             0,
-            4,
+            5.125,
             1,
-            16
+            13.75
           ],
           "cullface": "south",
           "rotation": 90
