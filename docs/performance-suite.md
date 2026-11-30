@@ -17,6 +17,22 @@ Python 启动器为每次运行创建新的 `runs/performance/<运行名>` 世�
 
 可用 `--sizes`、`--groups`、`--modes`、`--warmup`、`--ticks`、`--repeats`、`--seed` 缩小范围。参数值为逗号分隔；组名为 `transport,storage,logistics`，模式为 `idle,active,starved,blocked`。规模限定为 1～256。`--smoke` 固定 1 组、预热 100 tick、采样 200 tick、重复一次，只验证套件，不发布性能结论。
 
+`--variants` 可进一步选择 `native_pump,booster_pump,omni_pump,native_single,smart_single,smart_four,smart_cube_four,direct,bridge` 中的变体，与分组过滤同时生效；空场景对照仍保留。未知变体或筛选后没有实际工作负载会失败，不会把只有空场景的运行冒充有效设备测试。
+
+## 20 Hz 节拍复测
+
+```powershell
+py -3 tools/run-performance.py --realtime --sizes 256 --groups storage,logistics --variants smart_four,direct,bridge --modes active --warmup 1200 --ticks 6000 --repeats 1 --java-home 'C:/Program Files/Java/jdk-21'
+```
+
+该组合为一个空场景和三个活动场景，共约 24 分钟，另加启动与构建时间。仍在独立 GameTest 世界运行，并非启动多人专用服务器。`--realtime` 不改变设备和测试端每 tick 的操作，也不修改原生流量；只在 GameTest 的 `waitUntilNextTick` 入口、且性能会话存在时按 50 ms 目标间隔等待。世界准备阶段不节流；落后时不制造高速追赶 tick。未启用性能测试和该参数时不等待，也不影响普通客户端或服务器。
+
+等待位于工作计时窗口外。CSV 增加实际 tick 起点间隔，JSON 记录平均实际 Hz 和间隔分位数。分析器独立从 CSV 核对节拍；本轮节拍验收范围为 19～20.5 Hz，未达到时不生成“有效 20 Hz 复测”的结论。它不把目标值 20 当作实测值，更不把每个 tick 约 50 ms 的墙钟间隔写成设备耗时。
+
+正式采样期间每 600 tick 做一次滚动守恒检查，记录墙钟时间、堆用量、GC、累计产出、积压，以及最近 600 tick 的平均／P99 工作窗口耗时。记录写入 `progress.json` 供运行中查看，完成后每个场景以独立快照保留在 `results.json` 的 `observations` 字段。观察与校验本身在工作计时窗口外执行，实际起点间隔仍会反映其影响。600、1200……结束前的观察点与最终结果共同构成趋势；不能因切换场景而清空先前记录。
+
+加速运行与节拍运行在 JIT、CPU 唤醒／省电状态、按墙钟过期的缓存和后台任务方面可能不同；不能把耗时差值直接称为代码优化或退化。同一 JVM 的一次五分钟采样也不足以证明没有泄漏或小时级稳定性。
+
 ## 工作负载
 
 - 输送：原生动力泵、增压泵、万向泵，各组使用原生单方块供液罐、接收罐及四段 X 轴流体管道。动力由原生创造马达持续提供 64 RPM；原生动力泵经小齿轮驱动，另外两种泵由其轴口驱动。活动场景持续补源、通过目标标准流体接口回收产出。预热结束验证每台泵有实际转速且未过载，采样结束验证每组确实有产出。
@@ -31,7 +47,7 @@ Python 启动器为每次运行创建新的 `runs/performance/<运行名>` 世�
 
 采样窗口从 `ServerTickEvent.Pre` 到 `Post` 的场景维护完成位置，包括世界、动力与管网 tick，以及测试端的周期供料、查询和取货工作；排除场景构建、导出和等待。它是服务端工作窗口耗时，不是精确覆盖整个 `MinecraftServer.tickServer` 方法的计时。
 
-GameTestServer 不按正常服务器的 50 ms 节奏等待，会尽快执行 tick。导出实际采样墙钟时间，**不能把 6,000 tick 直接写成“持续五分钟”，不能将加速运行速度当作真实 TPS 或多人服务器容量**。1,200 tick 预热也不等于一分钟墙钟预热。正常节奏长时压测、跨 JVM 复测、多人同步与客户端渲染测试另行进行。
+未启用 `--realtime` 时，GameTestServer 不按正常服务器的 50 ms 节奏等待，会尽快执行 tick。导出实际采样墙钟时间，**不能把加速运行的 6,000 tick 直接写成“持续五分钟”，不能将加速运行速度当作真实 TPS 或多人服务器容量**。加速运行的 1,200 tick 预热也不等于一分钟墙钟预热。节拍复测见上文及 [本轮结果](performance-paced-2026-11-30.md)；小时级压测、跨 JVM 复测、多人同步与客户端渲染测试另行进行。
 
 每个组合记录平均、P95、P99、最大工作窗口耗时，服务端线程分配字节数、整个 JVM 的 GC 次数与暂停累计时间、窗口起止堆用量、实际产出 mB、操作次数与未取包裹数。分配计数包含采样及测试驱动开销，不包括其他线程分配；堆用量差值不能证明泄漏。没有客户端，因此不统计实际网络包量或字节量，更不将同步请求次数当作包量。
 
@@ -47,10 +63,11 @@ GameTestServer 不按正常服务器的 50 ms 节奏等待，会尽快执行 tic
 - `environment.json`：Java/JVM、模组版本、JVM 参数、采样规则、实际场景原点和完整矩阵。
 - `results.json`：保留每轮每个组合的聚合结果。
 - `*.csv`：逐 tick 工作窗口纳秒原始数据。
+- 节拍运行的 CSV 另有 `server_start_interval_ns` 列；最终 JSON 记录 `observed_tick_hz` 及起点间隔统计，和工作耗时分开。
 - `summary.json`：同组重复结果的中位数及范围。P95/P99 是各轮百分位的中位数，不是合并全部样本的百分位。
 - `configs`：本次实际生成的 CCD/Create 配置快照。
 - `console.log`：构建与测试完整日志。
 
-`py -3 tools/summarize-performance.py <输出目录>` 会核对矩阵完整性、重复项、采样数量和守恒标记，并从逐 tick CSV 独立重算均值及百分位，与 JSON 核对后再生成汇总。输出默认被 Git 忽略；若需归档，选择完整有效运行的环境、指纹、配置和 JSON 汇总，不批量提交大型 CSV 与运行世界。
+`py -3 tools/summarize-performance.py <输出目录>` 会核对矩阵完整性、重复项、采样数量和守恒标记，并从逐 tick CSV 独立重算均值及百分位；节拍运行还重算起点间隔和各段滚动耗时，与 JSON 核对后再生成汇总。输出默认被 Git 忽略；若需归档，选择完整有效运行的环境、指纹、配置和 JSON 汇总，不批量提交大型 CSV 与运行世界。本轮节拍复测的四份小型 CSV 随结果归档，便于独立重算。
 
 热点定位单独开启 `--jfr`，每个组合仅在正式采样窗口开启录制，生成独立 `.jfr`，不录制场景构建、预热与拆除。用 `tools/summarize-performance-jfr.py <目录> --java-home <JDK目录>` 汇总服务端线程样本；CCD 业务帧与测试驱动帧分开列出，包含式占比不能相加，分配事件数不是对象数量或字节量。带剖析的结果不与普通计分样本混算。优化前后须固定配置、种子、范围和源码指纹，在新目录运行；先验证吞吐量、状态及守恒未退化，再讨论耗时和分配变化。

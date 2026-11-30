@@ -22,6 +22,8 @@ def main() -> int:
     parser.add_argument('--sizes', default='16,64,256')
     parser.add_argument('--groups', default='transport,storage,logistics')
     parser.add_argument('--modes', default='idle,active,starved,blocked')
+    parser.add_argument('--variants', default='', help='Optional comma-separated workload variant filter')
+    parser.add_argument('--realtime', action='store_true', help='Pace GameTest ticks at 20 Hz; this is still not a dedicated multiplayer server')
     parser.add_argument('--warmup', type=int, default=1200)
     parser.add_argument('--ticks', type=int, default=6000)
     parser.add_argument('--repeats', type=int, default=3)
@@ -45,14 +47,16 @@ def main() -> int:
     command = [str(ROOT / ('gradlew.bat' if os.name == 'nt' else 'gradlew')), 'runPerformanceServer', '--offline',
         f'-PperfOutput={output}', f'-PperfGameDirectory={game_directory}', f'-PperfSizes={sizes}', f'-PperfWarmup={warmup}', f'-PperfTicks={ticks}',
         f'-PperfRepeats={repeats}', f'-PperfSeed={args.seed}', f'-PperfGroups={args.groups}', f'-PperfModes={args.modes}',
-        f'-PperfJfr={str(args.jfr).lower()}']
+        f'-PperfJfr={str(args.jfr).lower()}', f'-PperfVariants={args.variants}', f'-PperfRealtime={str(args.realtime).lower()}']
     metadata = dict(started_utc=stamp, source_commit=git('rev-parse', 'HEAD'), source_tree_sha256=fingerprint.hexdigest(),
         source_dirty=git('-c', 'core.safecrlf=false', 'status', '--porcelain', '--untracked-files=no'),
         platform=platform.platform(), processor=platform.processor(), command=command, game_directory=str(game_directory),
-        smoke=args.smoke, profiler=args.jfr, scope='Accelerated GameTest native-engine server workloads; no wall TPS, clients or actual packet counts')
+        smoke=args.smoke, profiler=args.jfr, realtime=args.realtime,
+        scope=('20 Hz paced GameTest' if args.realtime else 'Accelerated GameTest')+' native-engine server workloads; not a dedicated multiplayer server, no clients or actual packet counts')
     info = output / 'run-info.json'
     info.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding='utf-8')
     shutil.copy2(ROOT / 'src/main/java/dev/ccd/gametest/PerformanceSuiteTests.java', output / 'PerformanceSuiteTests.java.snapshot')
+    shutil.copy2(ROOT / 'src/main/java/dev/ccd/mixin/PerformanceGameTestPacingMixin.java', output / 'PerformanceGameTestPacingMixin.java.snapshot')
     env = os.environ.copy()
     if args.java_home:
         env['JAVA_HOME'] = args.java_home
@@ -72,7 +76,10 @@ def main() -> int:
     if completed.returncode:
         print((output / 'console.log').read_text(encoding='utf-8')[-7000:], file=sys.stderr)
         return completed.returncode
-    return subprocess.call([sys.executable, str(ROOT / 'tools/summarize-performance.py'), str(output)], cwd=ROOT)
+    validation = subprocess.call([sys.executable, str(ROOT / 'tools/summarize-performance.py'), str(output)], cwd=ROOT)
+    metadata['validation_exit_code'] = validation
+    info.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding='utf-8')
+    return validation
 
 if __name__ == '__main__':
     raise SystemExit(main())

@@ -42,8 +42,9 @@ import net.neoforged.neoforge.gametest.*;
 public final class PerformanceSuiteTests {
     private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("CCD-Performance");
     private static Session session;
-    private static long tickStart, allocationStart;
+    private static long tickStart, allocationStart, previousStart, startInterval;
     private static boolean sampled;
+    public static boolean running() { return session != null; }
     private static final com.sun.management.ThreadMXBean ALLOCATIONS = allocationBean();
     private static com.sun.management.ThreadMXBean allocationBean() {
         if (!Boolean.getBoolean("ccd.perf.enabled")) return null;
@@ -64,6 +65,9 @@ public final class PerformanceSuiteTests {
         session.next();
     }
     @SubscribeEvent public static void pre(ServerTickEvent.Pre event) {
+        long now = System.nanoTime();
+        startInterval = previousStart == 0 ? 0 : now - previousStart;
+        previousStart = now;
         sampled = session != null && session.measuring;
         if (sampled) { allocationStart = allocation(); tickStart = System.nanoTime(); }
     }
@@ -74,6 +78,7 @@ public final class PerformanceSuiteTests {
             current.maintain();
             if (sampled) {
                 current.samples.add(System.nanoTime() - tickStart);
+                current.intervals.add(startInterval);
                 long allocated = allocation();
                 if (allocated >= 0 && allocationStart >= 0) current.allocated += allocated - allocationStart;
             }
@@ -105,6 +110,8 @@ public final class PerformanceSuiteTests {
         final Set<Long> forced = new HashSet<>();
         final List<Lane> lanes = new ArrayList<>();
         final List<Long> samples = new ArrayList<>();
+        final List<Long> intervals = new ArrayList<>();
+        final List<Map<String, Object>> observations = new ArrayList<>();
         final List<Map<String, Object>> rows = new ArrayList<>();
         final int warmup = positive("warmup", 1200), ticks = positive("ticks", 6000);
         final long seed = Long.getLong("ccd.perf.seed", 20261130);
@@ -124,6 +131,9 @@ public final class PerformanceSuiteTests {
             helper.assertTrue(Set.of("idle", "active", "starved", "blocked").containsAll(modes), "Unknown workload mode");
             var groups = List.of(System.getProperty("ccd.perf.groups", "transport,storage,logistics").split(","));
             helper.assertTrue(Set.of("transport", "storage", "logistics").containsAll(groups), "Unknown workload group");
+            String variantSelection = System.getProperty("ccd.perf.variants", "");
+            var chosen = variantSelection.isBlank() ? Set.<String>of() : Set.of(variantSelection.split(","));
+            helper.assertTrue(Set.of("native_pump", "booster_pump", "omni_pump", "native_single", "smart_single", "smart_four", "smart_cube_four", "direct", "bridge").containsAll(chosen), "Unknown workload variant");
             for (int repeat = 1; repeat <= positive("repeats", 3); repeat++) {
                 var round = new ArrayList<Case>();
                 for (String group : groups) {
@@ -132,12 +142,13 @@ public final class PerformanceSuiteTests {
                         case "storage" -> List.of("native_single", "smart_single", "smart_four", "smart_cube_four");
                         default -> List.of("direct", "bridge");
                     };
-                    for (String variant : variants) for (int size : sizes) for (String mode : modes)
+                    for (String variant : variants) if (chosen.isEmpty() || chosen.contains(variant)) for (int size : sizes) for (String mode : modes)
                         round.add(new Case(group, variant, size, mode, repeat));
                 }
                 Collections.shuffle(round, new Random(seed + repeat));
                 cases.add(new Case("control", "empty", 0, "idle", repeat)); cases.addAll(round);
             }
+            helper.assertTrue(cases.stream().anyMatch(c -> c.units > 0), "No workload selected");
             int max = sizes.stream().mapToInt(Integer::intValue).max().orElseThrow();
             var first = helper.absolutePos(new BlockPos(0, 0, 0));
             var last = helper.absolutePos(new BlockPos(16 * 8, 8, ((max - 1) / 16 + 1) * 4));
@@ -153,8 +164,9 @@ public final class PerformanceSuiteTests {
             metadata.put("max_heap_bytes", Runtime.getRuntime().maxMemory()); metadata.put("seed", seed);
             metadata.put("fixture_origin", first.toShortString());
             metadata.put("warmup_ticks", warmup); metadata.put("sample_ticks", ticks); metadata.put("cases", cases);
+            metadata.put("realtime", Boolean.getBoolean("ccd.perf.realtime"));
             metadata.put("mods", ModList.get().getMods().stream().map(m -> m.getModId() + ":" + m.getVersion()).sorted().toList());
-            metadata.put("timing", "ServerTickEvent.Pre to Post including fixture maintenance, excluding sleep, setup, export; accelerated GameTest, not wall TPS");
+            metadata.put("timing", "ServerTickEvent.Pre to Post including fixture maintenance, excluding sleep, setup, export; see realtime flag and observed tick-start intervals; not a dedicated multiplayer server");
             metadata.put("network", "No clients; no packet/byte measurement. Logistics uses native links and request distribution, collects packages at machine output.");
             write("environment.json", metadata);
         }
@@ -226,7 +238,7 @@ public final class PerformanceSuiteTests {
         void next() throws Exception {
             cleanup();
             if (++index == cases.size()) { write("results.json", rows); close(); session = null; helper.succeed(); return; }
-            current = cases.get(index); elapsed = 0; measuring = false; samples.clear(); allocated = 0;
+            current = cases.get(index); elapsed = 0; measuring = false; samples.clear(); intervals.clear(); observations.clear(); allocated = 0;
             level.random.setSeed(seed); network = UUID.nameUUIDFromBytes(current.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
             for (int i = 0; i < current.units; i++) buildLane(i);
             LOG.info("CASE {}/{} {}", index + 1, cases.size(), current);
@@ -298,15 +310,8 @@ public final class PerformanceSuiteTests {
                 heapStart = heap(); wallStart = System.nanoTime();
             } else if (sampledTick && samples.size() == ticks) {
                 finishRecording();
+                validateBalances();
                 for (var lane : lanes) {
-                    long retained = amount(lane.source) + (lane.target == null ? 0 : amount(lane.target));
-                    if (lane.packager != null) {
-                        retained += FluidPackageItem.contents(lane.packager.heldBox).getAmount();
-                        for (var queued : lane.packager.queuedExitingPackages) retained += (long) FluidPackageItem.contents(queued.stack).getAmount() * queued.count;
-                        retained += lane.packager.getRecovery().getAmount();
-                    }
-                    long fixtureCargo = lane.packager != null && current.mode.equals("blocked") ? 4000 : 0;
-                    helper.assertTrue(lane.injected + fixtureCargo == lane.removed + retained, "Fluid conservation failed: " + current + " " + lane.injected + "/" + lane.removed + "/" + retained);
                     if (current.mode.equals("active") && lane.packager == null)
                         helper.assertTrue(lane.removed > lane.measuredRemovedStart, "An active lane produced no throughput: " + current + " " + lane.pos);
                 }
@@ -322,10 +327,43 @@ public final class PerformanceSuiteTests {
                 row.put("heap_start_bytes", heapStart); row.put("heap_end_bytes", heap()); row.put("delivered_mb", throughput); row.put("operations", operations() - opsStart);
                 row.put("wall_seconds", (System.nanoTime() - wallStart) / 1e9); row.put("conservation", true);
                 row.put("pending_packages", lanes.stream().filter(l -> l.packager != null).mapToInt(l -> l.packager.queuedExitingPackages.size() + (l.packager.heldBox.isEmpty() ? 0 : 1)).sum());
+                var positiveIntervals = intervals.stream().mapToLong(Long::longValue).filter(n -> n > 0).sorted().toArray();
+                double meanInterval = Arrays.stream(positiveIntervals).average().orElseThrow();
+                row.put("observed_tick_hz", 1e9 / meanInterval);
+                row.put("mean_start_interval_ms", meanInterval / 1e6);
+                row.put("p99_start_interval_ms", percentile(positiveIntervals, .99));
+                row.put("max_start_interval_ms", positiveIntervals[positiveIntervals.length - 1] / 1e6);
+                row.put("observations", List.copyOf(observations));
                 rows.add(row); write("results.json", rows);
-                var csv = new StringBuilder("tick,server_window_ns\n"); for (int i = 0; i < samples.size(); i++) csv.append(i).append(',').append(samples.get(i)).append('\n');
+                var csv = new StringBuilder("tick,server_window_ns,server_start_interval_ns\n");
+                for (int i = 0; i < samples.size(); i++) csv.append(i).append(',').append(samples.get(i)).append(',').append(intervals.get(i)).append('\n');
                 Files.writeString(output.resolve(String.format(Locale.ROOT, "%03d-%s-%s-%d-%s-r%d.csv", index, current.group, current.variant, current.units, current.mode, current.repeat)), csv);
                 LOG.info("RESULT {}", row); next();
+            } else if (sampledTick && Boolean.getBoolean("ccd.perf.realtime") && samples.size() % 600 == 0) {
+                validateBalances();
+                var observation = new LinkedHashMap<String, Object>();
+                observation.put("ticks", samples.size()); observation.put("wall_seconds", (System.nanoTime() - wallStart) / 1e9);
+                observation.put("heap_bytes", heap()); observation.put("gc_count", gc(false) - gcCount); observation.put("gc_ms", gc(true) - gcMillis);
+                long[] recent = samples.subList(Math.max(0, samples.size() - 600), samples.size()).stream().mapToLong(Long::longValue).sorted().toArray();
+                observation.put("recent_p99_ms", percentile(recent, .99));
+                observation.put("recent_mean_ms", Arrays.stream(recent).average().orElseThrow() / 1e6);
+                observation.put("delivered_mb", removed() - removedStart);
+                observation.put("pending_packages", lanes.stream().filter(l -> l.packager != null).mapToInt(l -> l.packager.queuedExitingPackages.size() + (l.packager.heldBox.isEmpty() ? 0 : 1)).sum());
+                observation.put("conservation", true); observations.add(observation);
+                write("progress.json", Map.of("case", current, "observations", observations));
+                LOG.info("PROGRESS {} ticks={}/{} wall_s={} pending={} conservation=ok", current, samples.size(), ticks, observation.get("wall_seconds"), observation.get("pending_packages"));
+            }
+        }
+        void validateBalances() {
+            for (var lane : lanes) {
+                long retained = amount(lane.source) + (lane.target == null ? 0 : amount(lane.target));
+                if (lane.packager != null) {
+                    retained += FluidPackageItem.contents(lane.packager.heldBox).getAmount();
+                    for (var queued : lane.packager.queuedExitingPackages) retained += (long) FluidPackageItem.contents(queued.stack).getAmount() * queued.count;
+                    retained += lane.packager.getRecovery().getAmount();
+                }
+                long fixtureCargo = lane.packager != null && current.mode.equals("blocked") ? 4000 : 0;
+                helper.assertTrue(lane.injected + fixtureCargo == lane.removed + retained, "Fluid conservation failed: " + current + " " + lane.injected + "/" + lane.removed + "/" + retained);
             }
         }
         static double percentile(long[] sorted, double fraction) { return sorted[Math.max(0, (int)Math.ceil(sorted.length * fraction) - 1)] / 1e6; }

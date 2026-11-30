@@ -35,7 +35,8 @@ neoForge {
             systemProperty 'ccd.perf.enabled', 'true'
             systemProperty 'ccd.perf.output', project.file(findProperty('perfOutput') ?: 'outputs/performance/latest').absolutePath
             ['Sizes':'16,64,256', 'Modes':'idle,active,starved,blocked', 'Groups':'transport,storage,logistics',
-             'Warmup':'1200', 'Ticks':'6000', 'Repeats':'3', 'Seed':'20261130', 'Jfr':'false'].each { key, fallback ->
+             'Warmup':'1200', 'Ticks':'6000', 'Repeats':'3', 'Seed':'20261130', 'Jfr':'false',
+             'Variants':'', 'Realtime':'false'].each { key, fallback ->
                 systemProperty "ccd.perf.${key.toLowerCase()}", (findProperty("perf${key}") ?: fallback).toString()
             }
             jvmArgument '-Xms2G'
