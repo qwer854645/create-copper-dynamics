@@ -225,8 +225,11 @@ public final class CCDPonderScenes {
         say(s,u,MACHINE.above(),"A Redstone Signal switches the common mouth to the side branch");s.markAsFinished();
     }
     public static void redstoneValve(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"redstone_valving","Closing a Fluid Connection");place(s,u,MACHINE,CopperDynamics.REDSTONE_FLUID_VALVE.get().defaultBlockState());
-        for(var d:java.util.List.of(Direction.NORTH,Direction.SOUTH))place(s,u,MACHINE.relative(d),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z));
+        var s=start(b,"redstone_valving","Closing a Fluid Connection");
+        s.world().setBlock(MACHINE,CopperDynamics.REDSTONE_FLUID_VALVE.get().defaultBlockState(),false);
+        for(var d:java.util.List.of(Direction.NORTH,Direction.SOUTH))s.world().setBlock(MACHINE.relative(d),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z),false);
+        // Pipe rim models must see the valve state, not air outside their section mask.
+        s.world().showSection(u.select().fromTo(MACHINE.north(),MACHINE.south()),Direction.DOWN);s.idle(24);
         say(s,u,MACHINE,"Fluid can pass through while the valve has no signal");signal(s,u,MACHINE.east(),true);
         s.world().modifyBlock(MACHINE,state->state.setValue(RedstoneFluidValveBlock.POWERED,true).setValue(RedstoneFluidValveBlock.ENABLED,false),true);say(s,u,MACHINE,"Power the valve to close the connection");
         signal(s,u,MACHINE.east(),false);s.world().modifyBlock(MACHINE,state->state.setValue(RedstoneFluidValveBlock.POWERED,false).setValue(RedstoneFluidValveBlock.ENABLED,true),true);say(s,u,MACHINE,"Remove the signal to open it again; a pump still moves the fluid");s.markAsFinished();
