@@ -14,7 +14,7 @@ public final class PortableFluidPumpBlockEntity extends PortablePumpBaseBlockEnt
     @Override public float pumpingSpeed() { return getSpeed(); }
     @Override public int targetFlow() {
         int flow=super.targetFlow();
-        boolean handDriven=manualTicks>0&&!hasSource();
+        boolean handDriven=!hasSource();
         return handDriven?Math.min(MAX_FLOW,flow*4):flow;
     }
     @Override public boolean isPullingOnSide(boolean front) {
@@ -22,9 +22,20 @@ public final class PortableFluidPumpBlockEntity extends PortablePumpBaseBlockEnt
     }
     @Override public void onSpeedChanged(float previousSpeed) {
         super.onSpeedChanged(previousSpeed);
+        updateFlowIndicator();
         // Native pump skips reversals when the absolute RPM is unchanged.
         if(level!=null&&!level.isClientSide()&&previousSpeed!=getSpeed()
             &&Math.abs(previousSpeed)==Math.abs(getSpeed()))updatePressureChange();
+    }
+    private void updateFlowIndicator(){
+        if(level==null||level.isClientSide()||getSpeed()==0)return;
+        var state=level.getBlockState(worldPosition);
+        if(!(state.getBlock() instanceof PortablePumpBaseBlock))return;
+        boolean reversed=getSpeed()<0;
+        if(state.getValue(PortablePumpBaseBlock.REVERSED)!=reversed){
+            level.setBlockAndUpdate(worldPosition,state.setValue(PortablePumpBaseBlock.REVERSED,reversed));
+            refreshBlockState();
+        }
     }
     @Override protected double strokePhaseStep() {
         // The old 256 RPM cadence is the new low-speed baseline. Compress the
@@ -68,6 +79,7 @@ public final class PortableFluidPumpBlockEntity extends PortablePumpBaseBlockEnt
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
         super.tick();
+        updateFlowIndicator();
         if(manualTicks>0&&--manualTicks==0&&level!=null&&!level.isClientSide()) { updateHandRotation();updatePressureChange(); }
     }
     @Override protected void write(CompoundTag tag,HolderLookup.Provider registries,boolean packet) {

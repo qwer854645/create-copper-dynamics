@@ -11,6 +11,21 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class PortablePumpTests {
+    @GameTest(template="empty") public static void indicatorFollowsManualAndMechanicalReversals(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.PORTABLE_PUMP.get());
+        var pump=(PortableFluidPumpBlockEntity)h.getBlockEntity(pos);
+        pump.turn(false);
+        h.assertTrue(!pump.getBlockState().getValue(dev.ccd.content.PortablePumpBaseBlock.REVERSED),"Forward hand indicator reversed");
+        pump.turn(true);
+        h.assertTrue(pump.getBlockState().getValue(dev.ccd.content.PortablePumpBaseBlock.REVERSED),"Reverse hand indicator stayed forward");
+        for(int i=0;i<10;i++)pump.tick();
+        h.assertTrue(pump.getBlockState().getValue(dev.ccd.content.PortablePumpBaseBlock.REVERSED),"Stopping reset indicator");
+        pump.setSpeed(64);pump.onSpeedChanged(0);
+        h.assertTrue(!pump.getBlockState().getValue(dev.ccd.content.PortablePumpBaseBlock.REVERSED),"Mechanical forward indicator stale");
+        pump.setSpeed(-64);pump.onSpeedChanged(64);
+        h.assertTrue(pump.getBlockState().getValue(dev.ccd.content.PortablePumpBaseBlock.REVERSED),"Mechanical reverse indicator stale");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void handBoostKeepsShaftSpeedAndDoesNotStack(GameTestHelper h){
         var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.PORTABLE_PUMP.get());
         var pump=(PortableFluidPumpBlockEntity)h.getBlockEntity(pos);
@@ -38,6 +53,11 @@ public class PortablePumpTests {
     @GameTest(template="empty") public static void flowScalesWithRpmAndCapsAt256(GameTestHelper h){
         var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.PORTABLE_PUMP.get());
         var pump=(PortableFluidPumpBlockEntity)h.getBlockEntity(pos);
+        // No manual timer has been started: source-free pumping still gets the bonus.
+        pump.setSpeed(32);h.assertTrue(pump.targetFlow()==128,"Source-free boost depended on manual timer");
+        h.setBlock(pos.east(),com.simibubi.create.AllBlocks.SHAFT.getDefaultState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS,Direction.Axis.X));
+        pump.setSource(h.absolutePos(pos.east()));
+        h.assertTrue(pump.hasSource(),"Mechanical drive fixture missing source");
             for(int rpm:new int[]{0,16,32,64,128,256,512,-32,-256}){
                 pump.setSpeed(rpm);int expected=Math.min(256,Math.abs(rpm));
                 h.assertTrue(pump.targetFlow()==expected,"Flow did not follow RPM: "+rpm);

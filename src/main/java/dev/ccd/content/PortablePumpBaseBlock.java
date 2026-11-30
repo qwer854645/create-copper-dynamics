@@ -18,12 +18,13 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 /** Copper flow-control pump with straight horizontal ports and a transverse gear shaft. */
 public class PortablePumpBaseBlock extends PumpBlock implements com.simibubi.create.api.contraption.transformable.TransformableBlock {
     public static final IntegerProperty ROLL=IntegerProperty.create("roll",0,3);
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty REVERSED=BlockStateProperties.INVERTED;
     public static final IntegerProperty SIGNAL=BlockStateProperties.POWER;
     public PortablePumpBaseBlock(Properties properties) {
-        super(properties);registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(SIGNAL,0).setValue(ROLL,0));
+        super(properties);registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(SIGNAL,0).setValue(ROLL,0).setValue(REVERSED,false));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) {
-        super.createBlockStateDefinition(builder);builder.add(SIGNAL,ROLL);
+        super.createBlockStateDefinition(builder);builder.add(SIGNAL,ROLL,REVERSED);
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         return PumpPlacement.align(context,defaultBlockState().setValue(FACING,context.getNearestLookingDirection().getOpposite())
