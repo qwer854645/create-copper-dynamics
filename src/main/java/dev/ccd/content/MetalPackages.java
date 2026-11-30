@@ -9,7 +9,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /** Native-style item-per-shape registration, with separate material selection pools. */
 public final class MetalPackages {
     public static final DeferredHolder<Item,FluidPackageItem> LEMON=CopperDynamics.ITEMS.register("copper_package_lemon",
-        ()->new FluidPackageItem(new Item.Properties().stacksTo(1),10,8,18F));
+        ()->new FluidPackageItem(new Item.Properties().stacksTo(1),10,8,18F){
+            @Override public String getDescriptionId(){return "item.ccd.copper_package_lemon";}
+        });
     public record Variant(String id,String material,String size,DeferredHolder<Item,? extends Item> item) {}
     public static final List<Variant> VARIANTS=new ArrayList<>();
     static {

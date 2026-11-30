@@ -121,6 +121,8 @@ public final class CCDJeiPlugin implements IModPlugin {
     }
     @Override public ResourceLocation getPluginUid() { return ResourceLocation.fromNamespaceAndPath("ccd","visibility"); }
     @Override public void onRuntimeAvailable(IJeiRuntime runtime) {
+        var rare=dev.ccd.content.MetalPackages.LEMON.get();
+        if(dev.ccd.CCDFeatures.enabled(rare))runtime.getIngredientManager().addIngredientsAtRuntime(VanillaTypes.ITEM_STACK,java.util.List.of(new ItemStack(rare)));
         var items=new ArrayList<ItemStack>(); var fluids=new ArrayList<FluidStack>();
         for(var item:net.minecraft.core.registries.BuiltInRegistries.ITEM)
             if(!dev.ccd.CCDFeatures.enabled(item))items.add(new ItemStack(item));
