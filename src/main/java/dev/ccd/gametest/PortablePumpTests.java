@@ -18,11 +18,19 @@ public class PortablePumpTests {
         h.assertTrue(pump.getGeneratedSpeed()==32&&pump.getTheoreticalSpeed()==32,"Boost changed shaft RPM");
         h.assertTrue(pump.targetFlow()==128&&pump.flowPressure()==256,"Hand boost missing");
         pump.turn(false);h.assertTrue(pump.targetFlow()==128,"Repeated turn stacked boost");
+        pump.setSpeed(16);h.assertTrue(pump.targetFlow()==64,"Hand boost disappeared when current speed differed from generated speed");
+        pump.setSpeed(32);
         pump.turn(true);h.assertTrue(pump.getGeneratedSpeed()==-32&&pump.targetFlow()==128,"Reverse hand boost differs");
-        for(int i=0;i<10;i++)pump.tick();
+        for(int i=0;i<9;i++){
+            h.assertTrue(pump.targetFlow()==128,"Hand boost ended before manual work expired");
+            pump.tick();
+        }
+        h.assertTrue(pump.targetFlow()==128,"Last manual tick lost boost");pump.tick();
         h.assertTrue(pump.targetFlow()==0&&pump.getGeneratedSpeed()==0,"Hand boost did not expire");
         pump.turn(false);
+        h.setBlock(pos.east(),com.simibubi.create.AllBlocks.SHAFT.getDefaultState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS,Direction.Axis.X));
         pump.setSource(h.absolutePos(pos.east()));pump.setSpeed(64);
+        h.assertTrue(pump.hasSource(),"External drive fixture missing source");
         h.assertTrue(pump.targetFlow()==64,"External drive received hand boost");
         pump.setSpeed(512);h.assertTrue(pump.targetFlow()==256,"External drive exceeded cap");
         h.succeed();

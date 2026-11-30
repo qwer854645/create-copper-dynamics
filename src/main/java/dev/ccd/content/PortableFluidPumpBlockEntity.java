@@ -14,7 +14,7 @@ public final class PortableFluidPumpBlockEntity extends PortablePumpBaseBlockEnt
     @Override public float pumpingSpeed() { return getSpeed(); }
     @Override public int targetFlow() {
         int flow=super.targetFlow();
-        boolean handDriven=manualTicks>0&&!hasSource()&&pumpingSpeed()==getGeneratedSpeed();
+        boolean handDriven=manualTicks>0&&!hasSource();
         return handDriven?Math.min(MAX_FLOW,flow*4):flow;
     }
     @Override public boolean isPullingOnSide(boolean front) {
@@ -39,8 +39,12 @@ public final class PortableFluidPumpBlockEntity extends PortablePumpBaseBlockEnt
         float old=getTheoreticalSpeed(),generated=getGeneratedSpeed();
         // External drives keep control; do not fight an existing source by hand.
         if(hasSource()) {
-            getOrCreateNetwork().updateCapacityFor(this,generated==0?0:calculateAddedStressCapacity());
-            getOrCreateNetwork().updateStress();sendData();return;
+            var network=getOrCreateNetwork();
+            if(network!=null){
+                network.updateCapacityFor(this,generated==0?0:calculateAddedStressCapacity());
+                network.updateStress();
+            }
+            sendData();return;
         }
         if(old!=generated) {
             detachKinetics();setSpeed(generated);
