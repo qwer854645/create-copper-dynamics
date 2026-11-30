@@ -36,15 +36,31 @@ public final class SmartTankClusterInventory implements IFluidHandler {
         return controller.cachedStorage = new Snapshot(List.copyOf(fluids), controller.storedInventory.amount(),
             controller.storedInventory.capacity(), controller.storedInventory.kinds(), controller.getTotalTankSize());
     }
-    public long amount() { var view = snapshot(); return view == null ? 0 : view.amount; }
-    public int capacity() { var view = snapshot(); return view == null ? 0 : view.capacity; }
-    public int kinds() { var view = snapshot(); return view == null ? 0 : view.kinds; }
+    public long amount() {
+        var controller = availableController();
+        if (controller == null) return 0;
+        var cached = controller.cachedStorage;
+        return cached == null ? controller.storedInventory.amount() : cached.amount;
+    }
+    public int capacity() {
+        var controller = availableController();
+        if (controller == null) return 0;
+        var cached = controller.cachedStorage;
+        return cached == null ? controller.storedInventory.capacity() : cached.capacity;
+    }
+    public int kinds() {
+        var controller = availableController();
+        if (controller == null) return 0;
+        var cached = controller.cachedStorage;
+        return cached == null ? controller.storedInventory.kinds() : cached.kinds;
+    }
     /** Independent planning state with the same shared capacity and fluid-kind limit. */
     @Nullable public SmartTankInventory planningCopy() {
         var view = snapshot();
         if (view == null) return null;
         var copy = new SmartTankInventory(() -> view.capacity(), () -> CCDConfig.SMART_TANK_MAX_FLUIDS.get(), () -> {});
-        copy.absorbOwned(view.fluids());
+        // absorbOwned copies incoming stacks; a second defensive copy here is redundant.
+        copy.absorbOwned(view.fluids);
         return copy;
     }
     @Override public int getTanks() {

@@ -29,6 +29,14 @@ public final class FluidAccess {
     }
     private static List<Source> resolve(Level level, BlockPos pos, Direction side, Set<BlockPos> visited, int depth) {
         if (level == null || depth > 16 || !level.hasChunkAt(pos) || !visited.add(pos)) return List.of();
+        try {
+            return resolveLoaded(level, pos, side, visited, depth);
+        } finally {
+            // Share one path set across branches without retaining a sibling's visited nodes.
+            visited.remove(pos);
+        }
+    }
+    private static List<Source> resolveLoaded(Level level, BlockPos pos, Direction side, Set<BlockPos> visited, int depth) {
         var sourceState = level.getBlockState(pos);
         if (!dev.ccd.CCDFeatures.enabled(sourceState)) return List.of();
         var entity = level.getBlockEntity(pos);
@@ -39,15 +47,16 @@ public final class FluidAccess {
             var facing = state.getValue(FluidAccessBlock.FACING);
             if (block.isBridge()) {
                 var result = new ArrayList<Source>();
+                var identities = new HashSet<BlockPos>();
                 Direction negative = Direction.fromAxisAndDirection(facing.getAxis(), Direction.AxisDirection.NEGATIVE);
                 for (var end : List.of(negative, negative.getOpposite())) {
-                    for (var source : resolve(level, pos.relative(end), end.getOpposite(), new HashSet<>(visited), depth+1))
-                        result.add(new Source(source.identity(), source.handler(), fluid -> source.filter().test(fluid) && access.accepts(end, fluid)));
+                    for (var source : resolve(level, pos.relative(end), end.getOpposite(), visited, depth+1))
+                        if (identities.add(source.identity()))
+                            result.add(new Source(source.identity(), source.handler(), fluid -> source.filter().test(fluid) && access.accepts(end, fluid)));
                 }
                 // Prefer the first sided view of an identical native controller.
                 // Do not sum the same physical tanks through two proxy entrances.
-                var identities = new HashSet<BlockPos>();
-                return result.stream().filter(source -> identities.add(source.identity())).toList();
+                return List.copyOf(result);
             }
             var attached = pos.relative(facing.getOpposite());
             if (!level.hasChunkAt(attached) || level.getBlockEntity(attached) instanceof FluidAccessBlockEntity) return List.of();
@@ -71,24 +80,39 @@ public final class FluidAccess {
         return new IFluidHandler() {
             private final ThreadLocal<Boolean> active = ThreadLocal.withInitial(() -> false);
             private List<Source> sources() { return supplier.get(); }
-            private Source slot(List<Source> sources, int tank) {
-                if (tank < 0) return null;
-                for (var source : sources) { int slots=source.handler().getTanks(); if (tank < slots) return source; tank -= slots; }
-                return null;
+            @Override public int getTanks() {
+                int total = 0;
+                for (var source : sources()) total += source.handler().getTanks();
+                return total;
             }
-            private int local(List<Source> sources, Source target, int tank) {
-                for (var source : sources) { if (source == target) break; tank -= source.handler().getTanks(); }
-                return tank;
-            }
-            @Override public int getTanks() { return sources().stream().mapToInt(s -> s.handler().getTanks()).sum(); }
             @Override public FluidStack getFluidInTank(int tank) {
-                var sources = sources(); var source = slot(sources,tank);
-                if (source == null) return FluidStack.EMPTY;
-                var fluid = source.handler().getFluidInTank(local(sources,source,tank)).copy();
-                return source.filter().test(fluid) ? fluid : FluidStack.EMPTY;
+                if (tank < 0) return FluidStack.EMPTY;
+                for (var source : sources()) {
+                    int slots = source.handler().getTanks();
+                    if (tank >= slots) { tank -= slots; continue; }
+                    var fluid = source.handler().getFluidInTank(tank).copy();
+                    return source.filter().test(fluid) ? fluid : FluidStack.EMPTY;
+                }
+                return FluidStack.EMPTY;
             }
-            @Override public int getTankCapacity(int tank) { var sources=sources(); var s=slot(sources,tank); return s==null?0:s.handler().getTankCapacity(local(sources,s,tank)); }
-            @Override public boolean isFluidValid(int tank, FluidStack fluid) { var sources=sources(); var s=slot(sources,tank); return s!=null && s.filter().test(fluid) && s.handler().isFluidValid(local(sources,s,tank),fluid); }
+            @Override public int getTankCapacity(int tank) {
+                if (tank < 0) return 0;
+                for (var source : sources()) {
+                    int slots = source.handler().getTanks();
+                    if (tank >= slots) { tank -= slots; continue; }
+                    return source.handler().getTankCapacity(tank);
+                }
+                return 0;
+            }
+            @Override public boolean isFluidValid(int tank, FluidStack fluid) {
+                if (tank < 0) return false;
+                for (var source : sources()) {
+                    int slots = source.handler().getTanks();
+                    if (tank >= slots) { tank -= slots; continue; }
+                    return source.filter().test(fluid) && source.handler().isFluidValid(tank, fluid);
+                }
+                return false;
+            }
             @Override public int fill(FluidStack fluid, FluidAction action) {
                 if (fluid.isEmpty() || active.get()) return 0;
                 active.set(true);
