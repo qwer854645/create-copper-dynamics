@@ -33,14 +33,15 @@
           "rotation": 90
         },
         "down": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "cullface": "up"
+          "cullface": "up",
+          "rotation": 90
         }
       }
     },
@@ -68,14 +69,15 @@
           "rotation": 90
         },
         "up": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
             0,
             16,
             16
           ],
-          "cullface": "down"
+          "cullface": "down",
+          "rotation": 90
         }
       }
     },
@@ -103,14 +105,15 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
-            0,
             12,
+            0,
             16,
             16
           ],
-          "cullface": "north"
+          "cullface": "north",
+          "rotation": 90
         },
         "up": {
           "texture": "#side",
@@ -149,14 +152,15 @@
           "rotation": 90
         },
         "south": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
             0,
-            16,
-            4
+            4,
+            16
           ],
-          "cullface": "north"
+          "cullface": "north",
+          "rotation": 90
         },
         "down": {
           "texture": "#side",
@@ -297,14 +301,15 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
-            0,
             12,
+            0,
             16,
             16
           ],
-          "cullface": "south"
+          "cullface": "south",
+          "rotation": 90
         },
         "up": {
           "texture": "#side",
@@ -343,14 +348,15 @@
           "rotation": 90
         },
         "north": {
-          "texture": "#inner",
+          "texture": "#side",
           "uv": [
             0,
             0,
-            16,
-            4
+            4,
+            16
           ],
-          "cullface": "south"
+          "cullface": "south",
+          "rotation": 90
         },
         "down": {
           "texture": "#side",
