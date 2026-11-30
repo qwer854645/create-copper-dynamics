@@ -527,6 +527,9 @@ public final class CopperDynamics {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(()->com.simibubi.create.api.boiler.BoilerHeater.REGISTRY.register(
+            TANK_BURNER.get(),(level,pos,state)->CCDFeatures.enabled(state)
+                ?com.simibubi.create.api.boiler.BoilerHeater.BLAZE_BURNER.getHeat(level,pos,state):-1));
         event.enqueueWork(CCDFluids::setup);
         event.enqueueWork(dev.ccd.logistics.ContraptionCompat::setup);
         event.enqueueWork(() -> com.simibubi.create.api.behaviour.movement.MovementBehaviour.REGISTRY.register(
