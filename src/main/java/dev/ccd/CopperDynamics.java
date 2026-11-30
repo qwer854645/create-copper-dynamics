@@ -362,7 +362,7 @@ public final class CopperDynamics {
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, WireMeshLavaCageBlock> WIRE_MESH_LAVA_CAGE =
         BLOCKS.register("wire_mesh_lava_cage", () -> new WireMeshLavaCageBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops()
+            .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().lightLevel(state -> 15)
             .sound(net.minecraft.world.level.block.SoundType.COPPER)));
     public static final DeferredHolder<Item, BlockItem> WIRE_MESH_LAVA_CAGE_ITEM =
         ITEMS.register("wire_mesh_lava_cage", () -> new BlockItem(WIRE_MESH_LAVA_CAGE.get(), new Item.Properties()));
