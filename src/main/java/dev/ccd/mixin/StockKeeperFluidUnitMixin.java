@@ -28,11 +28,8 @@ abstract class StockKeeperFluidUnitMixin {
         else number=(amount<100?" ":"")+amount;
         int end=14+(int)Math.floor(-number.length()*2.5);
         for(char digit:number.toCharArray())end+=switch(digit){case ' '->4;case '.'->2;case 'm'->6;case '+'->8;default->5;};
-        var font=Minecraft.getInstance().font;
-        graphics.pose().pushPose();
-        graphics.pose().translate(end+1,11,0);
-        graphics.pose().scale(.5f,.5f,.5f);
-        graphics.drawString(font,"mB",0,0,0xffffff,true);
-        graphics.pose().popPose();
+        // Same 8px-high pixel glyphs, palette and y=10 baseline as NUMBERS.
+        graphics.blit(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ccd","textures/gui/stock_amount_mb.png"),
+            end+1,10,0,0,13,8,13,8);
     }
 }
