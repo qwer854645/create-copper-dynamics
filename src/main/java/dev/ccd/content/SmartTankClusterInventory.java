@@ -15,12 +15,16 @@ public final class SmartTankClusterInventory implements IFluidHandler {
     private final SmartFluidTankBlockEntity owner;
     public SmartTankClusterInventory(SmartFluidTankBlockEntity owner) { this.owner = owner; }
 
-    @Nullable public Snapshot snapshot() {
+    /** Validate a retained member capability without materializing its fluid snapshot. */
+    @Nullable private SmartFluidTankBlockEntity availableController() {
         if (SmartFluidTankBlockEntity.isRestructuring()) return null;
         var level = owner.getLevel();
         if (level == null || owner.isRemoved() || !level.hasChunkAt(owner.getBlockPos())
             || level.getBlockEntity(owner.getBlockPos()) != owner) return null;
-        SmartFluidTankBlockEntity controller = owner.getControllerBE();
+        return owner.getControllerBE();
+    }
+    @Nullable public Snapshot snapshot() {
+        var controller = availableController();
         if (controller == null) return null;
         Snapshot cached = controller.cachedStorage;
         if (cached != null) return cached;
@@ -67,22 +71,20 @@ public final class SmartTankClusterInventory implements IFluidHandler {
     }
     @Override public int fill(FluidStack resource, FluidAction action) {
         if (!dev.ccd.CCDFeatures.enabled(owner.getBlockState())) return 0;
-        var view = snapshot();
-        var controller = owner.getControllerBE();
-        if (view == null || controller == null || controller.storageBusy || resource.isEmpty()) return 0;
+        var controller = availableController();
+        if (controller == null || controller.storageBusy || resource.isEmpty()) return 0;
         controller.storageBusy = true;
         try {
-            return controller.storedInventory.fill(resource.copy(), action);
+            return controller.storedInventory.fill(resource, action);
         } finally { controller.storageBusy = false; }
     }
     @Override public FluidStack drain(FluidStack resource, FluidAction action) {
         if (!dev.ccd.CCDFeatures.enabled(owner.getBlockState())) return FluidStack.EMPTY;
-        var view = snapshot();
-        var controller = owner.getControllerBE();
-        if (view == null || controller == null || controller.storageBusy || resource.isEmpty()) return FluidStack.EMPTY;
+        var controller = availableController();
+        if (controller == null || controller.storageBusy || resource.isEmpty()) return FluidStack.EMPTY;
         controller.storageBusy = true;
         try {
-            return controller.storedInventory.drain(resource.copy(), action);
+            return controller.storedInventory.drain(resource, action);
         } finally { controller.storageBusy = false; }
     }
     @Override public FluidStack drain(int amount, FluidAction action) {
