@@ -20,6 +20,13 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
     @Override protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(X,Y,Z,UP);}
     public static BlockPos root(BlockPos pos,BlockState state){return pos.offset(1-state.getValue(X),1-state.getValue(Y),1-state.getValue(Z)).relative(state.getValue(UP).getOpposite());}
+    /** Four outward ports adjacent to the controller, in the plane perpendicular to the vault's UP. */
+    public static boolean isFluidPort(BlockPos pos,BlockState state,Direction side){
+        var origin=root(pos,state);
+        for(var direction:Direction.values())if(direction.getAxis()!=state.getValue(UP).getAxis()
+            &&pos.equals(origin.relative(direction))&&(side==null||side==direction))return true;
+        return false;
+    }
     public static java.util.List<BlockPos> volume(BlockPos root){var result=new java.util.ArrayList<BlockPos>();for(int x=-1;x<=1;x++)for(int y=0;y<3;y++)for(int z=-1;z<=1;z++)result.add(root.offset(x,y,z));return result;}
     public static java.util.List<BlockPos> volume(BlockPos root,BlockState state){var result=new java.util.ArrayList<BlockPos>();var center=root.relative(state.getValue(UP));for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++)result.add(center.offset(x,y,z));return result;}
     public static FluidSourceVaultBlockEntity controller(Level level,BlockPos pos){var state=level.getBlockState(pos);if(!(state.getBlock() instanceof FluidSourceVaultBlock))return null;var origin=root(pos,state);for(var part:volume(origin,state))if(!level.hasChunkAt(part)||!(level.getBlockState(part).getBlock() instanceof FluidSourceVaultBlock)||!root(part,level.getBlockState(part)).equals(origin))return null;return level.getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be?be:null;}
@@ -85,6 +92,7 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
             || stack.copyWithCount(1).getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM)==null)
             return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         var be=controller(level,pos);if(be==null)return net.minecraft.world.ItemInteractionResult.FAIL;
+        if(!isFluidPort(pos,state,hit.getDirection()))return net.minecraft.world.ItemInteractionResult.SUCCESS;
         if(level.isClientSide)return net.minecraft.world.ItemInteractionResult.SUCCESS;
         var inventory=player.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ENTITY);
         if(inventory==null)return net.minecraft.world.ItemInteractionResult.FAIL;

@@ -219,7 +219,7 @@ public class SableCompatTests {
         try{
             var origin=h.absolutePos(new BlockPos(3,2,3));var destination=origin.above(20);var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
             h.getLevel().setBlock(origin,block.defaultBlockState(),3);block.setPlacedBy(h.getLevel(),origin,block.defaultBlockState(),null,new ItemStack(block));
-            var cache=net.neoforged.neoforge.capabilities.BlockCapabilityCache.create(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.getLevel(),destination.offset(-1,0,-1),Direction.WEST);
+            var cache=net.neoforged.neoforge.capabilities.BlockCapabilityCache.create(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.getLevel(),destination.offset(-1,0,0),Direction.WEST);
             h.assertTrue(cache.getCapability()==null,"Target not empty");
             var type=Class.forName("dev.ryanhcode.sable.api.SubLevelAssemblyHelper$AssemblyTransform");
             var transform=type.getConstructor(BlockPos.class,BlockPos.class,int.class,Rotation.class,net.minecraft.server.level.ServerLevel.class).newInstance(origin,destination,0,Rotation.NONE,h.getLevel());

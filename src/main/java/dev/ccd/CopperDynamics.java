@@ -582,6 +582,7 @@ public final class CopperDynamics {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WIRE_MESH_LAVA_CAGE_BE.get(),
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.getTankInventory() : null);
         event.registerBlock(Capabilities.FluidHandler.BLOCK,(level,pos,state,be,side)->{
+            if(!FluidSourceVaultBlock.isFluidPort(pos,state,side))return null;
             var root=FluidSourceVaultBlock.controller(level,pos);return root==null?null:root.tank;
         },FLUID_SOURCE_VAULT.get());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COPPER_WATER_SUPPLY_BE.get(),

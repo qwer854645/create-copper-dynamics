@@ -52,7 +52,7 @@ public class VaultMovementLifecycleTests {
                 h.assertTrue(h.getLevel().getBlockState(source).isAir(),"Whole-vault move left a shell behind");
                 h.assertTrue(h.getLevel().getBlockState(pos).is(block),"Partial selection did not move every shell");
                 h.assertTrue(FluidSourceVaultBlock.controller(h.getLevel(),pos)!=null,"Expanded structure lost controller: shell="+pos+", state="+h.getLevel().getBlockState(pos)+", rootBE="+h.getLevel().getBlockEntity(destination));
-                h.assertTrue(h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,pos,null)!=null,"Moved structure lost capability");
+                h.assertTrue((h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,pos,null)!=null)==FluidSourceVaultBlock.isFluidPort(pos,h.getLevel().getBlockState(pos),null),"Moved structure port mismatch");
                 if(h.getLevel().getBlockEntity(pos) instanceof FluidSourceVaultBlockEntity owner){
                     controllers++;h.assertTrue(owner.tank.getFluidAmount()==amount,"Partial move changed owned cargo");
                 }
@@ -91,7 +91,8 @@ public class VaultMovementLifecycleTests {
                 h.assertTrue(actual!=null&&actual.tank.getFluidAmount()==amount,"Vault data lost after "+axis+" rotation");
                 for(var side:Direction.values()){
                     var port=h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,pos,side);
-                    h.assertTrue(port!=null&&port.drain(100,FluidAction.SIMULATE).getAmount()==100,"Rotated shell interface missing");
+                    boolean expected=FluidSourceVaultBlock.isFluidPort(pos,h.getLevel().getBlockState(pos),side);
+                    h.assertTrue(expected?port!=null&&port.drain(100,FluidAction.SIMULATE).getAmount()==100:port==null,"Rotated shell port mismatch");
                 }
             }
             var actual=FluidSourceVaultBlock.controller(h.getLevel(),root);
@@ -121,7 +122,8 @@ public class VaultMovementLifecycleTests {
             h.assertTrue(old.tank.drain(100,FluidAction.EXECUTE).isEmpty(),"Old world source still active");
             for(var pos:FluidSourceVaultBlock.volume(local)){
                 var port=h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK,pos,Direction.UP);
-                h.assertTrue(port!=null&&port.drain(100,FluidAction.SIMULATE).getAmount()==100,"Sublevel shell inaccessible");
+                boolean expected=FluidSourceVaultBlock.isFluidPort(pos,h.getLevel().getBlockState(pos),Direction.UP);
+                h.assertTrue(expected?port!=null&&port.drain(100,FluidAction.SIMULATE).getAmount()==100:port==null,"Sublevel shell port mismatch");
             }
             var saved=actual.saveWithFullMetadata(h.getLevel().registryAccess());actual.loadWithComponents(saved,h.getLevel().registryAccess());
             actual.tank.drain(100,FluidAction.EXECUTE);

@@ -49,8 +49,8 @@ public class FluidSourceVaultTests {
         player.getInventory().clearContent();
         var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
         player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.BUCKET,16));
-        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos)),net.minecraft.core.Direction.UP,h.absolutePos(pos),false);
-        var result=h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos.west())),net.minecraft.core.Direction.WEST,h.absolutePos(pos.west()),false);
+        var result=h.getBlockState(pos.west()).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
         h.assertTrue(result==net.minecraft.world.ItemInteractionResult.SUCCESS,"Vault did not handle bucket filling");
         h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)&&player.getMainHandItem().getCount()==15,"Unused buckets were lost");
         h.assertTrue(player.getInventory().countItem(net.minecraft.world.item.Items.WATER_BUCKET)==1&&be.tank.getFluidAmount()==1000,"Filled bucket or source volume is incorrect");
@@ -65,11 +65,11 @@ public class FluidSourceVaultTests {
         player.getInventory().clearContent();player.setShiftKeyDown(true);
         var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
         player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
-        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos)),net.minecraft.core.Direction.UP,h.absolutePos(pos),false);
-        h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos.west())),net.minecraft.core.Direction.WEST,h.absolutePos(pos.west()),false);
+        h.getBlockState(pos.west()).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
         h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.WATER_BUCKET)&&be.tank.getFluidAmount()==1000,"Creative pouring consumed its container or did not transfer: held="+player.getMainHandItem()+", amount="+be.tank.getFluidAmount()+", creative="+player.getAbilities().instabuild);
         player.setShiftKeyDown(false);player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.BUCKET,16));
-        h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
+        h.getBlockState(pos.west()).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
         h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)&&player.getMainHandItem().getCount()==16&&be.tank.isEmpty(),"Creative filling changed its held stack or did not transfer");
         h.assertTrue(player.getInventory().countItem(net.minecraft.world.item.Items.WATER_BUCKET)==0,"Creative filling created an extra item");
         h.succeed();
@@ -82,12 +82,12 @@ public class FluidSourceVaultTests {
         var player=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);player.setShiftKeyDown(true);
         var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
         player.setItemInHand(hand,new ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET));
-        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos)),net.minecraft.core.Direction.UP,h.absolutePos(pos),false);
-        var result=h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
+        var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(pos.west())),net.minecraft.core.Direction.WEST,h.absolutePos(pos.west()),false);
+        var result=h.getBlockState(pos.west()).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit);
         h.assertTrue(result==net.minecraft.world.ItemInteractionResult.SUCCESS,"Rejected fluid allowed the bucket's default world placement");
         h.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.LAVA_BUCKET)&&be.tank.getFluidAmount()==1000&&be.tank.getFluid().getFluid()==Fluids.WATER,"Rejected transfer changed cargo");
         player.setItemInHand(hand,com.simibubi.create.AllItems.WRENCH.asStack());
-        h.assertTrue(h.getBlockState(pos).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit)==net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION,"Vault swallowed wrench interaction");
+        h.assertTrue(h.getBlockState(pos.west()).useItemOn(player.getItemInHand(hand),h.getLevel(),player,hand,hit)==net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION,"Vault swallowed wrench interaction");
         h.succeed();
     }
     @GameTest(template="empty") public static void vaultShellCannotBePlacedInsideEntity(GameTestHelper h){
@@ -133,11 +133,11 @@ public class FluidSourceVaultTests {
         // Pre-cache a shell lookup while the structure is still incomplete, as happens
         // during the 27 placement notifications received by already-running supply boxes.
         h.runAfterDelay(25,()->{
-            var shell=absolute.offset(-1,0,-1);
+            var shell=absolute.offset(-1,0,0);
             var cache=net.neoforged.neoforge.capabilities.BlockCapabilityCache.create(
                 net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.getLevel(),shell,net.minecraft.core.Direction.WEST);
             var block=CopperDynamics.FLUID_SOURCE_VAULT.get();
-            h.getLevel().setBlock(shell,block.defaultBlockState().setValue(FluidSourceVaultBlock.X,0).setValue(FluidSourceVaultBlock.Z,0),3);
+            h.getLevel().setBlock(shell,block.defaultBlockState().setValue(FluidSourceVaultBlock.X,0),3);
             h.assertTrue(cache.getCapability()==null,"Incomplete structure exposed inventory");
             h.setBlock(root,block);block.setPlacedBy(h.getLevel(),absolute,h.getBlockState(root),null,new ItemStack(block));
             h.assertTrue(cache.getCapability()!=null,"Completed structure left cached shell unavailable");
