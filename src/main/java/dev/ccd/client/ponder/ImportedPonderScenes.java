@@ -51,7 +51,26 @@ public final class ImportedPonderScenes {
         for(var key:new ArrayList<>(tag.getAllKeys()))if(tag.get(key) instanceof CompoundTag nested)cleanLocations(nested);
     }
     private static void patch(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,CompoundTag data){
+        syncState(s,p);
         s.world().modifyBlockEntityNBT(u.select().position(p),BlockEntity.class,tag->tag.merge(data.copy()),true);
+    }
+    private static void syncState(CreateSceneBuilder s,BlockPos p){
+        s.addInstruction(scene->{
+            var world=scene.getWorld();var be=world.getBlockEntity(p);
+            if(be!=null){
+                var state=world.getBlockState(p);
+                if(!be.getType().isValid(state))throw new IllegalStateException("Imported Ponder entity does not match block at "+p+": "+state);
+                be.setBlockState(state);
+            }
+            scene.forEach(net.createmod.ponder.api.element.WorldSectionElement.class,section->section.queueRedraw());
+        });
+    }
+    private static void releaseSections(CreateSceneBuilder s,Selection selection){
+        // One block must have one visible section owner. Otherwise loading a second
+        // structure over an existing one renders the same position twice.
+        s.addInstruction(scene->scene.forEach(net.createmod.ponder.api.element.WorldSectionElement.class,section->{
+            section.erase(selection);section.queueRedraw();
+        }));
     }
     private static void replace(CreateSceneBuilder s,BlockPos p,BlockState state){
         // Ponder keeps virtual entities separately from block states. Replacing a
@@ -61,7 +80,7 @@ public final class ImportedPonderScenes {
             if(old!=null&&(!world.getBlockState(p).is(state.getBlock())||!old.getType().isValid(state)))world.removeBlockEntity(p);
         });
         s.world().setBlock(p,state,false);
-        s.addInstruction(scene->{var world=scene.getWorld();var be=world.getBlockEntity(p);if(be!=null)be.setBlockState(world.getBlockState(p));});
+        syncState(s,p);
     }
     public static void play(SceneBuilder builder,SceneBuildingUtil u,String name){
         JsonObject data;
@@ -74,7 +93,13 @@ public final class ImportedPonderScenes {
             var step=value.getAsJsonObject();
             if(step.has("attachKeyFrame")&&step.get("attachKeyFrame").getAsBoolean())s.addKeyframe();
             switch(str(step,"type","")){
-                case "show_structure"->s.addInstruction(new net.createmod.ponder.foundation.instruction.DisplayWorldSectionInstruction(15,Direction.UP,u.select().everywhere(),null));
+                case "show_structure"->{
+                    // Bind only the base layout. An everywhere selection would also
+                    // reveal every subsequently inserted structure before its entrance.
+                    var selection=u.select().fromTo(0,0,0,4,0,4);
+                    if(str(step,"structure","").equals("ponderer:aaa"))selection=selection.add(u.select().position(2,1,2));
+                    s.addInstruction(new net.createmod.ponder.foundation.instruction.DisplayWorldSectionInstruction(15,Direction.UP,selection,null));
+                }
                 case "idle"->s.idle(num(step,"duration",20));
                 case "text"->{
                     var text=s.overlay().showText(num(step,"duration",60)).text(english(step.get("text")));
@@ -92,6 +117,7 @@ public final class ImportedPonderScenes {
                 case "set_block","replace_blocks"->{
                     var state=properties(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(step.get("block").getAsString())).defaultBlockState(),step.getAsJsonObject("blockProperties"));
                     var p=pos(step,"blockPos");
+                    if(str(step,"type","").equals("set_block"))releaseSections(s,u.select().fromTo(p,step.has("blockPos2")?pos(step,"blockPos2"):p));
                     for(var at:BlockPos.betweenClosed(p,step.has("blockPos2")?pos(step,"blockPos2"):p)){
                         replace(s,at.immutable(),state);if(step.has("nbt"))patch(s,u,at.immutable(),clean(step.get("nbt").getAsString()));
                     }
@@ -113,14 +139,18 @@ public final class ImportedPonderScenes {
     }
     private static void extra(CreateSceneBuilder s,SceneBuildingUtil u,JsonObject step){
         var positions=new ArrayList<BlockPos>();
+        for(var value:step.getAsJsonArray("blocks"))positions.add(pos(value.getAsJsonObject(),"pos"));
+        Selection occupied=u.select().position(positions.getFirst());
+        for(int i=1;i<positions.size();i++)occupied=occupied.add(u.select().position(positions.get(i)));
+        releaseSections(s,occupied);
         for(var value:step.getAsJsonArray("blocks")){
-            var block=value.getAsJsonObject();var p=pos(block,"pos");positions.add(p);
+            var block=value.getAsJsonObject();var p=pos(block,"pos");
             var rotation=Rotation.values()[num(block,"rotation",0)/90];
             var state=properties(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(block.get("block").getAsString())).defaultBlockState(),block.getAsJsonObject("properties")).rotate(rotation);
             replace(s,p,state);patch(s,u,p,clean(block.get("nbt").getAsString()));
         }
         String animation=str(step,"entranceAnimation","none");
-        if(animation.equals("none")){for(var p:positions)s.world().showIndependentSectionImmediately(u.select().position(p));return;}
+        if(animation.equals("none")){s.world().showIndependentSectionImmediately(occupied);return;}
         int axis=switch(animation){case "east","west"->0;case "north","south"->2;default->1;};
         var groups=new TreeMap<Integer,List<BlockPos>>();
         for(var p:positions)groups.computeIfAbsent(animation.equals("simultaneous")?0:axis==0?p.getX():axis==1?p.getY():p.getZ(),k->new ArrayList<>()).add(p);
