@@ -20,11 +20,12 @@ public class FluidSourceVaultTests {
         var hand=net.minecraft.world.InteractionHand.MAIN_HAND;var port=pos.west();
         var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(port)),net.minecraft.core.Direction.WEST,h.absolutePos(port),false);
         for(boolean sneak:new boolean[]{false,true})for(var item:java.util.List.of(net.minecraft.world.item.Items.WATER_BUCKET,dev.ccd.CopperDynamics.COPPER_BUCKET.get(),dev.ccd.CopperDynamics.BRASS_BUCKET.get())){
-            be.tank.drain(Integer.MAX_VALUE,FluidAction.EXECUTE);player.setShiftKeyDown(sneak);
+            be.tank.drain(Integer.MAX_VALUE,FluidAction.EXECUTE);player.setShiftKeyDown(item==net.minecraft.world.item.Items.WATER_BUCKET&&sneak);
             var filled=new ItemStack(item);
             if(item!=net.minecraft.world.item.Items.WATER_BUCKET)filled.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM).fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);
             player.setItemInHand(hand,filled);
             h.assertTrue(h.getBlockState(port).useItemOn(filled,h.getLevel(),player,hand,hit).consumesAction()&&be.tank.getFluidAmount()==1000,"Filled container did not insert, sneak="+sneak);
+            player.setShiftKeyDown(sneak);
             var empty=player.getItemInHand(hand);
             h.assertTrue(h.getBlockState(port).useItemOn(empty,h.getLevel(),player,hand,hit).consumesAction()&&be.tank.isEmpty(),"Empty container did not extract, sneak="+sneak);
         }h.succeed();

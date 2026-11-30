@@ -100,6 +100,7 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
         var container=stack.copyWithCount(1).getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM);
         boolean filled=false;
         for(int slot=0;slot<container.getTanks();slot++)if(!container.getFluidInTank(slot).isEmpty()){filled=true;break;}
+        if(stack.getItem() instanceof CopperBucketItem&&player.isShiftKeyDown())filled=false;
         var result=filled
             ?net.neoforged.neoforge.fluids.FluidUtil.tryEmptyContainerAndStow(stack,be.tank,inventory,Integer.MAX_VALUE,player,!level.isClientSide)
             :net.neoforged.neoforge.fluids.FluidUtil.tryFillContainerAndStow(stack,be.tank,inventory,Integer.MAX_VALUE,player,!level.isClientSide);

@@ -80,8 +80,7 @@ public final class CopperBucketItem extends Item {
         ItemStack stack = context.getItemInHand();
         if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), stack)) return InteractionResult.FAIL;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        boolean insert=level.getBlockState(pos).getBlock() instanceof FluidSourceVaultBlock
-            ? !contents(stack).isEmpty() : player.isShiftKeyDown();
+        boolean insert=!player.isShiftKeyDown()&&!contents(stack).isEmpty();
         FluidActionResult result = insert
             ? FluidUtil.tryEmptyContainer(stack, target, capacity, player, true)
             : FluidUtil.tryFillContainer(stack, target, capacity, player, true);
