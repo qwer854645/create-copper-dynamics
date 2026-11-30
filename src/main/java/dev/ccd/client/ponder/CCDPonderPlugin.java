@@ -27,7 +27,6 @@ public final class CCDPonderPlugin implements PonderPlugin {
         scene(helper,"collection",CCDPonderScenes::collection,"copper_collection_grate");
         scene(helper,"collection",CCDPonderScenes::smartCollection,"smart_collection_grate");
         scene(helper,"collection",CCDPonderScenes::waterSupply,"copper_water_supply");
-        scene(helper,"collection",CCDPonderScenes::waterBasin,"copper_water_basin");
         scene(helper,"transfer",CCDPonderScenes::transfer,"fluid_transmitter");
         scene(helper,"pumping",CCDPonderScenes::pumping,"booster_pump");
         scene(helper,"pumping",CCDPonderScenes::turningPump,"turning_booster_pump");
