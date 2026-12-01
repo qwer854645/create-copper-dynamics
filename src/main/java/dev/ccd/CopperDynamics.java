@@ -527,6 +527,16 @@ public final class CopperDynamics {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(()->{
+            com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour.REGISTRY.register(TANK_BURNER.get(),
+                new com.simibubi.create.api.behaviour.interaction.ConductorBlockInteractionBehavior.BlazeBurner(){
+                    @Override public boolean isValidConductor(net.minecraft.world.level.block.state.BlockState state){
+                        return CCDFeatures.enabled(state)&&super.isValidConductor(state);
+                    }
+                });
+            com.simibubi.create.api.behaviour.movement.MovementBehaviour.REGISTRY.register(TANK_BURNER.get(),
+                new dev.ccd.content.TankBurnerMovementBehaviour());
+        });
         event.enqueueWork(()->com.simibubi.create.api.boiler.BoilerHeater.REGISTRY.register(
             TANK_BURNER.get(),(level,pos,state)->CCDFeatures.enabled(state)
                 ?com.simibubi.create.api.boiler.BoilerHeater.BLAZE_BURNER.getHeat(level,pos,state):-1));

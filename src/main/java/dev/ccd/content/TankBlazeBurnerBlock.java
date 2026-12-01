@@ -14,6 +14,8 @@ public final class TankBlazeBurnerBlock extends BlazeBurnerBlock {
     @Override public net.minecraft.world.item.ItemStack getCloneItemStack(BlockState state,net.minecraft.world.phys.HitResult hit,net.minecraft.world.level.LevelReader level,BlockPos pos,net.minecraft.world.entity.player.Player player){return new net.minecraft.world.item.ItemStack(CopperDynamics.TANK_BURNER_ITEM.get());}
     @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context){return defaultBlockState().setValue(FACING,context.getHorizontalDirection().getOpposite());}
     @Override protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack,BlockState state,net.minecraft.world.level.Level level,BlockPos pos,net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,net.minecraft.world.phys.BlockHitResult hit){
+        if(dev.ccd.CCDFeatures.enabled(state)&&level.getBlockEntity(pos) instanceof TankBlazeBurnerBlockEntity burner&&burner.stockKeeper)
+            return super.useItemOn(stack,state,level,pos,player,hand,hit);
         if(stack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM)!=null){
             if(level.isClientSide())return net.minecraft.world.ItemInteractionResult.SUCCESS;
             boolean transferred=net.neoforged.neoforge.fluids.FluidUtil.interactWithFluidHandler(player,hand,level,pos,hit.getDirection());

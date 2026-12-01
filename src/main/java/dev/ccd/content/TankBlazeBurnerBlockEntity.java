@@ -41,11 +41,6 @@ public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity imp
                 || tryUpdateFuel(bucket,false,true));
     }
     public TankBlazeBurnerBlockEntity(BlockPos pos,BlockState state){super(CopperDynamics.TANK_BURNER_BE.get(),pos,state);}
-    @Override public void lazyTick(){
-        super.lazyTick();
-        // This fuel reservoir is not a stock keeper, even beside a stock ticker.
-        stockKeeper=false;
-    }
     @Override public void addBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours){
         super.addBehaviours(behaviours);
         var storage=com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour.single(this,4000);
