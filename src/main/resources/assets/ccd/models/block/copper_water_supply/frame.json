@@ -5,8 +5,8 @@
 	"ambientocclusion": false,
 	"render_type": "minecraft:cutout",
 	"textures": {
-		"particle": "ccd:block/copper_water_supply/body",
-		"body": "ccd:block/copper_water_supply/body",
+		"particle": "create:block/copper_casing",
+		"body": "create:block/copper_casing",
 		"cap": "ccd:block/copper_water_supply/cap",
 		"glass": "ccd:block/copper_water_supply/glass"
 	},
@@ -86,8 +86,8 @@
 			"from": [3, 3, 0.75],
 			"to": [13, 13, 0.75],
 			"faces": {
-				"north": {"uv": [2, 2, 13, 13], "texture": "#glass"},
-				"south": {"uv": [2, 2, 13, 13], "texture": "#glass"}
+				"north": {"uv": [2, 2, 12, 12], "texture": "#glass"},
+				"south": {"uv": [2, 2, 12, 12], "texture": "#glass"}
 			}
 		},
 		{
@@ -95,8 +95,8 @@
 			"from": [3, 3, 15.25],
 			"to": [13, 13, 15.25],
 			"faces": {
-				"north": {"uv": [2, 2, 13, 13], "texture": "#glass"},
-				"south": {"uv": [2, 2, 13, 13], "texture": "#glass"}
+				"north": {"uv": [2, 2, 12, 12], "texture": "#glass"},
+				"south": {"uv": [2, 2, 12, 12], "texture": "#glass"}
 			}
 		},
 		{
@@ -104,8 +104,8 @@
 			"from": [0.75, 3, 3],
 			"to": [0.75, 13, 13],
 			"faces": {
-				"east": {"uv": [2, 2, 13, 13], "texture": "#glass"},
-				"west": {"uv": [2, 2, 13, 13], "texture": "#glass"}
+				"east": {"uv": [2, 2, 12, 12], "texture": "#glass"},
+				"west": {"uv": [2, 2, 12, 12], "texture": "#glass"}
 			}
 		},
 		{
@@ -113,8 +113,8 @@
 			"from": [15.25, 3, 3],
 			"to": [15.25, 13, 13],
 			"faces": {
-				"east": {"uv": [2, 2, 13, 13], "texture": "#glass"},
-				"west": {"uv": [2, 2, 13, 13], "texture": "#glass"}
+				"east": {"uv": [2, 2, 12, 12], "texture": "#glass"},
+				"west": {"uv": [2, 2, 12, 12], "texture": "#glass"}
 			}
 		}
 	]
