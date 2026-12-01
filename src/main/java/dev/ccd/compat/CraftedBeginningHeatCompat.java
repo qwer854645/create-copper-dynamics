@@ -21,7 +21,7 @@ public final class CraftedBeginningHeatCompat {
             Object nativeHandler=Class.forName(CONTENT+"BlazeBurnerThermoregulatorHandler").getConstructor().newInstance();
             @SuppressWarnings("unchecked") var typed=(SimpleRegistry<Block,Object>)simple;
             int count=registerBurners(typed,nativeHandler,BuiltInRegistries.BLOCK);
-            org.slf4j.LoggerFactory.getLogger("CCD-CraftedBeginning").info("Registered {} inherited Blaze Burner thermoregulator heat sources",count);
+            org.slf4j.LoggerFactory.getLogger("CCD-CraftedBeginning").info("Registered {} standard Create heat-level thermoregulator sources",count);
         }catch(ReflectiveOperationException|LinkageError|RuntimeException error){
             org.slf4j.LoggerFactory.getLogger("CCD-CraftedBeginning").error("Cannot register inherited Blaze Burner thermoregulator heat sources: unsupported API",error);
         }
@@ -30,7 +30,7 @@ public final class CraftedBeginningHeatCompat {
     public static <T> int registerBurners(SimpleRegistry<Block,T> registry,T nativeHandler,Iterable<Block> blocks){
         int count=0;
         for(var block:blocks){
-            if(!(block instanceof BlazeBurnerBlock))continue;
+            if(!block.defaultBlockState().hasProperty(BlazeBurnerBlock.HEAT_LEVEL))continue;
             var existing=registry.get(block);
             // A resolved value can come from an explicit entry OR a provider.
             // Class names cannot establish ownership: even the generic passive
