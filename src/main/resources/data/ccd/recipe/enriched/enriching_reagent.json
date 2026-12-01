@@ -1,0 +1,9 @@
+{
+  "type": "createnuclear:enriched",
+  "ingredients": [{"item": "minecraft:lava_bucket"}],
+  "results": [{"id": "ccd:enriching_reagent_bucket"}],
+  "neoforge:conditions": [
+    {"type": "neoforge:mod_loaded", "modid": "createnuclear"},
+    {"type": "ccd:content_enabled", "feature": "enriching_reagent"}
+  ]
+}

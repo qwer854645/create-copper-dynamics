@@ -504,7 +504,7 @@
   "item.ccd.enriching_reagent_bucket.tooltip.condition2": "When touching the fluid or exposed to its air current",
   "item.ccd.enriching_reagent_bucket.tooltip.behaviour2": "Contact causes _radiation contamination_ when Create Nuclear is installed.",
   "item.ccd.soul_stripping_reagent_bucket.tooltip.condition2": "When touching the fluid or exposed to its airflow",
-  "item.ccd.soul_stripping_reagent_bucket.tooltip.behaviour2": "Applies _Wither_ and _Weakness_.",
+  "item.ccd.soul_stripping_reagent_bucket.tooltip.behaviour2": "Removes _harmful effects_ and restores _1 health every 20 seconds_. Rapidly damages _undead_.",
   "item.ccd.explosive_slurry_bucket.tooltip.condition2": "When touching the fluid or exposed to its airflow",
   "item.ccd.explosive_slurry_bucket.tooltip.behaviour2": "Applies _Poison_. Burning entities trigger an _explosion that does not destroy blocks_.",
   "item.ccd.resonant_solution_bucket.tooltip.condition2": "When touching the fluid or exposed to its airflow",

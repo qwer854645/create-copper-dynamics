@@ -504,7 +504,7 @@
   "item.ccd.enriching_reagent_bucket.tooltip.condition2": "接触流体或受其气流影响时",
   "item.ccd.enriching_reagent_bucket.tooltip.behaviour2": "安装 Create Nuclear 时，接触会积累_辐射污染_。",
   "item.ccd.soul_stripping_reagent_bucket.tooltip.condition2": "接触流体或受其气流影响时",
-  "item.ccd.soul_stripping_reagent_bucket.tooltip.behaviour2": "受到_凋零_与_虚弱_影响。",
+  "item.ccd.soul_stripping_reagent_bucket.tooltip.behaviour2": "??_????_?? 20 ??? _1 ???_?????_??_?",
   "item.ccd.explosive_slurry_bucket.tooltip.condition2": "接触流体或受其气流影响时",
   "item.ccd.explosive_slurry_bucket.tooltip.behaviour2": "受到_中毒_影响。燃烧中的生物会引发_不破坏方块的爆炸_。",
   "item.ccd.resonant_solution_bucket.tooltip.condition2": "接触流体或受其气流影响时",

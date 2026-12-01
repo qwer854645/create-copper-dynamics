@@ -1,0 +1,9 @@
+{
+  "type": "createnetherindustry:soul_stripping",
+  "ingredients": [{"item": "createnetherindustry:thin_soul_fluid_bucket"}],
+  "results": [{"id": "ccd:soul_stripping_reagent_bucket"}],
+  "neoforge:conditions": [
+    {"type": "neoforge:mod_loaded", "modid": "createnetherindustry"},
+    {"type": "ccd:content_enabled", "feature": "soul_stripping_reagent"}
+  ]
+}

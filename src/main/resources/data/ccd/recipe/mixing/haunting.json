@@ -3,14 +3,14 @@
   "ingredients": [
     {
       "type": "neoforge:single",
-      "fluid": "minecraft:water",
+      "fluid": "minecraft:lava",
       "amount": 500
     },
     {
       "item": "minecraft:soul_sand"
     },
     {
-      "item": "minecraft:bone_meal"
+      "item": "minecraft:blaze_powder"
     }
   ],
   "results": [

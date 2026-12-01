@@ -115,8 +115,14 @@ public final class FluidWorldEffects {
                 }
                 case "enriching_reagent" -> irradiate(entity,mist);
                 case "soul_stripping_reagent" -> {
-                    mistEffect(entity,MobEffects.WITHER,60,0,mist);
-                    mistEffect(entity,MobEffects.WEAKNESS,60,0,mist);
+                    for(var active:new java.util.ArrayList<>(entity.getActiveEffects()))
+                        if(active.getEffect().value().getCategory()==net.minecraft.world.effect.MobEffectCategory.HARMFUL)entity.removeEffect(active.getEffect());
+                    if(entity.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD))entity.hurt(entity.damageSources().magic(),mist?6:4);
+                    else {
+                        String key="ccdSoulStrippingHeal";
+                        if(!entity.getPersistentData().contains(key))entity.getPersistentData().putLong(key,now);
+                        else if(now-entity.getPersistentData().getLong(key)>=400){entity.heal(1);entity.getPersistentData().putLong(key,now);}
+                    }
                 }
                 case "explosive_slurry" -> {
                     mistEffect(entity,MobEffects.POISON,60,0,mist);

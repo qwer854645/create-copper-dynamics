@@ -69,7 +69,7 @@ public class FluidWorldEffectsTests {
             if(medium.id.equals("seething_reagent"))continue;
             FluidWorldEffects.apply(cow,medium.type.get(),false);
             switch(medium.id){
-                case "soul_stripping_reagent" -> h.assertTrue(cow.hasEffect(net.minecraft.world.effect.MobEffects.WITHER),"Soul fluid effect missing");
+                case "soul_stripping_reagent" -> h.assertTrue(!cow.hasEffect(net.minecraft.world.effect.MobEffects.WITHER),"Soul fluid retained harmful effects");
                 case "explosive_slurry" -> h.assertTrue(cow.hasEffect(net.minecraft.world.effect.MobEffects.POISON),"Slurry effect missing");
                 case "resonant_solution" -> h.assertTrue(cow.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING),"Resonance effect missing");
                 case "sculk_suspension" -> h.assertTrue(cow.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS),"Sculk effect missing");

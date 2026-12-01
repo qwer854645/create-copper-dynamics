@@ -3,14 +3,11 @@
   "ingredients": [
     {
       "type": "neoforge:single",
-      "fluid": "minecraft:water",
+      "fluid": "minecraft:lava",
       "amount": 500
     },
     {
-      "tag": "c:dusts/uranium"
-    },
-    {
-      "item": "minecraft:redstone"
+      "item": "createnuclear:enriched_soul_soil"
     }
   ],
   "results": [
