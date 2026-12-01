@@ -1,0 +1,9 @@
+{
+  "type": "create_aquatic_ambitions:channeling",
+  "ingredients": [{"item": "minecraft:water_bucket"}],
+  "results": [{"id": "ccd:conduit_energy_fluid_bucket"}],
+  "neoforge:conditions": [
+    {"type": "neoforge:mod_loaded", "modid": "create_aquatic_ambitions"},
+    {"type": "ccd:content_enabled", "feature": "conduit_energy_fluid"}
+  ]
+}
