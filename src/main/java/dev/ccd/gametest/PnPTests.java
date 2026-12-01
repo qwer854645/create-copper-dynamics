@@ -18,12 +18,24 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class PnPTests {
+    @GameTest(template="empty") public static void portablePumpPublishesManualFlowAndDirection(GameTestHelper h){
+        if(!PnPCompat.active()){h.succeed();return;}
+        var pos=new BlockPos(3,2,3);
+        h.setBlock(pos,CopperDynamics.PORTABLE_PUMP.get().defaultBlockState().setValue(com.simibubi.create.content.fluids.pump.PumpBlock.FACING,Direction.EAST));
+        var pump=(dev.ccd.content.PortableFluidPumpBlockEntity)h.getBlockEntity(pos);
+        pump.setSpeed(32);
+        h.assertTrue(PnPCompat.strength(pump)==pump.flowPressure(),"PnP ignored portable manual flow multiplier");
+        var forward=PnPCompat.push(pump);pump.setSpeed(-32);
+        h.assertTrue(PnPCompat.push(pump)==forward.getOpposite(),"PnP ignored portable reverse flow");
+        h.assertTrue(!de.devin.pipesnphysics.engine.turbine.Turbines.isTurbine(h.getLevel(),h.absolutePos(pos)),"Portable pump became turbine");
+        h.succeed();
+    }
 
     @GameTest(template="empty") public static void componentStorageRoles(GameTestHelper h){
         if(!PnPCompat.active()){h.succeed();return;}
         for(var block:java.util.List.of(CopperDynamics.CREATIVE_DELIVERY_TANK.get(),CopperDynamics.COPPER_WATER_BASIN.get(),CopperDynamics.COPPER_WATER_SUPPLY.get()))
             h.assertTrue(de.devin.pipesnphysics.engine.boundary.HandlerRoles.explicitRole(block.defaultBlockState())==de.devin.pipesnphysics.api.FluidHandlerRole.RELAY,"Infinite source lacks relay role: "+block);
-        for(var block:java.util.List.of(CopperDynamics.BUFFER_PUMP.get(),CopperDynamics.SMART_FLUID_TANK.get(),CopperDynamics.HORIZONTAL_SMART_TANK.get(),CopperDynamics.TANK_BURNER.get(),CopperDynamics.FLUID_ATOMIZER.get()))
+        for(var block:java.util.List.of(CopperDynamics.BUFFER_PUMP.get(),CopperDynamics.SMART_FLUID_TANK.get(),CopperDynamics.HORIZONTAL_SMART_TANK.get(),CopperDynamics.FLUID_BASIN.get(),CopperDynamics.FLUID_SOURCE_VAULT.get(),CopperDynamics.TANK_BURNER.get(),CopperDynamics.FLUID_ATOMIZER.get()))
             h.assertTrue(de.devin.pipesnphysics.engine.boundary.HandlerRoles.explicitRole(block.defaultBlockState())==de.devin.pipesnphysics.api.FluidHandlerRole.RESERVOIR,"Finite storage lacks reservoir role: "+block);
         h.assertTrue(de.devin.pipesnphysics.engine.boundary.HandlerRoles.explicitRole(CopperDynamics.FLUID_BRIDGE.get().defaultBlockState())!=de.devin.pipesnphysics.api.FluidHandlerRole.RELAY,"Finite proxy marked as infinite relay");
         h.succeed();
