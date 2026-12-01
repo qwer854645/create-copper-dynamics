@@ -7,6 +7,26 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class CraftedBeginningHeatCompatTests {
+    @GameTest(template="empty") public static void releasedCraftedBeginningRegistryProbe(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("createcraftedbeginning")){h.succeed();return;}
+        try{
+            var api=Class.forName("net.ty.createcraftedbeginning.api.thermoregulatorhandlers.AirtightThermoregulatorHandler");
+            var registry=(SimpleRegistry<?,?>)api.getField("REGISTRY").get(null);
+            @SuppressWarnings("unchecked") var typed=(SimpleRegistry<net.minecraft.world.level.block.Block,Object>)registry;
+            var tank=dev.ccd.CopperDynamics.TANK_BURNER.get();var vanilla=com.simibubi.create.AllBlocks.BLAZE_BURNER.get();
+            var heat=api.getMethod("getHeat",net.minecraft.world.level.Level.class,net.minecraft.core.BlockPos.class,net.minecraft.world.level.block.state.BlockState.class);
+            var actual=typed.get(tank);var expected=typed.get(vanilla);
+            h.assertTrue(actual!=null&&expected!=null,"Released heat handlers missing");
+            for(var level:com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.values()){
+                Object a=heat.invoke(actual,h.getLevel(),h.absolutePos(net.minecraft.core.BlockPos.ZERO),tank.defaultBlockState().setValue(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL,level));
+                Object b=heat.invoke(expected,h.getLevel(),h.absolutePos(net.minecraft.core.BlockPos.ZERO),vanilla.defaultBlockState().setValue(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL,level));
+                h.assertTrue(a.equals(b),"Released Crafted Beginning heat differs from native: "+level+" tank="+a+" native="+b);
+                org.slf4j.LoggerFactory.getLogger("CCD-CCB-Probe").info("heat={} tank={} native={} handler={}",level,a,b,actual.getClass().getName());
+            }
+            var before=typed.get(tank);CraftedBeginningHeatCompat.setup();
+            h.assertTrue(typed.get(tank)==before,"Existing released handler replaced");h.succeed();
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
     @GameTest(template="empty") public static void existingProviderHeatIsPreservedAcrossInvalidation(GameTestHelper h){
         var registry=SimpleRegistry.<net.minecraft.world.level.block.Block,Object>create();
         var tank=dev.ccd.CopperDynamics.TANK_BURNER.get();
