@@ -19,7 +19,6 @@ abstract class FluidRecipeCatalystMixin {
             String catalyst="ccd".equals(fluid.getNamespace())?switch(fluid.getPath()){
                 case "purifying_solution"->"minecraft:nether_star";
                 case "conduit_energy_fluid"->"minecraft:heart_of_the_sea";
-                case "enriching_reagent"->"createnuclear:enriched_soul_soil";
                 case "soul_stripping_reagent"->"createnetherindustry:mysterious_ancient_mechanism";
                 default->"";
             }:"";

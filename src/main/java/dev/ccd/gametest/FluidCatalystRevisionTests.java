@@ -28,7 +28,7 @@ public class FluidCatalystRevisionTests {
     }
     @GameTest(template="empty") public static void revisedMixingKeepsRequiredCatalysts(GameTestHelper h){
         var registry=h.getLevel().registryAccess();var pos=new net.minecraft.core.BlockPos(3,2,3);
-        for(var name:java.util.List.of("purifying_solution","conduit_energy_fluid","enriching_reagent","soul_stripping_reagent")){
+        for(var name:java.util.List.of("purifying_solution","conduit_energy_fluid","soul_stripping_reagent")){
             var found=h.getLevel().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ccd","mixing/"+name));
             if(found.isEmpty())continue;
             var recipe=(com.simibubi.create.content.processing.basin.BasinRecipe)found.get().value();
@@ -36,7 +36,7 @@ public class FluidCatalystRevisionTests {
             h.setBlock(pos.below(),com.simibubi.create.AllBlocks.BLAZE_BURNER.getDefaultState().setValue(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL,com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.SEETHING));
             var be=(com.simibubi.create.content.processing.basin.BasinBlockEntity)h.getBlockEntity(pos);
             int slot=0;net.minecraft.world.item.ItemStack catalyst=net.minecraft.world.item.ItemStack.EMPTY;
-            String id=switch(name){case "purifying_solution"->"minecraft:nether_star";case "conduit_energy_fluid"->"minecraft:heart_of_the_sea";case "enriching_reagent"->"createnuclear:enriched_soul_soil";default->"createnetherindustry:mysterious_ancient_mechanism";};
+            String id=switch(name){case "purifying_solution"->"minecraft:nether_star";case "conduit_energy_fluid"->"minecraft:heart_of_the_sea";default->"createnetherindustry:mysterious_ancient_mechanism";};
             for(var ingredient:recipe.getIngredients()){
                 var stack=ingredient.getItems()[0].copy();be.inputInventory.setStackInSlot(slot++,stack);
                 if(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(id))catalyst=stack.copy();
