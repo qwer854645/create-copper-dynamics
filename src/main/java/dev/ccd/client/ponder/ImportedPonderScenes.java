@@ -107,6 +107,13 @@ public final class ImportedPonderScenes {
                     s.addInstruction(new net.createmod.ponder.foundation.instruction.DisplayWorldSectionInstruction(15,Direction.UP,selection,null));
                 }
                 case "idle"->s.idle(num(step,"duration",20));
+                case "set_flow_rate"->{
+                    var p=pos(step,"blockPos");
+                    int rate=Math.max(0,num(step,"rate",0));
+                    // Visible Ponder sections tick the meter's native client-side
+                    // dial interpolation; only the server measurement is scripted.
+                    s.world().modifyBlockEntity(p,dev.ccd.content.FlowMeterBlockEntity.class,meter->meter.flowRate=rate);
+                }
                 case "text"->{
                     var text=s.overlay().showText(num(step,"duration",60)).text(english(step.get("text")));
                     if(str(step,"color","").equals("red"))text.colored(PonderPalette.RED);

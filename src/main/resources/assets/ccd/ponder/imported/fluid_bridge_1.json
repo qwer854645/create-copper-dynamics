@@ -41,7 +41,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Size: 2, TankContent: {}, LastKnownPos: [I; 77, 0, 59], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
+          "nbt": "{Size: 2, TankContent: {}, LastKnownPos: [I; 3, 1, 0], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
         },
         {
           "pos": [
@@ -56,7 +56,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 77, 0, 60], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 0], LastKnownPos: [I; 3, 1, 1], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -71,7 +71,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Size: 2, TankContent: {}, LastKnownPos: [I; 77, 0, 62], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
+          "nbt": "{Size: 2, TankContent: {}, LastKnownPos: [I; 3, 1, 3], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
         },
         {
           "pos": [
@@ -86,7 +86,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 77, 0, 63], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 3], LastKnownPos: [I; 3, 1, 4], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -101,7 +101,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 78, 0, 59], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 0], LastKnownPos: [I; 4, 1, 0], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -116,7 +116,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 78, 0, 60], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 0], LastKnownPos: [I; 4, 1, 1], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -131,7 +131,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 78, 0, 62], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 3], LastKnownPos: [I; 4, 1, 3], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -146,7 +146,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 78, 0, 63], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 3], LastKnownPos: [I; 4, 1, 4], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -161,7 +161,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 77, 1, 59], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 0], LastKnownPos: [I; 3, 2, 0], Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -176,7 +176,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 77, 1, 60], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 0], LastKnownPos: [I; 3, 2, 1], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -207,7 +207,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 77, 1, 62], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 3], LastKnownPos: [I; 3, 2, 3], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -222,7 +222,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 77, 1, 63], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 3], LastKnownPos: [I; 3, 2, 4], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -237,7 +237,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 78, 1, 59], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 0], LastKnownPos: [I; 4, 2, 0], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -252,7 +252,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 59], LastKnownPos: [I; 78, 1, 60], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 0], LastKnownPos: [I; 4, 2, 1], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -267,7 +267,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 78, 1, 62], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 3], LastKnownPos: [I; 4, 2, 3], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -282,7 +282,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 77, 0, 62], LastKnownPos: [I; 78, 1, 63], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 3], LastKnownPos: [I; 4, 2, 4], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         }
       ]
     },
@@ -308,6 +308,145 @@
     },
     {
       "id": "legacy_4",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "fill_north_container",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        0
+      ],
+      "nbt": "{TankContent:{Fluid:{amount:32000,id:\"minecraft:water\"}},ForceFluidLevel:1b}",
+      "attachKeyFrame": true
+    },
+    {
+      "id": "fill_south_container",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        3
+      ],
+      "nbt": "{TankContent:{Fluid:{amount:32000,id:\"minecraft:lava\"}},Luminosity:12,ForceFluidLevel:1b}"
+    },
+    {
+      "id": "north_filter_controls",
+      "type": "show_controls",
+      "duration": 60,
+      "point": [
+        3.5,
+        2.5,
+        1.875
+      ],
+      "direction": "down",
+      "action": "right",
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "id": "set_north_filter",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        2,
+        2
+      ],
+      "nbt": "{Filters:[{Filter:{count:1,id:\"minecraft:water_bucket\"},FilterAmount:64,Side:2,UpTo:1b},{Filter:{},FilterAmount:64,Side:3,UpTo:1b}]}"
+    },
+    {
+      "id": "north_filter_caption",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "桥接器的两端可以分别设置流体过滤",
+        "en_us": "Each end of a Fluid Bridge can have its own fluid filter"
+      },
+      "point": [
+        3.5,
+        2.5,
+        1.875
+      ],
+      "placeNearTarget": true
+    },
+    {
+      "id": "north_filter_pause",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "south_filter_controls",
+      "type": "show_controls",
+      "duration": 60,
+      "point": [
+        3.5,
+        2.5,
+        3.125
+      ],
+      "direction": "down",
+      "action": "right",
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "id": "set_south_filter",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        2,
+        2
+      ],
+      "nbt": "{Filters:[{Filter:{count:1,id:\"minecraft:water_bucket\"},FilterAmount:64,Side:2,UpTo:1b},{Filter:{count:1,id:\"minecraft:lava_bucket\"},FilterAmount:64,Side:3,UpTo:1b}]}"
+    },
+    {
+      "id": "south_filter_caption",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "例如：一端只允许水通过，另一端只允许岩浆通过",
+        "en_us": "For example, allow only water at one end and only lava at the other"
+      },
+      "point": [
+        3.0,
+        2.5,
+        2.5
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "filtered_north_container",
+      "type": "highlight_section",
+      "duration": 60,
+      "color": "input",
+      "blockPos": [
+        3,
+        1,
+        0
+      ],
+      "blockPos2": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "filtered_south_container",
+      "type": "highlight_section",
+      "duration": 60,
+      "blockPos": [
+        3,
+        1,
+        3
+      ],
+      "blockPos2": [
+        4,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "south_filter_pause",
       "type": "idle",
       "duration": 70
     },
@@ -411,7 +550,7 @@
         4,
         2
       ],
-      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Height:1,LastKnownPos:[I;77,3,61],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{},Window:1b}",
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Height:1,LastKnownPos:[I; 3, 4, 2],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{},Window:1b}",
       "spawnParticles": false,
       "immediateDisplay": false,
       "smartDisplay": false,

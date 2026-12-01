@@ -95,6 +95,47 @@
       "duration": 70
     },
     {
+      "id": "start_flow",
+      "type": "set_flow_rate",
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "rate": 64
+    },
+    {
+      "id": "start_flow_caption",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "开始输送流体，指针随 64 mB/t 的流量升起",
+        "en_us": "Start transferring fluid: the dial rises to show a flow of 64 mB/t"
+      },
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "start_flow_pause",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "increase_flow",
+      "type": "set_flow_rate",
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "rate": 256
+    },
+    {
       "id": "legacy_5",
       "type": "text",
       "duration": 60,
@@ -111,6 +152,37 @@
     },
     {
       "id": "legacy_7",
+      "type": "idle",
+      "duration": 70
+    },
+    {
+      "id": "stop_flow",
+      "type": "set_flow_rate",
+      "blockPos": [
+        2,
+        1,
+        2
+      ],
+      "rate": 0
+    },
+    {
+      "id": "stop_flow_caption",
+      "type": "text",
+      "duration": 60,
+      "text": {
+        "zh_cn": "停止输送后，流量归零，指针逐渐回落",
+        "en_us": "Stop transferring fluid: the flow becomes zero and the dial gradually falls back"
+      },
+      "point": [
+        2.5,
+        1.5,
+        2.0
+      ],
+      "placeNearTarget": true,
+      "attachKeyFrame": true
+    },
+    {
+      "id": "stop_flow_pause",
       "type": "idle",
       "duration": 70
     },

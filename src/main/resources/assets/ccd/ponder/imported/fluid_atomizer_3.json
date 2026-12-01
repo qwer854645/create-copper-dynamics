@@ -96,8 +96,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "通过过滤器使其仅允许加工特定配方",
-        "en_us": "Use a filter to restrict processing to specific recipes"
+        "zh_cn": "设置产物过滤，只加工可能产出所选物品的配方",
+        "en_us": "Only recipes that can produce the selected item are processed"
       },
       "point": [
         2.5,
@@ -206,8 +206,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "可以用红石脉冲使其切换加工方式",
-        "en_us": "A Redstone Pulse can switch between processing types"
+        "zh_cn": "清空产物过滤槽后，用红石脉冲切换可用的加工方式",
+        "en_us": "Clear the output filter, then pulse Redstone to cycle the available processes"
       },
       "point": [
         2.5,
