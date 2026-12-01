@@ -60,9 +60,10 @@ public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity imp
             if(fuel!=null){
                 // A queued ordinary liquid must not downgrade still-burning special fuel.
                 if(activeFuel==FuelType.SPECIAL&&!fuel.superheated())return;
-                if(tank.getFluidAmount()>=fuel.amount()&&remainingBurnTime<=MAX_HEAT_CAPACITY-fuel.ticks()){
+                int retained=fuel.superheated()&&activeFuel!=FuelType.SPECIAL?0:remainingBurnTime;
+                if(fuel.amount()>0&&fuel.ticks()>0&&tank.getFluidAmount()>=fuel.amount()&&retained<=MAX_HEAT_CAPACITY-fuel.ticks()){
                     activeFuel=fuel.superheated()?FuelType.SPECIAL:FuelType.NORMAL;
-                    remainingBurnTime+=fuel.ticks();
+                    remainingBurnTime=retained+fuel.ticks();
                     tank.drain(fuel.amount(),IFluidHandler.FluidAction.EXECUTE);
                     updateBlockState();
                 }

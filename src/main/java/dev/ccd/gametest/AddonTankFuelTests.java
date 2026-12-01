@@ -31,6 +31,13 @@ public class AddonTankFuelTests {
             h.assertTrue(be.getRemainingBurnTime()==fuel.ticks(),"Incorrect burn duration: "+id);
             var expected=fuel.superheated()?com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.SEETHING:com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED;
             h.assertTrue(be.getHeatLevelFromBlock()==expected,"Incorrect fuel heat: "+id);
+            if(fuel.superheated()){
+                var tag=be.saveWithFullMetadata(h.getLevel().registryAccess());
+                tag.putInt("fuelLevel",1);tag.putInt("burnTimeRemaining",9000);
+                be.loadWithComponents(tag,h.getLevel().registryAccess());
+                be.tick();
+                h.assertTrue(be.getRemainingBurnTime()==fuel.ticks(),"Ordinary burn time converted into free superheat: "+id);
+            }
             if(id.getNamespace().equals("createaddition"))cca++;else diesel++;
             if(fuel.superheated())hot++;
             org.slf4j.LoggerFactory.getLogger("CCD-Addon-Fuel-Test").info("PASS {} amount={} ticks={} superheated={}",id,fuel.amount(),fuel.ticks(),fuel.superheated());
