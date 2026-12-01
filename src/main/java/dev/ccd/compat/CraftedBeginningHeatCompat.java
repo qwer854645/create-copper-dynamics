@@ -32,15 +32,17 @@ public final class CraftedBeginningHeatCompat {
         for(var block:blocks){
             if(!(block instanceof BlazeBurnerBlock))continue;
             var existing=registry.get(block);
-            // Retain specialized addon handlers. Replace only the provider's generic
-            // no-heat/passive fallback, which cannot represent burner heat levels.
-            if(existing!=null&&!existing.getClass().getName().equals(CONTENT+"PassiveBoilerHeatersThermoregulatorHandler")
-                &&!existing.getClass().getName().equals(API+"DefaultThermoregulatorHandler"))continue;
+            // A resolved value can come from an explicit entry OR a provider.
+            // Class names cannot establish ownership: even the generic passive
+            // handler may have been deliberately registered by another addon.
+            // Preserve every existing decision, including passive/no-heat ones.
+            if(existing!=null)continue;
             try{registry.register(block,nativeHandler);count++;}
             catch(IllegalArgumentException explicitRegistration){
-                // SimpleRegistry rejects duplicate explicit entries. A deliberately
-                // registered passive handler also belongs to its registering addon.
-                org.slf4j.LoggerFactory.getLogger("CCD-CraftedBeginning").debug("Keeping explicit heat handler for {}",block);
+                // Another registration may have arrived since the lookup. Only
+                // suppress the collision if a handler is now actually present.
+                if(registry.get(block)==null)throw explicitRegistration;
+                org.slf4j.LoggerFactory.getLogger("CCD-CraftedBeginning").debug("Keeping existing heat handler for {}",block);
             }
         }
         return count;
