@@ -1,0 +1,13 @@
+{
+  "type": "createaddition:liquid_burning",
+  "ingredients": [
+    {"type": "neoforge:single", "fluid": "ccd:seething_reagent", "amount": 1000}
+  ],
+  "results": [],
+  "burn_time": 3200,
+  "superheated": true,
+  "neoforge:conditions": [
+    {"type": "neoforge:mod_loaded", "modid": "createaddition"},
+    {"type": "ccd:content_enabled", "feature": "seething_reagent"}
+  ]
+}
