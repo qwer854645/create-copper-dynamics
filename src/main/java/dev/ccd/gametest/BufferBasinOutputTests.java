@@ -12,9 +12,16 @@ import net.neoforged.neoforge.gametest.*;
 public class BufferBasinOutputTests {
     @GameTest(template="empty",timeoutTicks=100)
     public static void nativeBasinSpoutFillsBufferFromSide(GameTestHelper h){
+        basinSpoutFillsBuffer(h,false);
+    }
+    @GameTest(template="empty",timeoutTicks=100)
+    public static void fluidBasinSpoutFillsBufferFromSide(GameTestHelper h){
+        basinSpoutFillsBuffer(h,true);
+    }
+    private static void basinSpoutFillsBuffer(GameTestHelper h,boolean fluidBasin){
         var pos=new BlockPos(2,2,2);var target=pos.east().below();
         h.setBlock(target,CopperDynamics.BUFFER_PUMP.get());
-        h.setBlock(pos,com.simibubi.create.AllBlocks.BASIN.getDefaultState());
+        h.setBlock(pos,fluidBasin?CopperDynamics.FLUID_BASIN.get().defaultBlockState():com.simibubi.create.AllBlocks.BASIN.getDefaultState());
         var basin=(com.simibubi.create.content.processing.basin.BasinBlockEntity)h.getBlockEntity(pos);
         var pump=(BufferPumpBlockEntity)h.getBlockEntity(target);
         var inlet=pump.getBehaviour(com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour.TYPE);
@@ -22,11 +29,13 @@ public class BufferBasinOutputTests {
             h.setBlock(target,h.getBlockState(target).setValue(dev.ccd.content.BufferPumpBlock.FACING,facing));
             pump.refreshBlockState();
             for(var side:Direction.values())h.assertTrue(inlet.canInsertFromSide(side)==(side.getAxis()!=facing.getAxis()),"Basin inlet must exclude output and opposite faces: "+facing+"/"+side);
+            h.assertTrue(com.simibubi.create.content.processing.basin.BasinBlock.canOutputTo(h.getLevel(),h.absolutePos(pos),Direction.EAST)==(facing.getAxis()!=Direction.Axis.X),"Basin target detection differs from buffer inlet: "+facing);
         }
         h.setBlock(target,h.getBlockState(target).setValue(dev.ccd.content.BufferPumpBlock.FACING,Direction.NORTH));
         pump.refreshBlockState();
         h.assertTrue(com.simibubi.create.content.processing.basin.BasinBlock.canOutputTo(h.getLevel(),h.absolutePos(pos),Direction.EAST),"Native basin did not discover buffer");
         h.runAfterDelay(3,()->{
+            h.assertTrue(h.getBlockState(pos).getValue(com.simibubi.create.content.processing.basin.BasinBlock.FACING)==Direction.EAST,"Basin did not automatically select buffer output");
             h.assertTrue(basin.acceptOutputs(java.util.List.of(),java.util.List.of(new FluidStack(Fluids.WATER,500)),false),"Basin rejected fluid output");
             h.runAfterDelay(25,()->{
                 h.assertTrue(pump.buffer.getFluidAmount()==500,"Basin spout did not deliver 500 mB to buffer");h.succeed();
