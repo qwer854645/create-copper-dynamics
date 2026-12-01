@@ -380,7 +380,7 @@ public final class CCDPonderScenes {
         }
         say(s,u,pump,"The pump receives fluid without rotation and stores up to 2000 mB");
         s.overlay().showOutline(PonderPalette.BLUE,"basin_inlet",u.select().fromTo(basin,pump),70);
-        say(s,u,pump,"Use a side inlet; the outlet and its opposite face cannot receive Basin output");
+        say(s,u,pump,"Keep the outlet horizontal so the Basin can pour onto a side of the pump from above");
         tank(s,u,output,0);drive(s,u,pump,32);
         for(int i=1;i<=4;i++){liquid(s,pump,new FluidStack(Fluids.WATER,1000-i*250));water(s,output,i*250);s.idle(10);}
         say(s,u,output,"Supply Rotational Force to send the stored fluid through the outlet");s.markAsFinished();

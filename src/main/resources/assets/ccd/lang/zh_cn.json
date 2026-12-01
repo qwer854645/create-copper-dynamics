@@ -963,6 +963,6 @@
   "ccd.ponder.buffer_basin_output.text_1": "加工完成后，工作盆可以向侧面下方输出流体",
   "ccd.ponder.buffer_basin_output.text_2": "在此处放置缓存泵，即可接收工作盆输出的流体",
   "ccd.ponder.buffer_basin_output.text_3": "接收流体无需旋转动力，泵内最多可暂存 2000 mB 流体",
-  "ccd.ponder.buffer_basin_output.text_4": "让侧面入口朝向工作盆；出口及其正对面无法接收工作盆输出",
+  "ccd.ponder.buffer_basin_output.text_4": "让出口保持水平，使工作盆从上方将流体倒入泵的侧面；出口朝上或朝下时无法承接",
   "ccd.ponder.buffer_basin_output.text_5": "接入旋转动力后，暂存的流体便会从出口送出"
 }

@@ -963,6 +963,6 @@
   "ccd.ponder.buffer_basin_output.text_1": "After processing, Basins can output fluids below and to the side",
   "ccd.ponder.buffer_basin_output.text_2": "Place a Buffer Pump here to receive the Basin's fluid output",
   "ccd.ponder.buffer_basin_output.text_3": "The pump receives fluid without rotation and stores up to 2000 mB",
-  "ccd.ponder.buffer_basin_output.text_4": "Use a side inlet; the outlet and its opposite face cannot receive Basin output",
+  "ccd.ponder.buffer_basin_output.text_4": "Keep the outlet horizontal so the Basin can pour onto a side of the pump from above",
   "ccd.ponder.buffer_basin_output.text_5": "Supply Rotational Force to send the stored fluid through the outlet"
 }

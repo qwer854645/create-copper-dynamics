@@ -19,7 +19,7 @@ public class BufferBasinOutputTests {
             for(var approach:Direction.Plane.HORIZONTAL){
                 var basinPos=pumpPos.relative(approach).above();
                 h.setBlock(basinPos,CopperDynamics.FLUID_BASIN.get());
-                boolean expected=approach.getAxis()!=facing.getAxis();
+                boolean expected=facing.getAxis().isHorizontal();
                 h.assertTrue(com.simibubi.create.content.processing.basin.BasinBlock.canOutputTo(h.getLevel(),h.absolutePos(basinPos),approach.getOpposite())==expected,
                     "Wrong buffer target face: outlet="+facing+", basin="+approach);
                 h.setBlock(basinPos,net.minecraft.world.level.block.Blocks.AIR);
@@ -34,7 +34,7 @@ public class BufferBasinOutputTests {
         h.setBlock(target,CopperDynamics.BUFFER_PUMP.get().defaultBlockState().setValue(dev.ccd.content.BufferPumpBlock.FACING,Direction.NORTH));
         h.runAfterDelay(5,()->{
             h.assertTrue(h.getBlockState(pos).getValue(com.simibubi.create.content.processing.basin.BasinBlock.FACING)==Direction.EAST,"Side inlet not selected before rotation");
-            com.simibubi.create.content.kinetics.base.KineticBlockEntity.switchToBlockState(h.getLevel(),h.absolutePos(target),h.getBlockState(target).setValue(dev.ccd.content.BufferPumpBlock.FACING,Direction.EAST));
+            com.simibubi.create.content.kinetics.base.KineticBlockEntity.switchToBlockState(h.getLevel(),h.absolutePos(target),h.getBlockState(target).setValue(dev.ccd.content.BufferPumpBlock.FACING,Direction.UP));
             h.runAfterDelay(25,()->{
                 h.assertTrue(!com.simibubi.create.content.processing.basin.BasinBlock.canOutputTo(h.getLevel(),h.absolutePos(pos),Direction.EAST),"Outlet accepted after rotation");
                 h.assertTrue(h.getBlockState(pos).getValue(com.simibubi.create.content.processing.basin.BasinBlock.FACING)==Direction.DOWN,"Basin retained invalid outlet after rotation");
@@ -62,8 +62,8 @@ public class BufferBasinOutputTests {
         var inlet=pump.getBehaviour(com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour.TYPE);
         for(var facing:Direction.values()){
             h.setBlock(target,h.getBlockState(target).setValue(dev.ccd.content.BufferPumpBlock.FACING,facing));
-            for(var side:Direction.values())h.assertTrue(inlet.canInsertFromSide(side)==(side.getAxis()!=facing.getAxis()),"Basin inlet must exclude output and opposite faces: "+facing+"/"+side);
-            h.assertTrue(com.simibubi.create.content.processing.basin.BasinBlock.canOutputTo(h.getLevel(),h.absolutePos(pos),Direction.EAST)==(facing.getAxis()!=Direction.Axis.X),"Basin target detection differs from buffer inlet: "+facing);
+            for(var side:Direction.Plane.HORIZONTAL)h.assertTrue(inlet.canInsertFromSide(side)==facing.getAxis().isHorizontal(),"Basin spout must land on a side of the model, not its outlet axis: "+facing+"/"+side);
+            h.assertTrue(com.simibubi.create.content.processing.basin.BasinBlock.canOutputTo(h.getLevel(),h.absolutePos(pos),Direction.EAST)==facing.getAxis().isHorizontal(),"Basin target detection differs from top receiving face: "+facing);
         }
         h.setBlock(target,h.getBlockState(target).setValue(dev.ccd.content.BufferPumpBlock.FACING,Direction.NORTH));
         h.assertTrue(com.simibubi.create.content.processing.basin.BasinBlock.canOutputTo(h.getLevel(),h.absolutePos(pos),Direction.EAST),"Native basin did not discover buffer");
