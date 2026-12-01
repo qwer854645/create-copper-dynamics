@@ -19,10 +19,12 @@ public class TankBurnerReplacementTests {
         var fuel=new ItemStack(net.minecraft.world.item.Items.COAL);
         h.assertTrue(point.insert(null,fuel,true).isEmpty()&&be.getRemainingBurnTime()==0,"Arm simulation changed fuel");
         h.assertTrue(point.insert(null,fuel,false).isEmpty()&&be.getRemainingBurnTime()>0,"Native arm fuel insertion failed");
+        h.assertTrue(com.simibubi.create.AllTags.AllBlockTags.PASSIVE_BOILER_HEATERS.matches(be.getBlockState()),"Tank burner missing native heat-source tag");
         for(var heat:BlazeBurnerBlock.HeatLevel.values()){
             var state=be.getBlockState().setValue(BlazeBurnerBlock.HEAT_LEVEL,heat);
             float expected=com.simibubi.create.api.boiler.BoilerHeater.BLAZE_BURNER.getHeat(h.getLevel(),absolute,state);
             h.assertTrue(com.simibubi.create.api.boiler.BoilerHeater.findHeat(h.getLevel(),absolute,state)==expected,"Boiler heat differs from native: "+heat);
+            h.assertTrue(com.simibubi.create.content.processing.basin.BasinBlockEntity.getHeatLevelOf(state)==heat,"Basin did not recognize native heat level: "+heat);
         }
         var tickerPos=pos.east();h.setBlock(tickerPos,com.simibubi.create.AllBlocks.STOCK_TICKER.getDefaultState());
         be.lazyTick();
