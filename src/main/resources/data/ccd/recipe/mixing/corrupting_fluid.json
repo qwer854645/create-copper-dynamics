@@ -3,19 +3,11 @@
   "ingredients": [
     {
       "type": "neoforge:single",
-      "fluid": "ccd:withering_fluid",
-      "amount": 250
+      "fluid": "minecraft:water",
+      "amount": 500
     },
     {
-      "type": "neoforge:single",
-      "fluid": "ccd:sculk_suspension",
-      "amount": 250
-    },
-    {
-      "item": "minecraft:echo_shard"
-    },
-    {
-      "item": "minecraft:fermented_spider_eye"
+      "item": "anvilcraft:cursed_gold_ingot"
     }
   ],
   "results": [
@@ -31,29 +23,12 @@
       "modid": "create_more_catalysts"
     },
     {
-      "type": "neoforge:or",
-      "values": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "anvilcraft"
-        },
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "l2hostility"
-        }
-      ]
+      "type": "neoforge:mod_loaded",
+      "modid": "anvilcraft"
     },
     {
       "type": "ccd:content_enabled",
       "feature": "corrupting_fluid"
-    },
-    {
-      "type": "ccd:content_enabled",
-      "feature": "sculk_suspension"
-    },
-    {
-      "type": "ccd:content_enabled",
-      "feature": "withering_fluid"
     }
   ],
   "heat_requirement": "heated"
