@@ -13,13 +13,14 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class AddonTankFuelTests {
     @GameTest(template="empty") public static void releasedCcaAndDieselFuelBurnInTank(GameTestHelper h){
-        if(!net.neoforged.fml.ModList.get().isLoaded("createaddition")){h.succeed();return;}
+        if(!net.neoforged.fml.ModList.get().isLoaded("createaddition")&&!net.neoforged.fml.ModList.get().isLoaded("createdieselgenerators")){h.succeed();return;}
         int cca=0,diesel=0,hot=0;var pos=new BlockPos(3,2,3);
         for(var fluid:BuiltInRegistries.FLUID){
             var id=BuiltInRegistries.FLUID.getKey(fluid);
             if(!id.getNamespace().equals("createaddition")&&!id.getNamespace().equals("createdieselgenerators"))continue;
             if(fluid instanceof net.minecraft.world.level.material.FlowingFluid flowing&&fluid!=flowing.getSource())continue;
-            var stack=new FluidStack(fluid,1000);var fuel=AdditionLiquidFuelCompat.find(h.getLevel(),stack);
+            var stack=new FluidStack(fluid,1000);var fuel=dev.ccd.compat.TankLiquidFuels.find(stack);
+            if(fuel==null)fuel=AdditionLiquidFuelCompat.find(h.getLevel(),stack);
             if(fuel==null)continue;
             h.setBlock(pos,net.minecraft.world.level.block.Blocks.AIR);h.setBlock(pos,CopperDynamics.TANK_BURNER.get());
             var be=(TankBlazeBurnerBlockEntity)h.getBlockEntity(pos);var port=be.openFluidHandler();
@@ -34,7 +35,7 @@ public class AddonTankFuelTests {
             if(fuel.superheated())hot++;
             org.slf4j.LoggerFactory.getLogger("CCD-Addon-Fuel-Test").info("PASS {} amount={} ticks={} superheated={}",id,fuel.amount(),fuel.ticks(),fuel.superheated());
         }
-        h.assertTrue(cca>0&&hot>0,"CCA ordinary/superheated fuel fixtures missing");
+        if(net.neoforged.fml.ModList.get().isLoaded("createaddition"))h.assertTrue(cca>0&&hot>0,"CCA ordinary/superheated fuel fixtures missing");
         if(net.neoforged.fml.ModList.get().isLoaded("createdieselgenerators"))h.assertTrue(diesel>0,"Diesel fuel fixtures missing");
         h.setBlock(pos,net.minecraft.world.level.block.Blocks.AIR);h.succeed();
     }

@@ -33,6 +33,7 @@ public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity imp
             // Buffer native liquid fuels even while the burner cannot currently take more fuel.
             var bucket=new ItemStack(fluid.getFluid().getBucket());
             if(fluid.isEmpty())return false;
+            if(dev.ccd.compat.TankLiquidFuels.find(fluid)!=null)return true;
             if(dev.ccd.compat.LiquidFuelCompat.find(fluid.getFluid())!=null)return true;
             if(dev.ccd.compat.AdditionLiquidFuelCompat.find(level,fluid)!=null)return true;
             return !bucket.isEmpty()
@@ -53,7 +54,8 @@ public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity imp
         // Native creative fuel owns the selected heat level and never consumes fuel.
         if (isCreative()) return;
         if(level!=null&&!level.isClientSide()&&!tank.isEmpty()){
-            var fuel=dev.ccd.compat.LiquidFuelCompat.find(tank.getFluid().getFluid());
+            var fuel=dev.ccd.compat.TankLiquidFuels.find(tank.getFluid());
+            if(fuel==null)fuel=dev.ccd.compat.LiquidFuelCompat.find(tank.getFluid().getFluid());
             if(fuel==null)fuel=dev.ccd.compat.AdditionLiquidFuelCompat.find(level,tank.getFluid());
             if(fuel!=null){
                 // A queued ordinary liquid must not downgrade still-burning special fuel.
