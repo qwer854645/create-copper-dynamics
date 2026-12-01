@@ -34,6 +34,7 @@ public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity imp
             var bucket=new ItemStack(fluid.getFluid().getBucket());
             if(fluid.isEmpty())return false;
             if(dev.ccd.compat.LiquidFuelCompat.find(fluid.getFluid())!=null)return true;
+            if(dev.ccd.compat.AdditionLiquidFuelCompat.find(level,fluid)!=null)return true;
             return !bucket.isEmpty()
                 && (fluid.getFluid().isSame(net.minecraft.world.level.material.Fluids.LAVA)
                 || fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.ALL.getFirst().source.get())
@@ -53,6 +54,7 @@ public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity imp
         if (isCreative()) return;
         if(level!=null&&!level.isClientSide()&&!tank.isEmpty()){
             var fuel=dev.ccd.compat.LiquidFuelCompat.find(tank.getFluid().getFluid());
+            if(fuel==null)fuel=dev.ccd.compat.AdditionLiquidFuelCompat.find(level,tank.getFluid());
             if(fuel!=null){
                 // A queued ordinary liquid must not downgrade still-burning special fuel.
                 if(activeFuel==FuelType.SPECIAL&&!fuel.superheated())return;
