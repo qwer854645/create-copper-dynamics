@@ -7,6 +7,15 @@ runs/
 __pycache__/
 *.pyc
 outputs/
+# Local verification added during release preparation; retain on disk only.
+src/main/java/dev/ccd/gametest/CreativeDeliveryRecoveryTests.java
+src/main/java/dev/ccd/gametest/DisplaySourceTests.java
+src/main/java/dev/ccd/gametest/FluidBasinArmTests.java
+src/main/java/dev/ccd/gametest/MultiTankExtractionTests.java
+src/main/java/dev/ccd/gametest/PonderAssociationTests.java
+src/main/java/dev/ccd/gametest/SmartFaucetBatchTests.java
+src/main/java/dev/ccd/gametest/SmartTankNoBoilerTests.java
+src/main/java/dev/ccd/gametest/ThresholdTargetTests.java
 .cursor/
 tools/*
 !tools/performance-log4j2.xml
