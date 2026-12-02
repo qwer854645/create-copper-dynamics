@@ -1,82 +1,26 @@
 {
-  "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout_mipped",
-  "textures": {
-    "filter": "create:block/smart_pipe_2",
-    "particle": "create:block/smart_pipe_2"
-  },
-  "elements": [
-    {
-      "name": "front_filter_panel",
-      "from": [
-        4.9,
-        4.9,
-        9.8
-      ],
-      "to": [
-        11.1,
-        11.1,
-        11.2
-      ],
-      "faces": {
-        "south": {
-          "uv": [
-            8,
-            8,
-            16,
-            16
-          ],
-          "texture": "#filter"
-        },
-        "east": {
-          "uv": [
-            13,
-            0,
-            16,
-            8
-          ],
-          "texture": "#filter"
-        },
-        "north": {
-          "uv": [
-            0,
-            8,
-            8,
-            16
-          ],
-          "texture": "#filter"
-        },
-        "west": {
-          "uv": [
-            13,
-            8,
-            16,
-            0
-          ],
-          "rotation": 180,
-          "texture": "#filter"
-        },
-        "up": {
-          "uv": [
-            13,
-            8,
-            16,
-            0
-          ],
-          "rotation": 270,
-          "texture": "#filter"
-        },
-        "down": {
-          "uv": [
-            13,
-            0,
-            16,
-            8
-          ],
-          "rotation": 90,
-          "texture": "#filter"
-        }
-      }
-    }
-  ]
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout_mipped",
+	"textures": {
+		"particle": "create:block/smart_pipe_2",
+		"filter": "create:block/smart_pipe_2"
+	},
+	"elements": [
+		{
+			"name": "front_filter_panel",
+			"from": [4, 2, 11],
+			"to": [12, 10, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0.1, -0.9, 1.2]},
+			"faces": {
+				"north": {"uv": [0, 8, 8, 16], "texture": "#filter"},
+				"east": {"uv": [16, 0, 14, 8], "texture": "#filter"},
+				"south": {"uv": [8, 8, 16, 16], "texture": "#filter"},
+				"west": {"uv": [16, 8, 14, 0], "rotation": 180, "texture": "#filter"},
+				"up": {"uv": [16, 8, 14, 0], "rotation": 270, "texture": "#filter"},
+				"down": {"uv": [16, 0, 14, 8], "rotation": 90, "texture": "#filter"}
+			}
+		}
+	]
 }
