@@ -72,7 +72,8 @@ abstract class ImproveFluidDisplayMixin {
     }
     @Inject(method={"createRealFluidTankStack","createFluidPackageBox"},at=@At("HEAD"),cancellable=true,require=0)
     private static void ccd$physical(FluidStack fluid,CallbackInfoReturnable<ItemStack> cir) {
-        if (!ImproveFluidCompat.fluidLogisticsLoaded()) cir.setReturnValue(FluidPackageItem.containingFluid(fluid));
+        if (!ImproveFluidCompat.fluidLogisticsLoaded())
+            cir.setReturnValue(fluid.isEmpty()?ItemStack.EMPTY:FluidPackageItem.containingFluid(fluid));
     }
     @Inject(method="tankCapacity",at=@At("HEAD"),cancellable=true,require=0)
     private static void ccd$capacity(CallbackInfoReturnable<Integer> cir) {

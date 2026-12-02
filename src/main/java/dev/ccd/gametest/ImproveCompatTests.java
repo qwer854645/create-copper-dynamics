@@ -13,6 +13,17 @@ import com.simibubi.create.content.logistics.box.PackageItem;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class ImproveCompatTests {
+    @GameTest(template="empty") public static void emptyFluidCannotCreateAnInvalidPhysicalParcel(GameTestHelper h) {
+        if(!net.neoforged.fml.ModList.get().isLoaded("createimp")||ImproveFluidCompat.fluidLogisticsLoaded()){
+            h.succeed();return;
+        }
+        try {
+            for(var name:List.of("createRealFluidTankStack","createFluidPackageBox"))
+                h.assertTrue(((ItemStack)display(name,FluidStack.class,FluidStack.EMPTY)).isEmpty(),
+                    "Empty Improve fluid input created an invalid physical parcel: "+name);
+            h.succeed();
+        } catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
     @GameTest(template="empty") public static void warehouseFullStorageAndChangedDemandRejectWholeParcel(GameTestHelper h) {
         if(!Boolean.getBoolean("ccd.improveProbe")){h.succeed();return;}
         try {

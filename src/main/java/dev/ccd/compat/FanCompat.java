@@ -102,6 +102,7 @@ public final class FanCompat {
         return type!=null?type:find("garnished",color.getName()+"_dye_blowing");
     }
     public static String catalyst(FluidStack fluid) {
+        if(fluid.isEmpty()||!dev.ccd.CCDFeatures.enabled(fluid.getFluid()))return null;
         if(fluid.getFluid().getFluidType()==CCDFluids.QUICKSAND_TYPE.get()) return "fan_sanding_catalyst";
         if(CCDFluids.isPowderSnow(fluid.getFluid()) && freezing()!=null) return "fan_freezing_catalyst";
         for(var rule:RULES) if(tagged(fluid,rule.mod(),rule.fluidTag()) && find(rule.mod(),rule.type())!=null) return rule.catalyst();

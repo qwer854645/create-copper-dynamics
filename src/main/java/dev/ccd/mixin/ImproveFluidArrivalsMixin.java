@@ -31,7 +31,7 @@ abstract class ImproveFluidArrivalsMixin {
             if(!packager.getLevel().hasChunkAt(pos))continue;
             var be=packager.getLevel().getBlockEntity(pos);
             if(be instanceof FluidGaugeBlockEntity gauge && gauge.getRestockedPackager()==packager)
-                for(var panel:gauge.panels.values())queues.add(panel.restockerPromises);
+                for(var panel:gauge.panels.values())if(panel.isActive())queues.add(panel.restockerPromises);
             if(be instanceof PackagerLinkBlockEntity link && link.getPackager()==packager) {
                 var queue=Create.LOGISTICS.getQueuedPromises(link.behaviour.freqId);if(queue!=null)queues.add(queue);
             }

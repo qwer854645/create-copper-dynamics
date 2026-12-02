@@ -6,7 +6,6 @@ import de.devin.pipesnphysics.engine.PipeFlowExecutor;
 import de.devin.pipesnphysics.engine.Solution;
 import de.devin.pipesnphysics.engine.graph.Graph;
 import dev.ccd.compat.pnp.PnPCompat;
-import dev.ccd.content.CreativeDeliveryTankBlockEntity;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -16,7 +15,7 @@ abstract class ExecutorMixin {
     @WrapMethod(method="run")
     private static PipeFlowExecutor.Actuals ccd$outputPolicy(Level level,Graph graph,Solution solution,Operation<PipeFlowExecutor.Actuals> original) {
         boolean old=PnPCompat.CONTAINERS_ONLY.get();
-        boolean containers=graph.nodes().stream().anyMatch(node->level.getBlockEntity(node.pos()) instanceof CreativeDeliveryTankBlockEntity tank&&tank.worldOutput.getValue()==0);
+        boolean containers=graph.nodes().stream().anyMatch(node->PnPCompat.restrictsWorldOutput(level.getBlockEntity(node.pos())));
         PnPCompat.CONTAINERS_ONLY.set(old||containers);
         try{return original.call(level,graph,solution);}finally{PnPCompat.CONTAINERS_ONLY.set(old);}
     }

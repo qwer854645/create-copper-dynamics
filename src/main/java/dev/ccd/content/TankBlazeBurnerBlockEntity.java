@@ -31,8 +31,8 @@ public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity imp
     };
     private boolean acceptsFuel(FluidStack fluid){
             // Buffer native liquid fuels even while the burner cannot currently take more fuel.
+            if(fluid.isEmpty()||!dev.ccd.CCDFeatures.enabled(fluid.getFluid()))return false;
             var bucket=new ItemStack(fluid.getFluid().getBucket());
-            if(fluid.isEmpty())return false;
             if(dev.ccd.compat.TankLiquidFuels.find(fluid)!=null)return true;
             if(dev.ccd.compat.LiquidFuelCompat.find(fluid.getFluid())!=null)return true;
             if(dev.ccd.compat.AdditionLiquidFuelCompat.find(level,fluid)!=null)return true;
@@ -53,6 +53,8 @@ public final class TankBlazeBurnerBlockEntity extends BlazeBurnerBlockEntity imp
         super.tick();
         // Native creative fuel owns the selected heat level and never consumes fuel.
         if (isCreative()) return;
+        // Saved disabled media remain recoverable, but no fuel adapter may burn them.
+        if(!tank.isEmpty()&&!dev.ccd.CCDFeatures.enabled(tank.getFluid().getFluid()))return;
         if(level!=null&&!level.isClientSide()&&!tank.isEmpty()){
             var fuel=dev.ccd.compat.TankLiquidFuels.find(tank.getFluid());
             if(fuel==null)fuel=dev.ccd.compat.LiquidFuelCompat.find(tank.getFluid().getFluid());

@@ -31,6 +31,8 @@ public final class ConnectedQuicksandInteraction {
         var state=level.getBlockState(pos);
         if(!BuiltInRegistries.BLOCK.getKey(state.getBlock()).equals(EMPTY)) return;
         var stack=event.getItemStack();
+        // This high-priority path can finish before the general content guard.
+        if(player.isSpectator()||!dev.ccd.CCDFeatures.enabled(stack.getItem()))return;
         // Work on a private container copy. Failed execution cannot consume the held stack.
         var working=stack.copyWithCount(1);
         var handler=working.getCapability(Capabilities.FluidHandler.ITEM);

@@ -39,6 +39,9 @@ public class SableCompatTests {
             var pig=net.minecraft.world.entity.EntityType.PIG.create(h.getLevel());pig.setPos(worldCenter);
             var projected=dev.ccd.compat.SableAirflow.bounds(current,pig);
             h.assertTrue(Math.abs(projected.getCenter().x-(atomizerPos.getX()+.5))<.01&&Math.abs(projected.getCenter().z-(atomizerPos.getZ()+.5))<.01,"Actual sublevel airflow projection stayed in world coordinates");
+            var projectedPosition=dev.ccd.compat.SableAirflow.position(current,pig);
+            h.assertTrue(projectedPosition.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(atomizerPos))<.0001,
+                "Airflow position and bounding box use different coordinate spaces");
             // Rotate the real sub-level pose, rather than only rotating block states.
             var orientation=pose.getClass().getMethod("orientation").invoke(pose);
             orientation.getClass().getMethod("rotateY",double.class).invoke(orientation,Math.PI/2);

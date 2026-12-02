@@ -18,8 +18,10 @@ abstract class FluidAirCurrentEffectsMixin {
         var air=(AirCurrent)(Object)this;
         if(air.source instanceof dev.ccd.content.FluidAtomizerBlockEntity||air.direction==null)return;
         var origin=net.minecraft.world.phys.Vec3.atCenterOf(air.source.getAirCurrentPos());
-        for(var entity:caughtEntities)if(entity instanceof net.minecraft.world.entity.LivingEntity living&&living.isAlive()&&living.getBoundingBox().intersects(air.bounds)){
-            double distance=entity.position().subtract(origin).dot(net.minecraft.world.phys.Vec3.atLowerCornerOf(air.direction.getNormal()));
+        for(var entity:caughtEntities)if(entity instanceof net.minecraft.world.entity.LivingEntity living&&living.isAlive()
+            &&dev.ccd.compat.SableAirflow.bounds(air,entity).intersects(air.bounds)){
+            double distance=dev.ccd.compat.SableAirflow.position(air,entity).subtract(origin)
+                .dot(net.minecraft.world.phys.Vec3.atLowerCornerOf(air.direction.getNormal()));
             var types=new java.util.HashSet<net.neoforged.neoforge.fluids.FluidType>();
             for(int i=1;i<=Math.ceil(air.maxDistance);i++){
                 if(air.pushing?i-.5>distance:i+.5<distance)continue;

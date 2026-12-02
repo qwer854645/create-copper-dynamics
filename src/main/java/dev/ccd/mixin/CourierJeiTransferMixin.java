@@ -15,9 +15,9 @@ abstract class CourierJeiTransferMixin {
     @Inject(method="transferRecipeOnClient",at=@At("HEAD"),cancellable=true)
     private void ccd$requestFluidIngredients(@Coerce Object menu,RecipeHolder<?> recipe,IRecipeSlotsView slots,
         Player player,boolean maxTransfer,boolean execute,CallbackInfoReturnable<IRecipeTransferError> cir) {
-        var ingredients=CourierFluidTransfer.ingredients(slots);
-        if(ingredients.isEmpty()) return;
         try {
+            var ingredients=CourierFluidTransfer.ingredients(slots);
+            if(ingredients.isEmpty()) return;
             if(CourierFluidTransfer.stage(menu,ingredients,execute)) { cir.setReturnValue(null); return; }
         } catch(ReflectiveOperationException | ArithmeticException ignored) { }
         cir.setReturnValue(CourierFluidTransfer.error());

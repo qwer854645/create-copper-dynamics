@@ -19,6 +19,12 @@ public final class PnPCompat {
         return be instanceof BufferPumpBlockEntity
             || be instanceof CreativeDeliveryTankBlockEntity;
     }
+    /** An inactive relay must not change world-output policy for other sources. */
+    public static boolean restrictsWorldOutput(BlockEntity be) {
+        return be instanceof CreativeDeliveryTankBlockEntity tank
+            && dev.ccd.CCDFeatures.enabled(tank.getBlockState())
+            && !tank.displayFluid().isEmpty() && tank.worldOutput.getValue()==0;
+    }
     public static int stored(net.minecraft.world.level.Level level,net.minecraft.core.BlockPos pos) {
         var store=de.devin.pipesnphysics.engine.store.PipeStore.at(level,pos);
         return store==null?0:store.amount();

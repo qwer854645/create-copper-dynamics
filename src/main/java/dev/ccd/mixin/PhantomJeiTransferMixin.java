@@ -18,9 +18,9 @@ abstract class PhantomJeiTransferMixin {
     private void ccd$phantomIngredients(StockKeeperRequestMenu menu,RecipeHolder<?> recipe,IRecipeSlotsView slots,
         Player player,boolean max,boolean execute,CallbackInfoReturnable<IRecipeTransferError> cir) {
         if(!menu.getClass().getName().startsWith("com.yision.phantom.")) return;
-        var inputs=CourierFluidTransfer.ingredients(slots);
-        if(inputs.isEmpty()) return;
         try {
+            var inputs=CourierFluidTransfer.ingredients(slots);
+            if(inputs.isEmpty()) return;
             if(CourierFluidTransfer.stage(menu,inputs,execute)) cir.setReturnValue(null);
             else cir.setReturnValue(CourierFluidTransfer.error());
         } catch(ReflectiveOperationException | ArithmeticException error) { cir.setReturnValue(CourierFluidTransfer.error()); }

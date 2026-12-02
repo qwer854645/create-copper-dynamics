@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(targets={
     "com.simibubi.create.content.logistics.stockTicker.StockKeeperRequestScreen",
     "de.theidler.create_mobile_packages.items.portable_stock_ticker.PortableStockTickerScreen",
-    "com.yision.phantom.item.ticker.TunablePortableTickerScreen",
+    "com.yision.phantom.content.logistics.tunablePortableTicker.TunablePortableTickerScreen",
     "com.molox.createimp.compat.jei.CreateImpJeiPlugin"
 },remap=false,priority=900)
 abstract class ImproveTerminalFluidMixin {
