@@ -41,7 +41,7 @@ public class PortablePumpBaseBlockEntity extends PumpBlockEntity {
         super.addToGoggleTooltip(tooltip,sneaking);
         dev.ccd.CCDTooltip.heading(tooltip,"ccd.goggles.pumping");
         dev.ccd.CCDTooltip.stat(tooltip,"ccd.goggles.target_flow",dev.ccd.CCDTooltip.number(targetFlow()).append(net.minecraft.network.chat.Component.translatable("ccd.unit.flow")));
-        dev.ccd.CCDTooltip.stat(tooltip,"ccd.goggles.range",dev.ccd.CCDTooltip.number(targetRange()).append(net.minecraft.network.chat.Component.translatable("ccd.unit.blocks")));
+        if(sneaking)dev.ccd.CCDTooltip.stat(tooltip,"ccd.goggles.range",dev.ccd.CCDTooltip.number(targetRange()).append(net.minecraft.network.chat.Component.translatable("ccd.unit.blocks")));
         return true;
     }
 }

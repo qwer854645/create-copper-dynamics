@@ -28,6 +28,7 @@ public class BoosterPumpBlockEntity extends PumpBlockEntity {
     }
     @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip, boolean sneaking) {
         super.addToGoggleTooltip(tooltip, sneaking);
+        if(!sneaking)return !tooltip.isEmpty();
         dev.ccd.CCDTooltip.heading(tooltip, "ccd.goggles.pumping");
         dev.ccd.CCDTooltip.stat(tooltip, "ccd.goggles.range", dev.ccd.CCDTooltip.number(
             dev.ccd.CCDConfig.boosterRange(com.simibubi.create.content.fluids.FluidPropagator.getPumpRange()))
