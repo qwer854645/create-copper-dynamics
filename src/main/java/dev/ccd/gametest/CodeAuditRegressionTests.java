@@ -101,10 +101,10 @@ public final class CodeAuditRegressionTests {
                 FanProcessing.applyProcessing(entity, AllFanProcessingTypes.SMOKING);
             }
             AtomizerProcessing.withSource(atomizer, () -> {
-                for (int tick = 1; tick <= 37; tick++) {
+                for (int tick = 1; tick <= 19; tick++) {
                     h.assertTrue(FanProcessing.canProcess(entity, type), "Custom processing did not resume");
                     boolean converted = FanProcessing.applyProcessing(entity, type);
-                    h.assertTrue(converted == (tick == 37), "Custom duration changed after native progress replacement: " + tick);
+                    h.assertTrue(converted == (tick == 19), "Doubled custom speed changed after native progress replacement: " + tick);
                 }
             });
             h.assertTrue(entity.getItem().is(Items.DIAMOND), "Custom processing produced the wrong output");

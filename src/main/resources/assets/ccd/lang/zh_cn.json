@@ -351,7 +351,7 @@
   "item.ccd.composite_package.tooltip.action1": "取出物品，流体分装为_铜包裹_。",
   "block.ccd.fluid_access_port.tooltip.summary": "扩展所连接容器的_流体接口_。",
   "block.ccd.fluid_bridge.tooltip.summary": "通过一个接口存取_两端容器_的流体。",
-  "block.ccd.fluid_atomizer.tooltip.summary": "消耗流体，为气流提供_批量加工_或_生物效果_。",
+  "block.ccd.fluid_atomizer.tooltip.summary": "消耗流体，为气流提供_批量加工_或_生物效果_。物品加工速度为鼓风机的_两倍_。",
   "item.ccd.enriching_reagent_bucket.tooltip.summary": "用于_富集_的流体。",
   "item.ccd.enriching_reagent_bucket.tooltip.condition1": "安装 Create Nuclear，气流经过流体或装入雾化器时",
   "item.ccd.enriching_reagent_bucket.tooltip.behaviour1": "使用对应配方_批量加工物品_。",

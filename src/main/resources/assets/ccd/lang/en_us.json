@@ -351,7 +351,7 @@
   "item.ccd.composite_package.tooltip.action1": "Retrieves the items and separates fluids into _Copper Packages_.",
   "block.ccd.fluid_access_port.tooltip.summary": "Extends the _fluid access_ of attached storage.",
   "block.ccd.fluid_bridge.tooltip.summary": "Accesses fluid in _storage at both ends_ through one port.",
-  "block.ccd.fluid_atomizer.tooltip.summary": "Consumes fluid to add _bulk processing_ or _entity effects_ to airflow.",
+  "block.ccd.fluid_atomizer.tooltip.summary": "Consumes fluid to add _bulk processing_ or _entity effects_ to airflow. Processes items at _twice_ an Encased Fan's speed.",
   "item.ccd.enriching_reagent_bucket.tooltip.summary": "A fluid for _enriching_.",
   "item.ccd.enriching_reagent_bucket.tooltip.condition1": "When Used with Create Nuclear",
   "item.ccd.enriching_reagent_bucket.tooltip.behaviour1": "_Processes items in bulk_ using the matching recipes.",
