@@ -382,7 +382,7 @@
   "block.ccd.faucet.tooltip.condition1": "接收红石信号时",
   "block.ccd.faucet.tooltip.behaviour1": "_暂停_出液。",
   "block.ccd.smart_faucet.tooltip.condition1": "对物品注液时",
-  "block.ccd.smart_faucet.tooltip.behaviour1": "置物台或传送带可放在_下方一格或两格_。",
+  "block.ccd.smart_faucet.tooltip.behaviour1": "置物台或传送带可放在_下方一格或两格_。每次注液按可用流体_批量处理_当前堆叠。",
   "block.ccd.smart_faucet.tooltip.control1": "长按正面过滤槽时",
   "block.ccd.smart_faucet.tooltip.action1": "切换_流体过滤_与_产物过滤_；短按设置样本。",
   "block.ccd.fluid_access_port.tooltip.condition1": "接收红石信号时",

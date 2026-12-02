@@ -109,7 +109,7 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
         for (int tank = 0; tank < source.getTanks(); tank++) {
             FluidStack sample = source.getFluidInTank(tank).copy();
             if (sample.isEmpty() || !acceptsFluid(sample)) continue;
-            FluidStack offered = FluidTransfers.planDrain(source, sample, LIMIT, false);
+            FluidStack offered = FluidTransfers.planDrain(source, sample, Integer.MAX_VALUE, false);
             if (offered.isEmpty()) continue;
             sawFluid = true;
             int required = FillingBySpout.getRequiredAmountForItem(level, item.copy(), offered.copy());
@@ -151,10 +151,27 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
         ItemStack leftover = original.copy();
         FluidStack fluid = plan.offered().copy();
         if (!acceptsFillingOutput(original,plan.offered(),plan.required())) return;
-        ItemStack result = FillingBySpout.fillItem(level, plan.required(), leftover, fluid);
-        if (leftover.getCount() != item.stack.getCount() - 1
-            || plan.offered().getAmount() - fluid.getAmount() != plan.required()) return;
-        FluidStack request = plan.offered().copyWithAmount(plan.required());
+        var results = new java.util.ArrayList<ItemStack>();
+        int count = Math.min(original.getCount(), plan.offered().getAmount() / plan.required());
+        for (int i = 0; i < count; i++) {
+            int beforeCount = leftover.getCount(), beforeFluid = fluid.getAmount();
+            int required = FillingBySpout.getRequiredAmountForItem(level, leftover.copy(), fluid.copy());
+            if (required != plan.required() || !acceptsFillingOutput(leftover,fluid,required)) break;
+            ItemStack result = FillingBySpout.fillItem(level, required, leftover, fluid);
+            if (leftover.getCount() != beforeCount - 1 || beforeFluid - fluid.getAmount() != required) return;
+            if (!result.isEmpty()) {
+                for (ItemStack existing : results) {
+                    if (!ItemStack.isSameItemSameComponents(existing,result)) continue;
+                    int moved = Math.min(result.getCount(),Math.max(0,existing.getMaxStackSize()-existing.getCount()));
+                    existing.grow(moved);result.shrink(moved);
+                    if (result.isEmpty()) break;
+                }
+                while (!result.isEmpty()) results.add(result.split(Math.min(result.getCount(),result.getMaxStackSize())));
+            }
+        }
+        int consumed = plan.offered().getAmount() - fluid.getAmount();
+        if (consumed <= 0) return;
+        FluidStack request = plan.offered().copyWithAmount(consumed);
         FluidStack confirmed = plan.source().drain(request.copy(), FluidAction.SIMULATE);
         if (!FluidStack.isSameFluidSameComponents(confirmed, request) || confirmed.getAmount() < request.getAmount()) return;
         FluidStack actual = plan.source().drain(request.copy(), FluidAction.EXECUTE);
@@ -172,12 +189,16 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
         handler.handleProcessingOnAllItems(current -> {
             if (committed[0] || current != item || !ItemStack.matches(current.stack, original)) return null;
             current.clearFanProcessingData();
-            var output = current.copy();
-            output.stack = result;
+            var outputs = new java.util.ArrayList<TransportedItemStack>();
+            for (ItemStack result : results) {
+                var output = current.copy();
+                output.stack = result;
+                outputs.add(output);
+            }
             var remaining = current.copy();
             remaining.stack = leftover;
             committed[0] = true;
-            return TransportedResult.convertToAndLeaveHeld(result.isEmpty() ? List.of() : List.of(output),
+            return TransportedResult.convertToAndLeaveHeld(outputs,
                 leftover.isEmpty() ? null : remaining);
         });
         if (committed[0]) splash(actual, worldPosition.getY() - handler.getPos().getY());

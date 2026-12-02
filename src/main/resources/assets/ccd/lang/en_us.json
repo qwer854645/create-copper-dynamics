@@ -382,7 +382,7 @@
   "block.ccd.faucet.tooltip.condition1": "When powered by Redstone",
   "block.ccd.faucet.tooltip.behaviour1": "_Pauses_ pouring.",
   "block.ccd.smart_faucet.tooltip.condition1": "When filling items",
-  "block.ccd.smart_faucet.tooltip.behaviour1": "Place a Depot or Belt _one or two blocks below_.",
+  "block.ccd.smart_faucet.tooltip.behaviour1": "Place a Depot or Belt _one or two blocks below_. Each filling cycle _processes the stack in bulk_ as far as the available fluid allows.",
   "block.ccd.smart_faucet.tooltip.control1": "Hold R-Click on the front filter slot",
   "block.ccd.smart_faucet.tooltip.action1": "Selects _Fluid Filter_ or _Output Filter_. A short click sets a sample.",
   "block.ccd.fluid_access_port.tooltip.condition1": "When powered by Redstone",
