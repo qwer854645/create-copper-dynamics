@@ -42,7 +42,7 @@ public final class SmartFluidHatchBlockEntity extends FluidHatchBlockEntity {
         for (int tank = 0; tank < target.getTanks(); tank++) {
             FluidStack sample = target.getFluidInTank(tank).copy();
             if (sample.isEmpty() || !acceptsFluid(sample)) continue;
-            FluidStack wanted = sample.copyWithAmount(Math.min(amount, sample.getAmount()));
+            FluidStack wanted = sample.copyWithAmount(amount);
             FluidStack planned = target.drain(wanted.copy(), FluidAction.SIMULATE);
             if (planned.isEmpty() || !FluidStack.isSameFluidSameComponents(wanted, planned) || !acceptsFluid(planned)) continue;
             if (action.simulate()) return planned;

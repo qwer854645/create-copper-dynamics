@@ -57,7 +57,8 @@ public class FaucetBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
             public int fill(FluidStack fluid,FluidAction action){return 0;}
             public FluidStack drain(FluidStack fluid,FluidAction action){var current=inputHandler();return current!=null&&enabled()&&allowContainerTransfer()&&acceptsFluid(fluid)?current.drain(fluid,action):FluidStack.EMPTY;}
             public FluidStack drain(int amount,FluidAction action){
-                for(int i=0;i<getTanks();i++){var sample=getFluidInTank(i);if(!sample.isEmpty()){var result=drain(sample.copyWithAmount(Math.min(amount,sample.getAmount())),action);if(!result.isEmpty())return result;}}
+                if(amount<=0)return FluidStack.EMPTY;
+                for(int i=0;i<getTanks();i++){var sample=getFluidInTank(i);if(!sample.isEmpty()){var result=drain(sample.copyWithAmount(amount),action);if(!result.isEmpty())return result;}}
                 return FluidStack.EMPTY;
             }
         });
