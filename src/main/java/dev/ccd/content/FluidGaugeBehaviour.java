@@ -20,6 +20,13 @@ import dev.ccd.CopperDynamics;
  * RequestPromiseQueue and request distribution. Only units and filter conversion differ. */
 public final class FluidGaugeBehaviour extends FactoryPanelBehaviour {
     public FluidGaugeBehaviour(FluidGaugeBlockEntity be, PanelSlot slot) { super(be, slot); }
+    @Override public ItemStack getFilter() {
+        var stack=super.getFilter();
+        // Older saves can retain a fluid placeholder without a fluid component.
+        // Treat it as an empty slot rather than rendering its unconfigured icon.
+        return stack.getItem() instanceof FluidStockItem && FluidStockItem.fluid(stack).isEmpty()
+            ?ItemStack.EMPTY:stack;
+    }
     @Override public void tick() {
         if(!dev.ccd.CCDFeatures.enabled(blockEntity.getBlockState()))return;
         super.tick();
