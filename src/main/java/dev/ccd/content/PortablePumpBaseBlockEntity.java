@@ -37,11 +37,4 @@ public class PortablePumpBaseBlockEntity extends PumpBlockEntity {
             } else stroke+=(0-stroke)*.25f;
         }
     }
-    @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip,boolean sneaking) {
-        super.addToGoggleTooltip(tooltip,sneaking);
-        dev.ccd.CCDTooltip.heading(tooltip,"ccd.goggles.pumping");
-        dev.ccd.CCDTooltip.stat(tooltip,"ccd.goggles.target_flow",dev.ccd.CCDTooltip.number(targetFlow()).append(net.minecraft.network.chat.Component.translatable("ccd.unit.flow")));
-        if(sneaking)dev.ccd.CCDTooltip.stat(tooltip,"ccd.goggles.range",dev.ccd.CCDTooltip.number(targetRange()).append(net.minecraft.network.chat.Component.translatable("ccd.unit.blocks")));
-        return true;
-    }
 }

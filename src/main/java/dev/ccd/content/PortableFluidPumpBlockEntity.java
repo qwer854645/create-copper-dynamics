@@ -92,8 +92,4 @@ public final class PortableFluidPumpBlockEntity extends PortablePumpBaseBlockEnt
         manualTicks=Math.clamp(tag.getInt("ManualTicks"),0,10);backwards=tag.getBoolean("ManualBackwards");
         super.read(tag,registries,packet);
     }
-    @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip,boolean sneaking) {
-        super.addToGoggleTooltip(tooltip,sneaking);
-        return true;
-    }
 }
