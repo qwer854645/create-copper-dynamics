@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "SmartTankThresholdMixin",
+    "VaultThresholdMixin",
     "FluidRecipeCatalystMixin",
     "PonderPipeVirtualAccessor",
     "TankBurnerStockKeeperMixin",

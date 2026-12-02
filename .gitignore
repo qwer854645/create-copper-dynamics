@@ -7,6 +7,7 @@ runs/
 __pycache__/
 *.pyc
 outputs/
+src/main/java/dev/ccd/gametest/VaultThresholdLocalTests.java
 # Local verification added during release preparation; retain on disk only.
 src/main/java/dev/ccd/gametest/CreativeDeliveryRecoveryTests.java
 src/main/java/dev/ccd/gametest/DisplaySourceTests.java
