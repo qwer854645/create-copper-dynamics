@@ -99,7 +99,7 @@
   "item.ccd.slime_bucket": "史莱姆流体桶",
   "item.ccd.slime_bucket.tooltip.summary": "用于_批量粘接_的流体介质。",
   "item.ccd.slime_bucket.tooltip.condition1": "用于气流加工时",
-  "item.ccd.slime_bucket.tooltip.behaviour1": "鼓风机或雾化器将物品加工为其与_粘液球_合成的产物，无需额外提供粘液球。",
+  "item.ccd.slime_bucket.tooltip.behaviour1": "鼓风机吹过流体或装入雾化器后提供加工，将物品转化为其与_粘液球_合成的产物。",
   "ccd.goggles.flow": "流量：",
   "ccd.goggles.connections": "接口配置：",
   "ccd.goggles.no_connections": "未设置接口",

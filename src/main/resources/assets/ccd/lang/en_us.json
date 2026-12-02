@@ -99,7 +99,7 @@
   "item.ccd.slime_bucket": "Slime Fluid Bucket",
   "item.ccd.slime_bucket.tooltip.summary": "A fluid medium for _bulk gluing_.",
   "item.ccd.slime_bucket.tooltip.condition1": "For airflow processing",
-  "item.ccd.slime_bucket.tooltip.behaviour1": "Fans or Atomizers process items into their crafting result with a _Slimeball_, without additional Slimeballs.",
+  "item.ccd.slime_bucket.tooltip.behaviour1": "Provides processing when a Fan blows through the fluid or when supplied to an Atomizer, converting items into their crafting result with a _Slimeball_.",
   "ccd.goggles.flow": "Flow Rate:",
   "ccd.goggles.connections": "Port Configuration:",
   "ccd.goggles.no_connections": "No connections configured",
