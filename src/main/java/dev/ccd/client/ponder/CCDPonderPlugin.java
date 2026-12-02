@@ -31,6 +31,7 @@ public final class CCDPonderPlugin implements PonderPlugin {
         group(helper,KINETIC_APPLIANCES,"booster_pump","turning_booster_pump","vertical_turning_booster_pump","bidirectional_fluid_pump","redstone_fluid_pump","portable_fluid_pump","buffer_pump","omni_pump","fluid_arm","fluid_atomizer");
         group(helper,REDSTONE,"redstone_fluid_valve","three_way_valve","redstone_fluid_pump");
         group(helper,CREATIVE,"creative_delivery_fluid_tank");
+        group(helper,DISPLAY_SOURCES,"flow_meter","fluid_gauge");
         group(helper,THRESHOLD_SWITCH_TARGETS,"smart_fluid_tank","horizontal_smart_fluid_tank","fluid_source_vault","fluid_basin","buffer_pump","fluid_atomizer","tank_blaze_burner","creative_delivery_fluid_tank","fluid_access_port","fluid_bridge","fluid_packager","fluid_repackager");
         group(helper,ARM_TARGETS,"tank_blaze_burner","fluid_basin");
         group(helper,FLUIDS,"fluid_packager","fluid_repackager","fluid_gauge");
