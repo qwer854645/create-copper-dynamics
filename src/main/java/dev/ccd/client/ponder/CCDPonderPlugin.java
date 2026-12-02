@@ -40,10 +40,11 @@ public final class CCDPonderPlugin implements PonderPlugin {
         return switch(item) {
             case "fluid_packager","fluid_repackager","fluid_gauge" -> new String[]{"logistics"};
             case "tank_blaze_burner","fluid_atomizer" -> new String[]{"processing"};
-            case "fluid_arm" -> new String[]{"processing","logistics","storage"};
+            case "fluid_arm" -> new String[]{"processing","transport"};
             case "faucet","smart_faucet" -> new String[]{"processing","transport"};
-            case "copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage" -> new String[]{"collection","storage"};
-            case "buffer_pump","creative_delivery_fluid_tank","fluid_transmitter","fluid_access_port","fluid_bridge" -> new String[]{"transport","storage"};
+            case "copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage" -> new String[]{"collection"};
+            case "fluid_transmitter" -> new String[]{"transport"};
+            case "buffer_pump","creative_delivery_fluid_tank","fluid_access_port","fluid_bridge" -> new String[]{"transport","storage"};
             case "fluid_basin" -> new String[]{"storage","processing"};
             case "fluid_source_vault","fluid_hatch","smart_fluid_hatch","smart_fluid_tank","horizontal_smart_fluid_tank" -> new String[]{"storage"};
             default -> new String[]{"transport"};

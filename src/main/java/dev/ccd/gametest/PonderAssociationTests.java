@@ -23,6 +23,30 @@ public class PonderAssociationTests {
             return null;
         });
         var plugin=new CCDPonderPlugin();plugin.registerTags(tags);
+        var expected=Map.ofEntries(
+            Map.entry("fluid_arm",Set.of("processing","transport")),
+            Map.entry("fluid_transmitter",Set.of("transport")),
+            Map.entry("buffer_pump",Set.of("transport","storage")),
+            Map.entry("creative_delivery_fluid_tank",Set.of("transport","storage")),
+            Map.entry("fluid_access_port",Set.of("transport","storage")),
+            Map.entry("fluid_bridge",Set.of("transport","storage")),
+            Map.entry("fluid_basin",Set.of("storage","processing")),
+            Map.entry("smart_faucet",Set.of("processing","transport")),
+            Map.entry("copper_collection_grate",Set.of("collection")),
+            Map.entry("smart_collection_grate",Set.of("collection")),
+            Map.entry("copper_water_basin",Set.of("collection")),
+            Map.entry("copper_water_supply",Set.of("collection")),
+            Map.entry("wire_mesh_lava_cage",Set.of("collection")),
+            Map.entry("fluid_packager",Set.of("logistics")),
+            Map.entry("fluid_repackager",Set.of("logistics")),
+            Map.entry("fluid_gauge",Set.of("logistics")));
+        for(var entry:expected.entrySet()){
+            if(!dev.ccd.CCDFeatures.enabled(entry.getKey()))continue;
+            var id=ResourceLocation.fromNamespaceAndPath("ccd",entry.getKey());
+            var actual=new HashSet<String>();
+            for(var category:members.getOrDefault(id,Set.of()))actual.add(category.getPath());
+            h.assertTrue(actual.equals(entry.getValue()),"Incorrect functional categories: "+id+" / "+actual);
+        }
         var scenes=(PonderSceneRegistrationHelper<ResourceLocation>)Proxy.newProxyInstance(PonderSceneRegistrationHelper.class.getClassLoader(),new Class<?>[]{PonderSceneRegistrationHelper.class},(proxy,method,args)->{
             if(method.getName().equals("addStoryBoard")){
                 var item=(ResourceLocation)args[0];var related=(ResourceLocation[])args[3];
