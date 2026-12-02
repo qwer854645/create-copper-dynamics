@@ -455,6 +455,7 @@ public final class CopperDynamics {
         MENUS.register(bus);
         bus.addListener(dev.ccd.filter.FluidFilterPacket::register);
         ARM_POINTS.register(bus);
+        dev.ccd.compat.CCDDisplaySources.register(bus);
         FAN_TYPES.register(bus);
         EFFECTS.register(bus);
         RECIPE_TYPES.register(bus);
@@ -527,6 +528,7 @@ public final class CopperDynamics {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(dev.ccd.compat.CCDDisplaySources::setup);
         event.enqueueWork(()->{
             com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour.REGISTRY.register(TANK_BURNER.get(),
                 new com.simibubi.create.api.behaviour.interaction.ConductorBlockInteractionBehavior.BlazeBurner(){

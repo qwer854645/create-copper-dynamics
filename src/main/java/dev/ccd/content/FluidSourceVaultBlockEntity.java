@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 public final class FluidSourceVaultBlockEntity extends BlockEntity implements com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation {
     public boolean dismantling,creativeRemoval;
     private boolean infinite;
+    public boolean isInfinite(){return infinite;}
     public static int threshold(){long blocks=com.simibubi.create.infrastructure.config.AllConfigs.server().fluids.hosePulleyBlockThreshold.get();return (int)Math.clamp(Math.max(1,blocks)*1000L,1000,Integer.MAX_VALUE);}
     public static boolean eligible(net.minecraft.world.level.material.Fluid fluid){var config=com.simibubi.create.infrastructure.config.AllConfigs.server().fluids;return config.hosePulleyBlockThreshold.get()!=-1&&config.bottomlessFluidMode.get().test(fluid);}
     private boolean available(){return level!=null&&dev.ccd.CCDFeatures.enabled(getBlockState())&&FluidSourceVaultBlock.controller(level,worldPosition)==this;}

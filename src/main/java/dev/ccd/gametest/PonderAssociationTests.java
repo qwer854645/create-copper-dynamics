@@ -17,7 +17,8 @@ public class PonderAssociationTests {
             com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.HIGH_LOGISTICS,
             com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.KINETIC_APPLIANCES,
             com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.REDSTONE,
-            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.CREATIVE);
+            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.CREATIVE,
+            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.DISPLAY_SOURCES);
         var members=new HashMap<ResourceLocation,Set<ResourceLocation>>();
         var tags=(PonderTagRegistrationHelper<ResourceLocation>)Proxy.newProxyInstance(PonderTagRegistrationHelper.class.getClassLoader(),new Class<?>[]{PonderTagRegistrationHelper.class},(proxy,method,args)->{
             h.assertTrue(!method.getName().equals("registerTag"),"CCD must not create custom categories");
@@ -51,7 +52,8 @@ public class PonderAssociationTests {
             if(!dev.ccd.CCDFeatures.enabled(entry.getKey()))continue;
             var id=ResourceLocation.fromNamespaceAndPath("ccd",entry.getKey());
             var actual=new HashSet<String>();
-            for(var category:members.getOrDefault(id,Set.of()))actual.add(category.getPath());
+            for(var category:members.getOrDefault(id,Set.of()))
+                if(!category.equals(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.DISPLAY_SOURCES))actual.add(category.getPath());
             h.assertTrue(actual.equals(entry.getValue()),"Incorrect functional categories: "+id+" / "+actual);
         }
         var scenes=(PonderSceneRegistrationHelper<ResourceLocation>)Proxy.newProxyInstance(PonderSceneRegistrationHelper.class.getClassLoader(),new Class<?>[]{PonderSceneRegistrationHelper.class},(proxy,method,args)->{
