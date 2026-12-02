@@ -5,49 +5,45 @@ import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
+import static com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.*;
 
 public final class CCDPonderPlugin implements PonderPlugin {
     @Override public String getModId() { return CopperDynamics.ID; }
     @Override public void registerTags(PonderTagRegistrationHelper<ResourceLocation> helper) {
-        group(helper,"transport","Fluid Transport","Pumps, pipes and flow control","booster_pump",
+        group(helper,FLUIDS,
             "booster_pump","turning_booster_pump","vertical_turning_booster_pump","bidirectional_fluid_pump","redstone_fluid_pump","portable_fluid_pump","buffer_pump","omni_pump","fluid_transmitter","flow_meter","redstone_fluid_valve","three_way_valve");
-        group(helper,"storage","Fluid Storage","Storage and container access","smart_fluid_tank",
+        group(helper,FLUIDS,
             "smart_fluid_tank","horizontal_smart_fluid_tank","fluid_source_vault","fluid_basin","creative_delivery_fluid_tank","fluid_hatch","smart_fluid_hatch","fluid_access_port","fluid_bridge","copper_bucket","brass_bucket");
-        group(helper,"logistics","Fluid Logistics","Packaging, orders and stock replenishment","fluid_packager",
+        group(helper,HIGH_LOGISTICS,
             "fluid_packager","fluid_repackager","fluid_gauge","fluid_stock","fluid_package","composite_package");
-        group(helper,"processing","Fluid Processing","Filling, atomizing and heating","fluid_atomizer",
+        group(helper,FLUIDS,
             "fluid_atomizer","fluid_arm","faucet","smart_faucet","tank_blaze_burner","haunting_bucket","slime_bucket","quicksand_bucket","seething_reagent_bucket","enriching_reagent_bucket","soul_stripping_reagent_bucket","explosive_slurry_bucket","resonant_solution_bucket","sculk_suspension_bucket","purifying_solution_bucket","withering_fluid_bucket","conduit_energy_fluid_bucket","moss_suspension_bucket","tear_solution_bucket","corrupting_fluid_bucket","smoking_fluid_bucket");
-        group(helper,"collection","Fluid Collection","Collecting fluids and supplying water or lava","copper_collection_grate",
+        group(helper,FLUIDS,
             "copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage");
-        for(String item:new String[]{"fluid_filter","fluid_attribute_filter"})
-            for(String category:new String[]{"transport","storage","processing","collection"})member(helper,item,category);
-        // Cross-functional devices use the same categories here and on their storyboards.
-        for(String item:new String[]{"buffer_pump","creative_delivery_fluid_tank","fluid_transmitter","fluid_access_port","fluid_bridge","fluid_basin","fluid_arm","faucet","smart_faucet","copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage"})
-            for(String category:categories(item))member(helper,item,category);
-        for(var variant:dev.ccd.content.MetalPackages.VARIANTS)member(helper,variant.id(),"logistics");
-        member(helper,"copper_package_lemon","logistics");
-        if(dev.ccd.CCDFeatures.enabled("powder_snow"))helper.addTagToComponent(ResourceLocation.withDefaultNamespace("powder_snow_bucket"),id("processing"));
+        group(helper,FLUIDS,"fluid_filter","fluid_attribute_filter");
+        group(helper,KINETIC_APPLIANCES,"booster_pump","turning_booster_pump","vertical_turning_booster_pump","bidirectional_fluid_pump","redstone_fluid_pump","portable_fluid_pump","buffer_pump","omni_pump","fluid_arm","fluid_atomizer");
+        group(helper,REDSTONE,"redstone_fluid_valve","three_way_valve","redstone_fluid_pump");
+        group(helper,CREATIVE,"creative_delivery_fluid_tank");
+        group(helper,FLUIDS,"fluid_packager","fluid_repackager","fluid_gauge","fluid_stock","fluid_package","composite_package");
+        for(var variant:dev.ccd.content.MetalPackages.VARIANTS){member(helper,variant.id(),HIGH_LOGISTICS);member(helper,variant.id(),FLUIDS);}
+        member(helper,"copper_package_lemon",HIGH_LOGISTICS);
+        member(helper,"copper_package_lemon",FLUIDS);
+        if(dev.ccd.CCDFeatures.enabled("powder_snow"))helper.addTagToComponent(ResourceLocation.withDefaultNamespace("powder_snow_bucket"),FLUIDS);
     }
-    private static void group(PonderTagRegistrationHelper<ResourceLocation> helper,String name,String title,String description,String icon,String... items) {
-        helper.registerTag(id(name)).title(title).description(description)
-            .item(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id(icon))).addToIndex().register();
-        for(String item:items)member(helper,item,name);
+    private static void group(PonderTagRegistrationHelper<ResourceLocation> helper,ResourceLocation tag,String... items) {
+        for(String item:items)member(helper,item,tag);
     }
-    private static void member(PonderTagRegistrationHelper<ResourceLocation> helper,String item,String category) {
-        if(dev.ccd.CCDFeatures.enabled(item))helper.addTagToComponent(id(item),id(category));
+    private static void member(PonderTagRegistrationHelper<ResourceLocation> helper,String item,ResourceLocation category) {
+        if(dev.ccd.CCDFeatures.enabled(item))helper.addTagToComponent(id(item),category);
     }
-    private static String[] categories(String item) {
+    private static ResourceLocation[] categories(String item) {
         return switch(item) {
-            case "fluid_packager","fluid_repackager","fluid_gauge" -> new String[]{"logistics"};
-            case "tank_blaze_burner","fluid_atomizer" -> new String[]{"processing"};
-            case "fluid_arm" -> new String[]{"processing","transport"};
-            case "faucet","smart_faucet" -> new String[]{"processing","transport"};
-            case "copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage" -> new String[]{"collection"};
-            case "fluid_transmitter" -> new String[]{"transport"};
-            case "buffer_pump","creative_delivery_fluid_tank","fluid_access_port","fluid_bridge" -> new String[]{"transport","storage"};
-            case "fluid_basin" -> new String[]{"storage","processing"};
-            case "fluid_source_vault","fluid_hatch","smart_fluid_hatch","smart_fluid_tank","horizontal_smart_fluid_tank" -> new String[]{"storage"};
-            default -> new String[]{"transport"};
+            case "fluid_packager","fluid_repackager","fluid_gauge" -> new ResourceLocation[]{FLUIDS,HIGH_LOGISTICS};
+            case "creative_delivery_fluid_tank" -> new ResourceLocation[]{FLUIDS,CREATIVE};
+            case "redstone_fluid_pump" -> new ResourceLocation[]{FLUIDS,KINETIC_APPLIANCES,REDSTONE};
+            case "redstone_fluid_valve","three_way_valve" -> new ResourceLocation[]{FLUIDS,REDSTONE};
+            case "booster_pump","turning_booster_pump","vertical_turning_booster_pump","bidirectional_fluid_pump","portable_fluid_pump","buffer_pump","omni_pump","fluid_arm","fluid_atomizer" -> new ResourceLocation[]{FLUIDS,KINETIC_APPLIANCES};
+            default -> new ResourceLocation[]{FLUIDS};
         };
     }
     @Override public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
@@ -89,6 +85,6 @@ public final class CCDPonderPlugin implements PonderPlugin {
     private static void scene(PonderSceneRegistrationHelper<ResourceLocation> helper,String template,
         net.createmod.ponder.api.scene.PonderStoryBoard storyboard,String... items) {
         for(String item:items) if(dev.ccd.CCDFeatures.enabled(item))helper.addStoryBoard(id(item),template,storyboard,
-            java.util.Arrays.stream(categories(item)).map(CCDPonderPlugin::id).toArray(ResourceLocation[]::new));
+            categories(item));
     }
 }

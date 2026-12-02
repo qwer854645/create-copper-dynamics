@@ -980,15 +980,5 @@
   "ccd.ponder.fluid_faucets.text_9": "红石信号会同时暂停两种龙头的倾倒和物品注液",
   "ccd.ponder.fluid_faucets.text_10": "移除信号后恢复工作，手柄仍保持开启",
   "block.ccd.fluid_atomizer.tooltip.condition3": "加工物品时",
-  "block.ccd.fluid_atomizer.tooltip.behaviour3": "加工速度为鼓风机的_两倍_。",
-  "ccd.ponder.tag.transport": "流体输送",
-  "ccd.ponder.tag.transport.description": "泵送、管道与流向控制",
-  "ccd.ponder.tag.storage": "流体储存",
-  "ccd.ponder.tag.storage.description": "储存与容器访问",
-  "ccd.ponder.tag.logistics": "流体物流",
-  "ccd.ponder.tag.logistics.description": "打包、订单与库存补货",
-  "ccd.ponder.tag.processing": "流体加工",
-  "ccd.ponder.tag.processing.description": "注液、雾化与供热",
-  "ccd.ponder.tag.collection": "流体收集",
-  "ccd.ponder.tag.collection.description": "流体收集与水、熔岩供应"
+  "block.ccd.fluid_atomizer.tooltip.behaviour3": "加工速度为鼓风机的_两倍_。"
 }

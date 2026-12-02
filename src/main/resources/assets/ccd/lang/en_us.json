@@ -980,15 +980,5 @@
   "ccd.ponder.fluid_faucets.text_9": "A Redstone Signal pauses pouring and item filling on both Faucets",
   "ccd.ponder.fluid_faucets.text_10": "Remove the signal to resume; the handles stay open",
   "block.ccd.fluid_atomizer.tooltip.condition3": "When processing items",
-  "block.ccd.fluid_atomizer.tooltip.behaviour3": "Processes items at _twice_ the speed of an Encased Fan.",
-  "ccd.ponder.tag.transport": "Fluid Transport",
-  "ccd.ponder.tag.transport.description": "Pumps, pipes and flow control",
-  "ccd.ponder.tag.storage": "Fluid Storage",
-  "ccd.ponder.tag.storage.description": "Storage and container access",
-  "ccd.ponder.tag.logistics": "Fluid Logistics",
-  "ccd.ponder.tag.logistics.description": "Packaging, orders and stock replenishment",
-  "ccd.ponder.tag.processing": "Fluid Processing",
-  "ccd.ponder.tag.processing.description": "Filling, atomizing and heating",
-  "ccd.ponder.tag.collection": "Fluid Collection",
-  "ccd.ponder.tag.collection.description": "Collecting fluids and supplying water or lava"
+  "block.ccd.fluid_atomizer.tooltip.behaviour3": "Processes items at _twice_ the speed of an Encased Fan."
 }

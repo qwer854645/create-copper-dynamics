@@ -13,33 +13,40 @@ public class PonderAssociationTests {
     @SuppressWarnings("unchecked")
     @GameTest(template="empty")
     public static void publicComponentsAndStoryboardsHaveRelatedEntries(GameTestHelper h) {
-        var categories=new HashSet<ResourceLocation>();
+        var categories=Set.of(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.FLUIDS,
+            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.HIGH_LOGISTICS,
+            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.KINETIC_APPLIANCES,
+            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.REDSTONE,
+            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.CREATIVE);
         var members=new HashMap<ResourceLocation,Set<ResourceLocation>>();
-        var tagBuilder=(TagBuilder)Proxy.newProxyInstance(TagBuilder.class.getClassLoader(),new Class<?>[]{TagBuilder.class},
-            (proxy,method,args)->method.getReturnType()==void.class?null:proxy);
         var tags=(PonderTagRegistrationHelper<ResourceLocation>)Proxy.newProxyInstance(PonderTagRegistrationHelper.class.getClassLoader(),new Class<?>[]{PonderTagRegistrationHelper.class},(proxy,method,args)->{
-            if(method.getName().equals("registerTag")){categories.add((ResourceLocation)args[0]);return tagBuilder;}
-            if(method.getName().equals("addTagToComponent"))members.computeIfAbsent((ResourceLocation)args[0],k->new HashSet<>()).add((ResourceLocation)args[1]);
+            h.assertTrue(!method.getName().equals("registerTag"),"CCD must not create custom categories");
+            if(method.getName().equals("addTagToComponent")){
+                h.assertTrue(categories.contains((ResourceLocation)args[1]),"Unexpected non-native category");
+                members.computeIfAbsent((ResourceLocation)args[0],k->new HashSet<>()).add((ResourceLocation)args[1]);
+            }
             return null;
         });
         var plugin=new CCDPonderPlugin();plugin.registerTags(tags);
         var expected=Map.ofEntries(
-            Map.entry("fluid_arm",Set.of("processing","transport")),
-            Map.entry("fluid_transmitter",Set.of("transport")),
-            Map.entry("buffer_pump",Set.of("transport","storage")),
-            Map.entry("creative_delivery_fluid_tank",Set.of("transport","storage")),
-            Map.entry("fluid_access_port",Set.of("transport","storage")),
-            Map.entry("fluid_bridge",Set.of("transport","storage")),
-            Map.entry("fluid_basin",Set.of("storage","processing")),
-            Map.entry("smart_faucet",Set.of("processing","transport")),
-            Map.entry("copper_collection_grate",Set.of("collection")),
-            Map.entry("smart_collection_grate",Set.of("collection")),
-            Map.entry("copper_water_basin",Set.of("collection")),
-            Map.entry("copper_water_supply",Set.of("collection")),
-            Map.entry("wire_mesh_lava_cage",Set.of("collection")),
-            Map.entry("fluid_packager",Set.of("logistics")),
-            Map.entry("fluid_repackager",Set.of("logistics")),
-            Map.entry("fluid_gauge",Set.of("logistics")));
+            Map.entry("fluid_arm",Set.of("fluids","kinetic_appliances")),
+            Map.entry("fluid_transmitter",Set.of("fluids")),
+            Map.entry("buffer_pump",Set.of("fluids","kinetic_appliances")),
+            Map.entry("creative_delivery_fluid_tank",Set.of("fluids","creative")),
+            Map.entry("fluid_access_port",Set.of("fluids")),
+            Map.entry("fluid_bridge",Set.of("fluids")),
+            Map.entry("fluid_basin",Set.of("fluids")),
+            Map.entry("smart_faucet",Set.of("fluids")),
+            Map.entry("redstone_fluid_valve",Set.of("fluids","redstone")),
+            Map.entry("redstone_fluid_pump",Set.of("fluids","kinetic_appliances","redstone")),
+            Map.entry("copper_collection_grate",Set.of("fluids")),
+            Map.entry("smart_collection_grate",Set.of("fluids")),
+            Map.entry("copper_water_basin",Set.of("fluids")),
+            Map.entry("copper_water_supply",Set.of("fluids")),
+            Map.entry("wire_mesh_lava_cage",Set.of("fluids")),
+            Map.entry("fluid_packager",Set.of("fluids","high_logistics")),
+            Map.entry("fluid_repackager",Set.of("fluids","high_logistics")),
+            Map.entry("fluid_gauge",Set.of("fluids","high_logistics")));
         for(var entry:expected.entrySet()){
             if(!dev.ccd.CCDFeatures.enabled(entry.getKey()))continue;
             var id=ResourceLocation.fromNamespaceAndPath("ccd",entry.getKey());
