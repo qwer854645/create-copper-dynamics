@@ -23,7 +23,13 @@ public final class TankLiquidFuels {
         if(amount<1||amount>4000||ticks<1||ticks>10000)throw new IllegalArgumentException("Fuel amount/ticks outside reservoir or heat capacity");
         return new Rule(id,exact?ResourceLocation.parse(input.get("fluid").getAsString()):null,
             exact?null:TagKey.create(Registries.FLUID,ResourceLocation.parse(input.get("tag").getAsString())),amount,ticks,
-            json.has("superheated")&&json.get("superheated").getAsBoolean(),json.has("priority")?integer(json,"priority"):0);
+            booleanValue(json,"superheated",false),json.has("priority")?integer(json,"priority"):0);
+    }
+    private static boolean booleanValue(JsonObject json,String key,boolean fallback){
+        if(!json.has(key))return fallback;
+        var value=json.get(key);
+        if(!value.isJsonPrimitive()||!value.getAsJsonPrimitive().isBoolean())throw new IllegalArgumentException(key+" must be a boolean");
+        return value.getAsBoolean();
     }
     private static int integer(JsonObject json,String key){
         var value=json.get(key);
@@ -37,7 +43,7 @@ public final class TankLiquidFuels {
             for(var entry:resources.listResources("tank_liquid_fuels",id->id.getPath().endsWith(".json")).entrySet()){
                 try(var reader=entry.getValue().openAsReader()){
                     var json=JsonParser.parseReader(reader).getAsJsonObject();
-                    if(json.has("enabled")&&!json.get("enabled").getAsBoolean())continue;
+                    if(!booleanValue(json,"enabled",true))continue;
                     loaded.add(parse(entry.getKey(),json));
                 }catch(Exception error){org.slf4j.LoggerFactory.getLogger("CCD-Tank-Fuels").error("Invalid liquid fuel {}",entry.getKey(),error);}
             }

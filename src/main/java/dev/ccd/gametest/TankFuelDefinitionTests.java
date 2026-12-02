@@ -8,6 +8,20 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class TankFuelDefinitionTests {
+    @GameTest(template="empty") public static void liquidFuelRejectsNonBooleanHeatFlags(GameTestHelper h){
+        var id=ResourceLocation.fromNamespaceAndPath("ccd","fuel_boolean_test");
+        for(var value:java.util.List.of("1","0","\"true\"","null","[]","{}")){
+            var json=JsonParser.parseString("{\"input\":{\"tag\":\"c:diesel\",\"amount\":100},\"burn_time\":2400,\"superheated\":"+value+"}").getAsJsonObject();
+            boolean rejected=false;
+            try{TankLiquidFuels.parse(id,json);}catch(IllegalArgumentException error){rejected=true;}
+            h.assertTrue(rejected,"Invalid superheated flag accepted: "+value);
+        }
+        for(boolean hot:new boolean[]{false,true}){
+            var json=JsonParser.parseString("{\"input\":{\"tag\":\"c:diesel\",\"amount\":100},\"burn_time\":2400,\"superheated\":"+hot+"}").getAsJsonObject();
+            h.assertTrue(TankLiquidFuels.parse(id,json).hot()==hot,"Boolean heat flag changed");
+        }
+        h.succeed();
+    }
     @GameTest(template="empty") public static void liquidFuelRejectsFractionalAndOverflowingNumbers(GameTestHelper h){
         var id=ResourceLocation.fromNamespaceAndPath("ccd","fuel_definition_test");
         for(var number:java.util.List.of("0.5","1.5","4294967297","1e100","\"100\"")){
