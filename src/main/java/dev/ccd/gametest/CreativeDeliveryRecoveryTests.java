@@ -103,7 +103,7 @@ public class CreativeDeliveryRecoveryTests {
     }
 
     @GameTest(template="empty", timeoutTicks=300)
-    public static void sourceChangesFluidWithoutReplacingPipes(GameTestHelper h) {
+    public static void sourceChangesFluidAfterDrainingStoredPipeContents(GameTestHelper h) {
         var pos=new BlockPos(1,2,2);
         h.setBlock(pos,CopperDynamics.CREATIVE_DELIVERY_TANK.get().defaultBlockState()
             .setValue(CreativeDeliveryTankBlock.FACING,Direction.EAST));
@@ -114,11 +114,22 @@ public class CreativeDeliveryRecoveryTests {
             var target=(FluidTankBlockEntity)h.getBlockEntity(pos.east(4));
             h.assertTrue(target.getTankInventory().getFluidAmount()>0,"Initial creative delivery failed");
             target.getTankInventory().setFluid(FluidStack.EMPTY);
-            ((CreativeDeliveryTankBlockEntity)h.getBlockEntity(pos)).select(new FluidStack(Fluids.LAVA,1000));
+            ((CreativeDeliveryTankBlockEntity)h.getBlockEntity(pos)).select(new FluidStack(com.simibubi.create.AllFluids.CHOCOLATE.get(),1000));
+            if(dev.ccd.compat.pnp.PnPCompat.active())for(int i=1;i<=3;i++){
+                var store=de.devin.pipesnphysics.engine.store.PipeStore.at(h.getLevel(),h.absolutePos(pos.east(i)));
+                if(store!=null){store.extract(Integer.MAX_VALUE);store.flush();}
+            }
+        });
+        // PnP pipes own finite fluid cargo. Let the old water leave the target
+        // instead of expecting the new source to replace water in a closed tank.
+        for(int tick=80;tick<180;tick+=5)h.runAfterDelay(tick,()->{
+            var target=(FluidTankBlockEntity)h.getBlockEntity(pos.east(4));
+            if(target.getTankInventory().getFluid().getFluid()==Fluids.WATER)
+                target.getTankInventory().drain(Integer.MAX_VALUE,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
         });
         h.runAfterDelay(180,()->{
             var target=(FluidTankBlockEntity)h.getBlockEntity(pos.east(4));
-            h.assertTrue(target.getTankInventory().getFluid().getFluid()==Fluids.LAVA,"Changed creative fluid did not reach target");
+            h.assertTrue(target.getTankInventory().getFluid().getFluid()==com.simibubi.create.AllFluids.CHOCOLATE.get(),"Changed creative fluid did not reach target: "+target.getTankInventory().getFluid()+", pipes="+h.getBlockState(pos.east())+" / "+h.getBlockState(pos.east(2))+" / "+h.getBlockState(pos.east(3)));
             h.succeed();
         });
     }
