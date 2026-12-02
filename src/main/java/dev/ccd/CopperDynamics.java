@@ -524,8 +524,6 @@ public final class CopperDynamics {
         TABS.register(bus);
         bus.addListener(this::registerCapabilities);
         bus.addListener(this::commonSetup);
-        bus.addListener((net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent event)->
-            event.enqueueWork(dev.ccd.compat.CraftedBeginningHeatCompat::setup));
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
