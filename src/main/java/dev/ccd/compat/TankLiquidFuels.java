@@ -19,11 +19,17 @@ public final class TankLiquidFuels {
         var input=json.getAsJsonObject("input");
         boolean exact=input.has("fluid");
         if(exact==input.has("tag"))throw new IllegalArgumentException("Specify exactly one fluid or tag");
-        int amount=input.get("amount").getAsInt(),ticks=json.get("burn_time").getAsInt();
+        int amount=integer(input,"amount"),ticks=integer(json,"burn_time");
         if(amount<1||amount>4000||ticks<1||ticks>10000)throw new IllegalArgumentException("Fuel amount/ticks outside reservoir or heat capacity");
         return new Rule(id,exact?ResourceLocation.parse(input.get("fluid").getAsString()):null,
             exact?null:TagKey.create(Registries.FLUID,ResourceLocation.parse(input.get("tag").getAsString())),amount,ticks,
-            json.has("superheated")&&json.get("superheated").getAsBoolean(),json.has("priority")?json.get("priority").getAsInt():0);
+            json.has("superheated")&&json.get("superheated").getAsBoolean(),json.has("priority")?integer(json,"priority"):0);
+    }
+    private static int integer(JsonObject json,String key){
+        var value=json.get(key);
+        if(value==null||!value.isJsonPrimitive()||!value.getAsJsonPrimitive().isNumber())throw new IllegalArgumentException(key+" must be an integer");
+        try{return value.getAsBigDecimal().intValueExact();}
+        catch(ArithmeticException error){throw new IllegalArgumentException(key+" must be an integer in the 32-bit range",error);}
     }
     @net.neoforged.bus.api.SubscribeEvent public static void reload(net.neoforged.neoforge.event.AddReloadListenerEvent event){
         event.addListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)resources->{
