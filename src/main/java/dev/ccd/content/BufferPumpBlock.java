@@ -14,6 +14,17 @@ public final class BufferPumpBlock extends PumpBlock {
     @Override public Direction.Axis getRotationAxis(BlockState state){return state.getValue(FACING).getAxis();}
     @Override public boolean hasShaftTowards(LevelReader level,BlockPos pos,BlockState state,Direction side){return false;}
     @Override public boolean isSmallCog(){return true;}
+    @Override public void onPlace(BlockState state,net.minecraft.world.level.Level level,BlockPos pos,BlockState old,boolean moving){
+        super.onPlace(state,level,pos,old,moving);
+        if(level.isClientSide()||old.is(this))return;
+        // A native pump only refreshes its pumping sides. This storage endpoint
+        // accepts fluid on every side, including pipes that previously ended in air.
+        for(Direction side:Direction.values()){
+            var neighbor=pos.relative(side);
+            if(level.hasChunkAt(neighbor))
+                com.simibubi.create.content.fluids.FluidPropagator.propagateChangedPipe(level,neighbor,level.getBlockState(neighbor));
+        }
+    }
     @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context){
         var state=super.getStateForPlacement(context);
         var attached=context.getClickedPos().relative(context.getClickedFace().getOpposite());

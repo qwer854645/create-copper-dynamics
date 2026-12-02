@@ -1,0 +1,107 @@
+package dev.ccd.gametest;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
+import dev.ccd.CopperDynamics;
+import dev.ccd.content.CreativeDeliveryTankBlock;
+import dev.ccd.content.CreativeDeliveryTankBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("ccd") @PrefixGameTestTemplate(false)
+public class CreativeDeliveryRecoveryTests {
+    @GameTest(template="empty", timeoutTicks=300)
+    public static void creativeSourcePlacedBeforeValveAndBufferStartsDelivery(GameTestHelper h) {
+        var pos=new BlockPos(1,2,2);
+        h.setBlock(pos,CopperDynamics.CREATIVE_DELIVERY_TANK.get().defaultBlockState()
+            .setValue(CreativeDeliveryTankBlock.FACING,Direction.EAST));
+        h.runAfterDelay(5,()->((CreativeDeliveryTankBlockEntity)h.getBlockEntity(pos)).select(new FluidStack(Fluids.WATER,1000)));
+        h.runAfterDelay(40,()->h.setBlock(pos.east(),CopperDynamics.REDSTONE_FLUID_VALVE.get().defaultBlockState()
+            .setValue(com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock.FACING,Direction.UP)
+            .setValue(com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock.AXIS_ALONG_FIRST_COORDINATE,false)));
+        h.runAfterDelay(80,()->h.setBlock(pos.east(2),CopperDynamics.BUFFER_PUMP.get().defaultBlockState()
+            .setValue(dev.ccd.content.BufferPumpBlock.FACING,Direction.EAST)));
+        h.runAfterDelay(200,()->{
+            var buffer=(dev.ccd.content.BufferPumpBlockEntity)h.getBlockEntity(pos.east(2));
+            h.assertTrue(buffer.buffer.getFluidAmount()>0,"Source placed first did not start delivery after valve and buffer were added");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="empty", timeoutTicks=300)
+    public static void creativeSourceFeedsBufferThroughReopenedRedstoneValve(GameTestHelper h) {
+        var pos=new BlockPos(1,2,2);
+        h.setBlock(pos,CopperDynamics.CREATIVE_DELIVERY_TANK.get().defaultBlockState()
+            .setValue(CreativeDeliveryTankBlock.FACING,Direction.EAST));
+        h.setBlock(pos.east(),CopperDynamics.REDSTONE_FLUID_VALVE.get().defaultBlockState()
+            .setValue(com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock.FACING,Direction.UP)
+            .setValue(com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock.AXIS_ALONG_FIRST_COORDINATE,false));
+        h.setBlock(pos.east(2),CopperDynamics.BUFFER_PUMP.get().defaultBlockState()
+            .setValue(dev.ccd.content.BufferPumpBlock.FACING,Direction.EAST));
+        h.runAfterDelay(10,()->((CreativeDeliveryTankBlockEntity)h.getBlockEntity(pos)).select(new FluidStack(Fluids.WATER,1000)));
+        h.runAfterDelay(75,()->{
+            var buffer=(dev.ccd.content.BufferPumpBlockEntity)h.getBlockEntity(pos.east(2));
+            h.assertTrue(buffer.buffer.getFluidAmount()>0,"Creative source did not feed buffer through open valve");
+            h.setBlock(pos.east().above(),Blocks.REDSTONE_BLOCK);
+        });
+        h.runAfterDelay(100,()->{
+            ((dev.ccd.content.BufferPumpBlockEntity)h.getBlockEntity(pos.east(2))).buffer.setFluid(FluidStack.EMPTY);
+            h.setBlock(pos.east().above(),Blocks.AIR);
+        });
+        h.runAfterDelay(180,()->{
+            var buffer=(dev.ccd.content.BufferPumpBlockEntity)h.getBlockEntity(pos.east(2));
+            h.assertTrue(buffer.buffer.getFluidAmount()>0,"Creative source did not resume through reopened valve");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="empty", timeoutTicks=300)
+    public static void selectedSourceRecoversAfterRemotePipeReplacement(GameTestHelper h) {
+        var pos=new BlockPos(1,2,2);
+        h.setBlock(pos,CopperDynamics.CREATIVE_DELIVERY_TANK.get().defaultBlockState()
+            .setValue(CreativeDeliveryTankBlock.FACING,Direction.EAST));
+        for(int i=1;i<=3;i++)h.setBlock(pos.east(i),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.X));
+        h.setBlock(pos.east(4),AllBlocks.FLUID_TANK.getDefaultState());
+        h.runAfterDelay(10,()->((CreativeDeliveryTankBlockEntity)h.getBlockEntity(pos)).select(new FluidStack(Fluids.WATER,1000)));
+        h.runAfterDelay(75,()->{
+            var target=(FluidTankBlockEntity)h.getBlockEntity(pos.east(4));
+            h.assertTrue(target.getTankInventory().getFluidAmount()>0,"Initial creative delivery failed");
+            h.setBlock(pos.east(2),Blocks.AIR);
+            target.getTankInventory().setFluid(FluidStack.EMPTY);
+        });
+        h.runAfterDelay(100,()->h.setBlock(pos.east(2),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.X)));
+        h.runAfterDelay(180,()->{
+            var target=(FluidTankBlockEntity)h.getBlockEntity(pos.east(4));
+            h.assertTrue(target.getTankInventory().getFluidAmount()>0,"Creative delivery did not recover after remote pipe replacement");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="empty", timeoutTicks=300)
+    public static void sourceChangesFluidWithoutReplacingPipes(GameTestHelper h) {
+        var pos=new BlockPos(1,2,2);
+        h.setBlock(pos,CopperDynamics.CREATIVE_DELIVERY_TANK.get().defaultBlockState()
+            .setValue(CreativeDeliveryTankBlock.FACING,Direction.EAST));
+        for(int i=1;i<=3;i++)h.setBlock(pos.east(i),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.X));
+        h.setBlock(pos.east(4),AllBlocks.FLUID_TANK.getDefaultState());
+        h.runAfterDelay(10,()->((CreativeDeliveryTankBlockEntity)h.getBlockEntity(pos)).select(new FluidStack(Fluids.WATER,1000)));
+        h.runAfterDelay(75,()->{
+            var target=(FluidTankBlockEntity)h.getBlockEntity(pos.east(4));
+            h.assertTrue(target.getTankInventory().getFluidAmount()>0,"Initial creative delivery failed");
+            target.getTankInventory().setFluid(FluidStack.EMPTY);
+            ((CreativeDeliveryTankBlockEntity)h.getBlockEntity(pos)).select(new FluidStack(Fluids.LAVA,1000));
+        });
+        h.runAfterDelay(180,()->{
+            var target=(FluidTankBlockEntity)h.getBlockEntity(pos.east(4));
+            h.assertTrue(target.getTankInventory().getFluid().getFluid()==Fluids.LAVA,"Changed creative fluid did not reach target");
+            h.succeed();
+        });
+    }
+}
