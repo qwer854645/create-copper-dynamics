@@ -28,6 +28,8 @@ public class FluidBasinArmTests {
             h.assertTrue(FluidArmPoint.targetFace(level,target,Direction.NORTH)==Direction.UP,"Fluid basin did not select open top");
             var arm=(FluidArmBlockEntity)h.getBlockEntity(armPos);
             var basin=(FluidBasinBlockEntity)h.getBlockEntity(basinPos);
+            var nativeType=new com.simibubi.create.content.kinetics.mechanicalArm.AllArmInteractionPointTypes.BasinType();
+            h.assertTrue(nativeType.canCreatePoint(level,target,h.getBlockState(basinPos)),"Native mechanical arm cannot select fluid basin");
             var point=new FluidArmPoint(level,target,h.getBlockState(basinPos),Direction.UP,
                 com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint.Mode.DEPOSIT);
             h.assertTrue(point.isValid(),"Fluid basin point invalid");

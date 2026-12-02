@@ -38,6 +38,7 @@ public class PonderAssociationTests {
         });
         var plugin=new CCDPonderPlugin();plugin.registerTags(tags);
         h.assertTrue(members.get(ResourceLocation.fromNamespaceAndPath("ccd","tank_blaze_burner")).contains(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.ARM_TARGETS),"Burner missing native arm target association");
+        h.assertTrue(members.get(ResourceLocation.fromNamespaceAndPath("ccd","fluid_basin")).contains(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.ARM_TARGETS),"Fluid basin missing native arm target association");
         for(String target:new String[]{"fluid_hatch","smart_fluid_hatch","fluid_basin","buffer_pump","faucet","smart_faucet","copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage","tank_blaze_burner"}){
             if(dev.ccd.CCDFeatures.enabled(target))h.assertTrue(members.getOrDefault(ResourceLocation.fromNamespaceAndPath("ccd",target),Set.of()).contains(fluidArmTargets),"Missing pipetting target: "+target);
         }

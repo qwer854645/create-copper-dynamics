@@ -33,7 +33,7 @@ public final class CCDPonderPlugin implements PonderPlugin {
         group(helper,REDSTONE,"redstone_fluid_valve","three_way_valve","redstone_fluid_pump");
         group(helper,CREATIVE,"creative_delivery_fluid_tank");
         group(helper,THRESHOLD_SWITCH_TARGETS,"smart_fluid_tank","horizontal_smart_fluid_tank","fluid_source_vault","fluid_basin","buffer_pump","fluid_atomizer","tank_blaze_burner","creative_delivery_fluid_tank","fluid_access_port","fluid_bridge","fluid_packager","fluid_repackager");
-        group(helper,ARM_TARGETS,"tank_blaze_burner");
+        group(helper,ARM_TARGETS,"tank_blaze_burner","fluid_basin");
         group(helper,FLUIDS,"fluid_packager","fluid_repackager","fluid_gauge","fluid_stock","fluid_package","composite_package");
         for(var variant:dev.ccd.content.MetalPackages.VARIANTS){member(helper,variant.id(),HIGH_LOGISTICS);member(helper,variant.id(),FLUIDS);}
         member(helper,"copper_package_lemon",HIGH_LOGISTICS);
