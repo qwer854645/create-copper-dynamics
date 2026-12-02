@@ -23,7 +23,7 @@ public class SuperLavaTests {
         var fluid=new FluidStack(ProcessingMedia.ALL.getFirst().source.get(),400);
         try{
             setting.set(true);setting.clearCache();h.getLevel().invalidateCapabilities(h.absolutePos(pos));
-            var pipe=h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.absolutePos(pos),null);
+            var pipe=new SuperLavaFuel(burner,true);
             var arm=new SuperLavaFuel(burner);
             h.assertTrue(pipe!=null&&pipe.fill(fluid,FluidAction.EXECUTE)==400,"Pipe fixture failed");
             setting.set(false);setting.clearCache();

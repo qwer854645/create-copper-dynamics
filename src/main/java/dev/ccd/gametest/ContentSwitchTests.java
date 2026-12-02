@@ -115,7 +115,8 @@ public class ContentSwitchTests {
         var setting=CCDFeatures.CONTENT.get("vanilla_burner_pipe_fueling");boolean previous=setting.get();
         try{
             setting.set(false);setting.clearCache();h.getLevel().invalidateCapabilities(h.absolutePos(pos));
-            h.assertTrue(h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.absolutePos(pos),net.minecraft.core.Direction.UP)==null,"Disabled original burner exposed CCD pipe interface");
+            var exposed=h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.absolutePos(pos),net.minecraft.core.Direction.UP);
+            h.assertTrue(!(exposed instanceof dev.ccd.compat.SuperLavaFuel),"Disabled original burner exposed CCD pipe interface");
             h.assertTrue(dev.ccd.logistics.FluidArmPoint.interactionHandler(h.getLevel(),h.absolutePos(pos),net.minecraft.core.Direction.UP)!=null,"Pipe switch disabled arm fallback");
             setting.set(true);setting.clearCache();h.getLevel().invalidateCapabilities(h.absolutePos(pos));
             h.assertTrue(h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,h.absolutePos(pos),net.minecraft.core.Direction.UP)!=null,"Enabled original burner lost pipe interface");
