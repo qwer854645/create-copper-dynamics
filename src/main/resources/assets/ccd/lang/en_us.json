@@ -335,7 +335,7 @@
   "item.minecraft.powder_snow_bucket.tooltip.behaviour1": "Acts as a _freezing medium_ when a compatible processing addon is installed.",
   "item.ccd.quicksand_bucket.tooltip.summary": "A fluid medium for _bulk sandpaper polishing_.",
   "item.ccd.quicksand_bucket.tooltip.condition1": "For airflow processing",
-  "item.ccd.quicksand_bucket.tooltip.behaviour1": "Use with a Fan or Atomizer to process items with the matching recipes. Does not consume Sandpaper.",
+  "item.ccd.quicksand_bucket.tooltip.behaviour1": "Use with a Fan or Atomizer to process items with the matching recipes.",
   "item.ccd.quicksand_bucket.tooltip.control1": "R-Click a Connected Empty Catalyst",
   "item.ccd.quicksand_bucket.tooltip.action1": "Uses _1000 mB_ to form a sanding catalyst when that feature is enabled.",
   "item.ccd.fluid_package.tooltip.summary": "A sealed package for _transporting fluids_ through logistics.",
