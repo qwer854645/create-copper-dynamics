@@ -2,7 +2,7 @@
   "type": "create:sequenced_assembly",
   "ingredient": {"item": "ccd:smart_fluid_tank"},
   "transitional_item": {"id": "ccd:incomplete_fluid_source_vault"},
-  "loops": 99,
+  "loops": 50,
   "sequence": [
     {
       "type": "create:deploying",
@@ -16,7 +16,7 @@
     },
     {
       "type": "create:deploying",
-      "ingredients": [{"item": "ccd:incomplete_fluid_source_vault"}, {"item": "minecraft:netherite_ingot"}],
+      "ingredients": [{"item": "ccd:incomplete_fluid_source_vault"}, {"item": "create:sturdy_sheet"}],
       "results": [{"id": "ccd:incomplete_fluid_source_vault"}]
     },
     {
