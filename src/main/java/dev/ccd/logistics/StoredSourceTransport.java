@@ -35,7 +35,13 @@ public final class StoredSourceTransport extends FluidTransportBehaviour {
             }
         });
     }
-    @Override public void wipePressure(){configured=null;interfaces=null;super.wipePressure();configured=null;}
+    @Override public void wipePressure(){
+        configured=null;interfaces=null;super.wipePressure();configured=null;
+        // A neighboring endpoint can wipe this source while the generic pressure
+        // callback is suppressed. Its own pressure must be distributed again.
+        if(blockEntity instanceof dev.ccd.content.CreativeDeliveryTankBlockEntity source)
+            source.invalidatePressure();
+    }
     public boolean directNative(){
         var level=blockEntity.getLevel();var pos=blockEntity.getBlockPos().relative(outlet.get());
         return level!=null&&level.hasChunkAt(pos)&&!(level.getBlockEntity(pos) instanceof dev.ccd.content.OmniPumpBlockEntity)

@@ -18,6 +18,24 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class CreativeDeliveryRecoveryTests {
     @GameTest(template="empty", timeoutTicks=300)
+    public static void playerPlacedBufferRefreshesExistingValveEndpoint(GameTestHelper h) {
+        var pos=new BlockPos(1,2,2);
+        h.getLevel().setBlockAndUpdate(h.absolutePos(pos),CopperDynamics.CREATIVE_DELIVERY_TANK.get().defaultBlockState()
+            .setValue(CreativeDeliveryTankBlock.FACING,Direction.EAST));
+        h.runAfterDelay(5,()->((CreativeDeliveryTankBlockEntity)h.getBlockEntity(pos)).select(new FluidStack(Fluids.WATER,1000)));
+        h.runAfterDelay(40,()->h.getLevel().setBlockAndUpdate(h.absolutePos(pos.east()),CopperDynamics.REDSTONE_FLUID_VALVE.get().defaultBlockState()
+            .setValue(com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock.FACING,Direction.UP)
+            .setValue(com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock.AXIS_ALONG_FIRST_COORDINATE,false)));
+        h.runAfterDelay(80,()->h.getLevel().setBlockAndUpdate(h.absolutePos(pos.east(2)),CopperDynamics.BUFFER_PUMP.get().defaultBlockState()
+            .setValue(dev.ccd.content.BufferPumpBlock.FACING,Direction.WEST)));
+        h.runAfterDelay(200,()->{
+            var buffer=(dev.ccd.content.BufferPumpBlockEntity)h.getBlockEntity(pos.east(2));
+            h.assertTrue(buffer.buffer.getFluidAmount()>0,"Player-style placement left valve endpoint stale with unpowered buffer facing source");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="empty", timeoutTicks=300)
     public static void creativeSourcePlacedBeforeValveAndBufferStartsDelivery(GameTestHelper h) {
         var pos=new BlockPos(1,2,2);
         h.setBlock(pos,CopperDynamics.CREATIVE_DELIVERY_TANK.get().defaultBlockState()

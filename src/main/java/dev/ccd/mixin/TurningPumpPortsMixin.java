@@ -23,6 +23,12 @@ abstract class TurningPumpPortsMixin {
     }
     @Inject(method = "hasReachedValidEndpoint", at = @At("HEAD"), cancellable = true)
     private void ccd$turningPumpEndpoint(LevelAccessor world, BlockFace face, boolean pull, CallbackInfoReturnable<Boolean> cir) {
+        if (world.getBlockEntity(face.getConnectedPos()) instanceof dev.ccd.content.BufferPumpBlockEntity) {
+            // A buffer is a storage endpoint, not a transparent native pump.
+            // Its facing/speed must not decide whether an upstream source can fill it.
+            cir.setReturnValue(true);
+            return;
+        }
         if (world.getBlockEntity(face.getConnectedPos()) instanceof TurningBoosterPumpBlockEntity pump) {
             Direction side = face.getOppositeFace();
             cir.setReturnValue(!pump.isSideAccessible(side)

@@ -62,10 +62,12 @@ public final class CreativeDeliveryTankBlockEntity extends SmartBlockEntity impl
             if(target!=null){target.fill(selected.copyWithAmount(RATE),IFluidHandler.FluidAction.EXECUTE);return;}
         }
         if(!pressureDirty)return;
-        pressureDirty=false;
         var side=getBlockState().getValue(CreativeDeliveryTankBlock.FACING);var next=worldPosition.relative(side);
         dev.ccd.logistics.NativeEndpointPump.changed(level,next);
         if(!selected.isEmpty())new dev.ccd.logistics.NativeEndpointPump(level,worldPosition,getBlockState()).distribute(side,false,RATE*2f);
+        // The rebuild above may wipe our transport too; that update is now served.
+        // Wipes performed later by other endpoints still schedule another rebuild.
+        pressureDirty=false;
     }
     @Override protected void write(net.minecraft.nbt.CompoundTag tag,net.minecraft.core.HolderLookup.Provider registries,boolean packet){super.write(tag,registries,packet);tag.put("SelectedFluid",selected.saveOptional(registries));}
     @Override protected void read(net.minecraft.nbt.CompoundTag tag,net.minecraft.core.HolderLookup.Provider registries,boolean packet){super.read(tag,registries,packet);selected=FluidStack.parseOptional(registries,tag.getCompound("SelectedFluid"));}
