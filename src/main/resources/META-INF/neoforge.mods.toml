@@ -5,6 +5,7 @@ license="All Rights Reserved"
 modId="ccd"
 version="${version}"
 displayName="Create: Copper Dynamics"
+logoFile="logo.png"
 description='''Fluid packaging and unpacking built around Create logistics.'''
 [[dependencies.ccd]]
 modId="neoforge"

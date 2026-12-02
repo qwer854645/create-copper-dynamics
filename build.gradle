@@ -4,7 +4,7 @@ plugins {
 }
 group = 'dev.ccd'
 version = mod_version
-base { archivesName = 'ccd-1.21.1' }
+base { archivesName = '[CCD] Create Copper Dynamics-1.21.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 repositories {
     maven { url = 'https://api.modrinth.com/maven' }

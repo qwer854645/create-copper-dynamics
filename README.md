@@ -1,5 +1,7 @@
 # Create: Copper Dynamics
 
+<p align="center"><img src="src/main/resources/logo.png" alt="Create: Copper Dynamics" width="256"></p>
+
 **机械动力：铜管动力学 · CCD**
 
 围绕 Create 的管网、储存、加工与物流系统扩展的附属模组。版本号以 `gradle.properties` 为准。
