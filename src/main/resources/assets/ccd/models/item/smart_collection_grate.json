@@ -2,5 +2,6 @@
   "format_version": "26.3",
   "credit": "Made with Blockbench",
   "parent": "ccd:block/smart_collection_grate",
-  "display": {}
+  "display": {
+    "gui": {"rotation": [30, 225, 0], "translation": [0.0, 0.0, 0.0], "scale": [0.59534, 0.59534, 0.59534]}}
 }

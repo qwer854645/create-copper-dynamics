@@ -1,18 +1,7 @@
 {
   "parent": "ccd:block/portable_brass_tank",
   "display": {
-    "gui": {
-      "rotation": [
-        30,
-        225,
-        0
-      ],
-      "scale": [
-        0.75,
-        0.75,
-        0.75
-      ]
-    },
+    "gui": {"rotation": [30, 225, 0], "scale": [0.67065, 0.67065, 0.67065], "translation": [0.0, 0.0, 0.0]},
     "ground": {
       "translation": [
         0,

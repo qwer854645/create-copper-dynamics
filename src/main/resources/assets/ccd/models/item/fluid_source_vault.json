@@ -1,23 +1,7 @@
 {
   "parent": "ccd:block/fluid_source_vault",
   "display": {
-    "gui": {
-      "rotation": [
-        30,
-        225,
-        0
-      ],
-      "translation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.208,
-        0.208,
-        0.208
-      ]
-    },
+    "gui": {"rotation": [30, 225, 0], "translation": [0.0, 0.0, 0.0], "scale": [0.19845, 0.19845, 0.19845]},
     "ground": {
       "rotation": [
         0,

@@ -1,1 +1,2 @@
-{"parent":"ccd:block/copper_lava_basin"}
+{
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.0, 0.0, 0.0], "scale": [0.59534, 0.59534, 0.59534]}},"parent":"ccd:block/copper_lava_basin"}

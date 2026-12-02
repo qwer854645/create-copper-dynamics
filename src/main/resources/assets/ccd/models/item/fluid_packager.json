@@ -1,4 +1,5 @@
 {
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.0, 0.0, 0.0], "scale": [0.59534, 0.59534, 0.59534]}},
  "parent":"create:block/packager/item",
  "render_type":"minecraft:cutout_mipped",
  "textures":{"0":"ccd:block/fluid_packager/packager_frame","1":"ccd:block/fluid_packager/packager_details","2":"ccd:block/fluid_packager/packager_horizontal_unpowered","3":"ccd:block/fluid_packager/packager_iris_closed","particle":"ccd:block/fluid_packager/packager_particle"}

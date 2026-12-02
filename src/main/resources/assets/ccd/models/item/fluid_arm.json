@@ -1,4 +1,5 @@
 {
+  "display": {"gui": {"rotation": [30, 135, 0], "translation": [0.0, 3.56724, 0.0], "scale": [0.41814, 0.41814, 0.41814]}},
   "parent": "create:block/mechanical_arm/item",
   "textures": {
     "5": "ccd:block/fluid_arm/mechanical_arm",
