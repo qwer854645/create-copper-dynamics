@@ -27,7 +27,9 @@ public class PortablePumpBaseBlock extends PumpBlock implements com.simibubi.cre
         super.createBlockStateDefinition(builder);builder.add(SIGNAL,ROLL,REVERSED);
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return PumpPlacement.align(context,defaultBlockState().setValue(FACING,context.getNearestLookingDirection().getOpposite())
+        var facing=context.getNearestLookingDirection();
+        if(context.getPlayer()==null||!context.getPlayer().isShiftKeyDown())facing=facing.getOpposite();
+        return PumpPlacement.align(context,defaultBlockState().setValue(FACING,facing)
             .setValue(SIGNAL,context.getLevel().getBestNeighborSignal(context.getClickedPos()))
             .setValue(BlockStateProperties.WATERLOGGED,context.getLevel().getFluidState(context.getClickedPos()).is(net.minecraft.world.level.material.Fluids.WATER)));
     }

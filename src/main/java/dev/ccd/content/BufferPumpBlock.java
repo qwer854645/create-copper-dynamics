@@ -27,6 +27,7 @@ public final class BufferPumpBlock extends PumpBlock {
     }
     @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context){
         var state=super.getStateForPlacement(context);
+        if(context.getPlayer()!=null&&context.getPlayer().isShiftKeyDown())return state;
         var attached=context.getClickedPos().relative(context.getClickedFace().getOpposite());
         var neighbor=context.getLevel().getBlockState(attached);
         if(neighbor.getBlock() instanceof BufferPumpBlock

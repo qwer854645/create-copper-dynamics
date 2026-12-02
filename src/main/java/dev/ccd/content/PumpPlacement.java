@@ -32,13 +32,15 @@ public final class PumpPlacement {
         if(state.getBlock() instanceof PumpBlock || state.getBlock() instanceof CreativeDeliveryTankBlock
             || state.getBlock() instanceof ThreeWayValveBlock || state.getBlock() instanceof FluidTransmitterBlock)
             return mouth(state,side.getOpposite());
-        // A native pipe may grow a new arm toward this placement.
-        if(FluidPipeBlock.isPipe(state))return true;
+        // Use the same connection predicate as Create's pump placement, rather
+        // than treating every face of an adjacent pipe as an existing opening.
+        if(FluidPipeBlock.isPipe(state))return FluidPipeBlock.canConnectTo(world,pos,state,side);
         var pipe=FluidPropagator.getPipe(world,pos);
         if(pipe!=null)return pipe.canHaveFlowToward(state,side.getOpposite());
         return world.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,pos,side.getOpposite())!=null;
     }
     public static Direction preferredConnection(BlockPlaceContext context){
+        if(context.getPlayer()!=null&&context.getPlayer().isShiftKeyDown())return null;
         var attached=context.getClickedFace().getOpposite();
         if(connects(context,attached))return attached;
         for(var side:context.getNearestLookingDirections())if(connects(context,side))return side;
@@ -46,6 +48,7 @@ public final class PumpPlacement {
     }
     public static BlockState align(BlockPlaceContext context,BlockState fallback) {
         if(fallback==null||!isCcdPump(fallback))return fallback;
+        if(context.getPlayer()!=null&&context.getPlayer().isShiftKeyDown())return fallback;
         Direction attached=context.getClickedFace().getOpposite();
         Direction preferred=null;
         if(connects(context,attached))preferred=attached;
