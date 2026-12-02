@@ -47,6 +47,7 @@ public class SmartFluidTankBlockEntity extends FluidTankBlockEntity {
     @Override public boolean hasTank() { return false; }
     public boolean hasWindow() { return window; }
     @Override public void updateBoilerState() { boiler.clear(); }
+    @Override public void updateBoilerTemperature() { boiler.clear(); }
     @Override public float getFillState() {
         return storedInventory == null || ownedCapacity() <= 0 ? 0 : Math.min(1f, (float) storedInventory.amount() / ownedCapacity());
     }
@@ -111,6 +112,8 @@ public class SmartFluidTankBlockEntity extends FluidTankBlockEntity {
         splitPrepared = true;
     }
     @Override public void tick() {
+        // Multi-fluid tanks are storage only, including after loading old boiler data.
+        boiler.clear();
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
         super.tick();
         if (level == null || level.isClientSide()) return;
