@@ -983,5 +983,7 @@
   "block.ccd.fluid_atomizer.tooltip.behaviour3": "加工速度为鼓风机的_两倍_。",
   "ccd.display_source.fluid_amount": "流体总量",
   "ccd.display_source.flow_rate": "流体流量",
-  "ccd.display_source.infinite": "无限"
+  "ccd.display_source.infinite": "无限",
+  "ccd.ponder.tag.fluid_arm_targets": "动力移液器的工作目标",
+  "ccd.ponder.tag.fluid_arm_targets.description": "可取放流体或为物品注液的目标；封闭储罐默认需要流体舱口，启用直接容器交互后可直接访问"
 }

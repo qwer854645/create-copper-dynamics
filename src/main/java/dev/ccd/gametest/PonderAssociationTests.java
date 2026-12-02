@@ -13,14 +13,23 @@ public class PonderAssociationTests {
     @SuppressWarnings("unchecked")
     @GameTest(template="empty")
     public static void publicComponentsAndStoryboardsHaveRelatedEntries(GameTestHelper h) {
-        var categories=Set.of(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.FLUIDS,
+        var categories=new HashSet<>(Set.of(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.FLUIDS,
             com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.HIGH_LOGISTICS,
             com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.KINETIC_APPLIANCES,
             com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.REDSTONE,
-            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.CREATIVE);
+            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.CREATIVE,
+            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.THRESHOLD_SWITCH_TARGETS,
+            com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.ARM_TARGETS));
+        var fluidArmTargets=ResourceLocation.fromNamespaceAndPath("ccd","fluid_arm_targets");
+        categories.add(fluidArmTargets);
+        var tagBuilder=(TagBuilder)Proxy.newProxyInstance(TagBuilder.class.getClassLoader(),new Class<?>[]{TagBuilder.class},
+            (proxy,method,args)->method.getReturnType()==void.class?null:proxy);
         var members=new HashMap<ResourceLocation,Set<ResourceLocation>>();
         var tags=(PonderTagRegistrationHelper<ResourceLocation>)Proxy.newProxyInstance(PonderTagRegistrationHelper.class.getClassLoader(),new Class<?>[]{PonderTagRegistrationHelper.class},(proxy,method,args)->{
-            h.assertTrue(!method.getName().equals("registerTag"),"CCD must not create custom categories");
+            if(method.getName().equals("registerTag")){
+                h.assertTrue(args[0].equals(fluidArmTargets),"Unexpected custom category");
+                return tagBuilder;
+            }
             if(method.getName().equals("addTagToComponent")){
                 h.assertTrue(categories.contains((ResourceLocation)args[1]),"Unexpected non-native category");
                 members.computeIfAbsent((ResourceLocation)args[0],k->new HashSet<>()).add((ResourceLocation)args[1]);
@@ -28,6 +37,10 @@ public class PonderAssociationTests {
             return null;
         });
         var plugin=new CCDPonderPlugin();plugin.registerTags(tags);
+        h.assertTrue(members.get(ResourceLocation.fromNamespaceAndPath("ccd","tank_blaze_burner")).contains(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.ARM_TARGETS),"Burner missing native arm target association");
+        for(String target:new String[]{"fluid_hatch","smart_fluid_hatch","fluid_basin","buffer_pump","faucet","smart_faucet","copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage","tank_blaze_burner"}){
+            if(dev.ccd.CCDFeatures.enabled(target))h.assertTrue(members.getOrDefault(ResourceLocation.fromNamespaceAndPath("ccd",target),Set.of()).contains(fluidArmTargets),"Missing pipetting target: "+target);
+        }
         var expected=Map.ofEntries(
             Map.entry("fluid_arm",Set.of("fluids","kinetic_appliances")),
             Map.entry("fluid_transmitter",Set.of("fluids")),
@@ -51,7 +64,10 @@ public class PonderAssociationTests {
             if(!dev.ccd.CCDFeatures.enabled(entry.getKey()))continue;
             var id=ResourceLocation.fromNamespaceAndPath("ccd",entry.getKey());
             var actual=new HashSet<String>();
-            for(var category:members.getOrDefault(id,Set.of()))actual.add(category.getPath());
+            for(var category:members.getOrDefault(id,Set.of()))
+                if(!category.equals(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.THRESHOLD_SWITCH_TARGETS)
+                    &&!category.equals(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.ARM_TARGETS)
+                    &&!category.equals(fluidArmTargets))actual.add(category.getPath());
             h.assertTrue(actual.equals(entry.getValue()),"Incorrect functional categories: "+id+" / "+actual);
         }
         var scenes=(PonderSceneRegistrationHelper<ResourceLocation>)Proxy.newProxyInstance(PonderSceneRegistrationHelper.class.getClassLoader(),new Class<?>[]{PonderSceneRegistrationHelper.class},(proxy,method,args)->{

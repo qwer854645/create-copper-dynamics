@@ -983,5 +983,7 @@
   "block.ccd.fluid_atomizer.tooltip.behaviour3": "Processes items at _twice_ the speed of an Encased Fan.",
   "ccd.display_source.fluid_amount": "Fluid Amount",
   "ccd.display_source.flow_rate": "Fluid Flow Rate",
-  "ccd.display_source.infinite": "Infinite"
+  "ccd.display_source.infinite": "Infinite",
+  "ccd.ponder.tag.fluid_arm_targets": "Targets for Mechanical Pipetting Arms",
+  "ccd.ponder.tag.fluid_arm_targets.description": "Fluid transfer and item filling targets; closed tanks require a Fluid Hatch unless direct container access is enabled"
 }
