@@ -461,7 +461,7 @@ public final class CopperDynamics {
         RECIPE_SERIALIZERS.register(bus);
         TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.ccd"))
-            .icon(() -> new ItemStack(FLUID_PACKAGER_ITEM.get()))
+            .icon(() -> new ItemStack(BOOSTER_PUMP_ITEM.get()))
             .displayItems((parameters, output) -> {
                 // Screenshot order: left to right, then top to bottom (nine columns).
                 output.accept(TANK_BURNER_ITEM.get());
