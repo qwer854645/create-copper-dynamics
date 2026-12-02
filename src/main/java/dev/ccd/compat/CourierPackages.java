@@ -38,7 +38,7 @@ public final class CourierPackages {
             var icon=entry.stack.copy();
             var fluid=FluidStockItem.fluid(icon);
             if(!fluid.isEmpty()) icon.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
-                net.minecraft.network.chat.Component.empty().append(fluid.getHoverName()).append(" — ")
+                net.minecraft.network.chat.Component.empty().append(FluidNames.name(fluid)).append(" — ")
                     .append(dev.ccd.CCDTooltip.amount(entry.count)));
             display.setStackInSlot(i,icon);
         }

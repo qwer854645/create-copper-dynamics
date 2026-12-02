@@ -29,7 +29,8 @@
       "smartDisplay": false,
       "entranceAnimation": "down",
       "entranceDuration": 20,
-      "entranceInterval": 1
+      "entranceInterval": 1,
+      "nbt": "{Speed:16.0f}"
     },
     {
       "id": "legacy_2",
@@ -50,7 +51,8 @@
       "smartDisplay": false,
       "entranceAnimation": "down",
       "entranceDuration": 20,
-      "entranceInterval": 1
+      "entranceInterval": 1,
+      "nbt": "{Speed:16.0f}"
     },
     {
       "id": "legacy_3",
@@ -280,7 +282,7 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "鼓风机利用旋转动力产生气流",
+        "zh_cn": "鼓风机利用旋转力产生气流",
         "en_us": "Encased Fans use Rotational Force to create air currents"
       },
       "point": [
@@ -300,7 +302,7 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "流体雾化器同样需要旋转动力来产生气流",
+        "zh_cn": "流体雾化器同样需要旋转力来产生气流",
         "en_us": "Fluid Atomizers also require Rotational Force to create air currents"
       },
       "point": [

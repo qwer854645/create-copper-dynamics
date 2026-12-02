@@ -2,23 +2,19 @@
   "variants": {
     "axis_along_first=false,enabled=false,facing=down,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_unpowered",
-      "x": 270,
-      "y": 90
+      "x": 270
     },
     "axis_along_first=false,enabled=false,facing=down,waterlogged=false,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_powered",
-      "x": 270,
-      "y": 90
+      "x": 270
     },
     "axis_along_first=false,enabled=false,facing=down,waterlogged=true,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_unpowered",
-      "x": 270,
-      "y": 90
+      "x": 270
     },
     "axis_along_first=false,enabled=false,facing=down,waterlogged=true,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_powered",
-      "x": 270,
-      "y": 90
+      "x": 270
     },
     "axis_along_first=false,enabled=false,facing=east,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_unpowered",
@@ -66,23 +62,19 @@
     },
     "axis_along_first=false,enabled=false,facing=up,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_unpowered",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis_along_first=false,enabled=false,facing=up,waterlogged=false,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_powered",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis_along_first=false,enabled=false,facing=up,waterlogged=true,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_unpowered",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis_along_first=false,enabled=false,facing=up,waterlogged=true,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_powered",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis_along_first=false,enabled=false,facing=west,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_unpowered",
@@ -102,23 +94,19 @@
     },
     "axis_along_first=false,enabled=true,facing=down,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_unpowered",
-      "x": 270,
-      "y": 90
+      "x": 270
     },
     "axis_along_first=false,enabled=true,facing=down,waterlogged=false,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_powered",
-      "x": 270,
-      "y": 90
+      "x": 270
     },
     "axis_along_first=false,enabled=true,facing=down,waterlogged=true,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_unpowered",
-      "x": 270,
-      "y": 90
+      "x": 270
     },
     "axis_along_first=false,enabled=true,facing=down,waterlogged=true,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_powered",
-      "x": 270,
-      "y": 90
+      "x": 270
     },
     "axis_along_first=false,enabled=true,facing=east,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_unpowered",
@@ -166,23 +154,19 @@
     },
     "axis_along_first=false,enabled=true,facing=up,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_unpowered",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis_along_first=false,enabled=true,facing=up,waterlogged=false,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_powered",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis_along_first=false,enabled=true,facing=up,waterlogged=true,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_unpowered",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis_along_first=false,enabled=true,facing=up,waterlogged=true,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_powered",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis_along_first=false,enabled=true,facing=west,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_unpowered",
@@ -202,19 +186,23 @@
     },
     "axis_along_first=true,enabled=false,facing=down,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_unpowered",
-      "x": 270
+      "x": 270,
+      "y": 90
     },
     "axis_along_first=true,enabled=false,facing=down,waterlogged=false,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_powered",
-      "x": 270
+      "x": 270,
+      "y": 90
     },
     "axis_along_first=true,enabled=false,facing=down,waterlogged=true,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_unpowered",
-      "x": 270
+      "x": 270,
+      "y": 90
     },
     "axis_along_first=true,enabled=false,facing=down,waterlogged=true,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_powered",
-      "x": 270
+      "x": 270,
+      "y": 90
     },
     "axis_along_first=true,enabled=false,facing=east,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_vertical_closed_unpowered",
@@ -262,19 +250,23 @@
     },
     "axis_along_first=true,enabled=false,facing=up,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_unpowered",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis_along_first=true,enabled=false,facing=up,waterlogged=false,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_powered",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis_along_first=true,enabled=false,facing=up,waterlogged=true,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_unpowered",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis_along_first=true,enabled=false,facing=up,waterlogged=true,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_closed_powered",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis_along_first=true,enabled=false,facing=west,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_vertical_closed_unpowered",
@@ -294,19 +286,23 @@
     },
     "axis_along_first=true,enabled=true,facing=down,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_unpowered",
-      "x": 270
+      "x": 270,
+      "y": 90
     },
     "axis_along_first=true,enabled=true,facing=down,waterlogged=false,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_powered",
-      "x": 270
+      "x": 270,
+      "y": 90
     },
     "axis_along_first=true,enabled=true,facing=down,waterlogged=true,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_unpowered",
-      "x": 270
+      "x": 270,
+      "y": 90
     },
     "axis_along_first=true,enabled=true,facing=down,waterlogged=true,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_powered",
-      "x": 270
+      "x": 270,
+      "y": 90
     },
     "axis_along_first=true,enabled=true,facing=east,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_vertical_open_unpowered",
@@ -354,19 +350,23 @@
     },
     "axis_along_first=true,enabled=true,facing=up,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_unpowered",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis_along_first=true,enabled=true,facing=up,waterlogged=false,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_powered",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis_along_first=true,enabled=true,facing=up,waterlogged=true,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_unpowered",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis_along_first=true,enabled=true,facing=up,waterlogged=true,powered=true": {
       "model": "ccd:block/redstone_fluid_valve/block_horizontal_open_powered",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis_along_first=true,enabled=true,facing=west,waterlogged=false,powered=false": {
       "model": "ccd:block/redstone_fluid_valve/block_vertical_open_unpowered",

@@ -119,7 +119,7 @@ public final class CCDPonderScenes {
                 "Power the valve to close the connection",
                 "A Redstone Signal pauses the transfer",
                 "Power the port to disconnect these connections",
-                "Close it by hand, or pause it with a Redstone Signal",
+                "A Redstone Signal pauses pouring and item filling on both Faucets",
                 "Lit red marks mean a signal has paused collection and draining",
                 "Power the box to pause automatic supply; buckets and pipes can still draw water",
                 "A Redstone Signal packs the fluid into a Copper Package"->true;
@@ -232,12 +232,13 @@ public final class CCDPonderScenes {
     }
     public static void redstonePump(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"redstone_pump","Using a Redstone Bidirectional Mechanical Pump");
+        var lever=new BlockPos(2,1,3);
         tank(s,u,SOURCE,6000);tank(s,u,SINK,0);
         place(s,u,MACHINE,CopperDynamics.REDSTONE_FLUID_PUMP.get().defaultBlockState().setValue(RedstoneFluidPumpBlock.FACING,Direction.EAST));drive(s,u,MACHINE,32);
         say(s,u,MACHINE,"This pump uses a Redstone Signal to choose which way the fluid goes");
         route(s,u,SOURCE,SINK);water(s,SOURCE,3000);water(s,SINK,3000);
         say(s,u,MACHINE,"Without a signal, fluid travels towards the green mark on the dial");
-        floorSignal(s,u,MACHINE.south(),true);s.world().modifyBlock(MACHINE,state->state.setValue(RedstoneFluidPumpBlock.POWERED,true),true);
+        floorSignal(s,u,lever,true);s.world().modifyBlock(MACHINE,state->state.setValue(RedstoneFluidPumpBlock.POWERED,true),true);
         s.overlay().showOutline(PonderPalette.RED,"active_route",u.select().fromTo(SOURCE,SINK),55);
         water(s,SOURCE,6000);water(s,SINK,0);say(s,u,MACHINE,"With a signal, fluid travels towards the red mark instead");s.markAsFinished();
     }
@@ -266,20 +267,23 @@ public final class CCDPonderScenes {
         for(var d:java.util.List.of(Direction.EAST,Direction.WEST,Direction.UP))place(s,u,MACHINE.relative(d),AllBlocks.FLUID_PIPE.get().getAxisState(d.getAxis()));
         s.overlay().showOutline(PonderPalette.BLUE,"common",u.select().position(MACHINE.east()),55);say(s,u,MACHINE.east(),"The silver mouth is shared by the two routes");
         route(s,u,MACHINE.east(),MACHINE.west());say(s,u,MACHINE,"Without a signal, fluid can take the straight route");
-        floorSignal(s,u,MACHINE.south(),true);s.world().modifyBlock(MACHINE,state->state.setValue(ThreeWayValveBlock.POWERED,true),true);route(s,u,MACHINE,MACHINE.above());
+        floorSignal(s,u,MACHINE.south(),true);s.world().modifyBlock(MACHINE,state->state.setValue(ThreeWayValveBlock.POWERED,true),true);
+        s.overlay().showOutline(PonderPalette.RED,"active_route",u.select().fromTo(MACHINE,MACHINE.above()),55);
         say(s,u,MACHINE.above(),"A Redstone Signal switches the common mouth to the side branch");s.markAsFinished();
     }
     public static void redstoneValve(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"redstone_valving","Closing a Fluid Connection");
         s.world().setBlock(MACHINE,CopperDynamics.REDSTONE_FLUID_VALVE.get().defaultBlockState()
-            .setValue(BlockStateProperties.FACING,Direction.WEST)
-            .setValue(com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE,true),false);
+            .setValue(BlockStateProperties.FACING,Direction.UP)
+            .setValue(com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE,false),false);
         for(var d:java.util.List.of(Direction.NORTH,Direction.SOUTH))s.world().setBlock(MACHINE.relative(d),AllBlocks.FLUID_PIPE.get().getAxisState(Direction.Axis.Z),false);
         // Pipe rim models must see the valve state, not air outside their section mask.
         s.world().showSection(u.select().fromTo(MACHINE.north(),MACHINE.south()),Direction.DOWN);s.idle(24);
-        say(s,u,MACHINE,"Fluid can pass through while the valve has no signal");signal(s,u,MACHINE.east(),true);
+        var lever=MACHINE.west();
+        say(s,u,MACHINE,"Fluid can pass through while the valve has no signal");floorSignal(s,u,lever,true);
         s.world().modifyBlock(MACHINE,state->state.setValue(RedstoneFluidValveBlock.POWERED,true).setValue(RedstoneFluidValveBlock.ENABLED,false),true);say(s,u,MACHINE,"Power the valve to close the connection");
-        signal(s,u,MACHINE.east(),false);s.world().modifyBlock(MACHINE,state->state.setValue(RedstoneFluidValveBlock.POWERED,false).setValue(RedstoneFluidValveBlock.ENABLED,true),true);say(s,u,MACHINE,"Remove the signal to open it again; a pump still moves the fluid");s.markAsFinished();
+        click(s,u,lever,ItemStack.EMPTY);s.world().modifyBlock(lever,state->state.setValue(BlockStateProperties.POWERED,false),true);s.idle(10);
+        s.world().modifyBlock(MACHINE,state->state.setValue(RedstoneFluidValveBlock.POWERED,false).setValue(RedstoneFluidValveBlock.ENABLED,true),true);say(s,u,MACHINE,"Remove the signal to open it again; a pump still moves the fluid");s.markAsFinished();
     }
     public static void omniPumping(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"omni_pumping","Giving Each Face a Job");place(s,u,MACHINE,CopperDynamics.OMNI_PUMP.get().defaultBlockState());click(s,u,MACHINE,AllItems.WRENCH.asStack());
@@ -299,13 +303,10 @@ public final class CCDPonderScenes {
         var s=start(b,"fluid_hatches","Reaching into a Fluid Container");var source=MACHINE.south();tank(s,u,source,3000);
         place(s,u,MACHINE,CopperDynamics.FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.SOUTH));
         clickFace(s,u,MACHINE,Direction.NORTH,new ItemStack(Items.BUCKET));say(s,u,MACHINE,"A Fluid Hatch gives access to the container behind it");water(s,source,2000);
-        say(s,u,MACHINE,"Use a handheld container on the front to take fluid out or put it back");s.markAsFinished();
-    }
-    public static void smartHatch(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"smart_hatch","Choosing What Passes Through a Hatch");var source=MACHINE.south();tank(s,u,source,3000);
-        place(s,u,MACHINE,CopperDynamics.SMART_FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.SOUTH));
+        say(s,u,MACHINE,"Use a handheld container on the front to take fluid out or put it back");
+        s.world().setBlock(MACHINE,CopperDynamics.SMART_FLUID_HATCH.get().defaultBlockState().setValue(FluidHatchBlock.FACING,Direction.SOUTH),false);
         s.world().setFilterData(u.select().position(MACHINE),SmartFluidHatchBlockEntity.class,new ItemStack(Items.WATER_BUCKET));
-        say(s,u,MACHINE,"Set a fluid sample or Fluid Filter on the Smart Hatch");clickFace(s,u,MACHINE,Direction.NORTH,new ItemStack(Items.BUCKET));water(s,source,2000);
+        say(s,u,MACHINE,"Set a fluid sample or Fluid Filter on the Smart Hatch");clickFace(s,u,MACHINE,Direction.NORTH,new ItemStack(Items.BUCKET));water(s,source,1000);
         say(s,u,MACHINE,"Only matching fluids can pass through this entrance");s.markAsFinished();
     }
     public static void access(SceneBuilder b,SceneBuildingUtil u){
@@ -333,7 +334,8 @@ public final class CCDPonderScenes {
             var state=block.defaultBlockState().setValue(com.simibubi.create.content.fluids.tank.FluidTankBlock.BOTTOM,i==0).setValue(com.simibubi.create.content.fluids.tank.FluidTankBlock.TOP,i==length-1);
             if(horizontal)state=state.setValue(HorizontalSmartTankBlock.AXIS,Direction.Axis.X)
                 .setValue(HorizontalSmartTankBlock.SHAPE,com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape.PLAIN);
-            place(s,u,pos,state);
+            s.world().setBlock(pos,state,false);
+            s.world().showSection(u.select().position(pos),Direction.DOWN);s.idle(3);
             s.world().modifyBlockEntity(pos,SmartFluidTankBlockEntity.class,be->{be.preventConnectivityUpdate();be.setController(origin);be.setWidth(1);be.setHeight(length);});
         }
         say(s,u,origin,horizontal?"Build along the horizontal axis to extend this tank":"Stack the tanks to join their storage space");
@@ -350,35 +352,68 @@ public final class CCDPonderScenes {
         }
         say(s,u,origin,"Use a Wrench to open or close the viewing windows");s.markAsFinished();
     }
-    public static void faucets(SceneBuilder b,SceneBuildingUtil u){faucetScene(b,u,false);}
-    public static void smartFaucet(SceneBuilder b,SceneBuildingUtil u){faucetScene(b,u,true);}
-    private static void faucetScene(SceneBuilder b,SceneBuildingUtil u,boolean smart){
-        var s=start(b,smart?"smart_faucet":"fluid_faucets",smart?"Filling Items with a Smart Faucet":"Pouring from a Faucet");
-        var source=new BlockPos(2,3,3);var faucet=source.north();tank(s,u,source,4000);
-        place(s,u,faucet,(smart?CopperDynamics.SMART_FAUCET.get():CopperDynamics.FAUCET.get()).defaultBlockState().setValue(FaucetBlock.FACING,Direction.NORTH).setValue(FaucetBlock.OPEN,smart));
-        var casing=faucet.below().west();var lever=casing.above();
+    private static void faucetState(CreateSceneBuilder s,BlockPos faucet,boolean open,boolean powered){
+        s.world().modifyBlock(faucet,state->state.setValue(FaucetBlock.OPEN,open).setValue(FaucetBlock.POWERED,powered),false);
+        s.world().modifyBlockEntity(faucet,FaucetBlockEntity.class,be->be.setBlockState(be.getLevel().getBlockState(faucet)));
+    }
+    public static void faucets(SceneBuilder b,SceneBuildingUtil u){
+        var s=start(b,"fluid_faucets","Using Faucets");
+        var source=new BlockPos(1,3,3);var faucet=source.north();var cauldron=faucet.below();
+        int fillingTime=com.simibubi.create.content.fluids.spout.SpoutBlockEntity.FILLING_TIME;
+        int perLevel=com.simibubi.create.api.behaviour.spouting.CauldronSpoutingBehavior.CAULDRON_INFO.get(Fluids.WATER).amount();
+        tank(s,u,source,4000);
+        place(s,u,faucet,CopperDynamics.FAUCET.get().defaultBlockState().setValue(FaucetBlock.FACING,Direction.NORTH));
+        place(s,u,cauldron,Blocks.CAULDRON.defaultBlockState());
+        click(s,u,faucet,ItemStack.EMPTY);s.idle(7);faucetState(s,faucet,true,false);
+        faucetFlow(s,faucet,1);s.idle(fillingTime);
+        s.world().setBlock(cauldron,Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,1),false);
+        water(s,source,4000-perLevel);
+        say(s,u,faucet,"Open the Faucet to pour from the rear container into the container below");
+        click(s,u,faucet,ItemStack.EMPTY);s.idle(7);faucetState(s,faucet,false,false);
+        say(s,u,faucet,"Right-click a Faucet to open or close it by hand");
+        click(s,u,faucet,ItemStack.EMPTY);s.idle(7);faucetState(s,faucet,true,false);
+        faucetFlow(s,faucet,1);s.idle(fillingTime);
+        s.world().setBlock(cauldron,Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,2),false);
+        water(s,source,4000-2*perLevel);
+
+        var smartSource=new BlockPos(3,3,3);var smart=smartSource.north();var items=smart.below(2);
+        var waterBottle=net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,net.minecraft.world.item.alchemy.Potions.WATER);
+        tank(s,u,smartSource,4000);
+        place(s,u,smart,CopperDynamics.SMART_FAUCET.get().defaultBlockState().setValue(FaucetBlock.FACING,Direction.NORTH));
+        click(s,u,smart,ItemStack.EMPTY);s.idle(7);faucetState(s,smart,true,false);
+        say(s,u,smart,"The Smart Faucet uses the same handle and rear fluid supply");
+        depot(s,u,items,new ItemStack(Items.GLASS_BOTTLE));
+        s.overlay().showOutline(PonderPalette.BLUE,"faucet_filling_distance",u.select().fromTo(smart.below(),items),90);
+        say(s,u,smart,"Place the Smart Faucet one or two blocks above a Depot or Belt");
+        s.overlay().showFilterSlotInput(u.vector().blockSurface(smart,Direction.NORTH),Direction.NORTH,65);
+        say(s,u,smart,"Hold R-Click on the filter slot to choose Fluid Filter or Output Filter");
+        clickFace(s,u,smart,Direction.NORTH,new ItemStack(Items.WATER_BUCKET));
+        s.world().setFilterData(u.select().position(smart),SmartFaucetBlockEntity.class,new ItemStack(Items.WATER_BUCKET));
+        say(s,u,smart,"In Fluid Filter mode, a sample chooses the fluid used for pouring and filling");
+        faucetFlow(s,smart,2);s.idle(fillingTime);convert(s,items,waterBottle);water(s,smartSource,3750);
+        say(s,u,items,"A matching filling recipe turns the bottle into its filled result");
+        s.world().modifyBlockEntity(smart,SmartFaucetBlockEntity.class,be->be.setOutputMode(true));
+        clickFace(s,u,smart,Direction.NORTH,waterBottle);
+        s.world().setFilterData(u.select().position(smart),SmartFaucetBlockEntity.class,waterBottle);
+        say(s,u,smart,"In Output Filter mode, only matching filled items are produced; storage is not filled");
+
+        // Introduce the Redstone controls only after both Faucets' normal operations.
+        var casing=new BlockPos(2,2,2);var lever=casing.above();
+        click(s,u,items,new ItemStack(Items.GLASS_BOTTLE));convert(s,items,new ItemStack(Items.GLASS_BOTTLE));s.idle(10);
         place(s,u,casing,AllBlocks.COPPER_CASING.getDefaultState());
         place(s,u,lever,Blocks.LEVER.defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE,AttachFace.FLOOR)
             .setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
-        if(!smart){
-            place(s,u,faucet.below(),Blocks.CAULDRON.defaultBlockState());click(s,u,faucet,ItemStack.EMPTY);s.idle(7);
-            s.world().modifyBlock(faucet,state->state.setValue(FaucetBlock.OPEN,true),false);
-            int perLevel=com.simibubi.create.api.behaviour.spouting.CauldronSpoutingBehavior.CAULDRON_INFO.get(Fluids.WATER).amount();
-            for(int level=1;level<=3;level++){
-                faucetFlow(s,faucet,1);
-                s.world().setBlock(faucet.below(),Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,level),true);
-                water(s,source,4000-level*perLevel);s.idle(com.simibubi.create.content.fluids.spout.SpoutBlockEntity.FILLING_TIME);
-            }
-            say(s,u,faucet,"Open the Faucet to pour from the rear container into the container below");
-            click(s,u,lever,ItemStack.EMPTY);s.world().modifyBlock(lever,state->state.setValue(BlockStateProperties.POWERED,true),true);s.idle(10);
-            s.world().modifyBlock(faucet,state->state.setValue(FaucetBlock.POWERED,true),true);
-            s.world().modifyBlockEntity(faucet,FaucetBlockEntity.class,be->be.setBlockState(be.getLevel().getBlockState(faucet)));
-            say(s,u,faucet,"Close it by hand, or pause it with a Redstone Signal");
-        }
-        else{var p=faucet.below(2);depot(s,u,p,new ItemStack(Items.GLASS_BOTTLE));say(s,u,faucet,"Place the Smart Faucet two blocks above a Depot or Belt");
-            s.world().modifyBlockEntity(faucet,SmartFaucetBlockEntity.class,be->be.setOutputMode(true));s.world().setFilterData(u.select().position(faucet),SmartFaucetBlockEntity.class,new ItemStack(Items.POTION));say(s,u,faucet,"Hold R-Click on the filter slot to choose Fluid Filter or Output Filter");
-            faucetFlow(s,faucet,2);convert(s,p,net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,net.minecraft.world.item.alchemy.Potions.WATER));water(s,source,3750);say(s,u,p,"A matching filling recipe turns the bottle into its filled result");}
-        s.markAsFinished();
+        click(s,u,lever,ItemStack.EMPTY);
+        s.world().modifyBlock(lever,state->state.setValue(BlockStateProperties.POWERED,true),false);
+        faucetState(s,faucet,true,true);faucetState(s,smart,true,true);
+        say(s,u,lever,"A Redstone Signal pauses pouring and item filling on both Faucets");
+        click(s,u,lever,ItemStack.EMPTY);
+        s.world().modifyBlock(lever,state->state.setValue(BlockStateProperties.POWERED,false),false);
+        faucetState(s,faucet,true,false);faucetState(s,smart,true,false);
+        faucetFlow(s,faucet,1);faucetFlow(s,smart,2);s.idle(fillingTime);
+        s.world().setBlock(cauldron,Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,3),false);
+        water(s,source,4000-3*perLevel);convert(s,items,waterBottle);water(s,smartSource,3500);
+        say(s,u,lever,"Remove the signal to resume; the handles stay open");s.markAsFinished();
     }
     public static void collection(SceneBuilder b,SceneBuildingUtil u){collect(b,u,false);}
     public static void smartCollection(SceneBuilder b,SceneBuildingUtil u){collect(b,u,true);}
@@ -413,10 +448,10 @@ public final class CCDPonderScenes {
     }
     public static void bufferBasinOutput(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"buffer_basin_output","Receiving Fluids from a Basin");
-        var basin=new BlockPos(1,2,3);var pump=basin.east().below();var output=pump.south();
-        place(s,u,basin,AllBlocks.BASIN.getDefaultState().setValue(com.simibubi.create.content.processing.basin.BasinBlock.FACING,Direction.EAST));
+        var basin=new BlockPos(3,2,1);var pump=basin.west().below();var output=pump.north();
+        place(s,u,basin,AllBlocks.BASIN.getDefaultState().setValue(com.simibubi.create.content.processing.basin.BasinBlock.FACING,Direction.WEST));
         say(s,u,basin,"After processing, Basins can output fluids below and to the side");
-        place(s,u,pump,CopperDynamics.BUFFER_PUMP.get().defaultBlockState().setValue(BufferPumpBlock.FACING,Direction.SOUTH));
+        place(s,u,pump,CopperDynamics.BUFFER_PUMP.get().defaultBlockState().setValue(BufferPumpBlock.FACING,Direction.NORTH));
         s.overlay().showOutline(PonderPalette.GREEN,"basin_receiver",u.select().position(pump),70);
         say(s,u,pump,"Place a Buffer Pump here to receive the Basin's fluid output");
         s.world().modifyBlockEntity(basin,com.simibubi.create.content.processing.basin.BasinBlockEntity.class,be->

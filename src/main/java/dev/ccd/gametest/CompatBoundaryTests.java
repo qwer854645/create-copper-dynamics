@@ -20,6 +20,70 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public final class CompatBoundaryTests {
+    @GameTest(template="empty") @SuppressWarnings("unchecked")
+    public static void liquidFuelAdapterRejectsBatchesTheReservoirCannotBurn(GameTestHelper h) {
+        if(!net.neoforged.fml.ModList.get().isLoaded("createliquidfuel")){h.succeed();return;}
+        var fluid=CCDFluids.QUICKSAND.get();
+        var stack=new FluidStack(fluid,1000);
+        try {
+            var api=Class.forName("com.forsteri.createliquidfuel.core.LiquidFuels");
+            var dataMap=(net.neoforged.neoforge.registries.datamaps.DataMapType<net.minecraft.world.level.material.Fluid,Object>)
+                api.getField("DATA_MAP").get(null);
+            // A user datapack may already override the legacy fixture's medium.
+            if(fluid.builtInRegistryHolder().getData(dataMap)!=null){h.succeed();return;}
+            var field=Class.forName("com.forsteri.createliquidfuel.core.BurnerStomachHandler").getField("LIQUID_BURNER_FUEL_MAP");
+            var original=(java.util.Map<net.minecraft.world.level.material.Fluid,Object>)field.get(null);
+            var fixture=new java.util.HashMap<>(original);
+            var triplet=Class.forName("com.forsteri.createliquidfuel.util.Triplet").getConstructor(Object.class,Object.class,Object.class);
+            var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.TANK_BURNER.get());
+            var burner=(dev.ccd.content.TankBlazeBurnerBlockEntity)h.getBlockEntity(pos);
+            var port=burner.openFluidHandler();
+            field.set(null,fixture);
+            try {
+                for(var values:new int[][]{{20,4001},{10001,10},{-1,10},{20,-1}}){
+                    fixture.put(fluid,com.mojang.datafixers.util.Pair.of(net.minecraft.resources.ResourceLocation.parse("ccd:boundary_fuel"),
+                        triplet.newInstance(values[0],false,values[1])));
+                    h.assertTrue(dev.ccd.compat.LiquidFuelCompat.find(fluid)==null,"Unsupported external fuel batch was advertised as usable");
+                    h.assertTrue(!port.isFluidValid(0,stack)&&port.fill(stack.copy(),
+                        net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)==0,
+                        "Reservoir accepted fuel whose batch it could never burn");
+                }
+                fixture.put(fluid,com.mojang.datafixers.util.Pair.of(net.minecraft.resources.ResourceLocation.parse("ccd:boundary_fuel"),
+                    triplet.newInstance(20,false,10)));
+                h.assertTrue(port.fill(stack,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE)==1000,
+                    "One unsupported definition disabled subsequent valid external fuel");
+                burner.tick();
+                h.assertTrue(burner.tank.getFluidAmount()==990&&burner.getRemainingBurnTime()==20,
+                    "Valid external fuel changed its energy ratio");
+            } finally {field.set(null,original);}
+        } catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void nativeBurnerValidityHonorsDisabledFluidSwitch(GameTestHelper h) {
+        var pos=new BlockPos(2,2,2);
+        h.setBlock(pos,AllBlocks.BLAZE_BURNER.getDefaultState().setValue(
+            com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HEAT_LEVEL,
+            com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.SMOULDERING));
+        var burner=(com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity)h.getBlockEntity(pos);
+        var port=new dev.ccd.compat.SuperLavaFuel(burner);
+        var fluid=new FluidStack(dev.ccd.compat.ProcessingMedia.ALL.getFirst().source.get(),1000);
+        var setting=CCDFeatures.CONTENT.get("seething_reagent");
+        boolean previous=setting.get();
+        try {
+            setting.set(false);setting.clearCache();
+            h.assertTrue(!port.isFluidValid(0,fluid),"Disabled medium was advertised as valid native burner fuel");
+            for(var action:net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.values())
+                h.assertTrue(port.fill(fluid.copy(),action)==0,"Disabled native burner fuel was accepted");
+            setting.set(true);setting.clearCache();
+            h.assertTrue(port.isFluidValid(0,fluid)&&port.fill(fluid,
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE)==1000,
+                "Re-enabled native burner fuel stayed unavailable");
+            h.assertTrue(port.getFluidInTank(0).isEmpty()&&burner.getRemainingBurnTime()==0,
+                "Validity or simulation changed native fuel state");
+        } finally {setting.set(previous);setting.clearCache();}
+        h.succeed();
+    }
     @GameTest(template="empty")
     public static void disabledMediumCannotCreateAnExternalCatalyst(GameTestHelper h) {
         var setting = CCDFeatures.CONTENT.get("quicksand");

@@ -55,7 +55,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Size: 1, TankContent: {}, LastKnownPos: [I; 80, 0, 59], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
+          "nbt": "{Size: 1, TankContent: {}, LastKnownPos: [I; 3, 1, 2], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2, ForceFluidLevel: 1b}"
         },
         {
           "pos": [
@@ -70,7 +70,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 80, 0, 59], LastKnownPos: [I; 80, 1, 59], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller: [I; 3, 1, 2], LastKnownPos: [I; 3, 2, 2], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         }
       ]
     },
@@ -89,7 +89,7 @@
         1,
         2
       ],
-      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:1b,Whistles:0},Height:2,LastKnownPos:[I;78,0,59],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{Fluid:{amount:4000,id:\"create:honey\"}},Window:1b}",
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:1b,Whistles:0},Height:2,LastKnownPos:[I;1,1,2],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{Fluid:{amount:4000,id:\"create:honey\"}},Window:1b,ForceFluidLevel:1b}",
       "spawnParticles": false,
       "immediateDisplay": false,
       "smartDisplay": false,
@@ -112,7 +112,7 @@
         2,
         2
       ],
-      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Controller:[I;78,0,59],LastKnownPos:[I;78,1,59],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764]}",
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Controller:[I;1,1,2],LastKnownPos:[I;1,2,2],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764]}",
       "spawnParticles": false,
       "immediateDisplay": false,
       "smartDisplay": false,
@@ -141,9 +141,209 @@
       "placeNearTarget": true
     },
     {
+      "id": "transfer_normal_wait_1",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_normal_1_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:3750,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_1_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:250,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_wait_2",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_normal_2_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:3500,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_2_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:500,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_wait_3",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_normal_3_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:3250,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_3_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:750,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_wait_4",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_normal_4_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:3000,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_4_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:1000,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_wait_5",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_normal_5_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:2750,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_5_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:1250,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_wait_6",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_normal_6_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:2500,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_6_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:1500,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_wait_7",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_normal_7_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:2250,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_7_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:1750,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_wait_8",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_normal_8_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:2000,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_normal_8_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:2000,id:\"create:honey\"}}}"
+    },
+    {
       "id": "legacy_6_",
       "type": "idle",
-      "duration": 70
+      "duration": 30
     },
     {
       "id": "legacy_8__",
@@ -165,17 +365,8 @@
       "duration": 20
     },
     {
-      "id": "legacy_7_",
-      "type": "destroy_block",
-      "blockPos": [
-        2,
-        1,
-        2
-      ]
-    },
-    {
       "id": "legacy_9_",
-      "type": "set_block",
+      "type": "replace_blocks",
       "block": "ccd:fluid_transmitter",
       "blockProperties": {
         "powered": "false",
@@ -188,7 +379,8 @@
       ],
       "nbt": "{Filter:{count:1,id:\"create:chocolate_bucket\"},FilterAmount:64,UpTo:1b}",
       "immediateDisplay": true,
-      "entranceAnimation": "none"
+      "entranceAnimation": "none",
+      "spawnParticles": false
     },
     {
       "id": "legacy_8_",
@@ -211,18 +403,8 @@
       "duration": 70
     },
     {
-      "id": "legacy_13",
-      "type": "destroy_block",
-      "blockPos": [
-        2,
-        1,
-        2
-      ],
-      "destroyParticles": false
-    },
-    {
       "id": "legacy_14",
-      "type": "set_block",
+      "type": "replace_blocks",
       "block": "ccd:fluid_transmitter",
       "blockProperties": {
         "powered": "false",
@@ -235,7 +417,208 @@
       ],
       "nbt": "{Filter:{},FilterAmount:64,UpTo:1b}",
       "immediateDisplay": true,
-      "entranceAnimation": "none"
+      "entranceAnimation": "none",
+      "spawnParticles": false
+    },
+    {
+      "id": "transfer_resumed_wait_1",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_resumed_1_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:1875,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_1_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:2125,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_wait_2",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_resumed_2_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:1750,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_2_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:2250,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_wait_3",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_resumed_3_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:1625,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_3_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:2375,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_wait_4",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_resumed_4_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:1500,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_4_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:2500,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_wait_5",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_resumed_5_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:1375,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_5_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:2625,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_wait_6",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_resumed_6_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:1250,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_6_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:2750,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_wait_7",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_resumed_7_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:1125,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_7_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:2875,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_wait_8",
+      "type": "idle",
+      "duration": 5
+    },
+    {
+      "id": "transfer_resumed_8_1",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        1,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;1,1,2],TankContent:{Fluid:{amount:1000,id:\"create:honey\"}}}"
+    },
+    {
+      "id": "transfer_resumed_8_3",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        3,
+        1,
+        2
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;3,1,2],TankContent:{Fluid:{amount:3000,id:\"create:honey\"}}}"
     },
     {
       "id": "legacy_7",

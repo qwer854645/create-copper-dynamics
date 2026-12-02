@@ -25,7 +25,7 @@
         1,
         2
       ],
-      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Height:1,LastKnownPos:[I;79,0,57],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{},Window:1b}",
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Height:1,LastKnownPos:[I;2,1,2],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{},Window:1b,ForceFluidLevel:1b}",
       "spawnParticles": false,
       "immediateDisplay": false,
       "smartDisplay": false,
@@ -45,9 +45,9 @@
       ],
       "nbt": "{Tanks:[{Level:{Speed:0.25f,Target:0.0f,Value:0.0f},TankContent:{}}]}",
       "spawnParticles": false,
-      "immediateDisplay": false,
+      "immediateDisplay": true,
       "smartDisplay": false,
-      "entranceAnimation": "down",
+      "entranceAnimation": "none",
       "entranceDuration": 20,
       "entranceInterval": 1
     },
@@ -119,17 +119,8 @@
       ]
     },
     {
-      "id": "legacy_8",
-      "type": "destroy_block",
-      "blockPos": [
-        2,
-        1,
-        2
-      ]
-    },
-    {
       "id": "legacy_9_",
-      "type": "set_block",
+      "type": "replace_blocks",
       "block": "create:fluid_tank",
       "blockProperties": {
         "shape": "window",
@@ -141,7 +132,7 @@
         1,
         2
       ],
-      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Height:1,LastKnownPos:[I;79,0,57],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{Fluid:{amount:1000,id:\"minecraft:water\"}},Window:1b}",
+      "nbt": "{Boiler:{ActiveHeat:0,Engines:0,PassiveHeat:0b,SimVents:0,Supply:0.0f,Update:0b,Whistles:0},Height:1,LastKnownPos:[I;2,1,2],Luminosity:0,Owner:[I;-1922951152,402277206,-1642373715,466121764],Size:1,TankContent:{Fluid:{amount:1000,id:\"minecraft:water\"}},Window:1b,ForceFluidLevel:1b}",
       "immediateDisplay": true,
       "entranceAnimation": "none"
     },
@@ -159,7 +150,9 @@
         2,
         2
       ],
-      "attachKeyFrame": true
+      "attachKeyFrame": true,
+      "immediateDisplay": true,
+      "entranceAnimation": "none"
     },
     {
       "id": "legacy_12_",
@@ -195,44 +188,22 @@
       "item": "minecraft:lava_bucket"
     },
     {
-      "id": "legacy_15",
-      "type": "destroy_block",
-      "blockPos": [
-        2,
-        2,
-        2
-      ],
-      "destroyParticles": false
-    },
-    {
       "id": "legacy_16",
-      "type": "show_extra_structure",
-      "structure": "ponderer:jiyeshan2",
-      "rotation": 0.0,
+      "type": "replace_blocks",
+      "block": "ccd:smart_collection_grate",
+      "blockProperties": {
+        "powered": "false",
+        "facing": "east"
+      },
       "blockPos": [
         2,
         2,
         2
       ],
+      "nbt": "{Tanks: [{TankContent: {}, Level: {Target: 0.0f, Value: 0.0f, Speed: 0.25f}}], id: \"ccd:smart_collection_grate\", FilterAmount: 64, UpTo: 1b, Filter: {count: 1, id: \"minecraft:lava_bucket\"}}",
       "spawnParticles": false,
       "immediateDisplay": true,
-      "entranceAnimation": "none",
-      "blocks": [
-        {
-          "pos": [
-            2,
-            2,
-            2
-          ],
-          "block": "ccd:smart_collection_grate",
-          "properties": {
-            "powered": "false",
-            "facing": "east"
-          },
-          "rotation": 0,
-          "nbt": "{Tanks: [{TankContent: {}, Level: {Target: 0.0f, Value: 0.0f, Speed: 0.25f}}], id: \"ccd:smart_collection_grate\", FilterAmount: 64, UpTo: 1b, Filter: {count: 1, id: \"minecraft:lava_bucket\"}}"
-        }
-      ]
+      "entranceAnimation": "none"
     },
     {
       "id": "legacy_17_",
@@ -240,18 +211,8 @@
       "duration": 70
     },
     {
-      "id": "legacy_18__",
-      "type": "destroy_block",
-      "blockPos": [
-        2,
-        2,
-        2
-      ],
-      "destroyParticles": false
-    },
-    {
       "id": "legacy_19",
-      "type": "set_block",
+      "type": "replace_blocks",
       "block": "ccd:smart_collection_grate",
       "blockProperties": {
         "powered": "false",

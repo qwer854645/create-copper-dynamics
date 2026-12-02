@@ -77,7 +77,7 @@ public class FluidPackageItem extends PackageItem {
             if(stack.has(CopperDynamics.FLUID_CARGO.get()))
                 lines.add(Component.translatable("ccd.package.invalid").withStyle(ChatFormatting.RED));
         } else {
-            lines.add(fluid.getHoverName().copy().withStyle(ChatFormatting.AQUA));
+            lines.add(dev.ccd.compat.FluidNames.name(fluid).copy().withStyle(ChatFormatting.AQUA));
             lines.add(CCDTooltip.amount(fluid.getAmount()));
         }
         String address = PackageItem.getAddress(stack);

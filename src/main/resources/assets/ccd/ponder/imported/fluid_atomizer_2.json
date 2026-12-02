@@ -201,6 +201,23 @@
       ]
     },
     {
+      "id": "external_drive_cog",
+      "type": "set_block",
+      "direction": "west",
+      "block": "create:cogwheel",
+      "blockProperties": {
+        "axis": "x",
+        "waterlogged": "false"
+      },
+      "blockPos": [
+        5,
+        0,
+        2
+      ],
+      "nbt": "{Speed:0.0f}",
+      "spawnParticles": false
+    },
+    {
       "id": "legacy_2",
       "type": "idle",
       "duration": 20
@@ -594,6 +611,20 @@
           },
           "rotation": 0,
           "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 10, Id: 6322192084993L, Stress: 128.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: -16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 22, 1, 58]}"
+        },
+        {
+          "pos": [
+            5,
+            0,
+            2
+          ],
+          "block": "create:cogwheel",
+          "properties": {
+            "axis": "x",
+            "waterlogged": "false"
+          },
+          "rotation": 0,
+          "nbt": "{Speed:16.0f}"
         }
       ]
     },

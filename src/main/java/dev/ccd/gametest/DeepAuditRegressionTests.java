@@ -155,7 +155,7 @@ public final class DeepAuditRegressionTests {
             gauge.addPanel(slot,java.util.UUID.randomUUID());
         var block=dev.ccd.CopperDynamics.FLUID_GAUGE.get();
         boolean removed=block.onDestroyedByPlayer(gauge.getBlockState(),h.getLevel(),gauge.getBlockPos(),
-            h.makeMockPlayer(),true,net.minecraft.world.level.material.Fluids.EMPTY.defaultFluidState());
+            h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL),true,net.minecraft.world.level.material.Fluids.EMPTY.defaultFluidState());
         h.assertTrue(!removed&&gauge.activePanels()==3,"Breaking a subpanel removed the entire gauge");
         var drops=h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
             new net.minecraft.world.phys.AABB(gauge.getBlockPos()).inflate(1));
@@ -177,7 +177,7 @@ public final class DeepAuditRegressionTests {
         var panel=new net.minecraft.nbt.CompoundTag();panel.putUUID("Freq",network);data.put("top_left",panel);
         net.minecraft.world.level.block.entity.BlockEntity.addEntityType(data,dev.ccd.CopperDynamics.FLUID_GAUGE_BE.get());
         copied.set(DataComponents.BLOCK_ENTITY_DATA,net.minecraft.world.item.component.CustomData.of(data));
-        var player=h.makeMockPlayer();
+        var player=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,copied);
         var absolute=h.absolutePos(pos);
         var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(absolute),

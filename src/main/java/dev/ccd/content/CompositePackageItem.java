@@ -67,7 +67,7 @@ public final class CompositePackageItem extends PackageItem {
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
         for (FluidStack fluid : fluids(stack)) lines.add(Component.translatable("ccd.composite.fluid_line",
-            fluid.getHoverName(), CCDTooltip.amount(fluid.getAmount())).withStyle(ChatFormatting.GRAY));
+            dev.ccd.compat.FluidNames.name(fluid), CCDTooltip.amount(fluid.getAmount())).withStyle(ChatFormatting.GRAY));
         if (stack.has(CopperDynamics.COMPOSITE_FLUIDS.get()) && !isValid(stack))
             lines.add(Component.translatable("ccd.composite.invalid").withStyle(ChatFormatting.RED));
     }

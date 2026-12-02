@@ -152,7 +152,7 @@ public final class FluidFilterScreen extends AbstractSimiContainerScreen<FluidFi
         }
         for(int i=0;i<targetCount();i++)if(target(i).contains(x,y)){
             var fluid=menu.attributes?pending:FluidStack.parseOptional(minecraft.level.registryAccess(),entryAt(i).getCompound("fluid"));
-            if(!fluid.isEmpty())g.renderTooltip(font,fluid.getHoverName(),x,y);
+            if(!fluid.isEmpty())g.renderTooltip(font,dev.ccd.compat.FluidNames.name(fluid),x,y);
         }
         for(int i=0;i<36;i++)if(x>=inventoryX(i)&&x<inventoryX(i)+16&&y>=inventoryY(i)&&y<inventoryY(i)+16){var item=minecraft.player.getInventory().getItem(i);if(!item.isEmpty())g.renderTooltip(font,item,x,y);}
         if(draggingSample&&!pending.isEmpty())drawFluid(g,pending,x+8,y+8);

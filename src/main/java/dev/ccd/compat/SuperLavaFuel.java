@@ -30,7 +30,7 @@ public final class SuperLavaFuel implements IFluidHandler {
         return fluid.isEmpty()?ItemStack.EMPTY:new ItemStack(fluid.getFluid().getBucket());
     }
     @Override public boolean isFluidValid(int tank,FluidStack fluid){
-        if(!available()||fluid.isEmpty())return false;
+        if(!available()||fluid.isEmpty()||!dev.ccd.CCDFeatures.enabled(fluid.getFluid()))return false;
         var item=fuelItem(fluid);
         return !item.isEmpty()&&((BlazeBurnerFuelInvoker)burner).ccd$tryFuel(item,false,true);
     }

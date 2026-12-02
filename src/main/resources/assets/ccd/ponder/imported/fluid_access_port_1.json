@@ -246,6 +246,22 @@
       "duration": 20
     },
     {
+      "id": "invalid_chained_ports",
+      "type": "highlight_section",
+      "color": "red",
+      "duration": 80,
+      "blockPos": [
+        0,
+        1,
+        2
+      ],
+      "blockPos2": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
       "id": "legacy_15",
       "type": "text",
       "duration": 60,

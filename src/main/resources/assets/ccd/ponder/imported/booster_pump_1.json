@@ -1,8 +1,8 @@
 {
   "id": "exported_booster_pump_1",
   "title": {
-    "en_us": "New Scene - booster_pump",
-    "zh_cn": "增压泵"
+    "zh_cn": "提高管道输送能力",
+    "en_us": "Boosting Fluid Transport"
   },
   "steps": [
     {
@@ -41,7 +41,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Size: 1, TankContent: {}, LastKnownPos: [I; 28, 1, 56], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
+          "nbt": "{ForceFluidLevel:1b,Size: 1, TankContent: {}, LastKnownPos:[I;0,1,3], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
         },
         {
           "pos": [
@@ -176,7 +176,7 @@
             "top": "false"
           },
           "rotation": 0,
-          "nbt": "{Size: 1, TankContent: {Fluid: {amount: 16000, id: \"minecraft:water\"}}, LastKnownPos: [I; 32, 1, 56], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
+          "nbt": "{ForceFluidLevel:1b,Size: 1, TankContent: {Fluid: {amount: 16000, id: \"minecraft:water\"}}, LastKnownPos:[I;4,1,3], Window: 1b, Luminosity: 0, Boiler: {SimVents: 0, Update: 1b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\", Height: 2}"
         },
         {
           "pos": [
@@ -191,7 +191,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 28, 1, 56], LastKnownPos: [I; 28, 2, 56], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller:[I;0,1,3], LastKnownPos:[I;0,2,3], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         },
         {
           "pos": [
@@ -206,7 +206,7 @@
             "top": "true"
           },
           "rotation": 0,
-          "nbt": "{Controller: [I; 32, 1, 56], LastKnownPos: [I; 32, 2, 56], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
+          "nbt": "{Controller:[I;4,1,3], LastKnownPos:[I;4,2,3], Luminosity: 0, Boiler: {SimVents: 0, Update: 0b, Engines: 0, Supply: 0.0f, ActiveHeat: 0, PassiveHeat: 0b, Whistles: 0}, Owner: [I; -1922951152, 402277206, -1642373715, 466121764], id: \"create:fluid_tank\"}"
         }
       ]
     },
@@ -220,13 +220,14 @@
       "type": "replace_blocks",
       "block": "ccd:booster_pump",
       "blockProperties": {
-        "facing": "north"
+        "facing": "west"
       },
       "blockPos": [
         2,
         1,
         1
-      ]
+      ],
+      "spawnParticles": true
     },
     {
       "id": "legacy_4",
@@ -252,7 +253,8 @@
       "type": "text",
       "duration": 30,
       "text": {
-        "zh_cn": "与动力泵类似"
+        "zh_cn": "像动力泵一样，增压泵需要旋转力驱动",
+        "en_us": "Like a Mechanical Pump, the Booster Pump requires Rotational Force"
       },
       "point": [
         2.5,
@@ -272,7 +274,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "增压泵可以控制管道网络中的流体"
+        "zh_cn": "增压泵推动相连管道中的流体",
+        "en_us": "The Booster Pump moves fluid through the connected pipe network"
       },
       "point": [
         2.5,
@@ -314,9 +317,9 @@
           "block": "create:cogwheel",
           "properties": {
             "waterlogged": "false",
-            "axis": "x"
+            "axis": "z"
           },
-          "rotation": 270,
+          "rotation": 0,
           "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 6, Id: 6597070028800L, Stress: 96.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: -16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 24, 0, 64]}"
         },
         {
@@ -328,9 +331,9 @@
           "block": "create:shaft",
           "properties": {
             "waterlogged": "false",
-            "axis": "x"
+            "axis": "z"
           },
-          "rotation": 270,
+          "rotation": 0,
           "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 6, Id: 6597070028800L, Stress: 96.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: 16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 23, 1, 64]}"
         },
         {
@@ -342,9 +345,9 @@
           "block": "create:cogwheel",
           "properties": {
             "waterlogged": "false",
-            "axis": "x"
+            "axis": "z"
           },
-          "rotation": 270,
+          "rotation": 0,
           "nbt": "{NeedsSpeedUpdate: 1b, Network: {Size: 6, Id: 6597070028800L, Stress: 96.0f, Capacity: 262144.0f}, id: \"create:simple_kinetic\", Speed: 16.0f, ConnectedToExtraKinetics: 0b, Source: [I; 23, 0, 64]}"
         }
       ]
@@ -405,6 +408,106 @@
       "nbt": "{north:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:1b},Pressure:[32.0f,0.0f]},south:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:0b},Pressure:[0.0f,32.0f]}}"
     },
     {
+      "id": "booster_forward_1_0",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        0,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;0,1,3],TankContent:{Fluid:{amount:2000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_forward_1_4",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        4,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;4,1,3],TankContent:{Fluid:{amount:14000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_forward_wait_1",
+      "type": "idle",
+      "duration": 10
+    },
+    {
+      "id": "booster_forward_2_0",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        0,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;0,1,3],TankContent:{Fluid:{amount:4000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_forward_2_4",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        4,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;4,1,3],TankContent:{Fluid:{amount:12000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_forward_wait_2",
+      "type": "idle",
+      "duration": 10
+    },
+    {
+      "id": "booster_forward_3_0",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        0,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;0,1,3],TankContent:{Fluid:{amount:6000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_forward_3_4",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        4,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;4,1,3],TankContent:{Fluid:{amount:10000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_forward_wait_3",
+      "type": "idle",
+      "duration": 10
+    },
+    {
+      "id": "booster_forward_4_0",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        0,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;0,1,3],TankContent:{Fluid:{amount:8000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_forward_4_4",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        4,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;4,1,3],TankContent:{Fluid:{amount:8000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_forward_wait_4",
+      "type": "idle",
+      "duration": 10
+    },
+    {
       "id": "legacy_15_",
       "type": "idle",
       "duration": 20
@@ -414,7 +517,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "其上的箭头指示流体流向"
+        "zh_cn": "机壳上的箭头指示流体的输送方向",
+        "en_us": "The arrow on the casing indicates the direction of fluid flow"
       },
       "point": [
         2.5,
@@ -476,7 +580,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "增压泵有更强的泵送压力和更远的输送距离，但需要消耗更多应力"
+        "zh_cn": "增压泵提供更高的压力和更远的输送距离，同时消耗更多应力",
+        "en_us": "Higher pressure and longer reach come at a greater Stress cost"
       },
       "point": [
         2.5,
@@ -510,7 +615,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "可以使用扳手来反转方向"
+        "zh_cn": "用扳手右击增压泵，可以反转流向",
+        "en_us": "Right-click the pump with a Wrench to reverse its flow"
       },
       "point": [
         2.5,
@@ -536,7 +642,7 @@
         1,
         1
       ],
-      "nbt": "{ConnectedToExtraKinetics:0b,Network:{AddedStress:6.0f,Capacity:262144.0f,Id:7421703720960L,Size:2,Stress:96.0f},Owner:[I;-1922951152,402277206,-1642373715,466121764],Source:[I;27,0,57],Speed:-16.0f,east:{OpenEnd:{Location:{Face:\"EAST\",Pos:[I;27,0,58]},Pulling:0b},Pressure:[0.0f,32.0f]},west:{OpenEnd:{Location:{Face:\"WEST\",Pos:[I;27,0,58]},Pulling:1b},Pressure:[32.0f,0.0f]}}"
+      "nbt": "{ConnectedToExtraKinetics:0b,Network:{AddedStress:6.0f,Capacity:262144.0f,Id:7421703720960L,Size:2,Stress:96.0f},Owner:[I;-1922951152,402277206,-1642373715,466121764],Source:[I;27,0,57],Speed:16.0f,east:{OpenEnd:{Location:{Face:\"EAST\",Pos:[I;27,0,58]},Pulling:0b},Pressure:[0.0f,32.0f]},west:{OpenEnd:{Location:{Face:\"WEST\",Pos:[I;27,0,58]},Pulling:1b},Pressure:[32.0f,0.0f]}}"
     },
     {
       "id": "legacy_30",
@@ -567,6 +673,106 @@
         2
       ],
       "nbt": "{north:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:1b},Pressure:[32.0f,0.0f]},south:{Flow:{Fluid:{amount:1,id:\"minecraft:water\"},In:0b},Pressure:[0.0f,32.0f]}}"
+    },
+    {
+      "id": "booster_reverse_1_0",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        0,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;0,1,3],TankContent:{Fluid:{amount:6000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_reverse_1_4",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        4,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;4,1,3],TankContent:{Fluid:{amount:10000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_reverse_wait_1",
+      "type": "idle",
+      "duration": 10
+    },
+    {
+      "id": "booster_reverse_2_0",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        0,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;0,1,3],TankContent:{Fluid:{amount:4000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_reverse_2_4",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        4,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;4,1,3],TankContent:{Fluid:{amount:12000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_reverse_wait_2",
+      "type": "idle",
+      "duration": 10
+    },
+    {
+      "id": "booster_reverse_3_0",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        0,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;0,1,3],TankContent:{Fluid:{amount:2000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_reverse_3_4",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        4,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;4,1,3],TankContent:{Fluid:{amount:14000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_reverse_wait_3",
+      "type": "idle",
+      "duration": 10
+    },
+    {
+      "id": "booster_reverse_4_0",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        0,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;0,1,3],TankContent:{}}"
+    },
+    {
+      "id": "booster_reverse_4_4",
+      "type": "modify_block_entity_nbt",
+      "blockPos": [
+        4,
+        1,
+        3
+      ],
+      "nbt": "{ForceFluidLevel:1b,Height:2,Size:1,LastKnownPos:[I;4,1,3],TankContent:{Fluid:{amount:16000,id:\"minecraft:water\"}}}"
+    },
+    {
+      "id": "booster_reverse_wait_4",
+      "type": "idle",
+      "duration": 10
     },
     {
       "id": "169512d7-2a95-4748-96b6-8946de9b597e",

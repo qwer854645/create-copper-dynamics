@@ -40,6 +40,6 @@ public final class FluidStockItem extends Item {
     @Override public Component getName(ItemStack stack) {
         FluidStack fluid = fluid(stack);
         return fluid.isEmpty() ? Component.translatable("item.ccd.fluid_stock")
-            : Component.translatable("ccd.fluid_stock.name", fluid.getHoverName());
+            : dev.ccd.compat.FluidNames.name(fluid);
     }
 }

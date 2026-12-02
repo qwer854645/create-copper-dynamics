@@ -57,6 +57,23 @@ public final class ImportedPonderScenes {
     private static void patch(CreateSceneBuilder s,SceneBuildingUtil u,BlockPos p,CompoundTag data){
         syncState(s,p);
         s.world().modifyBlockEntityNBT(u.select().position(p),BlockEntity.class,tag->tag.merge(data.copy()),true);
+        boolean scriptedFlow=false;
+        for(var direction:Direction.values())if(data.getCompound(direction.getName()).contains("Flow"))scriptedFlow=true;
+        if(scriptedFlow)s.world().modifyBlockEntity(p,com.simibubi.create.content.fluids.pipes.StraightPipeBlockEntity.class,be->{
+            if(!(be.getBlockState().getBlock() instanceof com.simibubi.create.content.fluids.pipes.GlassFluidPipeBlock))return;
+            // Ponder's virtual transport executes server propagation and can erase
+            // a scripted stream in an intentionally incomplete demonstration network.
+            // Keep native client interpolation/rendering without simulating supply.
+            ((dev.ccd.mixin.PonderPipeVirtualAccessor)be).ccd$setVirtualMode(false);
+            var registries=be.getLevel().registryAccess();var tag=be.saveWithFullMetadata(registries);
+            tag.merge(data.copy());be.readClient(tag,registries);
+        });
+        if(data.contains("MistActive"))s.world().modifyBlockEntity(p,dev.ccd.content.FluidAtomizerBlockEntity.class,be->{
+            // Mist state and processing particles are synchronized client fields;
+            // ordinary NBT loading deliberately clears them.
+            var registries=be.getLevel().registryAccess();var tag=be.saveWithFullMetadata(registries);
+            tag.merge(data.copy());be.readClient(tag,registries);
+        });
     }
     private static void syncState(CreateSceneBuilder s,BlockPos p){
         s.addInstruction(scene->{
@@ -79,13 +96,23 @@ public final class ImportedPonderScenes {
         }));
     }
     private static void replace(CreateSceneBuilder s,BlockPos p,BlockState state){
+        replace(s,p,state,false);
+    }
+    private static void replace(CreateSceneBuilder s,BlockPos p,BlockState state,boolean spawnParticles){
         // Ponder keeps virtual entities separately from block states. Replacing a
         // different block must not leave a valve/pipe behaviour on the new state.
         s.addInstruction(scene->{
-            var world=scene.getWorld();var old=world.getBlockEntity(p);
+            var world=scene.getWorld();
+            // Exported external drive cogs sit outside the 5x5 baseplate.
+            // Native replacement instructions skip positions outside the bounds.
+            world.setBounds(net.createmod.catnip.math.BBHelper.encapsulate(world.getBounds(),p));
+            var old=world.getBlockEntity(p);
+            // Native replacement particles use the old state. A newly appearing
+            // cog replaces air, so emit fragments of the incoming block instead.
+            if(spawnParticles&&world.getBlockState(p).isAir())world.addBlockDestroyEffects(p,state);
             if(old!=null&&(!world.getBlockState(p).is(state.getBlock())||!old.getType().isValid(state)))world.removeBlockEntity(p);
         });
-        s.world().setBlock(p,state,false);
+        s.world().setBlock(p,state,spawnParticles);
         syncState(s,p);
     }
     public static void play(SceneBuilder builder,SceneBuildingUtil u,String name){
@@ -125,7 +152,7 @@ public final class ImportedPonderScenes {
                     if(str(step,"action","").equals("right"))control.rightClick();
                     if(step.has("item"))control.withItem(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(step.get("item").getAsString()))));
                 }
-                case "highlight_section"->{var p=pos(step,"blockPos");s.overlay().showOutline(str(step,"color","").equals("input")?PonderPalette.BLUE:PonderPalette.GREEN,
+                case "highlight_section"->{var p=pos(step,"blockPos");s.overlay().showOutline(switch(str(step,"color","")){case "red"->PonderPalette.RED;case "input"->PonderPalette.BLUE;default->PonderPalette.GREEN;},
                     str(step,"id","highlight"),u.select().fromTo(p,step.has("blockPos2")?pos(step,"blockPos2"):p),num(step,"duration",40));}
                 case "toggle_redstone_power"->{var p=pos(step,"blockPos");s.world().toggleRedstonePower(u.select().fromTo(p,step.has("blockPos2")?pos(step,"blockPos2"):p));}
                 case "set_block","replace_blocks"->{
@@ -133,9 +160,15 @@ public final class ImportedPonderScenes {
                     var p=pos(step,"blockPos");
                     if(str(step,"type","").equals("set_block"))releaseSections(s,u.select().fromTo(p,step.has("blockPos2")?pos(step,"blockPos2"):p));
                     for(var at:BlockPos.betweenClosed(p,step.has("blockPos2")?pos(step,"blockPos2"):p)){
-                        replace(s,at.immutable(),state);if(step.has("nbt"))patch(s,u,at.immutable(),clean(step.get("nbt").getAsString()));
+                        replace(s,at.immutable(),state,step.has("spawnParticles")&&step.get("spawnParticles").getAsBoolean());
+                        if(step.has("nbt"))patch(s,u,at.immutable(),clean(step.get("nbt").getAsString()));
                     }
-                    if(str(step,"type","").equals("set_block"))s.world().showSection(u.select().fromTo(p,step.has("blockPos2")?pos(step,"blockPos2"):p),Direction.byName(str(step,"direction","down")));
+                    if(str(step,"type","").equals("set_block")){
+                        var selection=u.select().fromTo(p,step.has("blockPos2")?pos(step,"blockPos2"):p);
+                        if(str(step,"entranceAnimation","").equals("none")||step.has("immediateDisplay")&&step.get("immediateDisplay").getAsBoolean())
+                            s.world().showIndependentSectionImmediately(selection);
+                        else s.world().showSection(selection,Direction.byName(str(step,"direction","down")));
+                    }
                 }
                 case "modify_block_entity_nbt"->{
                     var p=pos(step,"blockPos");

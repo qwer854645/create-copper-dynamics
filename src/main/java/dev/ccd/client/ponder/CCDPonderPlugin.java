@@ -12,14 +12,12 @@ public final class CCDPonderPlugin implements PonderPlugin {
         scene(helper,"tanks",CCDPonderScenes::infiniteVault,"fluid_source_vault");
         scene(helper,"tanks",CCDPonderScenes::fluidBasin,"fluid_basin");
         scene(helper,"packaging",CCDPonderScenes::packaging,"fluid_packager");
-        scene(helper,"hatches",CCDPonderScenes::hatches,"fluid_hatch");
-        scene(helper,"hatches",CCDPonderScenes::smartHatch,"smart_fluid_hatch");
+        scene(helper,"hatches",CCDPonderScenes::hatches,"fluid_hatch","smart_fluid_hatch");
         scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_access_port_1"),"fluid_access_port");
         scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_bridge_1"),"fluid_bridge");
         scene(helper,"tanks",CCDPonderScenes::tanks,"smart_fluid_tank");
         scene(helper,"tanks",CCDPonderScenes::horizontalTanks,"horizontal_smart_fluid_tank");
-        scene(helper,"faucets",CCDPonderScenes::faucets,"faucet");
-        scene(helper,"faucets",CCDPonderScenes::smartFaucet,"smart_faucet");
+        scene(helper,"faucets",CCDPonderScenes::faucets,"faucet","smart_faucet");
         scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_atomizer_1"),"fluid_atomizer");
         scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_atomizer_2"),"fluid_atomizer");
         scene(helper,"imported/basic",(b,u)->ImportedPonderScenes.play(b,u,"fluid_atomizer_3"),"fluid_atomizer");

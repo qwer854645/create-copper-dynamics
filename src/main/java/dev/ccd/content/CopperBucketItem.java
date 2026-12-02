@@ -49,7 +49,7 @@ public final class CopperBucketItem extends Item {
     }
     @Override public Component getName(ItemStack stack) {
         FluidStack fluid = contents(stack);
-        return fluid.isEmpty() ? super.getName(stack) : Component.translatable(getDescriptionId()+".filled", fluid.getHoverName());
+        return fluid.isEmpty() ? super.getName(stack) : Component.translatable(getDescriptionId()+".filled", dev.ccd.compat.FluidNames.name(fluid));
     }
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);

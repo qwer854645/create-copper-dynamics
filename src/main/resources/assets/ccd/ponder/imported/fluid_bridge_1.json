@@ -24,7 +24,7 @@
       "spawnParticles": false,
       "immediateDisplay": false,
       "smartDisplay": false,
-      "entranceAnimation": "up",
+      "entranceAnimation": "simultaneous",
       "entranceDuration": 20,
       "entranceInterval": 1,
       "blocks": [
@@ -581,9 +581,14 @@
     {
       "id": "legacy_13",
       "type": "highlight_section",
-      "duration": 40,
+      "duration": 80,
       "color": "red",
       "blockPos": [
+        3,
+        2,
+        2
+      ],
+      "blockPos2": [
         3,
         3,
         2

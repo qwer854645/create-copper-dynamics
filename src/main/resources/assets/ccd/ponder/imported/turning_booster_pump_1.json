@@ -1,8 +1,8 @@
 {
   "id": "exported_turning_booster_pump_1",
   "title": {
-    "en_us": "New Scene - turning_booster_pump",
-    "zh_cn": "转向增压泵"
+    "zh_cn": "让流体转弯输送",
+    "en_us": "Turning a Fluid Connection"
   },
   "steps": [
     {
@@ -319,7 +319,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "转向增压泵能垂直泵送流体"
+        "zh_cn": "转向增压泵在两个互成直角的管口之间输送流体",
+        "en_us": "The Turning Booster Pump transfers fluid between two perpendicular ports"
       },
       "point": [
         1.5,
@@ -339,7 +340,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "垂直转向增压泵与之类似"
+        "zh_cn": "垂直转向增压泵采用不同的传动轴布局",
+        "en_us": "The Perpendicular Turning Booster Pump uses a different shaft arrangement"
       },
       "point": [
         3.5,
@@ -359,7 +361,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "但应力接入方向与管道面垂直"
+        "zh_cn": "它的贯通轴垂直于两个管口所在的平面",
+        "en_us": "Its through-shaft is perpendicular to the plane of the two fluid ports"
       },
       "point": [
         3.5,

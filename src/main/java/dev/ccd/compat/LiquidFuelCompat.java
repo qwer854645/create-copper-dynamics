@@ -28,7 +28,10 @@ public final class LiquidFuelCompat {
             int amount=(Integer)Methods.AMOUNT.invoke(value);
             int ticks=(Integer)Methods.TICKS.invoke(value);
             boolean hot=(Boolean)Methods.HOT.invoke(value);
-            return amount>0&&ticks>0?new Fuel(amount,ticks,hot):null;
+            // An accepted batch must fit both the reservoir and native heat capacity.
+            return amount>0&&amount<=4000&&ticks>0
+                &&ticks<=com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity.MAX_HEAT_CAPACITY
+                ?new Fuel(amount,ticks,hot):null;
         }catch(ReflectiveOperationException | LinkageError | RuntimeException e){
             unavailable=true;
             org.slf4j.LoggerFactory.getLogger("CCD-LiquidFuel").error("Disabling CCD Liquid Fuel adapter: unsupported API",e);
