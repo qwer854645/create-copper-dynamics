@@ -48,7 +48,6 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
         behaviours.add(filtering = new FilteringBehaviour(this, new ValueBoxTransform.Sided() {
             // Center of the current panel's outward face: [4,2,11]..[12,10,13].
             @Override protected Vec3 getSouthLocation() { return new Vec3(8 / 16.0, 6 / 16.0, 13.01 / 16); }
-            @Override public float getScale() { return .375f; }
             @Override protected boolean isSideActive(BlockState state, Direction side) {
                 return side == state.getValue(FaucetBlock.FACING);
             }
@@ -67,7 +66,7 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
                 setOutputMode(settings.row()==1);
             }
             @Override public net.minecraft.network.chat.MutableComponent getLabel() {
-                return Component.translatable(outputMode?"ccd.smart_faucet.filter_output":"ccd.smart_faucet.filter_fluid");
+                return Component.translatable(outputMode?"ccd.smart_faucet.output_filter_slot":"ccd.smart_faucet.fluid_filter_slot");
             }
         }.withCallback(stack->resetProcessing()));
         behaviours.add(new BeltProcessingBehaviour(this).whenItemEnters(this::receive).whileItemHeld(this::hold));
