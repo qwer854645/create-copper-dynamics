@@ -91,7 +91,7 @@
   "item.ccd.haunting_bucket": "缠魂熔火桶",
   "item.ccd.haunting_bucket.tooltip.summary": "用于_批量缠魂_的流体介质。",
   "item.ccd.haunting_bucket.tooltip.condition1": "用于气流加工时",
-  "item.ccd.haunting_bucket.tooltip.behaviour1": "鼓风机吹过流体或装入雾化器后，使用对应配方加工物品。",
+  "item.ccd.haunting_bucket.tooltip.behaviour1": "鼓风机吹过流体或装入雾化器后提供加工。",
   "fluid_type.ccd.slime": "史莱姆流体",
   "fluid.ccd.slime": "史莱姆流体",
   "fluid.ccd.flowing_slime": "史莱姆流体",
