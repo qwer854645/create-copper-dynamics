@@ -4,8 +4,7 @@
 	"parent": "minecraft:block/block",
 	"render_type": "minecraft:cutout_mipped",
 	"textures": {
-		"details": "create:block/packager_details",
-		"copper": "ccd:block/fluid_packager/packager_horizontal_unpowered"
+		"details": "ccd:block/fluid_packager/packager_details"
 	},
 	"elements": [
 		{
@@ -17,8 +16,8 @@
 				"east": {"uv": [1, 14.5, 7, 15.5], "texture": "#details"},
 				"south": {"uv": [1, 14.5, 7, 15.5], "texture": "#details"},
 				"west": {"uv": [1, 14.5, 7, 15.5], "texture": "#details"},
-				"up": {"uv": [9, 9, 15, 15], "texture": "#copper"},
-				"down": {"uv": [1, 1, 7, 7], "texture": "#details"}
+				"up": {"uv": [1, 9, 7, 15], "texture": "#details"},
+				"down": {"uv": [1, 9, 7, 15], "texture": "#details"}
 			}
 		}
 	]
