@@ -131,6 +131,8 @@ public final class CCDClient {
         });
         event.enqueueWork(() -> net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
             CopperDynamics.FLUID_BASIN.get(), net.minecraft.client.renderer.RenderType.cutoutMipped()));
+        event.enqueueWork(() -> net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
+            CopperDynamics.FLUID_GAUGE.get(), net.minecraft.client.renderer.RenderType.cutoutMipped()));
         event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(CopperDynamics.FLUID_ATOMIZER_BE.get())
             .factory(com.simibubi.create.content.kinetics.fan.FanVisual::new).neverSkipVanillaRender().apply());
         event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(CopperDynamics.FLUID_ARM_BE.get())

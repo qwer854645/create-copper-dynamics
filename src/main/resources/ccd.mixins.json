@@ -86,6 +86,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "BridgeFilterOutlineMixin",
     "TankBurnerKeeperVisualMixin",
     "TankBurnerKeeperScreenMixin",
     "FluidStockAmountUnitMixin",
