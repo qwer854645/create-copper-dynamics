@@ -1,8 +1,0 @@
-{
-  "baseline_source_commit": "69d2dcc0e1b4b4f6b6a8dab9d99c104aa23d9974",
-  "optimization_commit": "352375246852a58caf2e2f3c2c8e12d92e1e3504",
-  "changed_tracked_sources": [
-    "src/main/java/dev/ccd/content/SmartTankClusterInventory.java"
-  ],
-  "note": "Before snapshot is the canonical Git LF version. Replacing only that file does not reproduce the baseline raw source-tree fingerprint; do not claim byte-for-byte source isolation. Benchmark and pacing snapshots match byte-for-byte."
-}

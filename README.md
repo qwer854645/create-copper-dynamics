@@ -172,15 +172,14 @@ Windows PowerShell：
 
 仓库包含物流、库存、流体转移、配置、加工、结构移动与可选兼容测试。各专题文档中的测试数量和结论对应当时的提交及模组组合，不作为当前 HEAD 的统一通过声明。近期浸没视觉、流体源库概念模型和部分客户端交互仍需针对性验收。
 
-## 文档导航
+## Documentation
 
-专题文档包含设计依据、实现边界与历史验证记录；不同时间的方案可能已被后续实现替代。
+- [Tank liquid fuels](docs/tank-liquid-fuels.md)
+- [Fluid processing mappings](docs/fluid-processing-mappings.md)
+- [Default processing mappings](docs/default-fluid-processing-mappings.md)
+- [KubeJS fluid interactions](docs/kubejs-fluid-interactions.md)
 
-- 物流：[Create 机制复用](docs/create-reuse.md)、[流体理包机](docs/fluid-repackager.md)、[黄铜包裹自动拆分](docs/brass-package-separation.md)。
-- 储存与交互：[原生储液行为](docs/native-storage-behaviour.md)、[横向储罐批量放置](docs/horizontal-tank-placement.md)、[移液臂目标选择](docs/fluid-arm-selection.md)、[流体访问接口](docs/fluid-access.md)。
-- 加工：[雾化配方与脚本接口](docs/fluid-atomizer.md)、[目标产物过滤](docs/atomizer-output-filter.md)、[雾化生物效果](docs/atomizer-strength.md)、[细雪与蜜脾模具](docs/powder-snow-and-honeycomb.md)。
-- 扩展：[KubeJS 世界交互](docs/kubejs-fluid-interactions.md)、[PnP 元件适配](docs/pnp-component-adapters.md)、[流体浸没视觉](docs/fluid-immersion-effects.md)。
-- 维护：[内容开关](docs/content-switches.md)、[配方设计](docs/recipe-balance.md)、[提示说明](docs/tooltips.md)、[历史生成器注意事项](tools/GENERATORS.md)。
+Development reports, art generators, preview scripts and temporary outputs remain local and are not tracked by Git. GameTest regression sources remain maintained; release JARs exclude development test classes.
 
 ## 实现与资源说明
 
