@@ -69,29 +69,29 @@ public class ImproveCompatTests {
         h.setBlock(tank.west(),dev.ccd.CopperDynamics.FLUID_PACKAGER.get().defaultBlockState().setValue(com.simibubi.create.content.logistics.packager.PackagerBlock.FACING,net.minecraft.core.Direction.WEST));
         h.setBlock(tank.east(),dev.ccd.CopperDynamics.FLUID_PACKAGER.get().defaultBlockState().setValue(com.simibubi.create.content.logistics.packager.PackagerBlock.FACING,net.minecraft.core.Direction.EAST));
         h.runAfterDelay(3,()->{
-            try {
-                var a=(FluidPackagerBlockEntity)h.getBlockEntity(tank.west());var b=(FluidPackagerBlockEntity)h.getBlockEntity(tank.east());
-                var network=UUID.randomUUID();
-                for(var pos:List.of(tank.west().above(),tank.east().above())) {
-                    h.setBlock(pos,com.simibubi.create.AllBlocks.STOCK_LINK.getDefaultState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE,net.minecraft.world.level.block.state.properties.AttachFace.FLOOR));
-                    var link=(com.simibubi.create.content.logistics.packagerLink.PackagerLinkBlockEntity)h.getBlockEntity(pos);link.behaviour.freqId=network;
-                    h.assertTrue(link.getPackager()==(pos.equals(tank.west().above())?a:b),"Link did not target packager");
-                }
-                var token=FluidStockItem.of(new FluidStack(Fluids.WATER,1));
-                com.simibubi.create.Create.LOGISTICS.linkAdded(network,net.minecraft.core.GlobalPos.of(h.getLevel().dimension(),h.absolutePos(tank.west().above())),UUID.randomUUID());
-                var queue=com.simibubi.create.Create.LOGISTICS.getQueuedPromises(network);
-                queue.add(new com.simibubi.create.content.logistics.packagerLink.RequestPromise(new com.simibubi.create.content.logistics.BigItemStack(token,4000)));
-                var before=new com.simibubi.create.content.logistics.packager.InventorySummary();
-                var after=new com.simibubi.create.content.logistics.packager.InventorySummary();after.add(token,1000);
-                var notify=FluidPackagerBlockEntity.class.getDeclaredMethod("notifyFluidArrivals",before.getClass(),before.getClass());notify.setAccessible(true);
-                notify.invoke(a,before,after);notify.invoke(b,before,after);
-                h.assertTrue(queue.getTotalPromisedAndRemoveExpired(token,10000)==3000,"Shared arrival deducted twice");
-                notify.invoke(a,after,before);notify.invoke(b,after,before);
-                notify.invoke(b,before,after);notify.invoke(a,before,after);
-                h.assertTrue(queue.getTotalPromisedAndRemoveExpired(token,10000)==2000,"Refill was missed or counted twice");
-                queue.forceClear(token);
-                org.slf4j.LoggerFactory.getLogger("CCD-Improve-Test").info("PASS shared tank arrival and refill deduct promises once");h.succeed();
-            }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+            var a=(FluidPackagerBlockEntity)h.getBlockEntity(tank.west());var b=(FluidPackagerBlockEntity)h.getBlockEntity(tank.east());
+            var network=UUID.randomUUID();
+            for(var pos:List.of(tank.west().above(),tank.east().above())) {
+                h.setBlock(pos,com.simibubi.create.AllBlocks.STOCK_LINK.getDefaultState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACH_FACE,net.minecraft.world.level.block.state.properties.AttachFace.FLOOR));
+                var link=(com.simibubi.create.content.logistics.packagerLink.PackagerLinkBlockEntity)h.getBlockEntity(pos);link.behaviour.freqId=network;
+                h.assertTrue(link.getPackager()==(pos.equals(tank.west().above())?a:b),"Link did not target packager");
+            }
+            var token=FluidStockItem.of(new FluidStack(Fluids.WATER,1));
+            com.simibubi.create.Create.LOGISTICS.linkAdded(network,net.minecraft.core.GlobalPos.of(h.getLevel().dimension(),h.absolutePos(tank.west().above())),UUID.randomUUID());
+            var queue=com.simibubi.create.Create.LOGISTICS.getQueuedPromises(network);
+            queue.add(new com.simibubi.create.content.logistics.packagerLink.RequestPromise(new com.simibubi.create.content.logistics.BigItemStack(token,4000)));
+            var storage=((SmartFluidTankBlockEntity)h.getBlockEntity(tank)).inventory;
+            a.getAvailableItems();b.getAvailableItems();
+            storage.fill(new FluidStack(Fluids.WATER,1000),net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            a.getAvailableItems();b.getAvailableItems();
+            h.assertTrue(queue.getTotalPromisedAndRemoveExpired(token,10000)==3000,"Shared arrival deducted twice");
+            storage.drain(1000,net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            a.getAvailableItems();b.getAvailableItems();
+            storage.fill(new FluidStack(Fluids.WATER,1000),net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            b.getAvailableItems();a.getAvailableItems();
+            h.assertTrue(queue.getTotalPromisedAndRemoveExpired(token,10000)==2000,"Refill was missed or counted twice");
+            queue.forceClear(token);
+            org.slf4j.LoggerFactory.getLogger("CCD-Improve-Test").info("PASS shared tank arrival and refill deduct promises once");h.succeed();
         });
     }
     @GameTest(template="empty") public static void releasedWarehouseMixedCargoSimulationAndReload(GameTestHelper h) {

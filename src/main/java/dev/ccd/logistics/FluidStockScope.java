@@ -22,6 +22,7 @@ public final class FluidStockScope implements AutoCloseable {
     private final Map<Stock,Integer> seen = new HashMap<>();
     private final Map<FluidPackagerBlockEntity,InventorySummary> summaries = new java.util.IdentityHashMap<>();
     private final IdentifiedInventory excluded;
+    public static boolean active() { return CURRENT.get() != null; }
     public FluidStockScope(IdentifiedInventory excluded) {
         previous=CURRENT.get(); this.excluded=excluded; CURRENT.set(this);
     }

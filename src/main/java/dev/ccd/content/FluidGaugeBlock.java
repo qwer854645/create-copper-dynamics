@@ -33,7 +33,8 @@ public final class FluidGaugeBlock extends FactoryPanelBlock {
     @Override protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos,
         Player player, InteractionHand hand, BlockHitResult hit) {
         if (held.is(CopperDynamics.FLUID_GAUGE_ITEM.get())) {
-            if (!level.isClientSide() && LogisticallyLinkedBlockItem.networkFromStack(held) != null
+            if (!level.isClientSide() && LogisticallyLinkedBlockItem.networkFromStack(
+                com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockItem.fixCtrlCopiedStack(held)) != null
                 && level.getBlockEntity(pos) instanceof FluidGaugeBlockEntity gauge
                 && gauge.addPanel(getTargetedSlot(pos, state, hit.getLocation()), LogisticallyLinkedBlockItem.networkFromStack(held))) {
                 gauge.notifyUpdate();
@@ -48,6 +49,21 @@ public final class FluidGaugeBlock extends FactoryPanelBlock {
         if (!context.getItemInHand().is(CopperDynamics.FLUID_GAUGE_ITEM.get())) return false;
         var be = getBlockEntity(context.getLevel(), context.getClickedPos());
         return be != null && !be.panels.get(getTargetedSlot(context.getClickedPos(), state, context.getClickLocation())).isActive();
+    }
+    @Override public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
+        boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+        var gauge=getBlockEntity(level,pos);
+        if(gauge!=null&&gauge.activePanels()>1){
+            double range=player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE)+1;
+            var slot=getTargetedSlot(pos,state,player.pick(range,1,false).getLocation());
+            if(gauge.removePanel(slot)){
+                // The native partial-break path hardcodes an ordinary factory gauge.
+                if(!player.isCreative())net.minecraft.world.level.block.Block.popResource(level,pos,
+                    new ItemStack(CopperDynamics.FLUID_GAUGE_ITEM.get()));
+                return false;
+            }
+        }
+        return super.onDestroyedByPlayer(state,level,pos,player,willHarvest,fluid);
     }
     @Override public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
         var player = context.getPlayer();

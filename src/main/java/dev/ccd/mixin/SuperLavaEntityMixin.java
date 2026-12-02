@@ -25,6 +25,7 @@ abstract class SuperLavaEntityMixin {
     }
     @ModifyExpressionValue(method="lavaHurt",at=@At(value="CONSTANT",args="floatValue=4.0"))
     private float ccd$hotterDamage(float original){
-        return ((Entity)(Object)this).getFluidTypeHeight(dev.ccd.compat.ProcessingMedia.ALL.getFirst().type.get())>0?20:original;
+        return dev.ccd.CCDFeatures.enabled("seething_reagent")
+            &&((Entity)(Object)this).getFluidTypeHeight(dev.ccd.compat.ProcessingMedia.ALL.getFirst().type.get())>0?20:original;
     }
 }

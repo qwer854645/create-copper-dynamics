@@ -101,7 +101,8 @@ public final class HorizontalSmartTankBlockEntity extends SmartFluidTankBlockEnt
             if(!level.hasChunkAt(pos))continue;
             if(!(level.getBlockEntity(pos) instanceof HorizontalSmartTankBlockEntity member)
                 ||!member.getController().equals(worldPosition))continue;
-            boolean filled=rises?width-vertical<=filledLayers:vertical<filledLayers;
+            int layer=pos.getY()-worldPosition.getY();
+            boolean filled=rises?width-layer<=filledLayers:layer<filledLayers;
             int expected=filled?light:light>0?1:0;
             level.updateNeighbourForOutputSignal(pos,member.getBlockState().getBlock());
             if(member.luminosity!=expected)member.setLuminosity(expected);
