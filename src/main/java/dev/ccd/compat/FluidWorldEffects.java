@@ -120,6 +120,10 @@ public final class FluidWorldEffects {
                     if(entity.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD))entity.hurt(entity.damageSources().magic(),mist?6:4);
                     else {
                         String key="ccdSoulStrippingHeal";
+                        String contact=key+"LastContact";
+                        if(!entity.getPersistentData().contains(contact)||now-entity.getPersistentData().getLong(contact)>40)
+                            entity.getPersistentData().putLong(key,now);
+                        entity.getPersistentData().putLong(contact,now);
                         if(!entity.getPersistentData().contains(key))entity.getPersistentData().putLong(key,now);
                         else if(now-entity.getPersistentData().getLong(key)>=400){entity.heal(1);entity.getPersistentData().putLong(key,now);}
                     }

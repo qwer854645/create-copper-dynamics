@@ -36,8 +36,11 @@ public final class QuicksandTests {
             var bucket=new ItemStack(medium.bucket.get());
             var handler=bucket.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM);
             h.assertTrue(handler!=null && handler.getFluidInTank(0).getFluid()==medium.source.get(),"Reagent bucket has wrong fluid: "+medium.id);
-            var recipe=h.getLevel().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ccd","mixing/"+medium.id));
-            h.assertTrue(recipe.isPresent()==(medium.available()&&dev.ccd.CCDFeatures.enabled(medium.id)),"Reagent recipe visibility differs from optional mod/config: "+medium.id);
+            String path=medium.id.equals("enriching_reagent")?"enriched/enriching_reagent":"mixing/"+medium.id;
+            var recipe=h.getLevel().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ccd",path));
+            boolean available=medium.available()&&dev.ccd.CCDFeatures.enabled(medium.id);
+            if(medium.id.equals("corrupting_fluid"))available&=net.neoforged.fml.ModList.get().isLoaded("anvilcraft");
+            h.assertTrue(recipe.isPresent()==available,"Reagent recipe visibility differs from optional mod/config: "+medium.id);
         }
         h.succeed();
     }

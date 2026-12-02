@@ -5,6 +5,15 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class FluidCatalystRevisionTests {
+    @GameTest(template="empty",timeoutTicks=450) public static void soulHealingDoesNotAccumulateOutsideFluid(GameTestHelper h){
+        var medium=dev.ccd.compat.ProcessingMedia.ALL.stream().filter(m->m.id.equals("soul_stripping_reagent")).findFirst().orElseThrow();
+        var cow=h.spawn(net.minecraft.world.entity.EntityType.COW,2,2,2);cow.setNoAi(true);cow.setHealth(5);
+        dev.ccd.compat.FluidWorldEffects.apply(cow,medium.type.get(),true);
+        h.runAfterDelay(400,()->{
+            dev.ccd.compat.FluidWorldEffects.apply(cow,medium.type.get(),true);
+            h.assertTrue(cow.getHealth()==5,"Healing accumulated while outside fluid");h.succeed();
+        });
+    }
     @GameTest(template="empty") public static void nativeBulkFluidBucketRecipesLoad(GameTestHelper h){
         for(var spec:java.util.List.of(new String[]{"createnuclear","enriched/enriching_reagent","minecraft:lava_bucket","ccd:enriching_reagent_bucket"},new String[]{"createnetherindustry","soul_stripping/soul_stripping_reagent","createnetherindustry:thin_soul_fluid_bucket","ccd:soul_stripping_reagent_bucket"})){
             if(!net.neoforged.fml.ModList.get().isLoaded(spec[0]))continue;
@@ -23,6 +32,7 @@ public class FluidCatalystRevisionTests {
         var zombie=h.spawn(net.minecraft.world.entity.EntityType.ZOMBIE,4,2,2);zombie.setNoAi(true);zombie.setInvulnerable(false);
         float health=zombie.getHealth();dev.ccd.compat.FluidWorldEffects.apply(zombie,medium.type.get(),true);
         h.assertTrue(zombie.getHealth()<health,"Soul fluid did not damage undead");
+        for(int tick=20;tick<400;tick+=20)h.runAfterDelay(tick,()->dev.ccd.compat.FluidWorldEffects.apply(cow,medium.type.get(),true));
         h.runAfterDelay(100,()->{dev.ccd.compat.FluidWorldEffects.apply(cow,medium.type.get(),true);h.assertTrue(cow.getHealth()==5,"Soul healing too fast");});
         h.runAfterDelay(400,()->{dev.ccd.compat.FluidWorldEffects.apply(cow,medium.type.get(),true);h.assertTrue(cow.getHealth()==6,"Soul fluid did not heal one health after 20 seconds");h.succeed();});
     }
