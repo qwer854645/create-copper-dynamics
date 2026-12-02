@@ -14,16 +14,16 @@ public final class CCDPonderPlugin implements PonderPlugin {
             .description("Fluid transfer and item filling targets; closed tanks require a Fluid Hatch unless direct container access is enabled")
             .item(CopperDynamics.FLUID_ARM.get()).register();
         group(helper,id("fluid_arm_targets"),"fluid_arm","fluid_hatch","smart_fluid_hatch","fluid_basin","buffer_pump","faucet","smart_faucet","copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage","tank_blaze_burner");
-        for(String item:new String[]{"basin","item_drain","depot","belt","blaze_burner"})
+        for(String item:new String[]{"basin","item_drain","depot","belt_connector","blaze_burner"})
             helper.addTagToComponent(ResourceLocation.fromNamespaceAndPath("create",item),id("fluid_arm_targets"));
-        for(String item:new String[]{"cauldron","water_cauldron","lava_cauldron","powder_snow_cauldron"})
+        for(String item:new String[]{"cauldron"})
             helper.addTagToComponent(ResourceLocation.withDefaultNamespace(item),id("fluid_arm_targets"));
         group(helper,FLUIDS,
             "booster_pump","turning_booster_pump","vertical_turning_booster_pump","bidirectional_fluid_pump","redstone_fluid_pump","portable_fluid_pump","buffer_pump","omni_pump","fluid_transmitter","flow_meter","redstone_fluid_valve","three_way_valve");
         group(helper,FLUIDS,
             "smart_fluid_tank","horizontal_smart_fluid_tank","fluid_source_vault","fluid_basin","creative_delivery_fluid_tank","fluid_hatch","smart_fluid_hatch","fluid_access_port","fluid_bridge","copper_bucket","brass_bucket");
         group(helper,HIGH_LOGISTICS,
-            "fluid_packager","fluid_repackager","fluid_gauge","fluid_stock","fluid_package","composite_package");
+            "fluid_packager","fluid_repackager","fluid_gauge");
         group(helper,FLUIDS,
             "fluid_atomizer","fluid_arm","faucet","smart_faucet","tank_blaze_burner","haunting_bucket","slime_bucket","quicksand_bucket","seething_reagent_bucket","enriching_reagent_bucket","soul_stripping_reagent_bucket","explosive_slurry_bucket","resonant_solution_bucket","sculk_suspension_bucket","purifying_solution_bucket","withering_fluid_bucket","conduit_energy_fluid_bucket","moss_suspension_bucket","tear_solution_bucket","corrupting_fluid_bucket","smoking_fluid_bucket");
         group(helper,FLUIDS,
@@ -34,10 +34,7 @@ public final class CCDPonderPlugin implements PonderPlugin {
         group(helper,CREATIVE,"creative_delivery_fluid_tank");
         group(helper,THRESHOLD_SWITCH_TARGETS,"smart_fluid_tank","horizontal_smart_fluid_tank","fluid_source_vault","fluid_basin","buffer_pump","fluid_atomizer","tank_blaze_burner","creative_delivery_fluid_tank","fluid_access_port","fluid_bridge","fluid_packager","fluid_repackager");
         group(helper,ARM_TARGETS,"tank_blaze_burner","fluid_basin");
-        group(helper,FLUIDS,"fluid_packager","fluid_repackager","fluid_gauge","fluid_stock","fluid_package","composite_package");
-        for(var variant:dev.ccd.content.MetalPackages.VARIANTS){member(helper,variant.id(),HIGH_LOGISTICS);member(helper,variant.id(),FLUIDS);}
-        member(helper,"copper_package_lemon",HIGH_LOGISTICS);
-        member(helper,"copper_package_lemon",FLUIDS);
+        group(helper,FLUIDS,"fluid_packager","fluid_repackager","fluid_gauge");
         if(dev.ccd.CCDFeatures.enabled("powder_snow"))helper.addTagToComponent(ResourceLocation.withDefaultNamespace("powder_snow_bucket"),FLUIDS);
     }
     private static void group(PonderTagRegistrationHelper<ResourceLocation> helper,ResourceLocation tag,String... items) {

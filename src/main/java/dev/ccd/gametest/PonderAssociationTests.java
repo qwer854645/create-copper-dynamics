@@ -37,6 +37,12 @@ public class PonderAssociationTests {
             return null;
         });
         var plugin=new CCDPonderPlugin();plugin.registerTags(tags);
+        for(var member:members.keySet()){
+            h.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(member),"Association points to a block without an item: "+member);
+            String path=member.getPath();
+            h.assertTrue(!path.equals("fluid_stock")&&!path.equals("fluid_package")&&!path.equals("composite_package")&&!path.startsWith("copper_package_")&&!path.startsWith("brass_package_"),"Cargo or placeholder leaked into Ponder associations: "+member);
+        }
+        h.assertTrue(members.getOrDefault(ResourceLocation.fromNamespaceAndPath("create","belt_connector"),Set.of()).contains(fluidArmTargets),"Pipetting targets must use the belt item");
         h.assertTrue(members.get(ResourceLocation.fromNamespaceAndPath("ccd","tank_blaze_burner")).contains(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.ARM_TARGETS),"Burner missing native arm target association");
         h.assertTrue(members.get(ResourceLocation.fromNamespaceAndPath("ccd","fluid_basin")).contains(com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.ARM_TARGETS),"Fluid basin missing native arm target association");
         for(String target:new String[]{"fluid_hatch","smart_fluid_hatch","fluid_basin","buffer_pump","faucet","smart_faucet","copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage","tank_blaze_burner"}){
@@ -83,7 +89,8 @@ public class PonderAssociationTests {
         for(var entry:net.minecraft.core.registries.BuiltInRegistries.ITEM.entrySet()){
             var id=entry.getKey().location();
             if(!id.getNamespace().equals("ccd")||!dev.ccd.CCDFeatures.enabled(id))continue;
-            if(Set.of("fluid_arm_cargo","incomplete_fluid_source_vault").contains(id.getPath()))continue;
+            if(Set.of("fluid_arm_cargo","incomplete_fluid_source_vault","fluid_stock","fluid_package","composite_package").contains(id.getPath())
+                ||id.getPath().startsWith("copper_package_")||id.getPath().startsWith("brass_package_"))continue;
             h.assertTrue(members.containsKey(id),"Public item has no Ponder association: "+id);
         }
         h.succeed();
