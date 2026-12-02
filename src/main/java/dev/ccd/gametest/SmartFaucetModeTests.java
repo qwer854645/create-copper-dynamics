@@ -9,6 +9,21 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("ccd") @PrefixGameTestTemplate(false)
 public class SmartFaucetModeTests {
+    @GameTest(template="empty") public static void filterSlotMatchesPanelInEveryFacing(GameTestHelper h){
+        var pos=new BlockPos(2,2,2);h.setBlock(pos,CopperDynamics.SMART_FAUCET.get());
+        var faucet=(SmartFaucetBlockEntity)h.getBlockEntity(pos);
+        var filter=faucet.getBehaviour(com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour.TYPE);
+        var slot=(com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform.Sided)filter.getSlotPositioning();
+        for(var face:net.minecraft.core.Direction.Plane.HORIZONTAL){
+            var state=faucet.getBlockState().setValue(dev.ccd.content.FaucetBlock.FACING,face);
+            var actual=slot.fromSide(face).getLocalOffset(h.getLevel(),h.absolutePos(pos),state);
+            var expected=new net.minecraft.world.phys.Vec3(.5+face.getStepX()*5.01/16,6/16.0,.5+face.getStepZ()*5.01/16);
+            h.assertTrue(actual.distanceTo(expected)<.0001,"Filter slot misses panel: "+face+" / "+actual);
+            for(var side:net.minecraft.core.Direction.values())
+                h.assertTrue(slot.fromSide(side).shouldRender(h.getLevel(),h.absolutePos(pos),state)==(side==face),"Filter appears on wrong face");
+        }
+        h.succeed();
+    }
     @GameTest(template="empty") public static void fillingOutputFiltersFollowNativeRecipeOrderAndConsumedAmount(GameTestHelper h){
         var manager=h.getLevel().getRecipeManager();var original=java.util.List.copyOf(manager.getRecipes());
         try{

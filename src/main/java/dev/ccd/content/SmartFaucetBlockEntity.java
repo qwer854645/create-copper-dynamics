@@ -46,7 +46,8 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
         behaviours.add(filtering = new FilteringBehaviour(this, new ValueBoxTransform.Sided() {
-            @Override protected Vec3 getSouthLocation() { return new Vec3(.5, .5, 11.25 / 16); }
+            // Center of the current panel's outward face: [4,2,11]..[12,10,13].
+            @Override protected Vec3 getSouthLocation() { return new Vec3(8 / 16.0, 6 / 16.0, 13.01 / 16); }
             @Override public float getScale() { return .375f; }
             @Override protected boolean isSideActive(BlockState state, Direction side) {
                 return side == state.getValue(FaucetBlock.FACING);
