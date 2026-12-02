@@ -20,11 +20,11 @@ public abstract class PowderSnowFluidTargetMixin {
     private static boolean ccd$isSnow(BlockState state) { return state.is(Blocks.POWDER_SNOW) || state.is(Blocks.POWDER_SNOW_CAULDRON); }
     @Inject(method = "canProvideFluidWithoutCapability", at = @At("HEAD"), cancellable = true)
     private static void ccd$recognizeSnow(BlockState state, CallbackInfoReturnable<Boolean> cir) {
-        if (ccd$isSnow(state)) cir.setReturnValue(true);
+        if (dev.ccd.CCDFeatures.enabled("powder_snow") && ccd$isSnow(state)) cir.setReturnValue(true);
     }
     @Inject(method = "drainBlock", at = @At("HEAD"), cancellable = true)
     private static void ccd$drainSnow(Level level, BlockPos pos, BlockState state, boolean simulate, CallbackInfoReturnable<FluidStack> cir) {
-        if (!ccd$isSnow(state)) return;
+        if (!dev.ccd.CCDFeatures.enabled("powder_snow") || !ccd$isSnow(state)) return;
         var handler = state.is(Blocks.POWDER_SNOW) ? new PowderSnowPickupHandler(level, pos)
             : level.getCapability(Capabilities.FluidHandler.BLOCK, pos, null);
         cir.setReturnValue(handler == null ? FluidStack.EMPTY : handler.drain(1000, simulate ? FluidAction.SIMULATE : FluidAction.EXECUTE));

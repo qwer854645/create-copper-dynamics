@@ -17,7 +17,8 @@ public final class PowderSnowPickupHandler implements IFluidHandler {
     public PowderSnowPickupHandler(Level level, BlockPos pos) { this.level = level; this.pos = pos.immutable(); }
     @Override public int getTanks() { return 1; }
     @Override public FluidStack getFluidInTank(int tank) {
-        return tank == 0 && level.getBlockState(pos).is(Blocks.POWDER_SNOW)
+        return tank == 0 && dev.ccd.CCDFeatures.enabled("powder_snow")
+            && level.hasChunkAt(pos) && level.getBlockState(pos).is(Blocks.POWDER_SNOW)
             ? new FluidStack(CCDFluids.powderSnow(), FluidType.BUCKET_VOLUME) : FluidStack.EMPTY;
     }
     @Override public int getTankCapacity(int tank) { return tank == 0 ? FluidType.BUCKET_VOLUME : 0; }

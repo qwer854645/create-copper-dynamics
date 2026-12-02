@@ -80,7 +80,11 @@ public final class CopperBucketItem extends Item {
         ItemStack stack = context.getItemInHand();
         if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), stack)) return InteractionResult.FAIL;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        boolean insert=!player.isShiftKeyDown()&&!contents(stack).isEmpty();
+        // Fixed sources use the basin's explicit disposal gesture. Ordinary
+        // insertion here would silently destroy a filled portable tank on use.
+        boolean fixedSource = level.getBlockEntity(pos) instanceof CopperWaterBasinBlockEntity;
+        boolean insert = fixedSource ? player.isShiftKeyDown()
+            : !player.isShiftKeyDown() && !contents(stack).isEmpty();
         FluidActionResult result = insert
             ? FluidUtil.tryEmptyContainer(stack, target, capacity, player, true)
             : FluidUtil.tryFillContainer(stack, target, capacity, player, true);
@@ -140,6 +144,8 @@ public final class CopperBucketItem extends Item {
     private InteractionResultHolder<ItemStack> pickUpSource(Level level, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         BlockPos pos = hit.getBlockPos();
         var state = level.getBlockState(pos);
+        if (state.is(Blocks.POWDER_SNOW) && !dev.ccd.CCDFeatures.enabled("powder_snow"))
+            return InteractionResultHolder.fail(stack);
         var fluidState = state.getFluidState();
         var handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
         FluidStack sample = new FluidStack(state.is(Blocks.POWDER_SNOW) ? CCDFluids.powderSnow()

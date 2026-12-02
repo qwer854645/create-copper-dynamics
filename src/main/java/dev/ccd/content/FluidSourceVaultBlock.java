@@ -80,7 +80,14 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
             var origin=root(pos,state);
             if(level.getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be&&!be.dismantling){
                 be.dismantling=true;var item=be.portable();
-                for(var part:volume(origin,state))if(!part.equals(pos)&&level.hasChunkAt(part)&&level.getBlockState(part).getBlock()==this&&root(part,level.getBlockState(part)).equals(origin))level.setBlock(part,Blocks.AIR.defaultBlockState(),3);
+                // Complete the bounded 3x3x3 removal across chunk boundaries.
+                // Unloaded shells have no entity to clean themselves up later.
+                for(var part:volume(origin,state)){
+                    if(part.equals(pos))continue;
+                    var partState=level.getBlockState(part);
+                    if(partState.getBlock()==this&&root(part,partState).equals(origin))
+                        level.setBlock(part,Blocks.AIR.defaultBlockState(),3);
+                }
                 if(!be.creativeRemoval)Block.popResource(level,pos,item);
             }
         }

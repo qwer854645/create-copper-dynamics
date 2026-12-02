@@ -72,12 +72,14 @@ public final class CCDFluids {
         return fluid.getFluidType()==POWDER_SNOW_TYPE.get() || fluid.isSame(powderSnow());
     }
     public static void setup() {
+        if (!CCDFeatures.enabled("powder_snow")) return;
         // A full cauldron and vanilla bucket both represent exactly 1000 mB; no rounded one-third spout recipe.
         CauldronSpoutingBehavior.CAULDRON_INFO.register(powderSnow(), new CauldronSpoutingBehavior.CauldronInfo(
             FluidType.BUCKET_VOLUME, Blocks.POWDER_SNOW_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3)));
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void cauldrons(RegisterCauldronFluidContentEvent event) {
+        if (!CCDFeatures.enabled("powder_snow")) return;
         // Do not duplicate a registration if another mod has already attached a fluid to the vanilla snow cauldron.
         if (CauldronFluidContent.getForBlock(Blocks.POWDER_SNOW_CAULDRON) == null)
             event.register(Blocks.POWDER_SNOW_CAULDRON, powderSnow(), FluidType.BUCKET_VOLUME, LayeredCauldronBlock.LEVEL);

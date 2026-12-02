@@ -75,7 +75,11 @@ public final class AtomizerProcessing {
         String key = source().processingKey(entity.getItem())+":"+com.simibubi.create.api.registry.CreateBuiltInRegistries.FAN_PROCESSING_TYPE.getKey(type);
         CompoundTag create = root.getCompound("CreateData");
         CompoundTag progress = create.getCompound("Processing");
-        if (key.equals(root.getString("CCDAtomizingRule"))) return;
+        // Another fan can replace Create's processing state while leaving our
+        // rule stamp intact. Restore the custom duration when that type changes.
+        if (key.equals(root.getString("CCDAtomizingRule"))
+            && progress.contains("Type")
+            && com.simibubi.create.content.kinetics.fan.processing.AllFanProcessingTypes.parseLegacy(progress.getString("Type")) == type) return;
         root.putString("CCDAtomizingRule", key);
         if(!custom(type)) { create.remove("Processing");root.put("CreateData",create);return; }
         progress.putString("Type", "ccd:atomizing");
