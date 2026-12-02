@@ -503,7 +503,7 @@
   "item.ccd.enriching_reagent_bucket.tooltip.condition2": "接触流体或雾化气流时",
   "item.ccd.enriching_reagent_bucket.tooltip.behaviour2": "安装《机械动力：原子核动》时，接触会积累_辐射污染_。",
   "item.ccd.soul_stripping_reagent_bucket.tooltip.condition2": "接触流体或雾化气流时",
-  "item.ccd.soul_stripping_reagent_bucket.tooltip.behaviour2": "清除_负面效果_。持续接触时，非亡灵生物每 20 秒恢复 _1 点生命_；_亡灵_受到持续伤害。",
+  "item.ccd.soul_stripping_reagent_bucket.tooltip.behaviour2": "清除_负面效果_。持续接触时，每 2 秒为_亡灵_恢复 _1 点生命_，对_非亡灵_造成 _1 点伤害_。",
   "item.ccd.explosive_slurry_bucket.tooltip.condition2": "接触流体或雾化气流时",
   "item.ccd.explosive_slurry_bucket.tooltip.behaviour2": "受到_中毒_影响。燃烧中的生物会引发_不破坏方块的爆炸_。",
   "item.ccd.resonant_solution_bucket.tooltip.condition2": "接触流体或雾化气流时",

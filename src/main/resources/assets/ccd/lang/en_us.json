@@ -503,7 +503,7 @@
   "item.ccd.enriching_reagent_bucket.tooltip.condition2": "On contact with fluid or atomized airflow",
   "item.ccd.enriching_reagent_bucket.tooltip.behaviour2": "Contact causes _radiation contamination_ when Create Nuclear is installed.",
   "item.ccd.soul_stripping_reagent_bucket.tooltip.condition2": "On contact with fluid or atomized airflow",
-  "item.ccd.soul_stripping_reagent_bucket.tooltip.behaviour2": "Removes _harmful effects_. Continuous contact restores _1 health every 20 seconds_ to non-undead creatures and repeatedly damages _undead_.",
+  "item.ccd.soul_stripping_reagent_bucket.tooltip.behaviour2": "Removes _harmful effects_. Every 2 seconds of continuous contact, _undead_ recover _1 health_ and _non-undead_ take _1 damage_.",
   "item.ccd.explosive_slurry_bucket.tooltip.condition2": "On contact with fluid or atomized airflow",
   "item.ccd.explosive_slurry_bucket.tooltip.behaviour2": "Applies _Poison_. Burning entities trigger an _explosion that does not destroy blocks_.",
   "item.ccd.resonant_solution_bucket.tooltip.condition2": "On contact with fluid or atomized airflow",
