@@ -10,6 +10,7 @@ public final class CCDConfig {
     public static final ModConfigSpec.IntValue PUMP_RANGE_MULTIPLIER;
     public static final ModConfigSpec.BooleanValue ARM_ALLOW_DIRECT_CONTAINER_INTERACTION;
     public static final ModConfigSpec.IntValue SMART_TANK_MAX_FLUIDS;
+    public static final ModConfigSpec.BooleanValue VAULT_KEEP_CONTENTS_ON_BREAK;
     public static final ModConfigSpec.IntValue WATER_SUPPLY_RATE;
     public static final ModConfigSpec.IntValue ATOMIZER_NORMAL_COST, ATOMIZER_POTION_COST;
     public static final ModConfigSpec.DoubleValue ATOMIZER_CONSUMPTION_MULTIPLIER;
@@ -41,6 +42,14 @@ public final class CCDConfig {
             "Lowering this limit keeps existing contents, but prevents additional types from being inserted.")
             .translation("ccd.configuration.smartTank.maxFluidTypes")
             .worldRestart().defineInRange("maxFluidTypes", 8, 1, 64);
+        builder.pop();
+        builder.translation("ccd.configuration.fluidSourceVault").push("fluidSourceVault");
+        VAULT_KEEP_CONTENTS_ON_BREAK = builder.comment(
+            "Preserve stored fluid and infinite-supply activation in the dropped Infinite Fluid Vault item.",
+            "Applies to breaking and sneak-wrench collection. When false, the recovered item is empty.",
+            "Does not change storage while placed or cargo carried by moving structures.")
+            .translation("ccd.configuration.fluidSourceVault.keepContentsOnBreak")
+            .define("keepContentsOnBreak", true);
         builder.pop();
         builder.translation("ccd.configuration.waterSupply").push("waterSupply");
         WATER_SUPPLY_RATE = builder.comment("[in mB/t per adjacent container] Automatic water supply rate.",

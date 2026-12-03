@@ -55,7 +55,7 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
             if(level.getBlockState(pos)!=state)return net.minecraft.world.InteractionResult.PASS;
             var origin=root(pos,state);
             if(context.getLevel().getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be){
-                var stack=be.portable();boolean previous=be.creativeRemoval;be.creativeRemoval=true;
+                var stack=be.removalItem();boolean previous=be.creativeRemoval;be.creativeRemoval=true;
                 if(!level.destroyBlock(pos,false)){
                     be.creativeRemoval=previous;
                     return net.minecraft.world.InteractionResult.FAIL;
@@ -79,7 +79,7 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
         if(!state.is(next.getBlock())&&!level.isClientSide&&!moving&&!BATCH_RELOCATION.get()){
             var origin=root(pos,state);
             if(level.getBlockEntity(origin) instanceof FluidSourceVaultBlockEntity be&&!be.dismantling){
-                be.dismantling=true;var item=be.portable();
+                be.dismantling=true;var item=be.removalItem();
                 // Complete the bounded 3x3x3 removal across chunk boundaries.
                 // Unloaded shells have no entity to clean themselves up later.
                 for(var part:volume(origin,state)){

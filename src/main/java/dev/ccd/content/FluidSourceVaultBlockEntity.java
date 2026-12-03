@@ -13,6 +13,10 @@ public final class FluidSourceVaultBlockEntity extends BlockEntity implements co
     public boolean dismantling,creativeRemoval;
     private boolean infinite;
     public boolean isInfinite(){return infinite;}
+    public ItemStack removalItem(){
+        return dev.ccd.CCDConfig.VAULT_KEEP_CONTENTS_ON_BREAK.get()?portable()
+            :new ItemStack(CopperDynamics.FLUID_SOURCE_VAULT_ITEM.get());
+    }
     public static int threshold(){long blocks=com.simibubi.create.infrastructure.config.AllConfigs.server().fluids.hosePulleyBlockThreshold.get();return (int)Math.clamp(Math.max(1,blocks)*1000L,1000,Integer.MAX_VALUE);}
     public static boolean eligible(net.minecraft.world.level.material.Fluid fluid){var config=com.simibubi.create.infrastructure.config.AllConfigs.server().fluids;return config.hosePulleyBlockThreshold.get()!=-1&&config.bottomlessFluidMode.get().test(fluid);}
     private boolean available(){return level!=null&&dev.ccd.CCDFeatures.enabled(getBlockState())&&FluidSourceVaultBlock.controller(level,worldPosition)==this;}
