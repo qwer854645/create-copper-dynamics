@@ -877,7 +877,7 @@
   "ccd.ponder.fluid_ordering.text_3": "送达的包裹会补足缺少的流体，运输途中的包裹也会计入库存",
   "ccd.ponder.fluid_ordering.text_4": "将目标数量设为零，可以只查看库存",
   "block.ccd.fluid_repackager.tooltip.condition1": "重新整理订单时",
-  "block.ccd.fluid_repackager.tooltip.behaviour1": "等待_同一订单的包裹齐全_后重新理包；仅地址相同不会合并。",
+  "block.ccd.fluid_repackager.tooltip.behaviour1": "等待_同一订单的包裹齐全_后重新理包。",
   "item.ccd.copper_package_lemon": "稀有铜包裹",
   "block.ccd.fluid_basin": "流体工作盆",
   "block.ccd.fluid_basin.tooltip.summary": "输入、输出各有 _3 个 2000 mB 液槽_和 _5 个物品槽_的工作盆。",
