@@ -7,6 +7,9 @@ runs/
 __pycache__/
 *.pyc
 outputs/
+src/main/java/dev/ccd/gametest/DirectRepackagerMachineTests.java
+src/main/java/dev/ccd/gametest/FluidPackagingTests.java
+src/main/java/dev/ccd/gametest/BasinUnpackingLocalTests.java
 src/main/java/dev/ccd/gametest/VaultRemovalConfigLocalTests.java
 src/main/java/dev/ccd/gametest/SmartPlacementLocalTests.java
 src/main/java/dev/ccd/gametest/SuperLavaBatchLocalTests.java
