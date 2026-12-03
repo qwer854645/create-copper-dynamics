@@ -476,28 +476,6 @@ public final class CCDPonderScenes {
         for(int i=1;i<=4;i++){liquid(s,pump,new FluidStack(Fluids.WATER,1000-i*250));water(s,output,i*250);s.idle(10);}
         say(s,u,output,"Supply Rotational Force to send the stored fluid through the outlet");s.markAsFinished();
     }
-    public static void mergingPackages(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"merging_fluid_packages","Combining Packages without an Order");
-        place(s,u,SOURCE,Blocks.BARREL.defaultBlockState());
-        place(s,u,MACHINE,CopperDynamics.FLUID_REPACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.EAST));
-        var items=new net.neoforged.neoforge.items.ItemStackHandler(9);items.setStackInSlot(0,new ItemStack(Items.IRON_INGOT,4));
-        var parcel=com.simibubi.create.content.logistics.box.PackageItem.containing(items);
-        var fluid=FluidPackageItem.containingFluid(new FluidStack(Fluids.WATER,1000));
-        for(var stack:java.util.List.of(parcel,fluid))com.simibubi.create.content.logistics.box.PackageItem.addAddress(stack,"Workshop");
-        s.world().modifyBlockEntity(SOURCE,net.minecraft.world.level.block.entity.BarrelBlockEntity.class,be->{be.setItem(0,parcel.copy());be.setItem(1,fluid.copy());});
-        say(s,u,SOURCE,"Packages without an order can also be combined by a Fluid Repackager");
-        say(s,u,SOURCE,"Place Item Packages and Copper Packages with the same address in the container behind it");
-        s.world().modifyBlockEntity(SOURCE,net.minecraft.world.level.block.entity.BarrelBlockEntity.class,be->{
-            var inventory=new net.neoforged.neoforge.items.wrapper.InvWrapper(be);
-            var plan=dev.ccd.logistics.DirectFluidPacking.plan(inventory);
-            if(plan!=null&&dev.ccd.logistics.DirectFluidPacking.execute(inventory,plan,stack->{})){
-                var pack=(PackagerBlockEntity)be.getLevel().getBlockEntity(MACHINE);
-                pack.heldBox=plan.output();pack.animationTicks=PackagerBlockEntity.CYCLE;pack.animationInward=false;
-            }
-        });
-        say(s,u,MACHINE,"Their items and fluids are combined into a Brass Package, keeping the delivery address");
-        say(s,u,MACHINE,"Packages from different orders or with different addresses are kept separate");s.markAsFinished();
-    }
     public static void fluidArm(SceneBuilder b,SceneBuildingUtil u){
         var SOURCE=new BlockPos(3,1,2);var SINK=new BlockPos(1,1,2);
         var s=start(b,"fluid_arm_setup","Teaching a Mechanical Pipetting Arm Where to Go");tank(s,u,SOURCE,3000);tank(s,u,SINK,0);var in=SOURCE.north();var out=SINK.north();var arm=MACHINE.north(2);
