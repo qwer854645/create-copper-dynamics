@@ -1,0 +1,29 @@
+Create: Copper Dynamics — Artwork Copyright Notice
+
+Copyright (c) 2026 JackdawN_2004. All rights reserved.
+
+Original artwork created by JackdawN_2004 for Create: Copper Dynamics,
+including original models, textures and illustrations, is owned by
+JackdawN_2004. No permission to copy, modify or redistribute that artwork
+separately is granted by this notice without the copyright holder's permission.
+
+This notice applies only to artwork owned by JackdawN_2004. Assets referenced,
+copied or adapted from Create, Create: Connected or other third-party sources
+remain subject to their respective ownership, licenses and attribution notices.
+It does not claim ownership of upstream artwork or replace third-party terms.
+
+This notice does not change the license of the project's source code.
+
+机械动力：铜管动力学 — 美术资源版权声明
+
+版权所有 (c) 2026 JackdawN_2004。保留所有权利。
+
+JackdawN_2004 为本模组创作并拥有版权的原创模型、贴图、插画等美术资源，
+版权归 JackdawN_2004 所有。未经版权持有人许可，本声明不授予单独复制、
+修改或再分发这些美术资源的权利。
+
+本声明仅适用于 JackdawN_2004 拥有版权的美术资源。引用、复制或改编自
+机械动力、机械动力：额外传动或其他第三方的资源，仍遵守其原有版权、
+许可证及署名要求；本声明不主张上游资源版权，也不替代第三方许可条款。
+
+本声明不改变项目源代码的许可证。

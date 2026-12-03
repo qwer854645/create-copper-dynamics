@@ -84,4 +84,6 @@ CCD 使用 NeoForge 流体能力，并复用 Create 的设备、物流及加工�
 
 ## 资源与许可
 
+JackdawN_2004 创作并拥有版权的原创美术资源，版权归 **JackdawN_2004** 所有，保留所有权利。完整声明见 [美术资源版权声明](src/main/resources/META-INF/LICENSE-CCD-ARTWORK.txt)，该声明随发布 JAR 分发。
+
 模型与贴图包括自定义资源、Create 原生引用及派生资源，上游资源权利归其权利人所有。模组元数据声明为 All Rights Reserved；第三方许可证随对应资源保留。
