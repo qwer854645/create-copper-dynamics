@@ -19,11 +19,15 @@ public final class FluidBatchPlanning {
         for (var source : sources) {
             if (source.handler() instanceof SmartTankClusterInventory smart) plans.add(smart.planningCopy());
             else {
+                // Basin output tanks are visible to extraction but reject insertion.
+                // Only copy the input tanks into the batch reservation model.
+                IFluidHandler insertion = level.getBlockEntity(source.identity()) instanceof com.simibubi.create.content.processing.basin.BasinBlockEntity basin
+                    ? basin.inputTank.getCapability() : source.handler();
                 var tanks = new ArrayList<FluidTank>();
-                for (int i = 0; i < source.handler().getTanks(); i++) {
+                for (int i = 0; i < insertion.getTanks(); i++) {
                     final int slot = i;
-                    var tank = new FluidTank(source.handler().getTankCapacity(i), fluid -> source.handler().isFluidValid(slot, fluid));
-                    tank.setFluid(source.handler().getFluidInTank(i).copy());
+                    var tank = new FluidTank(insertion.getTankCapacity(i), fluid -> insertion.isFluidValid(slot, fluid));
+                    tank.setFluid(insertion.getFluidInTank(i).copy());
                     tanks.add(tank);
                 }
                 plans.add(new net.neoforged.neoforge.fluids.capability.templates.FluidTank(0) {

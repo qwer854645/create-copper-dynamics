@@ -600,7 +600,7 @@
   "block.ccd.fluid_packager.tooltip.condition1": "接收红石信号时",
   "block.ccd.fluid_packager.tooltip.behaviour1": "尽量装满一包，最多 _4000 mB_；物流订单按请求量打包。",
   "block.ccd.fluid_packager.tooltip.condition2": "收到黄铜包裹，后方连接物品容器时",
-  "block.ccd.fluid_packager.tooltip.behaviour2": "存入物品，流体以_铜包裹_输出并保留地址。",
+  "block.ccd.fluid_packager.tooltip.behaviour2": "目标同时支持物品和流体时_直接存入两者_；仅支持物品时，流体以_铜包裹_输出并保留地址。",
   "block.ccd.fluid_arm.tooltip.control2": "手持移液臂右击已放置的移液臂时",
   "block.ccd.fluid_arm.tooltip.action2": "_应用_选定目标；潜行右击清空目标。",
   "ccd.packager.recovery_items": "待交付物品：%s × %s",

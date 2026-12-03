@@ -310,13 +310,13 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
             hasItems |= !rest.isEmpty();
         }
         var target = targetFluidHandler();
-        if (simulate && targetItems == null && !dev.ccd.logistics.FluidBatchPlanning.fits(
+        if (simulate && target != null && !dev.ccd.logistics.FluidBatchPlanning.fits(
             level, targetFluidPos(), facing, CompositePackageItem.fluids(box))) return box.copy();
         var fluids = new java.util.ArrayList<FluidStack>();
         for (FluidStack fluid : CompositePackageItem.fluids(box)) {
-            // An item destination selects parcel separation; a fluid-only destination
-            // retains direct unloading. Output uses Create's existing saved queue.
-            if (targetItems != null) {
+            // Separate fluids only for item-only destinations. Dual-capability
+            // machines receive both payload types through their own input rules.
+            if (targetItems != null && target == null) {
                 if (!simulate) {
                     int remaining = fluid.getAmount();
                     while (remaining > 0) {
