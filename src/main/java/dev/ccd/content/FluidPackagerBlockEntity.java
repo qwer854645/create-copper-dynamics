@@ -280,11 +280,15 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
     private ItemStack deliverComposite(ItemStack box, boolean simulate) {
         var remainingItems = new net.neoforged.neoforge.items.ItemStackHandler(PackageItem.SLOTS);
         var items = PackageItem.getContents(box);
+        boolean itemCargo = false;
+        for(int slot=0;slot<items.getSlots();slot++)itemCargo|=!items.getStackInSlot(slot).isEmpty();
+        var fluidCargo=CompositePackageItem.fluids(box);
         Direction facing = getBlockState().getValue(PackagerBlock.FACING);
         var targetItems = level.hasChunkAt(targetFluidPos())
             ? level.getCapability(Capabilities.ItemHandler.BLOCK, targetFluidPos(), facing) : null;
         // Use a shadow inventory so multiple item stacks cannot claim the same free slot.
-        if (simulate && targetItems != null) {
+        boolean acceptItems=targetItems!=null;
+        if (acceptItems) {
             final var original = targetItems;
             var shadow = new net.neoforged.neoforge.items.ItemStackHandler(targetItems.getSlots()) {
                 @Override public int getSlotLimit(int slot) { return original.getSlotLimit(slot); }
@@ -293,30 +297,43 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
             for (int slot = 0; slot < shadow.getSlots(); slot++) shadow.setStackInSlot(slot, targetItems.getStackInSlot(slot).copy());
             for (int slot = 0; slot < items.getSlots(); slot++) {
                 var item = items.getStackInSlot(slot);
-                if (!net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(targetItems, item.copy(), true).isEmpty()) return box.copy();
+                if (!net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(targetItems, item.copy(), true).isEmpty()) {acceptItems=false;break;}
                 // A generic shadow cannot reproduce custom insertion rules (virtual
                 // drawers, unlimited slots, shared stores). Trust their own preflight;
                 // execution already retains every unaccepted item.
                 if (targetItems instanceof net.neoforged.neoforge.items.wrapper.InvWrapper
-                    && !net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(shadow, item.copy(), false).isEmpty()) return box.copy();
+                    && !net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(shadow, item.copy(), false).isEmpty()) {acceptItems=false;break;}
             }
         }
+        var target = targetFluidHandler();
+        boolean acceptFluids=target!=null && dev.ccd.logistics.FluidBatchPlanning.fits(level,targetFluidPos(),facing,fluidCargo);
+        if(!(itemCargo&&acceptItems)&&!( !fluidCargo.isEmpty()&&acceptFluids))return box.copy();
+        if(simulate)return ItemStack.EMPTY;
         boolean hasItems = false;
         for (int slot = 0; slot < items.getSlots(); slot++) {
             ItemStack item = items.getStackInSlot(slot).copy();
-            ItemStack rest = targetItems == null ? item : simulate ? ItemStack.EMPTY
+            ItemStack rest = !acceptItems ? item
                 : net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(targetItems, item, false);
             remainingItems.setStackInSlot(slot, rest);
             hasItems |= !rest.isEmpty();
         }
-        var target = targetFluidHandler();
-        if (simulate && target != null && !dev.ccd.logistics.FluidBatchPlanning.fits(
-            level, targetFluidPos(), facing, CompositePackageItem.fluids(box))) return box.copy();
+        // Fluid-only destinations return the item cargo as an ordinary package.
+        // The native outgoing queue persists it independently of fluid recovery.
+        if (!acceptItems && hasItems) {
+            if (!simulate) {
+                ItemStack parcel = PackageItem.containing(remainingItems);
+                PackageItem.addAddress(parcel, PackageItem.getAddress(box));
+                queuedExitingPackages.add(new BigItemStack(parcel, 1));
+                computerBehaviour.prepareComputerEvent(new PackageEvent(parcel, "package_created"));
+            }
+            remainingItems = new net.neoforged.neoforge.items.ItemStackHandler(PackageItem.SLOTS);
+            hasItems = false;
+        }
         var fluids = new java.util.ArrayList<FluidStack>();
-        for (FluidStack fluid : CompositePackageItem.fluids(box)) {
+        for (FluidStack fluid : fluidCargo) {
             // Separate fluids only for item-only destinations. Dual-capability
             // machines receive both payload types through their own input rules.
-            if (targetItems != null && target == null) {
+            if (!acceptFluids) {
                 if (!simulate) {
                     int remaining = fluid.getAmount();
                     while (remaining > 0) {
@@ -330,9 +347,7 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
                 }
                 continue;
             }
-            FluidStack rest = target == null ? fluid : simulate
-                ? (FluidTransfers.canFillAll(target, fluid) ? FluidStack.EMPTY : fluid)
-                : FluidTransfers.fillAndKeepRemainder(target, fluid);
+            FluidStack rest = FluidTransfers.fillAndKeepRemainder(target, fluid);
             if (!rest.isEmpty()) fluids.add(rest);
         }
         if (!hasItems && fluids.isEmpty()) return ItemStack.EMPTY;

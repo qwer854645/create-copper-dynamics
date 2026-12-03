@@ -600,7 +600,7 @@
   "block.ccd.fluid_packager.tooltip.condition1": "When powered by Redstone",
   "block.ccd.fluid_packager.tooltip.behaviour1": "Fills a package up to _4000 mB_. Logistics orders use the requested amount.",
   "block.ccd.fluid_packager.tooltip.condition2": "With item storage attached when a Brass Package arrives",
-  "block.ccd.fluid_packager.tooltip.behaviour2": "_Deposits both_ when the target accepts items and fluids. At item-only targets, outputs fluids as _Copper Packages_ retaining their address.",
+  "block.ccd.fluid_packager.tooltip.behaviour2": "Deposits each _item or fluid batch_ the target can fully accept. Returns the rest as Item or _Copper Packages_, retaining the address. Waits if neither batch fits.",
   "block.ccd.fluid_arm.tooltip.control2": "R-Click a placed Arm while holding another",
   "block.ccd.fluid_arm.tooltip.action2": "_Applies_ selected targets. Sneak-R-Click clears them.",
   "ccd.packager.recovery_items": "Awaiting Delivery: %s × %s",
