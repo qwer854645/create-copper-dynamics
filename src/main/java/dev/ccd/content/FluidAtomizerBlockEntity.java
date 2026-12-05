@@ -119,7 +119,10 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     }
     public String processingKey(ItemStack stack) {
         int index = active == null || active.recipe() == null ? -1 : active.recipe().items().indexOf(itemRule(stack));
-        return processingContext + ":" + index + ":" + filterRevision;
+        // Equivalent machines must share progress regardless of their setup history.
+        var filter=outputFilter==null?net.minecraft.world.item.ItemStack.EMPTY:outputFilter.getFilter();
+        String filterKey=filter.isEmpty()?"empty":BuiltInRegistries.ITEM.getKey(filter.getItem())+":"+filter.getComponentsPatch();
+        return processingContext + ":" + index + ":" + filterKey;
     }
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
