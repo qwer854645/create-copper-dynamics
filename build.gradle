@@ -51,7 +51,7 @@ dependencies {
     if (project.hasProperty('pnpJar')) {
         compileOnly files(project.property('pnpJar'))
     } else {
-        compileOnly 'maven.modrinth:create-pipes-n-physics:3.2.1'
+        compileOnly 'maven.modrinth:create-pipes-n-physics:3.3.0'
     }
     compileOnly 'mezz.jei:jei-1.21.1-common-api:19.21.0.247'
     compileOnly 'mezz.jei:jei-1.21.1-neoforge-api:19.21.0.247'
