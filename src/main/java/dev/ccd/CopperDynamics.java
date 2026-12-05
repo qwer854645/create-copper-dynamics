@@ -546,6 +546,8 @@ public final class CopperDynamics {
         event.enqueueWork(dev.ccd.logistics.ContraptionCompat::setup);
         event.enqueueWork(() -> com.simibubi.create.api.behaviour.movement.MovementBehaviour.REGISTRY.register(
             FLUID_BASIN.get(), new com.simibubi.create.content.processing.basin.BasinMovementBehaviour()));
+        event.enqueueWork(() -> com.simibubi.create.api.packager.unpacking.UnpackingHandler.REGISTRY.register(
+            FLUID_BASIN.get(),com.simibubi.create.impl.unpacking.BasinUnpackingHandler.INSTANCE));
         event.enqueueWork(dev.ccd.compat.SuperLavaFluid::setupInteractions);
         event.enqueueWork(()->BlockStressValues.IMPACTS.register(OMNI_PUMP.get(),()->BlockStressValues.getImpact(AllBlocks.MECHANICAL_PUMP.get())*CCDConfig.PUMP_STRESS_MULTIPLIER.get()));
         event.enqueueWork(() -> BlockStressValues.IMPACTS.register(BUFFER_PUMP.get(),()->BlockStressValues.getImpact(AllBlocks.MECHANICAL_PUMP.get())));
