@@ -8,7 +8,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 @Mixin(ThresholdSwitchBlockEntity.class)
 abstract class VaultThresholdMixin {
@@ -17,12 +18,12 @@ abstract class VaultThresholdMixin {
         return VaultStockObservation.at(sensor.getLevel(),sensor.getBlockPos().relative(
             ThresholdSwitchBlock.getTargetDirection(sensor.getBlockState())));
     }
-    @Redirect(method={"updateCurrentLevel","getTypeOfCurrentTarget"},at=@At(value="INVOKE",target="Lcom/simibubi/create/foundation/blockEntity/behaviour/inventory/TankManipulationBehaviour;hasInventory()Z"))
-    private boolean ccd$observeShell(TankManipulationBehaviour behaviour){
-        return ccd$vaultStock()!=null||behaviour.hasInventory();
+    @WrapOperation(method={"updateCurrentLevel","getTypeOfCurrentTarget"},at=@At(value="INVOKE",target="Lcom/simibubi/create/foundation/blockEntity/behaviour/inventory/TankManipulationBehaviour;hasInventory()Z"))
+    private boolean ccd$observeShell(TankManipulationBehaviour behaviour,Operation<Boolean> operation){
+        return ccd$vaultStock()!=null||operation.call(behaviour);
     }
-    @Redirect(method="updateCurrentLevel",at=@At(value="INVOKE",target="Lcom/simibubi/create/foundation/blockEntity/behaviour/inventory/TankManipulationBehaviour;getInventory()Ljava/lang/Object;"))
-    private Object ccd$controllerStock(TankManipulationBehaviour behaviour){
-        var view=ccd$vaultStock();return view!=null?view:behaviour.getInventory();
+    @WrapOperation(method="updateCurrentLevel",at=@At(value="INVOKE",target="Lcom/simibubi/create/foundation/blockEntity/behaviour/inventory/TankManipulationBehaviour;getInventory()Ljava/lang/Object;"))
+    private Object ccd$controllerStock(TankManipulationBehaviour behaviour,Operation<Object> operation){
+        var view=ccd$vaultStock();return view!=null?view:operation.call(behaviour);
     }
 }

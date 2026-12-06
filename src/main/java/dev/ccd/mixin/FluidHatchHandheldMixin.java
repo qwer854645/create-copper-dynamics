@@ -11,17 +11,18 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 /** Feed Create's original handheld exchange directly, without exposing a pipe capability. */
 @Mixin(FluidHelper.class)
 abstract class FluidHatchHandheldMixin {
     @SuppressWarnings("unchecked")
-    @Redirect(method = {"tryEmptyItemIntoBE", "tryFillItemFromBE"}, at = @At(value = "INVOKE",
+    @WrapOperation(method = {"tryEmptyItemIntoBE", "tryFillItemFromBE"}, at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/Level;getCapability(Lnet/neoforged/neoforge/capabilities/BlockCapability;Lnet/minecraft/core/BlockPos;Ljava/lang/Object;)Ljava/lang/Object;"))
     private static Object ccd$handheldInterface(Level level, BlockCapability<?, ?> capability, BlockPos pos, Object context,
-        Level exchangeLevel, Player player, InteractionHand hand, ItemStack stack, SmartBlockEntity entity) {
+        Operation<Object> operation, Level exchangeLevel, Player player, InteractionHand hand, ItemStack stack, SmartBlockEntity entity) {
         if (entity instanceof FluidHatchBlockEntity hatch) return hatch.interactionHandler(null);
-        return level.getCapability((BlockCapability<Object, Object>) capability, pos, context);
+        return operation.call(level,capability,pos,context);
     }
 }

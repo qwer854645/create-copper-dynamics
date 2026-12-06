@@ -9,17 +9,18 @@ import net.minecraft.world.level.LevelAccessor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PumpBlockEntity.class)
 abstract class TurningPumpPortsMixin {
     // Only these two calls mean "the other pump port". Opposites elsewhere describe pipe faces.
-    @Redirect(method = {"updatePressureChange", "lambda$tick$0"}, at = @At(value = "INVOKE",
+    @WrapOperation(method = {"updatePressureChange", "lambda$tick$0"}, at = @At(value = "INVOKE",
         target = "Lnet/minecraft/core/Direction;getOpposite()Lnet/minecraft/core/Direction;"))
-    private Direction ccd$backPort(Direction front) {
+    private Direction ccd$backPort(Direction front,Operation<Direction> operation) {
         return (Object) this instanceof TurningBoosterPumpBlockEntity pump
-            ? TurningBoosterPumpBlock.branch(pump.getBlockState()) : front.getOpposite();
+            ? TurningBoosterPumpBlock.branch(pump.getBlockState()) : operation.call(front);
     }
     @Inject(method = "hasReachedValidEndpoint", at = @At("HEAD"), cancellable = true)
     private void ccd$turningPumpEndpoint(LevelAccessor world, BlockFace face, boolean pull, CallbackInfoReturnable<Boolean> cir) {
