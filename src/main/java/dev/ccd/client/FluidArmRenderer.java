@@ -9,8 +9,11 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 public final class FluidArmRenderer extends com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer<ArmBlockEntity> {
     public FluidArmRenderer(BlockEntityRendererProvider.Context context){super(context);}
     @Override protected void renderSafe(ArmBlockEntity arm,float pt,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
-        super.renderSafe(arm,pt,pose,buffers,light,overlay);
         var state=arm.getBlockState();
+        // This renderer owns the whole arm, even when Flywheel is enabled globally.
+        // The parent skips its cog in that case, assuming an instanced visual owns it.
+        renderRotatingBuffer(arm,getRotatedModel(arm,state),pose,
+            buffers.getBuffer(net.minecraft.client.renderer.RenderType.cutoutMipped()),light);
         var access=(dev.ccd.mixin.FluidArmAccessor)(Object)arm;
         var transform=dev.engine_room.flywheel.lib.transform.TransformStack.of(pose);
         pose.pushPose();
