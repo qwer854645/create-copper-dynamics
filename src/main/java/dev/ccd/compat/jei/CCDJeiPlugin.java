@@ -104,7 +104,7 @@ public final class CCDJeiPlugin implements IModPlugin {
             @Override public <I> java.util.List<Target<I>> getTargetsTyped(dev.ccd.client.FluidFilterScreen screen,
                 mezz.jei.api.ingredients.ITypedIngredient<I> ingredient, boolean start) {
                 FluidStack fluid = ingredient.getIngredient(NeoForgeTypes.FLUID_STACK).map(FluidStack::copy)
-                    .orElseGet(() -> ingredient.getIngredient(VanillaTypes.ITEM_STACK).map(dev.ccd.content.FluidStockItem::sample).orElse(FluidStack.EMPTY));
+                    .orElseGet(() -> ingredient.getIngredient(VanillaTypes.ITEM_STACK).map(stack->dev.ccd.content.FluidStockItem.sample(stack,net.minecraft.client.Minecraft.getInstance().level)).orElse(FluidStack.EMPTY));
                 if (fluid.isEmpty()) return java.util.List.of();
                 var targets = new java.util.ArrayList<Target<I>>();
                 for (int i=0;i<screen.targetCount();i++) {

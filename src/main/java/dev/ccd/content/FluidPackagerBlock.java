@@ -49,17 +49,13 @@ public final class FluidPackagerBlock extends PackagerBlock {
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
         BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.is(CopperDynamics.FLUID_GAUGE_ITEM.get())) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        var handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
-        if (handler != null) {
-            for (int i = 0; i < handler.getTanks(); i++) {
-                FluidStack sample = handler.getFluidInTank(i).copy();
-                if (sample.isEmpty()) continue;
+        FluidStack sample = FluidStockItem.sample(stack, level);
+        if (!sample.isEmpty()) {
                 if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FluidPackagerBlockEntity be) {
                     be.setFilter(sample);
                     player.displayClientMessage(Component.translatable("ccd.packager.filter_set", sample.getHoverName()), true);
                 }
                 return ItemInteractionResult.SUCCESS;
-            }
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
