@@ -12,6 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class PipetteMovementMixin {
     @Inject(method="tickMovementProgress",at=@At("HEAD"),cancellable=true)
     private void ccd$dwell(CallbackInfoReturnable<Boolean> cir){
-        if((Object)this instanceof FluidArmBlockEntity arm&&arm.transferPaused())cir.setReturnValue(false);
+        if((Object)this instanceof FluidArmBlockEntity arm&&arm.transferPaused()) {
+            if(arm.getLevel()!=null&&arm.getLevel().isClientSide())arm.settleTransferPose();
+            cir.setReturnValue(false);
+        }
     }
 }

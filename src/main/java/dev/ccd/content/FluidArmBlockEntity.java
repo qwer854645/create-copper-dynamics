@@ -32,6 +32,12 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     private long transferEffectTime;
     private long transferPauseUntil;
     public boolean transferPaused(){return level!=null&&level.getGameTime()<transferPauseUntil;}
+    /** Advance the interpolation history even when movement itself is held still. */
+    public void settleTransferPose() {
+        var access=state();
+        for(var angle:List.of(access.ccd$baseAngle(),access.ccd$lowerAngle(),access.ccd$upperAngle(),access.ccd$headAngle()))
+            angle.setValue(angle.getValue());
+    }
     @Override protected void searchForItem(){if(!transferPaused())super.searchForItem();}
     @Override protected void searchForDestination(){if(!transferPaused())super.searchForDestination();}
     private net.minecraft.world.phys.Vec3 transferContact = net.minecraft.world.phys.Vec3.ZERO;
