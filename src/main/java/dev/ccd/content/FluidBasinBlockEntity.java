@@ -9,12 +9,19 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 /** Slot construction is adjusted by FluidBasinStorageMixin, preserving all native internal references. */
 public final class FluidBasinBlockEntity extends BasinBlockEntity {
-    public static final int ITEM_SLOTS = 5;
-    public static final int FLUID_SLOTS = 3;
+    public static final int ITEM_SLOTS = 9;
+    public static final int FLUID_SLOTS = 4;
     public static final int SLOT_CAPACITY = 2_000;
     public static final int WORKING_CAPACITY = FLUID_SLOTS * SLOT_CAPACITY;
     public FluidBasinBlockEntity(BlockPos pos, BlockState state) {
         super(CopperDynamics.FLUID_BASIN_BE.get(), pos, state);
+    }
+    @Override protected void read(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries, boolean packet) {
+        var upgraded = tag.copy();
+        for (var key : java.util.List.of("InputItems", "OutputItems")) {
+            if (upgraded.contains(key)) upgraded.getCompound(key).putInt("Size", ITEM_SLOTS);
+        }
+        super.read(upgraded, registries, packet);
     }
     private boolean available() {
         return level!=null&&!isRemoved()&&level.hasChunkAt(worldPosition)

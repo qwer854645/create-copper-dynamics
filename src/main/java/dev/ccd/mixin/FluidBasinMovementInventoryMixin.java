@@ -15,7 +15,9 @@ abstract class FluidBasinMovementInventoryMixin {
         var result=new java.util.HashMap<String,ItemStackHandler>();
         for(var key:java.util.List.of("InputItems","OutputItems")){
             var inventory=new ItemStackHandler(dev.ccd.content.FluidBasinBlockEntity.ITEM_SLOTS);
-            inventory.deserializeNBT(context.world.registryAccess(),context.blockEntityData.getCompound(key));result.put(key,inventory);
+            var saved=context.blockEntityData.getCompound(key).copy();
+            saved.putInt("Size",dev.ccd.content.FluidBasinBlockEntity.ITEM_SLOTS);
+            inventory.deserializeNBT(context.world.registryAccess(),saved);result.put(key,inventory);
         }
         cir.setReturnValue(result);
     }
