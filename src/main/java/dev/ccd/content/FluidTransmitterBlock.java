@@ -34,7 +34,9 @@ public final class FluidTransmitterBlock extends DirectionalBlock implements IBE
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         var connection=PumpPlacement.preferredConnection(context);
-        return defaultBlockState().setValue(FACING, connection==null?context.getClickedFace():connection.getOpposite())
+        Direction facing = connection == null ? context.getClickedFace() : connection.getOpposite();
+        if (context.getPlayer() != null && context.getPlayer().isShiftKeyDown()) facing = facing.getOpposite();
+        return defaultBlockState().setValue(FACING, facing)
             .setValue(POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
     }
     @Override public BlockState rotate(BlockState state, Rotation rotation) {
