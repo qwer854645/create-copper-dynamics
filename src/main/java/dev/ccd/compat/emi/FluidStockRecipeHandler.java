@@ -17,7 +17,7 @@ public final class FluidStockRecipeHandler implements EmiRecipeHandler<StockKeep
         if(stock!=null)for(var entry:stock.getStacks()){
             var fluid=FluidStockItem.fluid(entry.stack);
             entries.add(fluid.isEmpty()?dev.emi.emi.api.stack.EmiStack.of(entry.stack).setAmount(entry.count)
-                :dev.emi.emi.api.stack.EmiStack.of(fluid.getFluid(),entry.count));
+                :dev.emi.emi.api.stack.EmiStack.of(fluid.getFluid(),fluid.getComponentsPatch(),entry.count));
         }
         return new EmiPlayerInventory(entries);
     }
