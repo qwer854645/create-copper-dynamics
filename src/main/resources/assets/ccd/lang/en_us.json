@@ -1,4 +1,10 @@
 {
+  "ccd.repackager.problem.incomplete": "Waiting for the remaining order fragments",
+  "ccd.repackager.problem.invalid": "Invalid cargo, duplicate fragments, or conflicting addresses",
+  "ccd.repackager.problem.unscanned": "Additional or duplicate parcels remain for this order",
+  "ccd.repackager.problem.ingredients": "Cargo does not satisfy the recipe order",
+  "ccd.repackager.problem.capacity": "One recipe exceeds the package's item or fluid capacity",
+  "ccd.repackager.problem.fragments": "Repacking would exceed the supported package count",
   "ccd.ponder.exported_bidirectional_fluid_pump_1.header": "Reversing Flow with Rotation",
   "ccd.ponder.exported_bidirectional_fluid_pump_1.text_1": "The pump changes its flow direction when its rotation is reversed",
   "ccd.ponder.exported_bidirectional_fluid_pump_1.text_2": "Reverse the rotational input to reverse the fluid flow",

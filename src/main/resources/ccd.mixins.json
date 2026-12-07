@@ -104,6 +104,7 @@
     "PhantomJeiTransferMixin",
     "StockKeeperFluidRecipeMixin",
     "RequesterFluidAmountMixin",
+    "FluidPanelAmountMixin",
     "CourierAmountDisplayMixin",
     "AtomizerRotorRendererMixin",
     "AtomizerRotorVisualMixin",

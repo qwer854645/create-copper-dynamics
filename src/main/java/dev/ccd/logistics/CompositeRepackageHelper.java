@@ -28,8 +28,11 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
     @Nullable private final RepackagerBlockEntity owner;
     private final Map<Integer, List<BigItemStack>> prepared = new HashMap<>();
     private final Set<Integer> blocked = new HashSet<>();
+    private String problem = "ready";
+    public String problem() { return problem; }
+    private List<BigItemStack> fail(String reason) { problem=reason;return List.of(); }
     public CompositeRepackageHelper(@Nullable RepackagerBlockEntity owner) { this.owner = owner; }
-    @Override public void clear() { super.clear(); prepared.clear(); blocked.clear(); }
+    @Override public void clear() { super.clear(); prepared.clear(); blocked.clear();problem="ready"; }
 
     @Override public int addPackageFragment(ItemStack box) {
         if(!dev.ccd.CCDFeatures.enabled("fluid_repackager")||!dev.ccd.CCDFeatures.enabled("composite_package"))return -1;
@@ -39,22 +42,23 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
         List<ItemStack> fragments = collectedPackages.get(order);
         boolean hasFluids = fragments != null && fragments.stream().anyMatch(CompositePackageItem::isSealed);
         if (!hasFluids) {
-            if (completed != -1 && owner != null && hasUnscannedFluid(order)) { blocked.add(order); return -1; }
+            if (completed != -1 && owner != null && hasUnscannedFluid(order)) { problem="unscanned";blocked.add(order); return -1; }
             return completed;
         }
-        if (!readable(fragments)) { blocked.add(order); return -1; }
-        if (completed == -1) return -1;
+        if (!readable(fragments)) { problem="invalid";blocked.add(order); return -1; }
+        if (completed == -1) {if(!blocked.isEmpty())return -1;problem="incomplete";return -1;}
         // The native machine removes all matching-order input parcels after repack().
         // Refuse extra or duplicate parcels which its early completion scan did not see.
-        if (owner != null && !inventoryMatches(order, fragments.size())) { blocked.add(order); return -1; }
+        if (owner != null && !inventoryMatches(order, fragments.size())) { problem="unscanned";blocked.add(order); return -1; }
         List<BigItemStack> result = prepare(order, fragments);
-        if (result.isEmpty()) { blocked.add(order); return -1; }
+        if (result.isEmpty()) {if(problem.equals("ready")||problem.equals("incomplete"))problem="invalid";blocked.add(order); return -1; }
         if (owner != null) {
             owner.updateSignAddress();
             if (!owner.signBasedAddress.isBlank())
                 for (BigItemStack parcel : result) PackageItem.addAddress(parcel.stack, owner.signBasedAddress);
         }
         prepared.put(order, result);
+        if(blocked.isEmpty())problem="ready";
         return completed;
     }
 
@@ -140,14 +144,14 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
         // Let Create perform recipe grouping and item packing without replacing its rules.
         List<ItemStack> itemParcels = new ArrayList<>();
         for (BigItemStack entry : super.repack(order, owner == null ? RandomSource.create(0) : owner.getLevel().random)) {
-            if (entry.count > 1_000 - itemParcels.size()) return List.of();
+            if (entry.count > 1_000 - itemParcels.size()) return fail("fragments");
             for (int i = 0; i < entry.count; i++) itemParcels.add(entry.stack.copyWithCount(1));
         }
         int itemIndex = 0, fluidIndex = 0;
         List<BigItemStack> result = new ArrayList<>();
         while (itemIndex < itemParcels.size() || fluidIndex < fluidTotals.size()) {
             // Native completeness checking supports fragment indices 0..999.
-            if (result.size() == 1_000) return List.of();
+            if (result.size() == 1_000) return fail("fragments");
             ItemStack nativeParcel = itemIndex < itemParcels.size() ? itemParcels.get(itemIndex++) : ItemStack.EMPTY;
             var recipeData=nativeParcel.get(AllDataComponents.PACKAGE_ORDER_DATA);
             if(recipeData!=null&&recipeData.orderContext()!=null&&!recipeData.orderContext().orderedCrafts().isEmpty()) {
@@ -199,7 +203,7 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
         for (var craft : context.orderedCrafts()) {
             int recipeOrder=random.nextInt();
             for (int n=0;n<craft.count();n++) {
-                if (result.size()>=1000) return List.of();
+                if (result.size()>=1000) return fail("fragments");
                 var slots = new ItemStackHandler(PackageItem.SLOTS);
                 var fluids = new ArrayList<FluidStack>();
                 int slot=0, volume=0;
@@ -208,21 +212,23 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
                     var fluid = FluidStockItem.fluid(entry.stack);
                     if (fluid.isEmpty()) {
                         // Native recipe patterns represent one item per occupied position.
-                        if (slot>=slots.getSlots() || stock.getCountOf(entry.stack)<=0) return List.of();
+                        if (slot>=slots.getSlots()) return fail("capacity");
+                        if (stock.getCountOf(entry.stack)<=0) return fail("ingredients");
                         slots.setStackInSlot(slot++,entry.stack.copyWithCount(1));
                         stock.add(entry.stack,-1);
                     } else {
                         int amount=entry.count;
-                        if (amount<=0 || (long)volume+amount>CompositePackageItem.FLUID_CAPACITY) return List.of();
+                        if (amount<=0) return fail("invalid");
+                        if ((long)volume+amount>CompositePackageItem.FLUID_CAPACITY) return fail("capacity");
                         var total=totals.stream().filter(t -> FluidStack.isSameFluidSameComponents(t.prototype,fluid)).findFirst().orElse(null);
-                        if (total==null || total.remaining<amount) return List.of();
+                        if (total==null || total.remaining<amount) return fail("ingredients");
                         total.remaining-=amount;volume+=amount;
                         var existing=fluids.stream().filter(f -> FluidStack.isSameFluidSameComponents(f,fluid)).findFirst();
                         if (existing.isPresent()) existing.get().grow(amount);
                         else fluids.add(fluid.copyWithAmount(amount));
                     }
                 }
-                if (fluids.size()>CompositePackageItem.MAX_FLUID_TYPES) return List.of();
+                if (fluids.size()>CompositePackageItem.MAX_FLUID_TYPES) return fail("capacity");
                 var parcel=fluids.isEmpty()?PackageItem.containing(slots):CompositePackageItem.containing(slots,fluids);
                 PackageItem.addAddress(parcel,address);
                 PackageItem.setOrder(parcel,recipeOrder,0,true,0,true,
@@ -245,7 +251,7 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
         for (var total : totals) while (total.remaining>0) {
             int amount=(int)Math.min(total.remaining,FluidPackageItem.CAPACITY);total.remaining-=amount;
             leftovers.add(FluidPackageItem.containingFluid(total.prototype.copyWithAmount(amount)));
-            if (leftovers.size()+result.size()>1000) return List.of();
+            if (leftovers.size()+result.size()>1000) return fail("fragments");
         }
         if (!leftovers.isEmpty()) {
             for (int i=0;i<leftovers.size();i++) {
@@ -257,6 +263,6 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
             for(var parcel:leftovers)helper.addPackageFragment(parcel);
             result.addAll(helper.repack(order,random));
         }
-        return result.size()>1000?List.of():result;
+        return result.size()>1000?fail("fragments"):result;
     }
 }

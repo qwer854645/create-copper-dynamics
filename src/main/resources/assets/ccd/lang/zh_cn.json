@@ -1,4 +1,10 @@
 {
+  "ccd.repackager.problem.incomplete": "等待订单的其余分片到齐",
+  "ccd.repackager.problem.invalid": "内容无效、分片重复或收件地址不一致",
+  "ccd.repackager.problem.unscanned": "该订单仍有额外或重复的包裹",
+  "ccd.repackager.problem.ingredients": "包裹内容不足以满足配方订单",
+  "ccd.repackager.problem.capacity": "单份配方超出包裹的物品或流体容量",
+  "ccd.repackager.problem.fragments": "理包结果超出支持的包裹数量",
   "ccd.ponder.exported_bidirectional_fluid_pump_1.header": "随动力改变流向",
   "ccd.ponder.exported_bidirectional_fluid_pump_1.text_1": "双向动力泵的流向随旋转方向改变",
   "ccd.ponder.exported_bidirectional_fluid_pump_1.text_2": "反转输入的旋转力，即可反转流体的输送方向",
