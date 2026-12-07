@@ -76,7 +76,6 @@
     "ThreeWayValveEndpointMixin",
     "FluidArmAccessor",
     "AtomizerFanProcessingMixin",
-    "AtomizerOutputRecipeMixin",
     "PowderSnowFluidTargetMixin",
     "SmartFaucetBeltMixin",
     "SmartFaucetDepotMixin",

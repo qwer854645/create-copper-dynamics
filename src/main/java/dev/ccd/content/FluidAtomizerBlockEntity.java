@@ -43,8 +43,6 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     private long lookupRevision = -1, activeRevision = -1, paidUntil, nextEntityPulse;
     private boolean mistActive, paidMist;
     private String processingContext = "";
-    private com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour outputFilter;
-    private long filterRevision;
     private String selectedProcessing="";
     public String selectedProcessing(){return selectedProcessing;}
     private AtomizingRules.Selection chooseProcessing(FluidStack fluid){
@@ -56,7 +54,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         return option.key();
     }
     public void cycleProcessing(){
-        if(level==null || level.isClientSide() || hasOutputFilter() || !dev.ccd.CCDFeatures.enabled(getBlockState()))return;
+        if(level==null || level.isClientSide() || !dev.ccd.CCDFeatures.enabled(getBlockState()))return;
         var fluid=tank.getPrimaryHandler().getFluid();
         var options=AtomizingRules.candidates(level,fluid);
         if(options.size()<2)return;
@@ -75,26 +73,6 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
         behaviours.add(tank = SmartFluidTankBehaviour.single(this, CAPACITY));
-        behaviours.add(outputFilter = new com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour(this,
-            new com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform.Sided() {
-                @Override protected Vec3 getSouthLocation() { return new Vec3(.5,.5,1.01); }
-                @Override public Vec3 getLocalOffset(net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockState state) {
-                    return super.getLocalOffset(level,pos,state).add(Vec3.atLowerCornerOf(
-                        state.getValue(FluidAtomizerBlock.FACING).getOpposite().getNormal()).scale(4 / 16d));
-                }
-                @Override protected boolean isSideActive(BlockState state,Direction side) {
-                    return side.getAxis()!=state.getValue(FluidAtomizerBlock.FACING).getAxis();
-                }
-            }).withCallback(stack -> { filterRevision++; updateAirFlow=true; }));
-        outputFilter.setLabel(Component.translatable("ccd.atomizer.output_filter"));
-    }
-    public boolean hasOutputFilter() { return outputFilter!=null&&!outputFilter.getFilter().isEmpty(); }
-    public boolean acceptsOutput(ItemStack stack) { return !hasOutputFilter()||!stack.isEmpty()&&outputFilter.test(stack); }
-    public boolean acceptsRecipe(net.minecraft.world.item.crafting.Recipe<?> recipe) {
-        if(!hasOutputFilter())return true;
-        if(recipe instanceof com.simibubi.create.content.processing.recipe.ProcessingRecipe<?,?> processing)
-            return processing.getRollableResults().stream().anyMatch(result->result.getChance()>0&&acceptsOutput(result.getStack()));
-        return acceptsOutput(recipe.getResultItem(level.registryAccess()));
     }
     @Override public void initialize() {
         super.initialize();
@@ -120,9 +98,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     public String processingKey(ItemStack stack) {
         int index = active == null || active.recipe() == null ? -1 : active.recipe().items().indexOf(itemRule(stack));
         // Equivalent machines must share progress regardless of their setup history.
-        var filter=outputFilter==null?net.minecraft.world.item.ItemStack.EMPTY:outputFilter.getFilter();
-        String filterKey=filter.isEmpty()?"empty":BuiltInRegistries.ITEM.getKey(filter.getItem())+":"+filter.getComponentsPatch();
-        return processingContext + ":" + index + ":" + filterKey;
+        return processingContext + ":" + index;
     }
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;

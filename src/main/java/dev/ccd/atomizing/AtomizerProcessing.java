@@ -20,27 +20,6 @@ public final class AtomizerProcessing {
     private static final ThreadLocal<FluidAtomizerBlockEntity> SOURCE = new ThreadLocal<>();
     private static final Map<TransportedItemStack, String> KEYS = new WeakHashMap<>();
     public static FluidAtomizerBlockEntity source() { return SOURCE.get(); }
-    public static boolean supportsOutputFilter(FanProcessingType type,ItemStack input,net.minecraft.world.level.Level level){
-        var owner=source();
-        if(owner==null||!owner.hasOutputFilter())return true;
-        if(type==CopperDynamics.ATOMIZING_FAN_TYPE.get()||type==CopperDynamics.BULK_GLUING.get())return true;
-        // Allow only routes whose recipe execution is guarded before output rolling.
-        if(type==CopperDynamics.SANDBLASTING.get()||type==CopperDynamics.FLUID_HAUNTING.get())return true;
-        var key=com.simibubi.create.api.registry.CreateBuiltInRegistries.FAN_PROCESSING_TYPE.getKey(type);
-        if(key==null||com.simibubi.create.api.registry.CreateBuiltInRegistries.FAN_PROCESSING_TYPE.get(key)!=type)return false;
-        if(type==com.simibubi.create.content.kinetics.fan.processing.AllFanProcessingTypes.BLASTING){
-            var recipeInput=new net.minecraft.world.item.crafting.SingleRecipeInput(input);
-            var manager=level.getRecipeManager();
-            return manager.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING,recipeInput,level)
-                .filter(com.simibubi.create.AllRecipeTypes.CAN_BE_AUTOMATED).isPresent()
-                ||manager.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.BLASTING,recipeInput,level)
-                .filter(com.simibubi.create.AllRecipeTypes.CAN_BE_AUTOMATED).isPresent();
-        }
-        if(key.getNamespace().equals("create"))return true;
-        // More Catalysts common types execute through RecipeApplier (verified release 1.2.4).
-        return key.getNamespace().equals("create_more_catalysts")
-            ||dev.ccd.compat.ThirdPartyOutputFilters.allows(type,input,level,owner);
-    }
     public static void withSource(FluidAtomizerBlockEntity owner, Runnable work) {
         var previous = SOURCE.get();
         SOURCE.set(owner);
@@ -56,7 +35,7 @@ public final class AtomizerProcessing {
     public static boolean canProcess(ItemStack stack) {
         var owner = source();
         if (owner == null || !owner.mistActive()) return false;
-        if (owner.itemRule(stack) != null) return acceptsRule(owner,owner.itemRule(stack));
+        if (owner.itemRule(stack) != null) return true;
         var fallback = owner.nativeFallback();
         return fallback != null && fallback.canProcess(stack, owner.getLevel());
     }
@@ -91,10 +70,9 @@ public final class AtomizerProcessing {
         var owner = source();
         if (owner == null || !owner.mistActive()) return null;
         var rule = owner.itemRule(input);
-        if(rule!=null&&!acceptsRule(owner,rule))return null;
         if (rule == null) {
             var fallback = owner.nativeFallback();
-            return fallback == null || !supportsOutputFilter(fallback,input,owner.getLevel()) ? null : fallback.process(input, owner.getLevel());
+            return fallback == null ? null : fallback.process(input, owner.getLevel());
         }
         List<ItemStack> results = new ArrayList<>();
         if (!rule.script().isEmpty()) {
@@ -102,7 +80,6 @@ public final class AtomizerProcessing {
                 owner.getSpeed(), owner.getBlockPos(), owner.getLevel().dimension().location()));
             if(result==null)return null;
             var outputs=result.outputs();
-            if(owner.hasOutputFilter()&&outputs.stream().noneMatch(owner::acceptsOutput))return null;
             for (var stack : outputs) split(results, stack, stack.getCount());
         } else for (var output : rule.results()) {
             ItemStack stack = output.stack();
@@ -111,11 +88,6 @@ public final class AtomizerProcessing {
             split(results, stack, amount);
         }
         return results;
-    }
-    private static boolean acceptsRule(FluidAtomizerBlockEntity owner,AtomizingRecipe.ItemRule rule) {
-        // Script callbacks are not safe to execute speculatively: require declared results
-        // when a target filter is installed, then check their actual output before conversion.
-        return !owner.hasOutputFilter()||rule.results().stream().anyMatch(output->output.chance()>0&&owner.acceptsOutput(output.stack()));
     }
     private static void split(List<ItemStack> results, ItemStack stack, long amount) {
         if (stack.isEmpty()) return;
