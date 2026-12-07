@@ -286,6 +286,13 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
         Direction facing = getBlockState().getValue(PackagerBlock.FACING);
         var targetItems = level.hasChunkAt(targetFluidPos())
             ? level.getCapability(Capabilities.ItemHandler.BLOCK, targetFluidPos(), facing) : null;
+        var targetState=level.getBlockState(targetFluidPos());
+        var unpacking=com.simibubi.create.api.packager.unpacking.UnpackingHandler.REGISTRY.get(targetState);
+        boolean customUnpacking=unpacking!=null;
+        if(unpacking==null)unpacking=com.simibubi.create.api.packager.unpacking.UnpackingHandler.DEFAULT;
+        var nativeItems=new java.util.ArrayList<ItemStack>();
+        for(int slot=0;slot<items.getSlots();slot++)if(!items.getStackInSlot(slot).isEmpty())nativeItems.add(items.getStackInSlot(slot).copy());
+        var context=PackageItem.getOrderContext(box);
         // Use a shadow inventory so multiple item stacks cannot claim the same free slot.
         boolean acceptItems=targetItems!=null;
         if (acceptItems) {
@@ -305,14 +312,21 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
                     && !net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(shadow, item.copy(), false).isEmpty()) {acceptItems=false;break;}
             }
         }
+        if(itemCargo)acceptItems=unpacking.unpack(level,targetFluidPos(),targetState,facing,
+            nativeItems.stream().map(ItemStack::copy).collect(java.util.stream.Collectors.toCollection(java.util.ArrayList::new)),context,true);
         var target = targetFluidHandler();
         boolean acceptFluids=target!=null && dev.ccd.logistics.FluidBatchPlanning.fits(level,targetFluidPos(),facing,fluidCargo);
         if(!(itemCargo&&acceptItems)&&!( !fluidCargo.isEmpty()&&acceptFluids))return box.copy();
         if(simulate)return ItemStack.EMPTY;
+        // Registered handlers own machine-specific item placement and recipe context.
+        // On execution failure retain the complete item payload for a later retry.
+        boolean nativeDelivered=itemCargo&&acceptItems&&customUnpacking
+            &&unpacking.unpack(level,targetFluidPos(),targetState,facing,
+                nativeItems.stream().map(ItemStack::copy).collect(java.util.stream.Collectors.toCollection(java.util.ArrayList::new)),context,false);
         boolean hasItems = false;
         for (int slot = 0; slot < items.getSlots(); slot++) {
             ItemStack item = items.getStackInSlot(slot).copy();
-            ItemStack rest = !acceptItems ? item
+            ItemStack rest = nativeDelivered ? ItemStack.EMPTY : !acceptItems || customUnpacking ? item
                 : net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(targetItems, item, false);
             remainingItems.setStackInSlot(slot, rest);
             hasItems |= !rest.isEmpty();
@@ -353,6 +367,8 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
         if (!hasItems && fluids.isEmpty()) return ItemStack.EMPTY;
         ItemStack remainder = CompositePackageItem.containing(remainingItems, fluids);
         PackageItem.addAddress(remainder, PackageItem.getAddress(box));
+        if(box.has(com.simibubi.create.AllDataComponents.PACKAGE_ORDER_DATA))
+            remainder.set(com.simibubi.create.AllDataComponents.PACKAGE_ORDER_DATA,box.get(com.simibubi.create.AllDataComponents.PACKAGE_ORDER_DATA));
         return remainder;
     }
 
