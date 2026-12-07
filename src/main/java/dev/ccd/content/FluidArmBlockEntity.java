@@ -234,9 +234,9 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
                     : net.minecraft.world.phys.Vec3.atLowerCornerOf(transferFace.getNormal());
                 transferTaking = effect.getBoolean("Taking");
                 transferFluid = net.neoforged.neoforge.fluids.FluidStack.parseOptional(registries, effect.getCompound("Fluid"));
-                long age = level == null ? 6 : level.getGameTime() - effect.getLong("Time");
-                transferEffectTicks = age >= 0 && age < 6 ? 6 - (int) age : 0;
-                if (age >= 0 && age < 4) transferPauseUntil = level.getGameTime() + 4 - age;
+                int pauseTicks = Math.clamp(effect.getInt("PauseTicks"), 0, 4);
+                transferEffectTicks = Math.clamp(effect.getInt("EffectTicks"), 0, 6);
+                if (level != null) transferPauseUntil = level.getGameTime() + pauseTicks;
             }
         }
         fillingMode=tag.getBoolean("FillingMode");
@@ -312,6 +312,9 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
             var effect = new CompoundTag();
             effect.putInt("Sequence",transferSequence);
             effect.putLong("Time",transferEffectTime);
+            long age = level == null ? 6 : Math.max(0, level.getGameTime() - transferEffectTime);
+            effect.putInt("PauseTicks", (int)Math.max(0, 4-age));
+            effect.putInt("EffectTicks", (int)Math.max(0, 6-age));
             effect.putDouble("X",transferContact.x);effect.putDouble("Y",transferContact.y);effect.putDouble("Z",transferContact.z);
             effect.putInt("Face",transferFace.get3DDataValue());effect.putBoolean("Taking",transferTaking);
             effect.putDouble("NX",transferNormal.x);effect.putDouble("NY",transferNormal.y);effect.putDouble("NZ",transferNormal.z);

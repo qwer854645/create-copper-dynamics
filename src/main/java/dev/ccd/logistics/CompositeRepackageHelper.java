@@ -201,7 +201,8 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
         String address = PackageItem.getAddress(fragments.getFirst());
         var random = owner == null ? RandomSource.create(0) : owner.getLevel().random;
         for (var craft : context.orderedCrafts()) {
-            int recipeOrder=random.nextInt();
+            int recipeOrder;
+            do { recipeOrder = random.nextInt(); } while (recipeOrder == -1);
             for (int n=0;n<craft.count();n++) {
                 if (result.size()>=1000) return fail("fragments");
                 var slots = new ItemStackHandler(PackageItem.SLOTS);
@@ -211,11 +212,16 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
                     if (entry.stack.isEmpty()) continue;
                     var fluid = FluidStockItem.fluid(entry.stack);
                     if (fluid.isEmpty()) {
-                        // Native recipe patterns represent one item per occupied position.
-                        if (slot>=slots.getSlots()) return fail("capacity");
-                        if (stock.getCountOf(entry.stack)<=0) return fail("ingredients");
-                        slots.setStackInSlot(slot++,entry.stack.copyWithCount(1));
-                        stock.add(entry.stack,-1);
+                        int amount = entry.count;
+                        if (amount <= 0) return fail("invalid");
+                        if (stock.getCountOf(entry.stack) < amount) return fail("ingredients");
+                        stock.add(entry.stack, -amount);
+                        while (amount > 0) {
+                            if (slot >= slots.getSlots()) return fail("capacity");
+                            int count = Math.min(amount, entry.stack.getMaxStackSize());
+                            slots.setStackInSlot(slot++, entry.stack.copyWithCount(count));
+                            amount -= count;
+                        }
                     } else {
                         int amount=entry.count;
                         if (amount<=0) return fail("invalid");

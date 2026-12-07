@@ -203,18 +203,24 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
      * Withdraw now and reuse its serialized outgoing-package queue, so pending cargo
      * cannot also remain advertised as free fluid stock. */
     private void packageNativeRequest(List<PackagingRequest> requests) {
-        if (requests.isEmpty() || hasRecovery()) return;
+        if (requests.isEmpty()) return;
+        if (hasRecovery()) {
+            finishUnavailableRequest(requests);
+            return;
+        }
         PackagingRequest request = requests.getFirst();
         FluidStack fluid = FluidStockItem.fluid(request.item());
         var source = targetFluidHandler();
-        if (source == null || fluid.isEmpty() || request.getCount() <= 0) { requests.removeFirst(); return; }
+        if (source == null || fluid.isEmpty() || request.getCount() <= 0) { finishUnavailableRequest(requests); return; }
         int limit = Math.min(FluidPackageItem.CAPACITY, request.getCount());
         FluidStack planned = FluidTransfers.planDrain(source, fluid, limit, false);
-        if (planned.isEmpty()) { requests.removeFirst(); return; }
+        if (planned.isEmpty()) { finishUnavailableRequest(requests); return; }
         FluidStack actual = source.drain(planned.copy(), FluidAction.EXECUTE);
-        if (actual.isEmpty()) { requests.removeFirst(); return; }
+        if (actual.isEmpty()) { finishUnavailableRequest(requests); return; }
         if (!FluidStack.isSameFluidSameComponents(actual, fluid) || actual.getAmount() > limit) {
-            recovery = actual.copy(); status("recovery"); notifyUpdate(); return;
+            recovery = actual.copy();
+            finishUnavailableRequest(requests);
+            status("recovery"); notifyUpdate(); return;
         }
         request.subtract(actual.getAmount());
         int fragment = request.packageCounter().getAndIncrement();
@@ -240,6 +246,28 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
         triggerStockCheck();
         status("output");
         notifyUpdate();
+    }
+
+    /** Native request dispatch requires forward progress even when a capability changes. */
+    private void finishUnavailableRequest(List<PackagingRequest> requests) {
+        PackagingRequest failed = requests.removeFirst();
+        if (!requests.isEmpty() && requests.getFirst().orderId() == failed.orderId()
+            && requests.getFirst().linkIndex() == failed.linkIndex()) {
+            requests.getFirst().packageCounter().setValue(Math.max(failed.packageCounter().intValue(),
+                requests.getFirst().packageCounter().intValue()));
+            return;
+        }
+        // Requests are dispatched synchronously. Previously created fragments still
+        // belong to this machine's held/queued cargo and can safely be marked final.
+        for (int index = queuedExitingPackages.size() - 1; index >= -1; index--) {
+            ItemStack parcel = index < 0 ? heldBox : queuedExitingPackages.get(index).stack;
+            var data = parcel.get(com.simibubi.create.AllDataComponents.PACKAGE_ORDER_DATA);
+            if (data == null || data.orderId() != failed.orderId() || data.linkIndex() != failed.linkIndex()) continue;
+            PackageItem.setOrder(parcel, data.orderId(), data.linkIndex(), failed.finalLink().booleanValue(),
+                data.fragmentIndex(), true, data.orderContext());
+            notifyUpdate();
+            break;
+        }
     }
 
     @Override public boolean unwrapBox(ItemStack box, boolean simulate) {
@@ -293,29 +321,15 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
         var nativeItems=new java.util.ArrayList<ItemStack>();
         for(int slot=0;slot<items.getSlots();slot++)if(!items.getStackInSlot(slot).isEmpty())nativeItems.add(items.getStackInSlot(slot).copy());
         var context=PackageItem.getOrderContext(box);
-        // Use a shadow inventory so multiple item stacks cannot claim the same free slot.
-        boolean acceptItems=targetItems!=null;
-        if (acceptItems) {
-            final var original = targetItems;
-            var shadow = new net.neoforged.neoforge.items.ItemStackHandler(targetItems.getSlots()) {
-                @Override public int getSlotLimit(int slot) { return original.getSlotLimit(slot); }
-                @Override public boolean isItemValid(int slot, ItemStack stack) { return original.isItemValid(slot, stack); }
-            };
-            for (int slot = 0; slot < shadow.getSlots(); slot++) shadow.setStackInSlot(slot, targetItems.getStackInSlot(slot).copy());
-            for (int slot = 0; slot < items.getSlots(); slot++) {
-                var item = items.getStackInSlot(slot);
-                if (!net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(targetItems, item.copy(), true).isEmpty()) {acceptItems=false;break;}
-                // A generic shadow cannot reproduce custom insertion rules (virtual
-                // drawers, unlimited slots, shared stores). Trust their own preflight;
-                // execution already retains every unaccepted item.
-                if (targetItems instanceof net.neoforged.neoforge.items.wrapper.InvWrapper
-                    && !net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(shadow, item.copy(), false).isEmpty()) {acceptItems=false;break;}
-            }
-        }
-        if(itemCargo)acceptItems=unpacking.unpack(level,targetFluidPos(),targetState,facing,
+        boolean supportsItems = targetItems != null || customUnpacking;
+        boolean acceptItems = !itemCargo || supportsItems && unpacking.unpack(level,targetFluidPos(),targetState,facing,
             nativeItems.stream().map(ItemStack::copy).collect(java.util.stream.Collectors.toCollection(java.util.ArrayList::new)),context,true);
         var target = targetFluidHandler();
         boolean acceptFluids=target!=null && dev.ccd.logistics.FluidBatchPlanning.fits(level,targetFluidPos(),facing,fluidCargo);
+        // A supported payload which is temporarily blocked must wait as a whole.
+        // Only a destination lacking that resource interface may return it separately.
+        if (itemCargo && supportsItems && !acceptItems || !fluidCargo.isEmpty() && target != null && !acceptFluids)
+            return box.copy();
         if(!(itemCargo&&acceptItems)&&!( !fluidCargo.isEmpty()&&acceptFluids))return box.copy();
         if(simulate)return ItemStack.EMPTY;
         // Registered handlers own machine-specific item placement and recipe context.
@@ -333,7 +347,7 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
         }
         // Fluid-only destinations return the item cargo as an ordinary package.
         // The native outgoing queue persists it independently of fluid recovery.
-        if (!acceptItems && hasItems) {
+        if (!supportsItems && hasItems) {
             if (!simulate) {
                 ItemStack parcel = PackageItem.containing(remainingItems);
                 PackageItem.addAddress(parcel, PackageItem.getAddress(box));
@@ -347,7 +361,7 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
         for (FluidStack fluid : fluidCargo) {
             // Separate fluids only for item-only destinations. Dual-capability
             // machines receive both payload types through their own input rules.
-            if (!acceptFluids) {
+            if (target == null) {
                 if (!simulate) {
                     int remaining = fluid.getAmount();
                     while (remaining > 0) {

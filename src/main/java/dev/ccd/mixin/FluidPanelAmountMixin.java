@@ -14,6 +14,8 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class FluidPanelAmountMixin {
     @WrapOperation(method="mouseScrolled",at=@At(value="INVOKE",target="Lnet/minecraft/util/Mth;clamp(III)I"))
     private int ccd$millibucketRange(int value,int min,int max,Operation<Integer> original,@Local BigItemStack entry) {
-        return original.call(value,min,entry.stack.getItem() instanceof FluidStockItem?100000:max);
+        if (!(entry.stack.getItem() instanceof FluidStockItem)) return original.call(value,min,max);
+        int delta=value-entry.count;
+        return original.call(entry.count+Integer.signum(delta)*(Math.abs(delta)>=10?1000:100),min,100000);
     }
 }

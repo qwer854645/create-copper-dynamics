@@ -103,6 +103,7 @@
     "CourierJeiTransferMixin",
     "PhantomJeiTransferMixin",
     "StockKeeperFluidRecipeMixin",
+    "FluidRequestContextMixin",
     "RequesterFluidAmountMixin",
     "FluidPanelAmountMixin",
     "CourierAmountDisplayMixin",
