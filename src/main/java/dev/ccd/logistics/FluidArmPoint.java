@@ -157,14 +157,14 @@ public final class FluidArmPoint extends ArmInteractionPoint {
         IFluidHandler handler = allowed(arm) ? handler() : null;
         if (handler == null || tank < 0 || tank >= handler.getTanks() || amount <= 0) return ItemStack.EMPTY;
         FluidStack sample = handler.getFluidInTank(tank).copy();
-        if (sample.isEmpty() || !((FluidArmBlockEntity)arm).acceptsFluid(sample)) return ItemStack.EMPTY;
+        if (sample.isEmpty()) return ItemStack.EMPTY;
         FluidStack fluid = handler.drain(sample.copyWithAmount(Math.min(amount, BATCH)),
             simulate ? FluidAction.SIMULATE : FluidAction.EXECUTE);
         // Preserve even unexpected actual results; the native held stack owns the full payload.
         return FluidArmCargoItem.containing(fluid);
     }
     @Override public ItemStack insert(ArmBlockEntity arm, ItemStack parcel, boolean simulate) {
-        if(allowed(arm)&&((FluidArmBlockEntity)arm).fillingMode())return fillItems((FluidArmBlockEntity)arm,parcel,simulate);
+        if(allowed(arm)&&fillingTarget(level,pos)!=null)return fillItems((FluidArmBlockEntity)arm,parcel,simulate);
         IFluidHandler handler = allowed(arm) ? handler() : null;
         FluidStack fluid = FluidPackageItem.contents(parcel);
         if (handler == null || fluid.isEmpty()) return parcel.copy();
@@ -183,7 +183,7 @@ public final class FluidArmPoint extends ArmInteractionPoint {
         target.handleProcessingOnAllItems(item->{
             if(used[0]>0)return null;
             int amount=com.simibubi.create.content.fluids.spout.FillingBySpout.getRequiredAmountForItem(level,item.stack.copy(),fluid.copy());
-            if(amount<=0||amount>fluid.getAmount()||!arm.acceptsFilling(item.stack,fluid,amount))return null;
+            if(amount<=0||amount>fluid.getAmount())return null;
             if(simulate){used[0]=amount;return null;}
             var input=item.stack.copy();var available=fluid.copy();
             var result=com.simibubi.create.content.fluids.spout.FillingBySpout.fillItem(level,amount,input,available);

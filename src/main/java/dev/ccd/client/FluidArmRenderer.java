@@ -31,6 +31,5 @@ public final class FluidArmRenderer extends ArmRenderer {
                 buffers,pose,light,false,true);
         }
         pose.popPose();
-        com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringRenderer.renderOnBlockEntity(arm,pt,pose,buffers,light,overlay);
     }
 }
