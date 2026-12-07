@@ -75,6 +75,7 @@
     "FluidValvePointerAccessor",
     "ThreeWayValveEndpointMixin",
     "FluidArmAccessor",
+    "PipetteTargetGeometryMixin",
     "AtomizerFanProcessingMixin",
     "PowderSnowFluidTargetMixin",
     "SmartFaucetBeltMixin",

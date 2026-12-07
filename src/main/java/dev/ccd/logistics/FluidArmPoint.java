@@ -92,9 +92,22 @@ public final class FluidArmPoint extends ArmInteractionPoint {
             && pos.closerThan(arm.getBlockPos(), ArmBlockEntity.getRange());
     }
     @Override protected Vec3 getInteractionPositionVector() {
-        // Create solves for a half-block claw. CCD's rigid pipette extends 15/16
-        // from the wrist, so move its nominal target outwards by the extra length.
-        return fluidContactPosition().add(Vec3.atLowerCornerOf(contactFace().getNormal()).scale(7 / 16d));
+        return fluidContactPosition();
+    }
+    private com.simibubi.create.content.kinetics.mechanicalArm.ArmAngleTarget pipetteAngles;
+    private BlockPos angleBase;
+    private Vec3 angleContact;
+    private Direction angleDirection;
+    private boolean angleCeiling;
+    @Override public com.simibubi.create.content.kinetics.mechanicalArm.ArmAngleTarget getTargetAngles(BlockPos base, boolean ceiling) {
+        var contact = fluidContactPosition();
+        var direction = getInteractionDirection();
+        if (pipetteAngles == null || !base.equals(angleBase) || !contact.equals(angleContact)
+            || direction != angleDirection || ceiling != angleCeiling) {
+            pipetteAngles = PipetteTargetGeometry.solve(base,contact,direction,ceiling);
+            angleBase = base.immutable();angleContact = contact;angleDirection = direction;angleCeiling = ceiling;
+        }
+        return pipetteAngles;
     }
     public Direction contactFace() {
         var opening = OpenFluidPorts.face(level,pos);
