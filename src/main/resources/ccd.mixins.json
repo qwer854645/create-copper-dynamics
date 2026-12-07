@@ -97,6 +97,7 @@
     "BiotechAllayPackageMixin",
     "ChineseModTitleMixin",
     "FluidArmCutoutMixin",
+    "PipetteHeldItemRenderMixin",
     "FluidRepackagerCutoutMixin",
     "MobileTickerAmountMixin",
     "CourierJeiTransferMixin",
