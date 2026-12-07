@@ -65,7 +65,11 @@ public final class FluidArmCargoModel extends BakedModelWrapper<BakedModel> {
             int[] vertices = quad.getVertices().clone();
             for (int v = 0; v < 4; v++) {
                 var p = BakedQuadHelper.getXYZ(vertices, v);
-                p = new Vec3(p.x, Math.min(p.y, height), p.z);
+                // Native held-item scale is 5/8: keep the resulting liquid inside
+                // the barrel's +/-2-pixel glass walls, with a visible inset.
+                double x = .5 + (p.x - .5) * (5.28 / 8.48);
+                double z = .5 + (p.z - .5) * (5.28 / 8.48);
+                p = new Vec3(x, Math.min(p.y, height), z);
                 BakedQuadHelper.setXYZ(vertices, v, p);
                 // Preserve a closed liquid surface when the barrel is partly full.
                 float u = (float) (quad.getDirection().getAxis() == Direction.Axis.X ? p.z : p.x);

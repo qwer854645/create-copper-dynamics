@@ -7,12 +7,15 @@ import net.minecraft.world.phys.Vec3;
 
 /** Scope the native solver's wrist-to-tip length to CCD pipettes only. */
 public final class PipetteTargetGeometry {
-    private static final ThreadLocal<Boolean> SOLVING = new ThreadLocal<>();
+    private static final ThreadLocal<Vec3> SOLVING = new ThreadLocal<>();
     private PipetteTargetGeometry() {}
-    public static boolean isSolving() { return Boolean.TRUE.equals(SOLVING.get()); }
-    public static ArmAngleTarget solve(BlockPos base, Vec3 contact, Direction direction, boolean ceiling) {
+    public static Vec3 wristOffset(Vec3 original) {
+        var normal = SOLVING.get();
+        return normal == null ? original : normal.scale(15 / 16d);
+    }
+    public static ArmAngleTarget solve(BlockPos base, Vec3 contact, Direction direction, Vec3 normal, boolean ceiling) {
         var previous = SOLVING.get();
-        SOLVING.set(true);
+        SOLVING.set(normal);
         try { return new ArmAngleTarget(base, contact, direction, ceiling); }
         finally {
             if (previous == null) SOLVING.remove();

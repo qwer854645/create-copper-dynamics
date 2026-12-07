@@ -33,6 +33,7 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     private long transferPauseUntil;
     private net.minecraft.world.phys.Vec3 transferContact = net.minecraft.world.phys.Vec3.ZERO;
     private Direction transferFace = Direction.UP;
+    private net.minecraft.world.phys.Vec3 transferNormal = new net.minecraft.world.phys.Vec3(0,1,0);
     private boolean transferTaking;
     private net.neoforged.neoforge.fluids.FluidStack transferFluid = net.neoforged.neoforge.fluids.FluidStack.EMPTY;
     public boolean fillingMode(){return fillingMode;}
@@ -149,6 +150,7 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
         if (point == null || fluid.isEmpty() || level == null || level.isClientSide()) return;
         transferContact = point.fluidContactPosition();
         transferFace = point.contactFace();
+        transferNormal = point.contactNormal();
         transferFluid = fluid.copy();
         transferTaking = taking;
         transferEffectTime = level.getGameTime();
@@ -160,7 +162,7 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
         if (transferEffectTicks <= 0 || transferFluid.isEmpty()) return;
         transferEffectTicks--;
         // A short directed liquid pulse at the actual opening, rather than a floating item effect.
-        var normal = net.minecraft.world.phys.Vec3.atLowerCornerOf(transferFace.getNormal());
+        var normal = transferNormal;
         var velocity = normal.scale(transferTaking ? .035 : -.035);
         var origin = transferContact.add(normal.scale(transferTaking ? .025 : .25));
         var particle = com.simibubi.create.content.fluids.FluidFX.getFluidParticle(transferFluid);
@@ -218,6 +220,9 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
                 clientTransferSequence = sequence;
                 transferContact = new net.minecraft.world.phys.Vec3(effect.getDouble("X"), effect.getDouble("Y"), effect.getDouble("Z"));
                 transferFace = Direction.from3DDataValue(effect.getInt("Face"));
+                transferNormal = effect.contains("NX")
+                    ? new net.minecraft.world.phys.Vec3(effect.getDouble("NX"),effect.getDouble("NY"),effect.getDouble("NZ"))
+                    : net.minecraft.world.phys.Vec3.atLowerCornerOf(transferFace.getNormal());
                 transferTaking = effect.getBoolean("Taking");
                 transferFluid = net.neoforged.neoforge.fluids.FluidStack.parseOptional(registries, effect.getCompound("Fluid"));
                 long age = level == null ? 6 : level.getGameTime() - effect.getLong("Time");
@@ -304,6 +309,7 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
             effect.putLong("Time",transferEffectTime);
             effect.putDouble("X",transferContact.x);effect.putDouble("Y",transferContact.y);effect.putDouble("Z",transferContact.z);
             effect.putInt("Face",transferFace.get3DDataValue());effect.putBoolean("Taking",transferTaking);
+            effect.putDouble("NX",transferNormal.x);effect.putDouble("NY",transferNormal.y);effect.putDouble("NZ",transferNormal.z);
             effect.put("Fluid",transferFluid.saveOptional(registries));
             tag.put("FluidTransfer",effect);
         }

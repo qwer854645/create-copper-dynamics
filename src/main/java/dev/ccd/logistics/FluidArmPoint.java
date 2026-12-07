@@ -98,14 +98,17 @@ public final class FluidArmPoint extends ArmInteractionPoint {
     private BlockPos angleBase;
     private Vec3 angleContact;
     private Direction angleDirection;
+    private Vec3 angleNormal;
     private boolean angleCeiling;
     @Override public com.simibubi.create.content.kinetics.mechanicalArm.ArmAngleTarget getTargetAngles(BlockPos base, boolean ceiling) {
         var contact = fluidContactPosition();
         var direction = getInteractionDirection();
+        var normal = contactNormal();
         if (pipetteAngles == null || !base.equals(angleBase) || !contact.equals(angleContact)
-            || direction != angleDirection || ceiling != angleCeiling) {
-            pipetteAngles = PipetteTargetGeometry.solve(base,contact,direction,ceiling);
+            || direction != angleDirection || !normal.equals(angleNormal) || ceiling != angleCeiling) {
+            pipetteAngles = PipetteTargetGeometry.solve(base,contact,direction,normal,ceiling);
             angleBase = base.immutable();angleContact = contact;angleDirection = direction;angleCeiling = ceiling;
+            angleNormal = normal;
         }
         return pipetteAngles;
     }
@@ -116,6 +119,11 @@ public final class FluidArmPoint extends ArmInteractionPoint {
             return level.getBlockState(pos).getValue(FluidHatchBlock.FACING).getOpposite();
         return fillingTarget(level,pos) != null ? Direction.UP : face;
     }
+    public Vec3 contactNormal() {
+        var normal = Vec3.atLowerCornerOf(contactFace().getNormal());
+        return level.getBlockState(pos).getBlock() instanceof FluidHatchBlock
+            ? normal.add(0,1,0).normalize() : normal;
+    }
     public Vec3 fluidContactPosition() {
         var state=level.getBlockState(pos);
         if(hasOpenTop(level,pos)){
@@ -124,16 +132,11 @@ public final class FluidArmPoint extends ArmInteractionPoint {
             return Vec3.atLowerCornerOf(pos).add(.5,(shape.isEmpty()?1:shape.bounds().maxY)-2/16d,.5);
         }
         if(state.getBlock() instanceof FluidHatchBlock){
-            var shape=state.getShape(level,pos);
-            if(!shape.isEmpty()){
-                var bounds=shape.bounds();
-                var center=bounds.getCenter();
-                var normal=state.getValue(FluidHatchBlock.FACING).getOpposite();
-                return Vec3.atLowerCornerOf(pos).add(
-                    normal.getStepX()==0?center.x:normal.getStepX()>0?bounds.maxX:bounds.minX,
-                    center.y,
-                    normal.getStepZ()==0?center.z:normal.getStepZ()>0?bounds.maxZ:bounds.minZ);
-            }
+            // Actual rim centre [8,5.3,12.6], rotated -45 degrees around [8,0,2].
+            double y = (5.3 + 10.6) / Math.sqrt(2) / 16;
+            double z = (2 + (10.6 - 5.3) / Math.sqrt(2)) / 16;
+            var outward=state.getValue(FluidHatchBlock.FACING).getOpposite();
+            return Vec3.atCenterOf(pos).add(outward.getStepX()*(z-.5),y-.5,outward.getStepZ()*(z-.5));
         }
         if(fillingTarget(level,pos)!=null) {
             var shape=state.getShape(level,pos);
