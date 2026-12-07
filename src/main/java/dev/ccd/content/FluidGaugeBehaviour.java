@@ -34,13 +34,13 @@ public final class FluidGaugeBehaviour extends FactoryPanelBehaviour {
 
     @Override public boolean setFilter(ItemStack stack) {
         if (stack.isEmpty()) return super.setFilter(stack);
-        var fluid = FluidStockItem.sample(stack);
+        var fluid = FluidStockItem.sample(stack, blockEntity.getLevel());
         return !fluid.isEmpty() && super.setFilter(FluidStockItem.of(fluid));
     }
 
     @Override public void onShortInteract(Player player, InteractionHand hand, Direction side, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
-        if (!FluidStockItem.sample(held).isEmpty()) {
+        if (!FluidStockItem.sample(held, player.level()).isEmpty()) {
             if (Create.LOGISTICS.mayInteract(network, player) && !player.level().isClientSide()) setFilter(held);
             return;
         }

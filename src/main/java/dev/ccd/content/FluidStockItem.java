@@ -37,6 +37,16 @@ public final class FluidStockItem extends Item {
         }
         return FluidStack.EMPTY;
     }
+    /** Read a sample without emptying the container or rolling recipe byproducts. */
+    public static FluidStack sample(ItemStack stack, net.minecraft.world.level.Level level) {
+        var fluid = sample(stack);
+        if (!fluid.isEmpty() || stack.isEmpty() || level == null) return fluid;
+        return com.simibubi.create.AllRecipeTypes.EMPTYING
+            .<net.minecraft.world.item.crafting.SingleRecipeInput, com.simibubi.create.content.fluids.transfer.EmptyingRecipe>find(
+                new net.minecraft.world.item.crafting.SingleRecipeInput(stack.copyWithCount(1)), level)
+            .map(recipe -> recipe.value().getResultingFluid().copyWithAmount(1))
+            .orElse(FluidStack.EMPTY);
+    }
     @Override public Component getName(ItemStack stack) {
         FluidStack fluid = fluid(stack);
         return fluid.isEmpty() ? Component.translatable("item.ccd.fluid_stock")

@@ -27,7 +27,7 @@ abstract class FluidGaugeJeiGhostMixin {
             || !(screen.getMenu().contentHolder instanceof FluidGaugeBehaviour)) return;
         var fluid = ingredient.getIngredient(NeoForgeTypes.FLUID_STACK).map(FluidStack::copy)
             .orElseGet(() -> ingredient.getIngredient(VanillaTypes.ITEM_STACK)
-                .map(FluidStockItem::sample).orElse(FluidStack.EMPTY));
+                .map(stack -> FluidStockItem.sample(stack, net.minecraft.client.Minecraft.getInstance().level)).orElse(FluidStack.EMPTY));
         if (fluid.isEmpty()) { cir.setReturnValue(List.of()); return; }
         var slot = screen.getMenu().getSlot(36);
         cir.setReturnValue(List.of(new IGhostIngredientHandler.Target<I>() {
