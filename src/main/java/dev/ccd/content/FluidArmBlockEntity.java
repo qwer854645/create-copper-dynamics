@@ -30,6 +30,7 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     private boolean fillingMode;
     private int transferSequence, clientTransferSequence, transferEffectTicks;
     private long transferEffectTime;
+    private long transferPauseUntil;
     private net.minecraft.world.phys.Vec3 transferContact = net.minecraft.world.phys.Vec3.ZERO;
     private Direction transferFace = Direction.UP;
     private boolean transferTaking;
@@ -147,10 +148,11 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     private void showTransfer(FluidArmPoint point, net.neoforged.neoforge.fluids.FluidStack fluid, boolean taking) {
         if (point == null || fluid.isEmpty() || level == null || level.isClientSide()) return;
         transferContact = point.fluidContactPosition();
-        transferFace = point.face();
+        transferFace = point.contactFace();
         transferFluid = fluid.copy();
         transferTaking = taking;
         transferEffectTime = level.getGameTime();
+        transferPauseUntil = transferEffectTime + 4;
         transferSequence++;
         sendData();
     }
@@ -220,6 +222,7 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
                 transferFluid = net.neoforged.neoforge.fluids.FluidStack.parseOptional(registries, effect.getCompound("Fluid"));
                 long age = level == null ? 6 : level.getGameTime() - effect.getLong("Time");
                 transferEffectTicks = age >= 0 && age < 6 ? 6 - (int) age : 0;
+                if (age >= 0 && age < 4) transferPauseUntil = level.getGameTime() + 4 - age;
             }
         }
         fillingMode=tag.getBoolean("FillingMode");
@@ -286,6 +289,10 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     }
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
+        if (level != null && level.getGameTime() < transferPauseUntil) {
+            if (level.isClientSide()) tickTransferEffect();
+            return;
+        }
         super.tick();
         if (level != null && level.isClientSide()) tickTransferEffect();
     }

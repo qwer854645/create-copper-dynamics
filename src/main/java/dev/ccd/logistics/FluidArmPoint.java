@@ -92,10 +92,23 @@ public final class FluidArmPoint extends ArmInteractionPoint {
             && pos.closerThan(arm.getBlockPos(), ArmBlockEntity.getRange());
     }
     @Override protected Vec3 getInteractionPositionVector() {
+        // Create solves for a half-block claw. CCD's rigid pipette extends 15/16
+        // from the wrist, so move its nominal target outwards by the extra length.
+        return fluidContactPosition().add(Vec3.atLowerCornerOf(contactFace().getNormal()).scale(7 / 16d));
+    }
+    public Direction contactFace() {
+        var opening = OpenFluidPorts.face(level,pos);
+        if (opening != null) return opening;
+        if (level.getBlockState(pos).getBlock() instanceof FluidHatchBlock)
+            return level.getBlockState(pos).getValue(FluidHatchBlock.FACING).getOpposite();
+        return fillingTarget(level,pos) != null ? Direction.UP : face;
+    }
+    public Vec3 fluidContactPosition() {
         var state=level.getBlockState(pos);
         if(hasOpenTop(level,pos)){
             var shape=state.getShape(level,pos);
-            return Vec3.atLowerCornerOf(pos).add(.5,shape.isEmpty()?1:shape.bounds().maxY,.5);
+            // Dip just inside the rim instead of touching its outer top plane.
+            return Vec3.atLowerCornerOf(pos).add(.5,(shape.isEmpty()?1:shape.bounds().maxY)-2/16d,.5);
         }
         if(state.getBlock() instanceof FluidHatchBlock){
             var shape=state.getShape(level,pos);
@@ -109,11 +122,15 @@ public final class FluidArmPoint extends ArmInteractionPoint {
                     normal.getStepZ()==0?center.z:normal.getStepZ()>0?bounds.maxZ:bounds.minZ);
             }
         }
-        if(fillingTarget(level,pos)!=null)return Vec3.atLowerCornerOf(pos).add(.5,.875,.5);
+        if(fillingTarget(level,pos)!=null) {
+            var shape=state.getShape(level,pos);
+            double top=shape.isEmpty()?.75:shape.bounds().maxY;
+            // Leave room for the workpiece and a visible injection gap above the belt/depot.
+            return Vec3.atLowerCornerOf(pos).add(.5,top+3/16d,.5);
+        }
         return Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(face.getNormal()).scale(.5));
     }
-    @Override protected Direction getInteractionDirection() { return face.getOpposite(); }
-    public Vec3 fluidContactPosition() { return getInteractionPositionVector(); }
+    @Override protected Direction getInteractionDirection() { return contactFace().getOpposite(); }
     @Override protected void serialize(CompoundTag tag, BlockPos anchor) {
         super.serialize(tag, anchor);
         tag.putInt("FluidFace", face.get3DDataValue());
