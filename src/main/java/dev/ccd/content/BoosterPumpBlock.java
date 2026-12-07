@@ -10,7 +10,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** The facing axis remains a native pump's fluid axis; the other four faces carry shafts. */
@@ -30,7 +29,7 @@ public final class BoosterPumpBlock extends PumpBlock {
     // PumpBlock supplies placement, waterlogging and wrench reversal without CCD overrides.
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        return Shapes.block();
+        return MachineShapes.get(state);
     }
 
     /** Fixed internal shaft convention. Opposite ports rotate in opposite local directions;

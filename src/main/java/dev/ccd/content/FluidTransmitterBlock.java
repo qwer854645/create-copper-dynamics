@@ -27,6 +27,8 @@ public final class FluidTransmitterBlock extends DirectionalBlock implements IBE
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
     }
     @Override protected MapCodec<? extends DirectionalBlock> codec() { return CODEC; }
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter level,
+        BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context) { return MachineShapes.get(state); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, POWERED);
     }

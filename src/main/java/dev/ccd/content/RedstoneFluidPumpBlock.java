@@ -55,5 +55,5 @@ public final class RedstoneFluidPumpBlock extends PumpBlock implements com.simib
             if(level.getBlockEntity(pos) instanceof RedstoneFluidPumpBlockEntity pump) pump.updatePressureChange();
         }
     }
-    @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context) { return net.minecraft.world.phys.shapes.Shapes.block(); }
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context) { return MachineShapes.get(state); }
 }

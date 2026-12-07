@@ -2,7 +2,6 @@ package dev.ccd.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllPartialModels;
-import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.foundation.model.BakedQuadHelper;
 import dev.ccd.content.CompositePackageItem;
 import dev.ccd.mixin.CanisterPartialModelAccessor;
@@ -23,22 +22,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 /** One stable random sample per window, shared by ordinary and instanced package rendering. */
 public final class BrassBoxModel extends BakedModelWrapper<BakedModel> {
-    private static final ResourceLocation ITEM = ResourceLocation.fromNamespaceAndPath("ccd", "composite_package");
     private record FluidView(ResourceLocation sprite, int tint) {}
-    private record ItemView(ItemStack stack) {
-        @Override public boolean equals(Object other) {
-            return other instanceof ItemView view && ItemStack.isSameItemSameComponents(stack, view.stack);
-        }
-        @Override public int hashCode() { return ItemStack.hashItemAndComponents(stack); }
-    }
-    private record Appearance(ResourceLocation item,List<FluidView> fluids, List<ItemView> items) {}
+    private record Appearance(ResourceLocation item,List<FluidView> fluids) {}
     private record Variant(ResourceLocation key, BakedModel model) {}
     private static final Map<Appearance, ResourceLocation> KEYS = new HashMap<>();
     private static final Map<Appearance, Variant> VARIANTS = new HashMap<>();
@@ -60,13 +51,6 @@ public final class BrassBoxModel extends BakedModelWrapper<BakedModel> {
         overrides = ItemOverrides.EMPTY;
         quads = new ArrayList<>();
         var minecraft = Minecraft.getInstance();
-        double minX=1,maxX=0,minZ=1,maxZ=0,minY=1,maxY=0;
-        for(var quad:original.getQuads(null,null,RandomSource.create(0))) for(int v=0;v<4;v++) {
-            var p=BakedQuadHelper.getXYZ(quad.getVertices(),v);
-            minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);
-            minZ=Math.min(minZ,p.z);maxZ=Math.max(maxZ,p.z);
-            minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);
-        }
         for (var quad : original.getQuads(null, null, RandomSource.create(0))) {
             int index = quad.getTintIndex();
             if (index < 0) { quads.add(quad); continue; }
@@ -87,36 +71,6 @@ public final class BrassBoxModel extends BakedModelWrapper<BakedModel> {
                 color(vertices, v, tint);
             }
             quads.add(new BakedQuad(vertices, -1, quad.getDirection(), sprite, quad.isShade()));
-        }
-        for (int side = 0; side < 2 && !appearance.items().isEmpty(); side++) {
-            var stack = appearance.items().get(side % appearance.items().size()).stack();
-            var model = minecraft.getItemRenderer().getModel(stack, minecraft.level, null, 0);
-            var parts = new ArrayList<BakedQuad>();
-            for (var pass : model.getRenderPasses(stack, false)) {
-                parts.addAll(pass.getQuads(null, null, RandomSource.create(0)));
-                for (var direction : Direction.values())
-                    parts.addAll(pass.getQuads(null, direction, RandomSource.create(0)));
-            }
-            for (var quad : parts) {
-                int[] vertices = quad.getVertices().clone();
-                for (int v = 0; v < 4; v++) {
-                    var p = BakedQuadHelper.getXYZ(vertices, v);
-                    // Place a miniature of the actual baked item behind the side glass.
-                    double x = side == 0 ? minX+.006+p.z*.0005 : maxX-.006-p.z*.0005;
-                    double z = minZ+(maxZ-minZ)*(.25+(side==0?1-p.x:p.x)*.5);
-                    BakedQuadHelper.setXYZ(vertices, v, new Vec3(x,minY+(maxY-minY)*(.15+p.y*.5),z));
-                    if (quad.isTinted()) color(vertices, v, minecraft.getItemColors().getColor(stack, quad.getTintIndex()));
-                }
-                var d = quad.getDirection();
-                var direction = switch (d) {
-                    case UP, DOWN -> d;
-                    case NORTH -> side == 0 ? Direction.WEST : Direction.EAST;
-                    case SOUTH -> side == 0 ? Direction.EAST : Direction.WEST;
-                    case EAST -> side == 0 ? Direction.NORTH : Direction.SOUTH;
-                    case WEST -> side == 0 ? Direction.SOUTH : Direction.NORTH;
-                };
-                quads.add(new BakedQuad(vertices, -1, direction, quad.getSprite(), false));
-            }
         }
     }
 
@@ -154,21 +108,10 @@ public final class BrassBoxModel extends BakedModelWrapper<BakedModel> {
             var extension = IClientFluidTypeExtensions.of(fluid.getFluid());
             fluids.add(new FluidView(extension.getStillTexture(fluid), extension.getTintColor(fluid)));
         }
-        var items = new ArrayList<ItemView>();
-        var contents = PackageItem.getContents(stack);
-        for (int slot = 0; slot < contents.getSlots(); slot++) {
-            var item = contents.getStackInSlot(slot);
-            if (!item.isEmpty()) {
-                var view = new ItemView(item.copyWithCount(1));
-                if (!items.contains(view)) items.add(view);
-            }
-        }
         // Content-derived randomness is stable across frames, render paths and reloads.
-        var random = new java.util.Random(31L * fluids.hashCode() + items.hashCode());
+        var random = new java.util.Random(31L * fluids.hashCode());
         java.util.Collections.shuffle(fluids, random);
-        java.util.Collections.shuffle(items, random);
-        var appearance = new Appearance(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()),List.copyOf(fluids.subList(0, Math.min(2, fluids.size()))),
-            List.copyOf(items.subList(0, Math.min(2, items.size()))));
+        var appearance = new Appearance(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()),List.copyOf(fluids.subList(0, Math.min(2, fluids.size()))));
         var existing = VARIANTS.get(appearance);
         if (existing != null) return existing;
         var key = KEYS.computeIfAbsent(appearance, ignored -> ResourceLocation.fromNamespaceAndPath("ccd", "brass_box_view/" + KEYS.size()));

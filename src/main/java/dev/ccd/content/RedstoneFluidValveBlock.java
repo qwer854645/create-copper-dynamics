@@ -26,7 +26,7 @@ public final class RedstoneFluidValveBlock extends FluidValveBlock {
         for(var state:getStateDefinition().getPossibleStates()) {
             var nativeShape=super.getShape(state,net.minecraft.world.level.EmptyBlockGetter.INSTANCE,BlockPos.ZERO,
                 net.minecraft.world.phys.shapes.CollisionContext.empty());
-            outlines.put(state,net.minecraft.world.phys.shapes.Shapes.create(nativeShape.bounds()));
+            outlines.put(state,nativeShape);
         }
     }
     @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter level,

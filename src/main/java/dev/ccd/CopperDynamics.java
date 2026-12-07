@@ -97,7 +97,7 @@ public final class CopperDynamics {
         DeferredRegister.create(com.simibubi.create.api.registry.CreateRegistries.MOUNTED_FLUID_STORAGE_TYPE, ID);
     public static final DeferredHolder<com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType<?>,dev.ccd.logistics.SmartTankMountedStorage.Type> MOUNTED_SMART_TANK =
         MOUNTED_FLUIDS.register("smart_fluid_tank",dev.ccd.logistics.SmartTankMountedStorage.Type::new);
-    public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.TankBlazeBurnerBlock> TANK_BURNER=BLOCKS.register("tank_blaze_burner",()->new dev.ccd.content.TankBlazeBurnerBlock(BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops().noOcclusion().lightLevel(com.simibubi.create.content.processing.burner.BlazeBurnerBlock::getLight)));
+    public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.TankBlazeBurnerBlock> TANK_BURNER=BLOCKS.register("tank_blaze_burner",()->new dev.ccd.content.TankBlazeBurnerBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL).strength(3.5f).requiresCorrectToolForDrops().noOcclusion().lightLevel(com.simibubi.create.content.processing.burner.BlazeBurnerBlock::getLight)));
     public static final DeferredHolder<Item,BlockItem> TANK_BURNER_ITEM=ITEMS.register("tank_blaze_burner",()->new BlockItem(TANK_BURNER.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.TankBlazeBurnerBlockEntity>> TANK_BURNER_BE=BLOCK_ENTITIES.register("tank_blaze_burner",()->BlockEntityType.Builder.of(dev.ccd.content.TankBlazeBurnerBlockEntity::new,TANK_BURNER.get()).build(null));
     public static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, ID);
@@ -167,7 +167,7 @@ public final class CopperDynamics {
     public static final DeferredHolder<Item, FluidStockItem> FLUID_STOCK =
         ITEMS.register("fluid_stock", () -> new FluidStockItem(new Item.Properties()));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, FluidGaugeBlock> FLUID_GAUGE =
-        BLOCKS.register("fluid_gauge", () -> new FluidGaugeBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("fluid_gauge", () -> new FluidGaugeBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
             .mapColor(MapColor.COLOR_ORANGE).strength(1.0F).noOcclusion()));
     public static final DeferredHolder<Item, FactoryPanelBlockItem> FLUID_GAUGE_ITEM =
         ITEMS.register("fluid_gauge", () -> new FactoryPanelBlockItem(FLUID_GAUGE.get(), new Item.Properties()));
@@ -175,10 +175,10 @@ public final class CopperDynamics {
         BLOCK_ENTITIES.register("fluid_gauge", () -> BlockEntityType.Builder.of(
             FluidGaugeBlockEntity::new, FLUID_GAUGE.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, FluidPackagerBlock> FLUID_PACKAGER =
-        BLOCKS.register("fluid_packager", () -> new FluidPackagerBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("fluid_packager", () -> new FluidPackagerBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
             .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.FluidRepackagerBlock> FLUID_REPACKAGER =
-        BLOCKS.register("fluid_repackager", () -> new dev.ccd.content.FluidRepackagerBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("fluid_repackager", () -> new dev.ccd.content.FluidRepackagerBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
             .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> FLUID_REPACKAGER_ITEM =
         ITEMS.register("fluid_repackager", () -> new BlockItem(FLUID_REPACKAGER.get(),new Item.Properties()));
@@ -192,10 +192,10 @@ public final class CopperDynamics {
             FluidPackagerBlockEntity::new, FLUID_PACKAGER.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, BoosterPumpBlock> BOOSTER_PUMP =
-        BLOCKS.register("booster_pump", () -> new BoosterPumpBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("booster_pump", () -> new BoosterPumpBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.RedstoneFluidPumpBlock> REDSTONE_FLUID_PUMP =
-        BLOCKS.register("redstone_fluid_pump",()->new dev.ccd.content.RedstoneFluidPumpBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("redstone_fluid_pump",()->new dev.ccd.content.RedstoneFluidPumpBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> REDSTONE_FLUID_PUMP_ITEM =
         ITEMS.register("redstone_fluid_pump",()->new BlockItem(REDSTONE_FLUID_PUMP.get(),new Item.Properties()));
@@ -203,21 +203,21 @@ public final class CopperDynamics {
         BLOCK_ENTITIES.register("redstone_fluid_pump",()->BlockEntityType.Builder.of(dev.ccd.content.RedstoneFluidPumpBlockEntity::new,REDSTONE_FLUID_PUMP.get()).build(null));
     public static final DeferredHolder<Item, BlockItem> BOOSTER_PUMP_ITEM =
         ITEMS.register("booster_pump", () -> new BlockItem(BOOSTER_PUMP.get(), new Item.Properties()));
-    public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.BufferPumpBlock> BUFFER_PUMP=BLOCKS.register("buffer_pump",()->new dev.ccd.content.BufferPumpBlock(BlockBehaviour.Properties.of().strength(3).noOcclusion()));
+    public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.BufferPumpBlock> BUFFER_PUMP=BLOCKS.register("buffer_pump",()->new dev.ccd.content.BufferPumpBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER).strength(3).noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> BUFFER_PUMP_ITEM=ITEMS.register("buffer_pump",()->new BlockItem(BUFFER_PUMP.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.BufferPumpBlockEntity>> BUFFER_PUMP_BE=BLOCK_ENTITIES.register("buffer_pump",()->BlockEntityType.Builder.of(dev.ccd.content.BufferPumpBlockEntity::new,BUFFER_PUMP.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.CreativeDeliveryTankBlock> CREATIVE_DELIVERY_TANK =
-        BLOCKS.register("creative_delivery_fluid_tank",()->new dev.ccd.content.CreativeDeliveryTankBlock(BlockBehaviour.Properties.of().strength(3).noOcclusion()));
+        BLOCKS.register("creative_delivery_fluid_tank",()->new dev.ccd.content.CreativeDeliveryTankBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL).strength(3).noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> CREATIVE_DELIVERY_TANK_ITEM=ITEMS.register("creative_delivery_fluid_tank",()->new BlockItem(CREATIVE_DELIVERY_TANK.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.CreativeDeliveryTankBlockEntity>> CREATIVE_DELIVERY_TANK_BE=
         BLOCK_ENTITIES.register("creative_delivery_fluid_tank",()->BlockEntityType.Builder.of(dev.ccd.content.CreativeDeliveryTankBlockEntity::new,CREATIVE_DELIVERY_TANK.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.PortableFluidPumpBlock> PORTABLE_PUMP =
-        BLOCKS.register("portable_fluid_pump",()->new dev.ccd.content.PortableFluidPumpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().noOcclusion()));
+        BLOCKS.register("portable_fluid_pump",()->new dev.ccd.content.PortableFluidPumpBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER).mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> PORTABLE_PUMP_ITEM = ITEMS.register("portable_fluid_pump",()->new BlockItem(PORTABLE_PUMP.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.PortableFluidPumpBlockEntity>> PORTABLE_PUMP_BE =
         BLOCK_ENTITIES.register("portable_fluid_pump",()->BlockEntityType.Builder.of(dev.ccd.content.PortableFluidPumpBlockEntity::new,PORTABLE_PUMP.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.BidirectionalFluidPumpBlock> BIDIRECTIONAL_FLUID_PUMP =
-        BLOCKS.register("bidirectional_fluid_pump", () -> new dev.ccd.content.BidirectionalFluidPumpBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("bidirectional_fluid_pump", () -> new dev.ccd.content.BidirectionalFluidPumpBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> BIDIRECTIONAL_FLUID_PUMP_ITEM =
         ITEMS.register("bidirectional_fluid_pump", () -> new BlockItem(BIDIRECTIONAL_FLUID_PUMP.get(), new Item.Properties()));
@@ -225,7 +225,7 @@ public final class CopperDynamics {
         BLOCK_ENTITIES.register("bidirectional_fluid_pump", () -> BlockEntityType.Builder.of(
             dev.ccd.content.BidirectionalFluidPumpBlockEntity::new, BIDIRECTIONAL_FLUID_PUMP.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.TurningBoosterPumpBlock> TURNING_BOOSTER_PUMP =
-        BLOCKS.register("turning_booster_pump", () -> new dev.ccd.content.TurningBoosterPumpBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("turning_booster_pump", () -> new dev.ccd.content.TurningBoosterPumpBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> TURNING_BOOSTER_PUMP_ITEM =
         ITEMS.register("turning_booster_pump", () -> new BlockItem(TURNING_BOOSTER_PUMP.get(), new Item.Properties()));
@@ -233,7 +233,7 @@ public final class CopperDynamics {
         BLOCK_ENTITIES.register("turning_booster_pump", () -> BlockEntityType.Builder.of(
             dev.ccd.content.TurningBoosterPumpBlockEntity::new, TURNING_BOOSTER_PUMP.get(), CopperDynamics.VERTICAL_TURNING_BOOSTER_PUMP.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.VerticalTurningBoosterPumpBlock> VERTICAL_TURNING_BOOSTER_PUMP =
-        BLOCKS.register("vertical_turning_booster_pump", () -> new dev.ccd.content.VerticalTurningBoosterPumpBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("vertical_turning_booster_pump", () -> new dev.ccd.content.VerticalTurningBoosterPumpBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> VERTICAL_TURNING_BOOSTER_PUMP_ITEM =
         ITEMS.register("vertical_turning_booster_pump", () -> new BlockItem(VERTICAL_TURNING_BOOSTER_PUMP.get(), new Item.Properties()));
@@ -242,15 +242,15 @@ public final class CopperDynamics {
             BoosterPumpBlockEntity::new, BOOSTER_PUMP.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, FluidTransmitterBlock> FLUID_TRANSMITTER =
-        BLOCKS.register("fluid_transmitter", () -> new FluidTransmitterBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("fluid_transmitter", () -> new FluidTransmitterBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(2.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.FlowMeterBlock> FLOW_METER =
-        BLOCKS.register("flow_meter",()->new dev.ccd.content.FlowMeterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2).requiresCorrectToolForDrops().noOcclusion()));
+        BLOCKS.register("flow_meter",()->new dev.ccd.content.FlowMeterBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER).mapColor(MapColor.COLOR_ORANGE).strength(2).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> FLOW_METER_ITEM = ITEMS.register("flow_meter",()->new BlockItem(FLOW_METER.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.FlowMeterBlockEntity>> FLOW_METER_BE =
         BLOCK_ENTITIES.register("flow_meter",()->BlockEntityType.Builder.of(dev.ccd.content.FlowMeterBlockEntity::new,FLOW_METER.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.OmniPumpBlock> OMNI_PUMP =
-        BLOCKS.register("omni_pump",()->new dev.ccd.content.OmniPumpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().noOcclusion()));
+        BLOCKS.register("omni_pump",()->new dev.ccd.content.OmniPumpBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER).mapColor(MapColor.COLOR_ORANGE).strength(3).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> OMNI_PUMP_ITEM=ITEMS.register("omni_pump",()->new BlockItem(OMNI_PUMP.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.OmniPumpBlockEntity>> OMNI_PUMP_BE=
         BLOCK_ENTITIES.register("omni_pump",()->BlockEntityType.Builder.of(dev.ccd.content.OmniPumpBlockEntity::new,OMNI_PUMP.get()).build(null));
@@ -261,7 +261,7 @@ public final class CopperDynamics {
             FluidTransmitterBlockEntity::new, FLUID_TRANSMITTER.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, RedstoneFluidValveBlock> REDSTONE_FLUID_VALVE =
-        BLOCKS.register("redstone_fluid_valve", () -> new RedstoneFluidValveBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("redstone_fluid_valve", () -> new RedstoneFluidValveBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> REDSTONE_FLUID_VALVE_ITEM =
         ITEMS.register("redstone_fluid_valve", () -> new BlockItem(REDSTONE_FLUID_VALVE.get(), new Item.Properties()));
@@ -270,7 +270,7 @@ public final class CopperDynamics {
             RedstoneFluidValveBlockEntity::new, REDSTONE_FLUID_VALVE.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, ThreeWayValveBlock> THREE_WAY_VALVE =
-        BLOCKS.register("three_way_valve", () -> new ThreeWayValveBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("three_way_valve", () -> new ThreeWayValveBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> THREE_WAY_VALVE_ITEM =
         ITEMS.register("three_way_valve", () -> new BlockItem(THREE_WAY_VALVE.get(), new Item.Properties()));
@@ -279,7 +279,7 @@ public final class CopperDynamics {
             ThreeWayValveBlockEntity::new, THREE_WAY_VALVE.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, FaucetBlock> FAUCET =
-        BLOCKS.register("faucet", () -> new FaucetBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("faucet", () -> new FaucetBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(2.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> FAUCET_ITEM =
         ITEMS.register("faucet", () -> new BlockItem(FAUCET.get(), new Item.Properties()));
@@ -287,7 +287,7 @@ public final class CopperDynamics {
         BLOCK_ENTITIES.register("faucet", () -> BlockEntityType.Builder.of(FaucetBlockEntity::new, FAUCET.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, SmartFaucetBlock> SMART_FAUCET =
-        BLOCKS.register("smart_faucet", () -> new SmartFaucetBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("smart_faucet", () -> new SmartFaucetBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
             .mapColor(MapColor.COLOR_YELLOW).strength(2.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> SMART_FAUCET_ITEM =
         ITEMS.register("smart_faucet", () -> new BlockItem(SMART_FAUCET.get(), new Item.Properties()));
@@ -296,7 +296,7 @@ public final class CopperDynamics {
             SmartFaucetBlockEntity::new, SMART_FAUCET.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, FluidArmBlock> FLUID_ARM =
-        BLOCKS.register("fluid_arm", () -> new FluidArmBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("fluid_arm", () -> new FluidArmBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
             .mapColor(MapColor.COLOR_YELLOW).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, FluidArmItem> FLUID_ARM_ITEM =
         ITEMS.register("fluid_arm", () -> new FluidArmItem(FLUID_ARM.get(), new Item.Properties()));
@@ -401,7 +401,7 @@ public final class CopperDynamics {
             SmartCollectionGrateBlockEntity::new, SMART_COLLECTION_GRATE.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, FluidAtomizerBlock> FLUID_ATOMIZER =
-        BLOCKS.register("fluid_atomizer", () -> new FluidAtomizerBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("fluid_atomizer", () -> new FluidAtomizerBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> FLUID_ATOMIZER_ITEM =
         ITEMS.register("fluid_atomizer", () -> new BlockItem(FLUID_ATOMIZER.get(), new Item.Properties()));
@@ -409,10 +409,10 @@ public final class CopperDynamics {
         BLOCK_ENTITIES.register("fluid_atomizer", () -> BlockEntityType.Builder.of(FluidAtomizerBlockEntity::new, FLUID_ATOMIZER.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.FluidAccessBlock> FLUID_ACCESS_PORT =
-        BLOCKS.register("fluid_access_port", () -> new dev.ccd.content.FluidAccessBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("fluid_access_port", () -> new dev.ccd.content.FluidAccessBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(2).requiresCorrectToolForDrops(), false));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.FluidAccessBlock> FLUID_BRIDGE =
-        BLOCKS.register("fluid_bridge", () -> new dev.ccd.content.FluidAccessBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("fluid_bridge", () -> new dev.ccd.content.FluidAccessBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
             .mapColor(MapColor.COLOR_YELLOW).strength(2).requiresCorrectToolForDrops(), true));
     public static final DeferredHolder<Item, BlockItem> FLUID_ACCESS_PORT_ITEM =
         ITEMS.register("fluid_access_port", () -> new BlockItem(FLUID_ACCESS_PORT.get(), new Item.Properties()));
@@ -426,7 +426,7 @@ public final class CopperDynamics {
             (pos,state) -> new dev.ccd.content.FluidAccessBlockEntity(CopperDynamics.FLUID_BRIDGE_BE.get(),pos,state), FLUID_BRIDGE.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.HorizontalSmartTankBlock> HORIZONTAL_SMART_TANK =
-        BLOCKS.register("horizontal_smart_fluid_tank", () -> new dev.ccd.content.HorizontalSmartTankBlock(BlockBehaviour.Properties.of()
+        BLOCKS.register("horizontal_smart_fluid_tank", () -> new dev.ccd.content.HorizontalSmartTankBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
             .mapColor(MapColor.COLOR_YELLOW).strength(3).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> HORIZONTAL_SMART_TANK_ITEM =
         ITEMS.register("horizontal_smart_fluid_tank", () -> new dev.ccd.content.HorizontalSmartTankItem(HORIZONTAL_SMART_TANK.get(), new Item.Properties()));

@@ -77,6 +77,6 @@ public final class BidirectionalFluidPumpBlock extends PumpBlock implements com.
     @Override public boolean isSmallCog() { return false; }
     @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,
         net.minecraft.world.level.BlockGetter level, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
-        return net.minecraft.world.phys.shapes.Shapes.block();
+        return MachineShapes.get(state);
     }
 }

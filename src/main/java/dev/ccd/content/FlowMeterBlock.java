@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Native pipe transport with two fixed, opposite mouths. FACING is the dial face. */
@@ -46,6 +45,6 @@ public final class FlowMeterBlock extends FluidPipeBlock {
     }
     @Override public BlockState rotate(BlockState state,net.minecraft.world.level.block.Rotation rotation){return super.rotate(state,rotation).setValue(FACING,rotation.rotate(state.getValue(FACING)));}
     @Override public BlockState mirror(BlockState state,net.minecraft.world.level.block.Mirror mirror){return super.mirror(state,mirror).setValue(FACING,mirror.mirror(state.getValue(FACING)));}
-    @Override public VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter world,BlockPos pos,CollisionContext context){return Shapes.block();}
+    @Override public VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter world,BlockPos pos,CollisionContext context){return MachineShapes.get(state);}
     @Override protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack,BlockState state,net.minecraft.world.level.Level level,BlockPos pos,net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,net.minecraft.world.phys.BlockHitResult hit){return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;}
 }
