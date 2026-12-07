@@ -113,6 +113,7 @@ public final class FluidArmPoint extends ArmInteractionPoint {
         return Vec3.atCenterOf(pos).add(Vec3.atLowerCornerOf(face.getNormal()).scale(.5));
     }
     @Override protected Direction getInteractionDirection() { return face.getOpposite(); }
+    public Vec3 fluidContactPosition() { return getInteractionPositionVector(); }
     @Override protected void serialize(CompoundTag tag, BlockPos anchor) {
         super.serialize(tag, anchor);
         tag.putInt("FluidFace", face.get3DDataValue());

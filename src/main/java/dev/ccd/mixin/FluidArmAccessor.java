@@ -23,5 +23,6 @@ public interface FluidArmAccessor {
     @Accessor("phase") ArmBlockEntity.Phase ccd$phase();
     @Accessor("phase") void ccd$phase(ArmBlockEntity.Phase phase);
     @Accessor("chasedPointIndex") void ccd$target(int index);
+    @Accessor("chasedPointIndex") int ccd$target();
     @Accessor("chasedPointProgress") void ccd$progress(float progress);
 }

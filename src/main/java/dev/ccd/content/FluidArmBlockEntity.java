@@ -28,6 +28,12 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     public static final int MAX_POINTS = 64;
     private com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour fluidFilter;
     private boolean fillingMode;
+    private int transferSequence, clientTransferSequence, transferEffectTicks;
+    private long transferEffectTime;
+    private net.minecraft.world.phys.Vec3 transferContact = net.minecraft.world.phys.Vec3.ZERO;
+    private Direction transferFace = Direction.UP;
+    private boolean transferTaking;
+    private net.neoforged.neoforge.fluids.FluidStack transferFluid = net.neoforged.neoforge.fluids.FluidStack.EMPTY;
     public boolean fillingMode(){return fillingMode;}
     public void setFillingMode(boolean value){fillingMode=value;notifyUpdate();}
     public boolean acceptsFluid(net.neoforged.neoforge.fluids.FluidStack fluid){return fillingMode||fluidFilter.test(fluid);}
@@ -116,12 +122,50 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
         return Math.clamp(accepted, 0, FluidArmPoint.BATCH);
     }
     @Override protected void collectItem() {
+        var point = currentFluidPoint(true);
         super.collectItem();
+        if (!state().ccd$held().isEmpty()) showTransfer(point, FluidPackageItem.contents(state().ccd$held()), true);
         // Native item extraction assumes a positive simulation produces a nonempty stack.
         // Fluid capabilities may change between simulation and execution; never wait with empty cargo.
         if (state().ccd$held().isEmpty() && state().ccd$phase() == Phase.SEARCH_OUTPUTS) {
             resetToInputs();
             notifyUpdate();
+        }
+    }
+    @Override protected void depositItem() {
+        var point = currentFluidPoint(false);
+        var before = FluidPackageItem.contents(state().ccd$held()).copy();
+        super.depositItem();
+        int remaining = FluidPackageItem.contents(state().ccd$held()).getAmount();
+        if (before.getAmount() > remaining) showTransfer(point, before.copyWithAmount(before.getAmount() - remaining), false);
+    }
+    private FluidArmPoint currentFluidPoint(boolean input) {
+        var points = input ? state().ccd$inputs() : state().ccd$outputs();
+        int index = state().ccd$target();
+        return index >= 0 && index < points.size() && points.get(index) instanceof FluidArmPoint point ? point : null;
+    }
+    private void showTransfer(FluidArmPoint point, net.neoforged.neoforge.fluids.FluidStack fluid, boolean taking) {
+        if (point == null || fluid.isEmpty() || level == null || level.isClientSide()) return;
+        transferContact = point.fluidContactPosition();
+        transferFace = point.face();
+        transferFluid = fluid.copy();
+        transferTaking = taking;
+        transferEffectTime = level.getGameTime();
+        transferSequence++;
+        sendData();
+    }
+    private void tickTransferEffect() {
+        if (transferEffectTicks <= 0 || transferFluid.isEmpty()) return;
+        transferEffectTicks--;
+        // A short directed liquid pulse at the actual opening, rather than a floating item effect.
+        var normal = net.minecraft.world.phys.Vec3.atLowerCornerOf(transferFace.getNormal());
+        var velocity = normal.scale(transferTaking ? .035 : -.035);
+        var origin = transferContact.add(normal.scale(transferTaking ? .025 : .25));
+        var particle = com.simibubi.create.content.fluids.FluidFX.getFluidParticle(transferFluid);
+        for (int i = 0; i < 3; i++) {
+            var offset = normal.scale(level.random.nextDouble() * .08);
+            level.addParticle(particle, origin.x + offset.x, origin.y + offset.y, origin.z + offset.z,
+                velocity.x, velocity.y, velocity.z);
         }
     }
     public boolean wearingGoggles() { return state().ccd$goggles(); }
@@ -165,6 +209,19 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     }
     @Override protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
+        if (clientPacket && tag.contains("FluidTransfer")) {
+            var effect = tag.getCompound("FluidTransfer");
+            int sequence = effect.getInt("Sequence");
+            if (sequence != clientTransferSequence) {
+                clientTransferSequence = sequence;
+                transferContact = new net.minecraft.world.phys.Vec3(effect.getDouble("X"), effect.getDouble("Y"), effect.getDouble("Z"));
+                transferFace = Direction.from3DDataValue(effect.getInt("Face"));
+                transferTaking = effect.getBoolean("Taking");
+                transferFluid = net.neoforged.neoforge.fluids.FluidStack.parseOptional(registries, effect.getCompound("Fluid"));
+                long age = level == null ? 6 : level.getGameTime() - effect.getLong("Time");
+                transferEffectTicks = age >= 0 && age < 6 ? 6 - (int) age : 0;
+            }
+        }
         fillingMode=tag.getBoolean("FillingMode");
         state().ccd$held(FluidArmCargoItem.inClaw(state().ccd$held()));
         if (state().ccd$held().isEmpty() && state().ccd$phase() == Phase.SEARCH_OUTPUTS) resetToInputs();
@@ -230,8 +287,18 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
         super.tick();
+        if (level != null && level.isClientSide()) tickTransferEffect();
     }
     @Override public void write(CompoundTag tag,HolderLookup.Provider registries,boolean packet){
         super.write(tag,registries,packet);tag.putBoolean("FillingMode",fillingMode);
+        if (packet && !transferFluid.isEmpty()) {
+            var effect = new CompoundTag();
+            effect.putInt("Sequence",transferSequence);
+            effect.putLong("Time",transferEffectTime);
+            effect.putDouble("X",transferContact.x);effect.putDouble("Y",transferContact.y);effect.putDouble("Z",transferContact.z);
+            effect.putInt("Face",transferFace.get3DDataValue());effect.putBoolean("Taking",transferTaking);
+            effect.put("Fluid",transferFluid.saveOptional(registries));
+            tag.put("FluidTransfer",effect);
+        }
     }
 }
