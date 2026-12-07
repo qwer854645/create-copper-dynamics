@@ -3,15 +3,12 @@ package dev.ccd.mixin;
 import com.simibubi.create.content.logistics.box.PackageEntity;
 import dev.ccd.content.FluidPackageItem;
 import dev.ccd.content.CompositePackageItem;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.Fluids;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -31,21 +28,28 @@ abstract class PackageEntityMixin {
     }
 
     @Inject(method = "dropAllDeathLoot", at = @At("HEAD"), cancellable = true)
-    private void ccd$recoverSealedParcel(ServerLevel level, DamageSource source, CallbackInfo ci) {
+    private void ccd$spillMetalParcel(ServerLevel level, DamageSource source, CallbackInfo ci) {
         if (!CompositePackageItem.isSealed(box)) return;
         PackageEntity entity = (PackageEntity) (Object) this;
-        // Do not resurrect cargo destroyed by fire or explosions. Other ordinary attacks
-        // produce a plain recovery item, not another fragile PackageEntity in a loop.
-        if (!source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)
-            && !source.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION)) {
-            ItemStack saved = box.copyWithCount(1);
-            saved.set(dev.ccd.CopperDynamics.RECOVERED.get(), true);
-            ItemEntity drop = new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), saved);
-            drop.getPersistentData().putBoolean("CCDRecoveryDrop",true);
-            drop.setDefaultPickUpDelay();
-            level.addFreshEntity(drop);
+        var fluids = CompositePackageItem.isComposite(box) ? CompositePackageItem.fluids(box)
+            : java.util.List.of(FluidPackageItem.contents(box));
+        for (var fluid : fluids) {
+            if (fluid.getAmount() < net.neoforged.neoforge.fluids.FluidType.BUCKET_VOLUME) continue;
+            var sample = fluid.copyWithAmount(net.neoforged.neoforge.fluids.FluidType.BUCKET_VOLUME);
+            var tank = new net.neoforged.neoforge.fluids.capability.templates.FluidTank(sample.getAmount());
+            tank.setFluid(sample);
+            if (net.neoforged.neoforge.fluids.FluidUtil.tryPlaceFluid(null, level,
+                net.minecraft.world.InteractionHand.MAIN_HAND, entity.blockPosition(), tank, sample)) break;
         }
+        // Brass contents use Create's ordinary package opening, including spawn eggs.
+        // Copper has no physical item payload and must never create a recovery parcel.
+        if (CompositePackageItem.isComposite(box)) return;
         box = ItemStack.EMPTY;
         ci.cancel();
+    }
+
+    @Inject(method = "dropAllDeathLoot", at = @At("RETURN"))
+    private void ccd$discardOpenedShell(ServerLevel level, DamageSource source, CallbackInfo ci) {
+        if (CompositePackageItem.isSealed(box)) box = ItemStack.EMPTY;
     }
 }
