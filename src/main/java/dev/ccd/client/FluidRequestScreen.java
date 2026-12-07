@@ -21,9 +21,8 @@ public final class FluidRequestScreen {
                     int before=previous.stream().filter(e->net.minecraft.world.item.ItemStack.isSameItemSameComponents(e.stack,entry.stack)).mapToInt(e->e.count).sum();
                     if(entry.count>before)added.add(new BigItemStack(entry.stack.copy(),entry.count-before));
                 }
-                RECIPES.computeIfAbsent(screen,ignored->new java.util.ArrayList<>()).add(
-                    new com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts.CraftingEntry(
-                        new com.simibubi.create.content.logistics.stockTicker.PackageOrder(added),1));
+                dev.ccd.logistics.FluidRecipePatterns.append(
+                    RECIPES.computeIfAbsent(screen,ignored->new java.util.ArrayList<>()), added);
                 previous=next;
             }
             screen.itemsToOrder.clear();screen.itemsToOrder.addAll(plan);
@@ -42,10 +41,12 @@ public final class FluidRequestScreen {
         for(var craft:original.orderedCrafts())for(var entry:craft.pattern().stacks())
             remaining.add(entry.stack,-Math.multiplyExact(entry.count,craft.count()));
         for(var craft:recorded){
-            boolean fits=craft.pattern().stacks().stream().allMatch(e->remaining.getCountOf(e.stack)>=e.count);
-            if(!fits)continue;
-            for(var entry:craft.pattern().stacks())remaining.add(entry.stack,-entry.count);
-            valid.add(craft);
+            int count = craft.count();
+            for (var entry : craft.pattern().stacks())
+                count = Math.min(count, remaining.getCountOf(entry.stack) / entry.count);
+            if (count <= 0) continue;
+            for(var entry:craft.pattern().stacks())remaining.add(entry.stack,-Math.multiplyExact(entry.count,count));
+            valid.add(new com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts.CraftingEntry(craft.pattern(),count));
         }
         return valid.isEmpty()?original:new com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts(original.orderedStacks(),valid);
     }

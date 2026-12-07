@@ -16,6 +16,7 @@ abstract class FluidPanelAmountMixin {
     private int ccd$millibucketRange(int value,int min,int max,Operation<Integer> original,@Local BigItemStack entry) {
         if (!(entry.stack.getItem() instanceof FluidStockItem)) return original.call(value,min,max);
         int delta=value-entry.count;
-        return original.call(entry.count+Integer.signum(delta)*(Math.abs(delta)>=10?1000:100),min,100000);
+        return dev.ccd.logistics.FluidAmountSteps.scroll(entry.count, Integer.signum(delta),
+            net.minecraft.client.gui.screens.Screen.hasShiftDown(), net.minecraft.client.gui.screens.Screen.hasControlDown(), min, 100000);
     }
 }

@@ -264,7 +264,7 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
             var data = parcel.get(com.simibubi.create.AllDataComponents.PACKAGE_ORDER_DATA);
             if (data == null || data.orderId() != failed.orderId() || data.linkIndex() != failed.linkIndex()) continue;
             PackageItem.setOrder(parcel, data.orderId(), data.linkIndex(), failed.finalLink().booleanValue(),
-                data.fragmentIndex(), true, data.orderContext());
+                data.fragmentIndex(), true, data.orderContext() != null ? data.orderContext() : failed.context());
             notifyUpdate();
             break;
         }
@@ -348,12 +348,10 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
         // Fluid-only destinations return the item cargo as an ordinary package.
         // The native outgoing queue persists it independently of fluid recovery.
         if (!supportsItems && hasItems) {
-            if (!simulate) {
-                ItemStack parcel = PackageItem.containing(remainingItems);
-                PackageItem.addAddress(parcel, PackageItem.getAddress(box));
-                queuedExitingPackages.add(new BigItemStack(parcel, 1));
-                computerBehaviour.prepareComputerEvent(new PackageEvent(parcel, "package_created"));
-            }
+            ItemStack parcel = PackageItem.containing(remainingItems);
+            PackageItem.addAddress(parcel, PackageItem.getAddress(box));
+            queuedExitingPackages.add(new BigItemStack(parcel, 1));
+            computerBehaviour.prepareComputerEvent(new PackageEvent(parcel, "package_created"));
             remainingItems = new net.neoforged.neoforge.items.ItemStackHandler(PackageItem.SLOTS);
             hasItems = false;
         }
@@ -362,16 +360,14 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
             // Separate fluids only for item-only destinations. Dual-capability
             // machines receive both payload types through their own input rules.
             if (target == null) {
-                if (!simulate) {
-                    int remaining = fluid.getAmount();
-                    while (remaining > 0) {
-                        int amount = Math.min(FluidPackageItem.CAPACITY, remaining);
-                        ItemStack parcel = FluidPackageItem.containingFluid(fluid.copyWithAmount(amount));
-                        PackageItem.addAddress(parcel, PackageItem.getAddress(box));
-                        queuedExitingPackages.add(new BigItemStack(parcel, 1));
-                        computerBehaviour.prepareComputerEvent(new PackageEvent(parcel, "package_created"));
-                        remaining -= amount;
-                    }
+                int remaining = fluid.getAmount();
+                while (remaining > 0) {
+                    int amount = Math.min(FluidPackageItem.CAPACITY, remaining);
+                    ItemStack parcel = FluidPackageItem.containingFluid(fluid.copyWithAmount(amount));
+                    PackageItem.addAddress(parcel, PackageItem.getAddress(box));
+                    queuedExitingPackages.add(new BigItemStack(parcel, 1));
+                    computerBehaviour.prepareComputerEvent(new PackageEvent(parcel, "package_created"));
+                    remaining -= amount;
                 }
                 continue;
             }
