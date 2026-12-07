@@ -26,7 +26,18 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** No storage: each operation resolves the current sided capability behind the native hatch. */
-public class FluidHatchBlockEntity extends ItemHatchBlockEntity implements IHaveGoggleInformation {
+public class FluidHatchBlockEntity extends ItemHatchBlockEntity implements IHaveGoggleInformation, dev.ccd.api.PipetteDock.Provider {
+    @Override public dev.ccd.api.PipetteDock pipetteDock(Direction selectedFace) {
+        // The opening belongs to the hatch, not the arm's list of supported targets.
+        // Rim model centre [8,5.3,12.6], rotated about [8,0,2] by -45 degrees.
+        var outward=getBlockState().getValue(FluidHatchBlock.FACING).getOpposite();
+        double height=15.9/Math.sqrt(2)/16;
+        double depth=(2+5.3/Math.sqrt(2))/16;
+        var normal=new net.minecraft.world.phys.Vec3(outward.getStepX(),1,outward.getStepZ()).normalize();
+        var contact=net.minecraft.world.phys.Vec3.atCenterOf(worldPosition)
+            .add(outward.getStepX()*(depth-.5),height-.5,outward.getStepZ()*(depth-.5));
+        return new dev.ccd.api.PipetteDock(contact.add(normal.scale(1/64d)),normal);
+    }
     private static final ThreadLocal<Set<FluidHatchBlockEntity>> ACTIVE = ThreadLocal.withInitial(HashSet::new);
     private final IFluidHandler unsided = new Proxy(null);
     private final IFluidHandler[] sides = new IFluidHandler[Direction.values().length];

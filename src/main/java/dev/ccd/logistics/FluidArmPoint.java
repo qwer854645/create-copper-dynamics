@@ -100,6 +100,22 @@ public final class FluidArmPoint extends ArmInteractionPoint {
     private Direction angleDirection;
     private Vec3 angleNormal;
     private boolean angleCeiling;
+    private dev.ccd.api.PipetteDock cachedDock;
+    private BlockState dockState;
+    private long dockTick=Long.MIN_VALUE;
+    private dev.ccd.api.PipetteDock dock() {
+        var state=level.getBlockState(pos);
+        long now=level.getGameTime();
+        if(cachedDock!=null&&state==dockState&&now>=dockTick&&now-dockTick<10)return cachedDock;
+        dev.ccd.api.PipetteDock result=null;
+        if(level.getBlockEntity(pos) instanceof dev.ccd.api.PipetteDock.Provider provider)result=provider.pipetteDock(face);
+        if(result==null){
+            var normal=Vec3.atLowerCornerOf(contactFace().getNormal());
+            var surface=FluidArmSurface.contact(state.getShape(level,pos),pos,contactFace());
+            result=new dev.ccd.api.PipetteDock(surface.add(normal.scale(fillingTarget(level,pos)!=null?3/16d:1/64d)),normal);
+        }
+        dockState=state;dockTick=now;return cachedDock=result;
+    }
     @Override public com.simibubi.create.content.kinetics.mechanicalArm.ArmAngleTarget getTargetAngles(BlockPos base, boolean ceiling) {
         var contact = fluidContactPosition();
         var direction = getInteractionDirection();
@@ -120,14 +136,10 @@ public final class FluidArmPoint extends ArmInteractionPoint {
         return fillingTarget(level,pos) != null ? Direction.UP : face;
     }
     public Vec3 contactNormal() {
-        return Vec3.atLowerCornerOf(contactFace().getNormal());
+        return dock().normal();
     }
     public Vec3 fluidContactPosition() {
-        var state=level.getBlockState(pos);
-        var surface = FluidArmSurface.contact(state.getShape(level,pos),pos,contactFace());
-        // An item-filling target needs clearance for its workpiece. Fluid containers
-        // stop just outside their surface, without inserting the needle through it.
-        return surface.add(contactNormal().scale(fillingTarget(level,pos)!=null ? 3/16d : 1/64d));
+        return dock().contact();
     }
     @Override protected Direction getInteractionDirection() { return contactFace().getOpposite(); }
     @Override protected void serialize(CompoundTag tag, BlockPos anchor) {

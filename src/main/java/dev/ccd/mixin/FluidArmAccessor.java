@@ -11,6 +11,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 /** Access native package-private state while retaining the native scheduler and animation. */
 @Mixin(ArmBlockEntity.class)
 public interface FluidArmAccessor {
+    @Accessor("baseAngle") net.createmod.catnip.animation.LerpedFloat ccd$baseAngle();
+    @Accessor("lowerArmAngle") net.createmod.catnip.animation.LerpedFloat ccd$lowerAngle();
+    @Accessor("upperArmAngle") net.createmod.catnip.animation.LerpedFloat ccd$upperAngle();
+    @Accessor("headAngle") net.createmod.catnip.animation.LerpedFloat ccd$headAngle();
     @Accessor("inputs") List<ArmInteractionPoint> ccd$inputs();
     @Accessor("outputs") List<ArmInteractionPoint> ccd$outputs();
     @Accessor("interactionPointTag") ListTag ccd$pointTag();

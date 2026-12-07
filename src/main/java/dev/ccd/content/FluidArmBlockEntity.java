@@ -31,6 +31,9 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     private int transferSequence, clientTransferSequence, transferEffectTicks;
     private long transferEffectTime;
     private long transferPauseUntil;
+    public boolean transferPaused(){return level!=null&&level.getGameTime()<transferPauseUntil;}
+    @Override protected void searchForItem(){if(!transferPaused())super.searchForItem();}
+    @Override protected void searchForDestination(){if(!transferPaused())super.searchForDestination();}
     private net.minecraft.world.phys.Vec3 transferContact = net.minecraft.world.phys.Vec3.ZERO;
     private Direction transferFace = Direction.UP;
     private net.minecraft.world.phys.Vec3 transferNormal = new net.minecraft.world.phys.Vec3(0,1,0);
@@ -294,10 +297,6 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     }
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
-        if (level != null && level.getGameTime() < transferPauseUntil) {
-            if (level.isClientSide()) tickTransferEffect();
-            return;
-        }
         super.tick();
         if (level != null && level.isClientSide()) tickTransferEffect();
     }

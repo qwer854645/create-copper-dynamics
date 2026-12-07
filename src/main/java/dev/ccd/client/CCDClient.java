@@ -26,8 +26,6 @@ import com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRende
 import com.simibubi.create.content.fluids.PipeAttachmentModel;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import com.simibubi.create.content.kinetics.mechanicalArm.ArmRenderer;
-import com.simibubi.create.content.kinetics.mechanicalArm.ArmVisual;
 
 @EventBusSubscriber(modid = CopperDynamics.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class CCDClient {
@@ -135,8 +133,6 @@ public final class CCDClient {
             CopperDynamics.FLUID_GAUGE.get(), net.minecraft.client.renderer.RenderType.cutoutMipped()));
         event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(CopperDynamics.FLUID_ATOMIZER_BE.get())
             .factory(com.simibubi.create.content.kinetics.fan.FanVisual::new).neverSkipVanillaRender().apply());
-        event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(CopperDynamics.FLUID_ARM_BE.get())
-            .factory(ArmVisual::new).neverSkipVanillaRender().apply());
     }
     @SubscribeEvent public static void models(ModelEvent.ModifyBakingResult event) {
         for(var state:CopperDynamics.HORIZONTAL_SMART_TANK.get().getStateDefinition().getPossibleStates()) {
@@ -180,10 +176,6 @@ public final class CCDClient {
             ResourceLocation.fromNamespaceAndPath(CopperDynamics.ID, "brass_bucket"), "inventory");
         var brassTankModel = event.getModels().get(brassTank);
         if(brassTankModel != null) event.getModels().put(brassTank, new PortableCopperTankModel(brassTankModel,dev.ccd.content.CopperBucketItem.BRASS_CAPACITY));
-        var cargo = new net.minecraft.client.resources.model.ModelResourceLocation(
-            ResourceLocation.fromNamespaceAndPath(CopperDynamics.ID, "fluid_arm_cargo"), "inventory");
-        var cargoModel = event.getModels().get(cargo);
-        if (cargoModel != null) event.getModels().put(cargo, new FluidArmCargoModel(cargoModel));
         for (var state : CopperDynamics.SMART_FLUID_TANK.get().getStateDefinition().getPossibleStates()) {
             var location = BlockModelShaper.stateToModelLocation(state);
             var baked = event.getModels().get(location);
