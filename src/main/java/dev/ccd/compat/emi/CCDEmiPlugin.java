@@ -9,6 +9,24 @@ import dev.ccd.compat.BrowserVisibility;
 public final class CCDEmiPlugin implements EmiPlugin {
     @Override public void register(EmiRegistry registry) {
         registry.addRecipeHandler(com.simibubi.create.AllMenuTypes.STOCK_KEEPER_REQUEST.get(),new FluidStockRecipeHandler());
+        registry.addDragDropHandler(com.simibubi.create.content.logistics.redstoneRequester.RedstoneRequesterScreen.class,(screen,ingredient,x,y)->{
+            var menu=screen.getMenu();
+            for(int i=0;i<menu.ghostInventory.getSlots();i++){
+                var slot=menu.getSlot(36+i);
+                if(x<screen.getGuiLeft()+slot.x||x>=screen.getGuiLeft()+slot.x+16||y<screen.getGuiTop()+slot.y||y>=screen.getGuiTop()+slot.y+16)continue;
+                for(var stack:ingredient.getEmiStacks()){
+                    var fluid=stack.getKey() instanceof net.minecraft.world.level.material.Fluid source
+                        ?new net.neoforged.neoforge.fluids.FluidStack(source.builtInRegistryHolder(),1,stack.getComponentChanges())
+                        :dev.ccd.content.FluidStockItem.sample(stack.getItemStack(),net.minecraft.client.Minecraft.getInstance().level);
+                    if(fluid.isEmpty())continue;
+                    var token=dev.ccd.content.FluidStockItem.of(fluid);
+                    menu.ghostInventory.setStackInSlot(i,token);
+                    net.createmod.catnip.platform.CatnipServices.NETWORK.sendToServer(new com.simibubi.create.foundation.gui.menu.GhostItemSubmitPacket(token,i));
+                    return true;
+                }
+            }
+            return false;
+        });
         registry.addDragDropHandler(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelSetItemScreen.class,(screen,ingredient,x,y)->{
             if(!(screen.getMenu().contentHolder instanceof dev.ccd.content.FluidGaugeBehaviour))return false;
             var slot=screen.getMenu().getSlot(36);

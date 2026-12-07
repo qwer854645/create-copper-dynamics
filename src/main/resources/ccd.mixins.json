@@ -103,6 +103,7 @@
     "CourierJeiTransferMixin",
     "PhantomJeiTransferMixin",
     "StockKeeperFluidRecipeMixin",
+    "RequesterFluidAmountMixin",
     "CourierAmountDisplayMixin",
     "AtomizerRotorRendererMixin",
     "AtomizerRotorVisualMixin",

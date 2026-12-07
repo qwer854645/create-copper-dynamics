@@ -23,23 +23,30 @@ abstract class FluidGaugeJeiGhostMixin {
     @Inject(method="getTargetsTyped", at=@At("HEAD"), cancellable=true)
     private <I> void ccd$fluidSample(AbstractSimiContainerScreen<?> gui, ITypedIngredient<I> ingredient,
         boolean start, CallbackInfoReturnable<List<IGhostIngredientHandler.Target<I>>> cir) {
-        if (!(gui instanceof FactoryPanelSetItemScreen screen)
-            || !(screen.getMenu().contentHolder instanceof FluidGaugeBehaviour)) return;
+        boolean gauge=gui instanceof FactoryPanelSetItemScreen screen&&screen.getMenu().contentHolder instanceof FluidGaugeBehaviour;
+        boolean requester=gui instanceof com.simibubi.create.content.logistics.redstoneRequester.RedstoneRequesterScreen;
+        if(!gauge&&!requester)return;
         var fluid = ingredient.getIngredient(NeoForgeTypes.FLUID_STACK).map(FluidStack::copy)
             .orElseGet(() -> ingredient.getIngredient(VanillaTypes.ITEM_STACK)
                 .map(stack -> FluidStockItem.sample(stack, net.minecraft.client.Minecraft.getInstance().level)).orElse(FluidStack.EMPTY));
-        if (fluid.isEmpty()) { cir.setReturnValue(List.of()); return; }
-        var slot = screen.getMenu().getSlot(36);
-        cir.setReturnValue(List.of(new IGhostIngredientHandler.Target<I>() {
+        if (fluid.isEmpty()) { if(gauge)cir.setReturnValue(List.of()); return; }
+        var menu=(com.simibubi.create.foundation.gui.menu.GhostItemMenu<?>)gui.getMenu();
+        var targets=new java.util.ArrayList<IGhostIngredientHandler.Target<I>>();
+        for(int index=0;index<menu.ghostInventory.getSlots();index++){
+        final int ghost=index;
+        var slot = menu.getSlot(36+index);
+        targets.add(new IGhostIngredientHandler.Target<I>() {
             @Override public net.minecraft.client.renderer.Rect2i getArea() {
-                return new net.minecraft.client.renderer.Rect2i(screen.getGuiLeft()+slot.x,screen.getGuiTop()+slot.y,16,16);
+                return new net.minecraft.client.renderer.Rect2i(gui.getGuiLeft()+slot.x,gui.getGuiTop()+slot.y,16,16);
             }
             @Override public void accept(I ignored) {
                 var token = FluidStockItem.of(fluid);
-                screen.getMenu().ghostInventory.setStackInSlot(0,token);
+                menu.ghostInventory.setStackInSlot(ghost,token);
                 net.createmod.catnip.platform.CatnipServices.NETWORK.sendToServer(
-                    new com.simibubi.create.foundation.gui.menu.GhostItemSubmitPacket(token,0));
+                    new com.simibubi.create.foundation.gui.menu.GhostItemSubmitPacket(token,ghost));
             }
-        }));
+        });
+        }
+        cir.setReturnValue(targets);
     }
 }
