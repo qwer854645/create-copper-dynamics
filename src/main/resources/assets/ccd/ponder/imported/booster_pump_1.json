@@ -1,7 +1,7 @@
 {
   "id": "exported_booster_pump_1",
   "title": {
-    "zh_cn": "提高管道输送能力",
+    "zh_cn": "使用增压泵增强输送",
     "en_us": "Boosting Fluid Transport"
   },
   "steps": [
@@ -253,8 +253,8 @@
       "type": "text",
       "duration": 30,
       "text": {
-        "zh_cn": "像动力泵一样，增压泵需要旋转力驱动",
-        "en_us": "Like a Mechanical Pump, the Booster Pump requires Rotational Force"
+        "zh_cn": "与动力泵一样，增压泵需要旋转力驱动",
+        "en_us": "Like Mechanical Pumps, Booster Pumps require Rotational Force"
       },
       "point": [
         2.5,
@@ -274,8 +274,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "增压泵推动相连管道中的流体",
-        "en_us": "The Booster Pump moves fluid through the connected pipe network"
+        "zh_cn": "增压泵可以推动相连管道网络中的流体",
+        "en_us": "They drive fluid through the connected pipe network"
       },
       "point": [
         2.5,
@@ -517,8 +517,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "机壳上的箭头指示流体的输送方向",
-        "en_us": "The arrow on the casing indicates the direction of fluid flow"
+        "zh_cn": "机壳上的箭头指示流体流向",
+        "en_us": "The arrow on the casing shows the direction of flow"
       },
       "point": [
         2.5,
@@ -580,8 +580,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "增压泵提供更高的压力和更远的输送距离，同时消耗更多应力",
-        "en_us": "Higher pressure and longer reach come at a greater Stress cost"
+        "zh_cn": "压力更强、距离更远，消耗的应力也更大",
+        "en_us": "Higher pressure and longer reach come at a higher Stress Impact"
       },
       "point": [
         2.5,
@@ -615,8 +615,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "用扳手右击增压泵，可以反转流向",
-        "en_us": "Right-click the pump with a Wrench to reverse its flow"
+        "zh_cn": "使用扳手右击可以反转流向",
+        "en_us": "Use a Wrench to reverse the flow"
       },
       "point": [
         2.5,
@@ -822,4 +822,4 @@
       "duration": 40
     }
   ]
-}
+}

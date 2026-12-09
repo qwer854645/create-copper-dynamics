@@ -1,8 +1,8 @@
 {
   "id": "exported_fluid_bridge_1",
   "title": {
-    "zh_cn": "桥接器",
-    "en_us": "Connecting Two Containers"
+    "zh_cn": "使用流体桥接器连通容器",
+    "en_us": "Bridging Two Containers"
   },
   "steps": [
     {
@@ -296,8 +296,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "流体桥接器可以提供一个同时连接两个容器的接口",
-        "en_us": "A Fluid Bridge provides an interface to two containers at once"
+        "zh_cn": "流体桥接器可以同时连通两端的容器",
+        "en_us": "A Fluid Bridge accesses two containers through one port"
       },
       "point": [
         3.0,
@@ -361,7 +361,7 @@
       "duration": 60,
       "text": {
         "zh_cn": "桥接器的两端可以分别设置流体过滤",
-        "en_us": "Each end of a Fluid Bridge can have its own fluid filter"
+        "en_us": "Each end can be given its own fluid filter"
       },
       "point": [
         3.5,
@@ -403,8 +403,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "例如：一端只允许水通过，另一端只允许岩浆通过",
-        "en_us": "For example, allow only water at one end and only lava at the other"
+        "zh_cn": "例如一端只允许水通过，另一端只允许岩浆通过",
+        "en_us": "For instance, allow only water on one side and lava on the other"
       },
       "point": [
         3.0,
@@ -485,8 +485,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "同一组容器可以连接多个桥接器",
-        "en_us": "Multiple bridges can connect to the same pair of containers"
+        "zh_cn": "同一对容器之间可以放置多个桥接器",
+        "en_us": "Multiple bridges can share the same pair of containers"
       },
       "point": [
         4.5,
@@ -568,8 +568,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "但桥接器无法串联连接",
-        "en_us": "Fluid Bridges cannot be connected in series"
+        "zh_cn": "与扩展端口一样，桥接器也不能串联使用",
+        "en_us": "Like Access Ports, bridges cannot be chained"
       },
       "point": [
         3.0,
@@ -666,8 +666,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "可以使用红石信号禁用桥接器",
-        "en_us": "A Redstone Signal disables the bridge"
+        "zh_cn": "接入红石信号可以断开桥接器的连接",
+        "en_us": "Power the bridge with Redstone to disable it"
       },
       "point": [
         2.5,
@@ -678,4 +678,4 @@
       "placeNearTarget": true
     }
   ]
-}
+}

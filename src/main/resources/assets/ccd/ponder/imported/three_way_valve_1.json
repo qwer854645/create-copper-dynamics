@@ -1,8 +1,8 @@
 {
   "id": "exported_three_way_valve_1",
   "title": {
-    "zh_cn": "红石三通阀门",
-    "en_us": "Redstone Three-Way Valve"
+    "zh_cn": "切换流体支路",
+    "en_us": "Switching Fluid Branches"
   },
   "steps": [
     {
@@ -124,4 +124,4 @@
       "duration": 20
     }
   ]
-}
+}

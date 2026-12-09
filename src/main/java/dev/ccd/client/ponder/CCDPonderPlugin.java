@@ -10,8 +10,8 @@ import static com.simibubi.create.infrastructure.ponder.AllCreatePonderTags.*;
 public final class CCDPonderPlugin implements PonderPlugin {
     @Override public String getModId() { return CopperDynamics.ID; }
     @Override public void registerTags(PonderTagRegistrationHelper<ResourceLocation> helper) {
-        helper.registerTag(id("fluid_arm_targets")).title("Targets for Mechanical Pipetting Arms")
-            .description("Fluid transfer and item filling targets; closed tanks require a Fluid Hatch unless direct container access is enabled")
+        helper.registerTag(id("fluid_arm_targets")).title("Pipetting Arm Targets")
+            .description("Valid targets for Mechanical Pipetting Arms; closed tanks require a Fluid Hatch unless direct access is enabled")
             .item(CopperDynamics.FLUID_ARM.get()).register();
         group(helper,id("fluid_arm_targets"),"fluid_arm","fluid_hatch","smart_fluid_hatch","fluid_basin","buffer_pump","faucet","smart_faucet","copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage","tank_blaze_burner");
         for(String item:new String[]{"basin","item_drain","depot","belt_connector","blaze_burner"})

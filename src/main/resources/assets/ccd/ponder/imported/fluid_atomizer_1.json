@@ -1,8 +1,8 @@
 {
   "id": "exported_fluid_atomizer_1",
   "title": {
-    "zh_cn": "动力与气流",
-    "en_us": "Rotation and Air Flow"
+    "zh_cn": "流体雾化器的气流",
+    "en_us": "Airflow of Fluid Atomizers"
   },
   "steps": [
     {
@@ -282,8 +282,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "鼓风机利用旋转力产生气流",
-        "en_us": "Encased Fans use Rotational Force to create air currents"
+        "zh_cn": "鼓风机使用旋转力来制造气流",
+        "en_us": "Encased Fans use Rotational Force to create an air current"
       },
       "point": [
         1.5,
@@ -303,7 +303,7 @@
       "duration": 60,
       "text": {
         "zh_cn": "流体雾化器同样需要旋转力来产生气流",
-        "en_us": "Fluid Atomizers also require Rotational Force to create air currents"
+        "en_us": "Fluid Atomizers require Rotational Force as well"
       },
       "point": [
         1.5,
@@ -344,7 +344,7 @@
       "duration": 60,
       "text": {
         "zh_cn": "提高转速可以延长气流的作用距离",
-        "en_us": "Higher rotational speeds increase the reach of the air current"
+        "en_us": "Faster rotation increases the reach of the air current"
       },
       "point": [
         1.5,
@@ -448,8 +448,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "流体雾化器始终向前吹出气流，不受旋转方向影响",
-        "en_us": "Fluid Atomizers always blow air forwards, regardless of the direction of rotation"
+        "zh_cn": "与鼓风机不同，无论转向如何，雾化器始终向前吹出气流",
+        "en_us": "Unlike Fans, Atomizers always blow forward regardless of rotation direction"
       },
       "point": [
         1.5,
@@ -486,4 +486,4 @@
       "duration": 20
     }
   ]
-}
+}

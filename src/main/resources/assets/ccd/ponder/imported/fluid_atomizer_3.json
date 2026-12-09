@@ -1,8 +1,8 @@
 {
   "id": "exported_fluid_atomizer_3",
   "title": {
-    "zh_cn": "精细控制",
-    "en_us": "Filtering and Selecting Processing"
+    "zh_cn": "切换雾化器的加工方式",
+    "en_us": "Switching Atomizer Processes"
   },
   "steps": [
     {
@@ -92,27 +92,6 @@
       "duration": 20
     },
     {
-      "id": "legacy_3",
-      "type": "text",
-      "duration": 60,
-      "text": {
-        "zh_cn": "设置产物过滤，只加工可能产出所选物品的配方",
-        "en_us": "Only recipes that can produce the selected item are processed"
-      },
-      "point": [
-        2.5,
-        2.0,
-        3.75
-      ],
-      "placeNearTarget": true,
-      "attachKeyFrame": true
-    },
-    {
-      "id": "legacy_1",
-      "type": "idle",
-      "duration": 80
-    },
-    {
       "id": "legacy_5",
       "type": "modify_block_entity_nbt",
       "blockProperties": {
@@ -145,8 +124,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "当不同附属共用同一种流体作为触媒时",
-        "en_us": "When multiple addons use the same fluid as a processing medium"
+        "zh_cn": "当一种流体支持多种加工方式时……",
+        "en_us": "When a fluid supports multiple processes..."
       },
       "point": [
         2.5,
@@ -206,8 +185,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "清空产物过滤槽后，用红石脉冲切换可用的加工方式",
-        "en_us": "Clear the output filter, then pulse Redstone to cycle the available processes"
+        "zh_cn": "……输入红石脉冲即可循环切换可用的加工方式",
+        "en_us": "...a Redstone Pulse cycles through the available processes"
       },
       "point": [
         2.5,
@@ -218,4 +197,4 @@
       "placeNearTarget": true
     }
   ]
-}
+}

@@ -1,8 +1,8 @@
 {
   "id": "exported_tank_blaze_burner_1",
   "title": {
-    "zh_cn": "储罐烈焰人燃烧室",
-    "en_us": "Liquid Fuel for Blaze Burners"
+    "zh_cn": "为储罐烈焰人燃烧室供能",
+    "en_us": "Fueling Tank Blaze Burners"
   },
   "steps": [
     {
@@ -156,8 +156,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "通常情况下，烈焰人燃烧室无法直接使用流体形式的燃料",
-        "en_us": "Blaze Burners normally cannot use fluid fuels directly"
+        "zh_cn": "普通的烈焰人燃烧室无法直接使用流体燃料",
+        "en_us": "Blaze Burners cannot normally drink liquid fuel directly"
       },
       "point": [
         2.5,
@@ -212,8 +212,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "储罐烈焰人燃烧室能直接享用储罐里的液体燃料",
-        "en_us": "Tank Blaze Burners can use liquid fuel from their tank"
+        "zh_cn": "储罐烈焰人燃烧室可以直接燃烧底部储罐中的液体燃料",
+        "en_us": "Tank Blaze Burners burn liquid fuel stored in their base tank"
       },
       "point": [
         3.5,
@@ -297,8 +297,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "高热熔岩能使其进入超级加热状态",
-        "en_us": "Superheated Lava brings the burner to a superheated state"
+        "zh_cn": "注入高热熔岩即可使其进入超级燃烧状态",
+        "en_us": "Superheated Lava brings the burner to a Superheated state"
       },
       "point": [
         3.5,
@@ -313,4 +313,4 @@
       "duration": 20
     }
   ]
-}
+}

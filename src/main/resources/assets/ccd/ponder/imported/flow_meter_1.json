@@ -1,8 +1,8 @@
 {
   "id": "exported_flow_meter_1",
   "title": {
-    "zh_cn": "观察管道流量",
-    "en_us": "Monitoring Fluid Flow"
+    "zh_cn": "使用流量计监测流量",
+    "en_us": "Measuring Pipe Flow"
   },
   "steps": [
     {
@@ -79,8 +79,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "将流量计串接在输送流体的管道中",
-        "en_us": "Place the Flow Meter along a fluid-carrying pipe"
+        "zh_cn": "将流量计接在流体管道中",
+        "en_us": "Place the Flow Meter along a fluid pipe"
       },
       "point": [
         2.5,
@@ -110,8 +110,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "开始输送流体，指针随 64 mB/t 的流量升起",
-        "en_us": "Start transferring fluid: the dial rises to show a flow of 64 mB/t"
+        "zh_cn": "有流体通过时，指针就会随流量偏转",
+        "en_us": "As fluid flows, the needle rises to match the rate"
       },
       "point": [
         2.5,
@@ -141,8 +141,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "指针随实际流量变化，停止输送后逐渐归零",
-        "en_us": "The dial follows the actual flow rate and returns to zero when flow stops"
+        "zh_cn": "流量越大，指针偏转越高",
+        "en_us": "Higher flow rates push the needle further"
       },
       "point": [
         2.5,
@@ -172,8 +172,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "停止输送后，流量归零，指针逐渐回落",
-        "en_us": "Stop transferring fluid: the flow becomes zero and the dial gradually falls back"
+        "zh_cn": "停止流动后，指针会回落归零",
+        "en_us": "When flow stops, the needle falls back to zero"
       },
       "point": [
         2.5,
@@ -205,8 +205,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "佩戴工程师护目镜，可查看以 mB/t 计的流量",
-        "en_us": "Wear Engineers Goggles to read the flow rate in mB/t"
+        "zh_cn": "佩戴工程师护目镜可查看以 mB/t 为单位的精确流量",
+        "en_us": "Wear Engineer's Goggles to read the exact rate in mB/t"
       },
       "point": [
         2.5,
@@ -217,4 +217,4 @@
       "attachKeyFrame": true
     }
   ]
-}
+}

@@ -42,8 +42,6 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
     private net.minecraft.world.phys.Vec3 transferNormal = new net.minecraft.world.phys.Vec3(0,1,0);
     private boolean transferTaking;
     private net.neoforged.neoforge.fluids.FluidStack transferFluid = net.neoforged.neoforge.fluids.FluidStack.EMPTY;
-    /** Compatibility for existing Ponder scene scripts; targets now determine the operation. */
-    @Deprecated public void setFillingMode(boolean ignored) {}
     public FluidArmBlockEntity(BlockPos pos, BlockState state) { super(CopperDynamics.FLUID_ARM_BE.get(), pos, state); }
     private FluidArmAccessor state() { return (FluidArmAccessor) (Object) this; }
     @Override public void initialize() {

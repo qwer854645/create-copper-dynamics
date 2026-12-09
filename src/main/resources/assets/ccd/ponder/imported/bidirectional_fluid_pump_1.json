@@ -1,7 +1,7 @@
 {
   "id": "exported_bidirectional_fluid_pump_1",
   "title": {
-    "zh_cn": "随动力改变流向",
+    "zh_cn": "随转向改变流向",
     "en_us": "Reversing Flow with Rotation"
   },
   "steps": [
@@ -215,8 +215,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "双向动力泵的流向随旋转方向改变",
-        "en_us": "The pump changes its flow direction when its rotation is reversed"
+        "zh_cn": "双向动力泵的流向取决于输入旋转方向",
+        "en_us": "The pump's flow follows the direction of rotation"
       },
       "point": [
         2.5,
@@ -286,8 +286,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "反转输入的旋转力，即可反转流体的输送方向",
-        "en_us": "Reverse the rotational input to reverse the fluid flow"
+        "zh_cn": "反转输入动力，流体的流向也会随之反转",
+        "en_us": "Reverse the rotation to send the fluid the other way"
       },
       "point": [
         2.5,
@@ -303,4 +303,4 @@
       "duration": 20
     }
   ]
-}
+}

@@ -1,8 +1,8 @@
 {
   "id": "exported_fluid_atomizer_2",
   "title": {
-    "zh_cn": "使用流体加工",
-    "en_us": "Processing with Fluids"
+    "zh_cn": "使用流体进行批量加工",
+    "en_us": "Bulk Processing with Fluids"
   },
   "steps": [
     {
@@ -302,8 +302,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "手持流体容器右击，为流体雾化器添加加工介质",
-        "en_us": "Right-click with a fluid container to supply the Fluid Atomizer with a processing medium"
+        "zh_cn": "手持流体容器右击，为雾化器注入加工流体",
+        "en_us": "R-Click with a fluid container to load a processing fluid"
       },
       "point": [
         4.5,
@@ -397,8 +397,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "缠魂熔火和熏制热油分别用于缠魂加工和烟熏加工",
-        "en_us": "Molten Soulfire is used for haunting, while Hot Smoking Oil is used for smoking"
+        "zh_cn": "缠魂熔火和熏制热油分别可用于批量缠魂与批量烟熏",
+        "en_us": "Molten Soulfire enables Haunting, while Hot Smoking Oil enables Smoking"
       },
       "point": [
         4.5,
@@ -634,4 +634,4 @@
       "duration": 20
     }
   ]
-}
+}

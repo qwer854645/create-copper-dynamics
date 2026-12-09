@@ -1,7 +1,7 @@
 {
   "id": "exported_fluid_access_port_1",
   "title": {
-    "zh_cn": "流体扩展端口",
+    "zh_cn": "扩展容器的流体接口",
     "en_us": "Extending Fluid Access"
   },
   "steps": [
@@ -101,8 +101,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "流体扩展端口可以扩展容器的交互面",
-        "en_us": "Fluid Access Ports provide additional interaction faces for a container"
+        "zh_cn": "流体扩展端口可以为容器增加额外的存取面",
+        "en_us": "Fluid Access Ports expose extra interaction faces for a container"
       },
       "point": [
         2.0,
@@ -173,8 +173,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "一个容器可以连接多个扩展端口",
-        "en_us": "Multiple Access Ports can connect to the same container"
+        "zh_cn": "同一个容器可以连接多个扩展端口",
+        "en_us": "Multiple ports can be attached to the same container"
       },
       "point": [
         3.5,
@@ -266,8 +266,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "端口无法串联连接",
-        "en_us": "Access Ports cannot be connected in series"
+        "zh_cn": "但扩展端口之间不能相互串联",
+        "en_us": "However, ports cannot be chained together"
       },
       "point": [
         0.5,
@@ -352,8 +352,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "它可以通过红石信号禁用",
-        "en_us": "A Redstone Signal disables the port"
+        "zh_cn": "接入红石信号可以断开该端口的连接",
+        "en_us": "Power a port with Redstone to disable it"
       },
       "point": [
         2.5,
@@ -364,4 +364,4 @@
       "placeNearTarget": true
     }
   ]
-}
+}

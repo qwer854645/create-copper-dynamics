@@ -1,8 +1,8 @@
 {
   "id": "exported_fluid_transmitter_1",
   "title": {
-    "zh_cn": "流体传输器",
-    "en_us": "Transferring Fluids"
+    "zh_cn": "使用流体传输器传递流体",
+    "en_us": "Direct Fluid Transfer"
   },
   "steps": [
     {
@@ -130,8 +130,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "流体传输器能直接传输流体",
-        "en_us": "Fluid Transmitters transfer fluid directly"
+        "zh_cn": "流体传输器无需旋转动力，就能直接传递流体",
+        "en_us": "Fluid Transmitters move fluid between containers without rotational power"
       },
       "point": [
         2.5,
@@ -387,8 +387,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "过滤槽可以使流体传输器仅传输指定的流体",
-        "en_us": "The filter slot restricts transfer to the selected fluid"
+        "zh_cn": "设置过滤槽后，只传输指定的流体",
+        "en_us": "Use the filter slot to restrict transfer to a single fluid"
       },
       "point": [
         2.5,
@@ -672,8 +672,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "通入红石信号能使传输器暂停工作",
-        "en_us": "A Redstone Signal pauses the transmitter"
+        "zh_cn": "接入红石信号可以暂停传输",
+        "en_us": "A Redstone Signal pauses the transfer"
       },
       "point": [
         2.5,
@@ -689,4 +689,4 @@
       "duration": 70
     }
   ]
-}
+}

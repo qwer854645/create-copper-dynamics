@@ -1,8 +1,8 @@
 {
   "id": "exported_copper_collection_grate_1",
   "title": {
-    "zh_cn": "集液栅",
-    "en_us": "Collecting Fluids"
+    "zh_cn": "使用集液栅收集流体",
+    "en_us": "Collecting Fluids from Above"
   },
   "steps": [
     {
@@ -56,7 +56,7 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "铜集液栅能吸收其上方接触的流体",
+        "zh_cn": "铜集液栅会吸收接触其顶面的流体并排入下方",
         "en_us": "Copper Collection Grates collect fluid touching their top face"
       },
       "point": [
@@ -164,8 +164,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "过滤槽可以使集液栅仅吸收指定的流体",
-        "en_us": "The filter slot restricts collection to the selected fluid"
+        "zh_cn": "在智能集液栅的过滤槽中设定样品，即可只收集指定流体",
+        "en_us": "Use the filter slot on a Smart Grate to restrict what it collects"
       },
       "point": [
         2.5,
@@ -291,8 +291,8 @@
       "type": "text",
       "duration": 60,
       "text": {
-        "zh_cn": "通入红石信号能使智能集液栅停止工作",
-        "en_us": "A Redstone Signal stops the Smart Collection Grate"
+        "zh_cn": "接入红石信号后，智能集液栅会暂停收集",
+        "en_us": "Power it with Redstone to pause collection"
       },
       "point": [
         2.5,
@@ -308,4 +308,4 @@
       "duration": 60
     }
   ]
-}
+}
