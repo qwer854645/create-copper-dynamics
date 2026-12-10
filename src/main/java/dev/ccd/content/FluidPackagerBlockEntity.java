@@ -65,7 +65,8 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
             if (fluid.isEmpty() || !source.filter().test(fluid)) continue;
             ItemStack identity = FluidStockItem.of(fluid);
             int existing = next.getCountOf(identity);
-            next.add(identity, Math.max(0, Math.min(fluid.getAmount(), BigItemStack.INF - existing)));
+            int available = dev.ccd.logistics.FluidStockAmounts.available(level, source, fluid);
+            next.add(identity, Math.max(0, Math.min(available, BigItemStack.INF - existing)));
         }
         if (fluidSummary != null && level != null && !level.isClientSide()) notifyFluidArrivals(fluidSummary, next);
         fluidSummary = next;

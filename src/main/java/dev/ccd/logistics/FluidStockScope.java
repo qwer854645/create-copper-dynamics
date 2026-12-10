@@ -50,7 +50,7 @@ public final class FluidStockScope implements AutoCloseable {
                 var fluid=source.handler().getFluidInTank(i);
                 if(fluid.isEmpty() || !source.filter().test(fluid)) continue;
                 var key=new Stock(level.dimension(),source.identity(),fluid.getFluid(),fluid.getComponentsPatch());
-                endpoint.merge(key,fluid.getAmount(),(a,b)->(int)Math.min(BigItemStack.INF,(long)a+b));
+                endpoint.merge(key,FluidStockAmounts.available(level,source,fluid),(a,b)->(int)Math.min(BigItemStack.INF,(long)a+b));
                 // Only identity is needed for the token; quantities are aggregated separately.
                 if (!samples.containsKey(key)) samples.put(key,fluid.copyWithAmount(1));
             }
