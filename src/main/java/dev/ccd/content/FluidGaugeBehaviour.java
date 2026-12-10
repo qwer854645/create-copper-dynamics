@@ -19,7 +19,7 @@ import dev.ccd.CopperDynamics;
 /** Keeps native ticking, connections, configuration packets, summary queries,
  * RequestPromiseQueue and request distribution. Only units and filter conversion differ. */
 public final class FluidGaugeBehaviour extends FactoryPanelBehaviour {
-    public FluidGaugeBehaviour(FluidGaugeBlockEntity be, PanelSlot slot) { super(be, slot); }
+    public FluidGaugeBehaviour(com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntity be, PanelSlot slot) { super(be, slot); }
     @Override public ItemStack getFilter() {
         var stack=super.getFilter();
         // Older saves can retain a fluid placeholder without a fluid component.

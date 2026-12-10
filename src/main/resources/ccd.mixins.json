@@ -4,6 +4,9 @@
   "package": "dev.ccd.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "MixedGaugePersistenceMixin",
+    "MixedGaugePlacementMixin",
+    "MixedGaugeRemovalMixin",
     "pnp33.WorldSiteAccessor",
     "pnp33.FlowNetworkMixin",
     "pnp33.FlankMixin",
@@ -88,6 +91,7 @@
     "defaultRequire": 1
   },
   "client": [
+    "MixedGaugeModelMixin",
     "BridgeFilterOutlineMixin",
     "TankBurnerKeeperVisualMixin",
     "TankBurnerKeeperScreenMixin",

@@ -9,7 +9,6 @@ import com.simibubi.create.content.logistics.packager.PackagerBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import dev.ccd.CopperDynamics;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class FluidGaugeBlockEntity extends FactoryPanelBlockEntity {
@@ -27,19 +26,18 @@ public final class FluidGaugeBlockEntity extends FactoryPanelBlockEntity {
         super.lazyTick();
         if (level == null || level.isClientSide()) return;
         BlockPos rear = worldPosition.relative(FactoryPanelBlock.connectedDirection(getBlockState()).getOpposite());
-        boolean next = level.hasChunkAt(rear) && level.getBlockEntity(rear) instanceof FluidPackagerBlockEntity;
+        boolean next = level.hasChunkAt(rear) && level.getBlockEntity(rear) instanceof PackagerBlockEntity;
         if (restocker != next) { restocker = next; redraw = true; notifyUpdate(); }
     }
     @Override public PackagerBlockEntity getRestockedPackager() {
         if (!restocker || level == null) return null;
         BlockPos rear = worldPosition.relative(FactoryPanelBlock.connectedDirection(getBlockState()).getOpposite());
-        return level.hasChunkAt(rear) && level.getBlockEntity(rear) instanceof FluidPackagerBlockEntity packager ? packager : null;
+        return level.hasChunkAt(rear) && level.getBlockEntity(rear) instanceof PackagerBlockEntity packager ? packager : null;
     }
     @Override public void destroy() {
         // Native FactoryPanelBlockEntity.destroy hardcodes ordinary factory-gauge drops.
         forEachBehaviour(BlockEntityBehaviour::destroy);
-        if (level != null && !level.isClientSide() && activePanels() > 1)
-            Block.popResource(level, worldPosition, new net.minecraft.world.item.ItemStack(CopperDynamics.FLUID_GAUGE_ITEM.get(), activePanels() - 1));
+        // A typed loot path handles all active panels, including the first one.
     }
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;

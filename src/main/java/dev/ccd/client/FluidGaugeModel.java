@@ -33,11 +33,18 @@ public final class FluidGaugeModel extends FactoryPanelModel {
         this.normal = normal;
         this.restocker = restocker;
     }
+    @Override protected ModelData.Builder gatherModelData(ModelData.Builder builder,
+        net.minecraft.world.level.BlockAndTintGetter world,net.minecraft.core.BlockPos pos,BlockState state,ModelData data) {
+        return super.gatherModelData(builder,world,pos,state,data).with(MixedGaugeModels.FLUID_MASK,MixedGaugeModels.mask(world,pos));
+    }
 
     @Override public void addPanel(List<BakedQuad> quads, BlockState state, PanelSlot slot, PanelType type,
         PanelState panelState, RandomSource random, ModelData data, RenderType renderType, boolean ponder) {
         int start = quads.size();
         super.addPanel(quads, state, slot, type, panelState, random, data, renderType, ponder);
+        Integer mask=data.get(MixedGaugeModels.FLUID_MASK);
+        if(mask!=null&&(mask&(1<<slot.ordinal()))==0)return;
+        if(mask==null&&!state.is(dev.ccd.CopperDynamics.FLUID_GAUGE.get()))return;
         for (int index = start; index < quads.size(); index++) {
             var quad = quads.get(index);
             var source = quad.getSprite();
