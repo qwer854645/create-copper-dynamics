@@ -27,6 +27,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 /** Six cached sided endpoints; only scheduled supply operations inspect the target inventories. */
 public final class CopperWaterSupplyBlockEntity extends CopperWaterBasinBlockEntity {
     private static final int ACTIVE_INTERVAL = 5, IDLE_INTERVAL = 20;
+    public static final int CONDUIT_RADIUS = 128;
+    private static final int CONDUIT_INTERVAL = 40;
     private record Target(BlockCapabilityCache<IFluidHandler, Direction> cache) {}
     private final List<Target> targets = new ArrayList<>();
     private BlockPos cacheOrigin;
@@ -54,6 +56,9 @@ public final class CopperWaterSupplyBlockEntity extends CopperWaterBasinBlockEnt
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
         super.tick();
+        if (level instanceof ServerLevel server && !isRemoved()
+            && Math.floorMod(server.getGameTime() + worldPosition.asLong(), CONDUIT_INTERVAL) == 0)
+            refreshConduitPower(server);
         if (!(level instanceof ServerLevel server) || isRemoved() || getBlockState().getValue(CopperWaterSupplyBlock.POWERED)) return;
         int rate = CCDConfig.WATER_SUPPLY_RATE.get();
         if (rate == 0 || server.getGameTime() < nextSupplyTick) return;
@@ -78,6 +83,19 @@ public final class CopperWaterSupplyBlockEntity extends CopperWaterBasinBlockEnt
             if (supply(handler, budget, rate == -1)) { supplied = true; controllers.add(identity); }
         }
         nextSupplyTick = server.getGameTime() + (supplied ? ACTIVE_INTERVAL : IDLE_INTERVAL);
+    }
+    private void refreshConduitPower(ServerLevel server) {
+        var center = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
+        var area = new net.minecraft.world.phys.AABB(worldPosition).inflate(CONDUIT_RADIUS);
+        for (var player : server.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, area)) {
+            applyConduitPower(player, center);
+        }
+    }
+    private static void applyConduitPower(net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.Vec3 center) {
+        if (!player.isAlive() || player.isSpectator() || !player.isInWaterOrRain()
+            || player.distanceToSqr(center) > (double) CONDUIT_RADIUS * CONDUIT_RADIUS) return;
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+            net.minecraft.world.effect.MobEffects.CONDUIT_POWER, 260, 0, true, true));
     }
     private static boolean supply(IFluidHandler handler, int budget, boolean unlimited) {
         FluidStack water = new FluidStack(Fluids.WATER, 1);

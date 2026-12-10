@@ -11,6 +11,9 @@ public final class FluidStockAmounts {
 
     public static int available(Level level, FluidAccess.Source source, FluidStack fluid) {
         if (fluid.isEmpty()) return 0;
+        if (level.getBlockEntity(source.identity()) instanceof dev.ccd.content.CopperWaterBasinBlockEntity basin
+            && FluidStack.isSameFluidSameComponents(basin.getTankInventory().getFluid(), fluid))
+            return BigItemStack.INF;
         if (level.getBlockEntity(source.identity()) instanceof FluidSourceVaultBlockEntity vault
             && vault.isInfinite() && FluidSourceVaultBlockEntity.eligible(fluid.getFluid())
             && FluidStack.isSameFluidSameComponents(vault.tank.getFluid(), fluid))

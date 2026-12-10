@@ -419,7 +419,7 @@ public final class CCDPonderScenes {
         s.markAsFinished();
     }
     public static void waterSupply(SceneBuilder b,SceneBuildingUtil u){
-        var s=start(b,"water_supply","Automatic Water Supply");place(s,u,MACHINE,CopperDynamics.COPPER_WATER_SUPPLY.get().defaultBlockState());tank(s,u,SINK,0);water(s,SINK,8000);say(s,u,MACHINE,"The Conduit Box keeps adjacent containers filled with water");signal(s,u,MACHINE.north(),true);s.world().modifyBlock(MACHINE,state->state.setValue(CopperWaterSupplyBlock.POWERED,true),true);sayRed(s,u,MACHINE,"Power it with Redstone to pause automatic filling; pipes and buckets still work");s.markAsFinished();
+        var s=start(b,"water_supply","Automatic Water Supply");place(s,u,MACHINE,CopperDynamics.COPPER_WATER_SUPPLY.get().defaultBlockState());tank(s,u,SINK,0);water(s,SINK,8000);say(s,u,MACHINE,"The Conduit Water Cage keeps adjacent containers filled with water");signal(s,u,MACHINE.north(),true);s.world().modifyBlock(MACHINE,state->state.setValue(CopperWaterSupplyBlock.POWERED,true),true);sayRed(s,u,MACHINE,"Power it with Redstone to pause automatic filling; pipes and buckets still work");s.markAsFinished();
     }
     public static void packaging(SceneBuilder b,SceneBuildingUtil u){
         var s=start(b,"fluid_packaging","Packaging and Unpacking Fluids");tank(s,u,SOURCE,4000);place(s,u,MACHINE,CopperDynamics.FLUID_PACKAGER.get().defaultBlockState().setValue(PackagerBlock.FACING,Direction.EAST));
