@@ -20,9 +20,10 @@ public final class TurningSmartPipeBlockEntity extends SmartFluidPipeBlockEntity
         // The native axial behaviour and its mounting transform assume FACE and horizontal FACING.
         var filter = new FilteringBehaviour(this, new ValueBoxTransform() {
             @Override public Vec3 getLocalOffset(net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockState state) {
-                // Centre of the exposed north face, rotated 45 degrees about the supplied model pivot.
-                double y = (12 + (8.5 - 12 + 5.85) / Math.sqrt(2)) / 16;
-                double z = (13 + (8.5 - 12 - 5.85) / Math.sqrt(2)) / 16;
+                // Outer filter face at z=4.15, not the covered inner housing face at z=7.15.
+                // Rotate its centre about the model's [8,12,13] pivot by 45 degrees.
+                double y = (12 + (8.5 - 12 + 8.85) / Math.sqrt(2)) / 16;
+                double z = (13 + (8.5 - 12 - 8.85) / Math.sqrt(2)) / 16;
                 var up = Vec3.atLowerCornerOf(TurningSmartPipeBlock.side(state, Direction.UP).getNormal());
                 var south = Vec3.atLowerCornerOf(TurningSmartPipeBlock.side(state, Direction.SOUTH).getNormal());
                 return new Vec3(.5, .5, .5).add(up.scale(y - .5)).add(south.scale(z - .5))
