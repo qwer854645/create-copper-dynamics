@@ -32,6 +32,9 @@ public final class FluidGaugeBehaviour extends FactoryPanelBehaviour {
         // Numeric connections (including Deployer/Extra Gauges) update count
         // directly, bypassing setValueSettings. Fluid counts always denote mB.
         upTo = true;
+        if (blockEntity.getLevel() != null && !blockEntity.getLevel().isClientSide()
+            && net.neoforged.fml.ModList.get().isLoaded("deployer"))
+            checkForRedstoneInput();
         super.tick();
     }
 
