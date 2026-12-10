@@ -125,6 +125,14 @@ public final class CopperWaterSupplyBlockEntity extends CopperWaterBasinBlockEnt
         return supplied;
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
-        return super.addToGoggleTooltip(tooltip, sneaking);
+        super.addToGoggleTooltip(tooltip, sneaking);
+        int rate = CCDConfig.WATER_SUPPLY_RATE.get();
+        boolean paused = getBlockState().getValue(CopperWaterSupplyBlock.POWERED);
+        String status = rate == 0 ? "ccd.water_supply.disabled"
+            : paused ? "ccd.water_supply.paused" : "ccd.water_supply.active";
+        if (!tooltip.isEmpty() && !tooltip.getLast().getString().isEmpty()) tooltip.add(Component.empty());
+        CCDTooltip.stat(tooltip, "ccd.gui.goggles.water_supply",
+            Component.translatable(status).withStyle(rate == 0 || paused ? ChatFormatting.YELLOW : ChatFormatting.AQUA));
+        return true;
     }
 }
