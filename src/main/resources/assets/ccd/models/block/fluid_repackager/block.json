@@ -4,6 +4,7 @@
 	"ambientocclusion": false,
 	"render_type": "minecraft:cutout_mipped",
 	"textures": {
+		"particle": "ccd:block/fluid_packager/packager_particle",
 		"0": "ccd:block/fluid_packager/packager_frame",
 		"1": "ccd:block/fluid_packager/packager_details",
 		"2": "ccd:block/fluid_packager/packager_horizontal_unpowered"
