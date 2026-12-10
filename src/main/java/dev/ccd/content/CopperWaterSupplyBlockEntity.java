@@ -92,7 +92,7 @@ public final class CopperWaterSupplyBlockEntity extends CopperWaterBasinBlockEnt
         }
     }
     private static void applyConduitPower(net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.Vec3 center) {
-        if (!player.isAlive() || player.isSpectator() || !player.isInWaterOrRain()
+        if (!player.isAlive() || player.isSpectator()
             || player.distanceToSqr(center) > (double) CONDUIT_RADIUS * CONDUIT_RADIUS) return;
         player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
             net.minecraft.world.effect.MobEffects.CONDUIT_POWER, 260, 0, true, true));
