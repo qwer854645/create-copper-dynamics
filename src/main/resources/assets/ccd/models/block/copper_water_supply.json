@@ -3,7 +3,7 @@
   "loader": "neoforge:composite",
   "ambientocclusion": false,
   "textures": {
-    "particle": "create:block/copper_underside"
+    "particle": "minecraft:block/prismarine"
   },
   "children": {
     "frame": {
