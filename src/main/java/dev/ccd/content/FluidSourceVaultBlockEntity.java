@@ -40,8 +40,10 @@ public final class FluidSourceVaultBlockEntity extends BlockEntity implements co
         if(infinite&&allowed)dev.ccd.CCDTooltip.infiniteContainer(lines,sneaking,tank);
         else {
             dev.ccd.CCDTooltip.containerContents(lines,sneaking,tank);
-            String status=infinite?"ccd.source_vault.disabled":tank.isEmpty()?"ccd.source_vault.empty":allowed?"ccd.source_vault.filling":"ccd.source_vault.finite_only";
-            dev.ccd.CCDTooltip.line(lines,!tank.isEmpty()&&!allowed?net.minecraft.ChatFormatting.YELLOW:net.minecraft.ChatFormatting.GRAY,status);
+            if(!tank.isEmpty()) {
+                String status=infinite?"ccd.source_vault.disabled":allowed?"ccd.source_vault.filling":"ccd.source_vault.finite_only";
+                dev.ccd.CCDTooltip.line(lines,!allowed?net.minecraft.ChatFormatting.YELLOW:net.minecraft.ChatFormatting.GRAY,status);
+            }
         }
         return true;
     }

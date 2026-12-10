@@ -142,9 +142,6 @@ public final class FluidTransmitterBlockEntity extends SmartBlockEntity implemen
         }
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
-        CCDTooltip.heading(tooltip, "ccd.gui.goggles.transfer");
-        CCDTooltip.line(tooltip, paused() ? ChatFormatting.YELLOW : ChatFormatting.AQUA,
-            "ccd.transmitter." + (paused() ? "paused" : "ready"));
-        return true;
+        return false;
     }
 }

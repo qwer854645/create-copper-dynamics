@@ -117,11 +117,7 @@ public final class FluidAccessBlockEntity extends SmartBlockEntity implements IH
         }
         var fluids = new java.util.ArrayList<FluidStack>();
         var snapshot=sources();
-        if (snapshot.isEmpty()) {
-            dev.ccd.CCDTooltip.heading(tooltip, "ccd.gui.goggles.connection");
-            dev.ccd.CCDTooltip.line(tooltip, net.minecraft.ChatFormatting.YELLOW, "ccd.fluid_hatch.no_container");
-            return true;
-        }
+        if (snapshot.isEmpty()) return false;
         for (var source:snapshot) for (int i=0, tanks=source.handler().getTanks();i<tanks;i++) {
             var fluid=source.handler().getFluidInTank(i);
             if(!source.filter().test(fluid)||fluid.isEmpty())continue;
@@ -129,8 +125,8 @@ public final class FluidAccessBlockEntity extends SmartBlockEntity implements IH
             if(existing.isPresent())existing.get().setAmount((int)Math.min(Integer.MAX_VALUE,(long)existing.get().getAmount()+fluid.getAmount()));
             else fluids.add(fluid.copy());
         }
+        if(fluids.isEmpty())return false;
         dev.ccd.CCDTooltip.heading(tooltip,"create.gui.goggles.fluid_container");
-        if(fluids.isEmpty())dev.ccd.CCDTooltip.line(tooltip,"ccd.goggles.no_fluids");
         for(var fluid:fluids) {
             com.simibubi.create.foundation.utility.CreateLang.fluidName(fluid).style(net.minecraft.ChatFormatting.GRAY).forGoggles(tooltip,1);
             com.simibubi.create.foundation.utility.CreateLang.builder().add(dev.ccd.CCDTooltip.amount(fluid.getAmount())).forGoggles(tooltip,1);

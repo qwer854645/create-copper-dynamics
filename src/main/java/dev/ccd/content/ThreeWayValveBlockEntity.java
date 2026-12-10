@@ -51,9 +51,6 @@ public final class ThreeWayValveBlockEntity extends SmartBlockEntity implements 
         }
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
-        CCDTooltip.heading(tooltip, "ccd.valve.route");
-        CCDTooltip.line(tooltip, ChatFormatting.AQUA, getBlockState().getValue(ThreeWayValveBlock.POWERED)
-            ? "ccd.three_way.side" : "ccd.three_way.straight");
-        return true;
+        return false;
     }
 }
