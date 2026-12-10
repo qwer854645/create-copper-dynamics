@@ -27,7 +27,9 @@ public final class TurningSmartPipeBlockEntity extends SmartFluidPipeBlockEntity
                 var up = Vec3.atLowerCornerOf(TurningSmartPipeBlock.side(state, Direction.UP).getNormal());
                 var south = Vec3.atLowerCornerOf(TurningSmartPipeBlock.side(state, Direction.SOUTH).getNormal());
                 return new Vec3(.5, .5, .5).add(up.scale(y - .5)).add(south.scale(z - .5))
-                    .add(up.subtract(south).normalize().scale(1 / 128d));
+                    // Native ValueBoxRenderer moves flat items inward by 0.15 * 0.515625 * 0.5
+                    // blocks. Clear that offset and the item's thickness so its front stays visible.
+                    .add(up.subtract(south).normalize().scale(1 / 16d));
             }
             @Override public void rotate(net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockState state,
                 com.mojang.blaze3d.vertex.PoseStack pose) {
