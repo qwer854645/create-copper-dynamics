@@ -50,7 +50,11 @@ public final class SmartCollectionGrateBlockEntity extends CopperCollectionGrate
         }
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
-        return super.addToGoggleTooltip(tooltip, sneaking);
+        super.addToGoggleTooltip(tooltip, sneaking);
+        CCDTooltip.heading(tooltip, "ccd.gui.goggles.collection");
+        CCDTooltip.line(tooltip, automaticEnabled() ? ChatFormatting.AQUA : ChatFormatting.YELLOW,
+            automaticEnabled() ? "ccd.smart_collection_grate.active" : "ccd.smart_collection_grate.paused");
+        return true;
     }
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;

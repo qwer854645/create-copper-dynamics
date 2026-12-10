@@ -97,7 +97,12 @@ public class FluidHatchBlockEntity extends ItemHatchBlockEntity implements IHave
     }
 
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
-        return access(null, target -> CCDTooltip.containerContents(tooltip, sneaking, target), false);
+        boolean connected = access(null, target -> CCDTooltip.containerContents(tooltip, sneaking, target), false);
+        if (!connected) {
+            CCDTooltip.heading(tooltip, "ccd.gui.goggles.connection");
+            CCDTooltip.line(tooltip, ChatFormatting.YELLOW, "ccd.fluid_hatch.no_container");
+        }
+        return true;
     }
 
     private final class Proxy implements IFluidHandler {

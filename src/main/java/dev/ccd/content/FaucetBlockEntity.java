@@ -166,6 +166,11 @@ public class FaucetBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
     }
     @Override public void invalidate(){super.invalidate();sourceCapability.clear();targetCapability.clear();}
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
-        return false;
+        String mode = getBlockState().getValue(FaucetBlock.POWERED) ? "paused"
+            : getBlockState().getValue(FaucetBlock.OPEN) ? "open" : "closed";
+        CCDTooltip.heading(tooltip, "ccd.gui.goggles.faucet");
+        CCDTooltip.line(tooltip, mode.equals("paused") ? ChatFormatting.YELLOW
+            : mode.equals("open") ? ChatFormatting.AQUA : ChatFormatting.GRAY, "ccd.faucet." + mode);
+        return true;
     }
 }

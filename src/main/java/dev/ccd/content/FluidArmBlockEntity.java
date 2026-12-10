@@ -216,13 +216,16 @@ public final class FluidArmBlockEntity extends ArmBlockEntity {
         var nativeTooltip=new java.util.ArrayList<Component>();
         super.addToGoggleTooltip(nativeTooltip,sneaking);
         for(var line:nativeTooltip)tooltip.add(fluidArmHint(line));
+        CCDTooltip.heading(tooltip, "ccd.gui.goggles.fluid_arm");
         var fluid = FluidPackageItem.contents(state().ccd$held());
         if (!fluid.isEmpty()) {
-            CCDTooltip.heading(tooltip, "ccd.gui.goggles.fluid_arm");
             com.simibubi.create.foundation.utility.CreateLang.fluidName(fluid).style(ChatFormatting.GRAY).forGoggles(tooltip,1);
             com.simibubi.create.foundation.utility.CreateLang.builder().add(CCDTooltip.amount(fluid.getAmount())).forGoggles(tooltip,1);
         }
-        return !nativeTooltip.isEmpty() || !fluid.isEmpty();
+        String status = workStatus();
+        CCDTooltip.line(tooltip, status.equals("redstone") ? ChatFormatting.YELLOW : ChatFormatting.GRAY,
+            "ccd.fluid_arm.status." + status);
+        return true;
     }
     @Override public boolean addToTooltip(List<Component> tooltip, boolean sneaking) {
         // Retain native kinetic diagnostics, replacing only the item-arm hint.

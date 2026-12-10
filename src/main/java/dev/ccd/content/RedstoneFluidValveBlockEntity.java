@@ -37,6 +37,10 @@ public final class RedstoneFluidValveBlockEntity extends FluidValveBlockEntity {
         ((FluidValvePointerAccessor) (Object) this).ccd$getPointer().chase(powered ? 0 : 1, 1, Chaser.LINEAR);
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
-        return false;
+        CCDTooltip.heading(tooltip, "ccd.gui.goggles.valve");
+        boolean open = getBlockState().getValue(RedstoneFluidValveBlock.ENABLED);
+        CCDTooltip.line(tooltip, open ? ChatFormatting.AQUA : ChatFormatting.GRAY,
+            open ? "ccd.valve.open" : "ccd.valve.closed");
+        return true;
     }
 }
