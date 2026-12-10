@@ -18,11 +18,21 @@ public final class MixedGaugeInteractions {
         var held = event.getItemStack();
         if (!MixedGaugeHost.isPanelItem(held)) return;
         var level = event.getLevel();
-        if (!(level.getBlockEntity(event.getPos()) instanceof
+        var pos = event.getPos();
+        if (!(level.getBlockEntity(pos) instanceof
+            com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntity)) {
+            // Empty quadrants have no hit shape. The player's ray hits the backing
+            // block, while the panel host occupies the adjacent placement cell.
+            if (event.getFace() == null) return;
+            pos = pos.relative(event.getFace());
+        }
+        if (!(level.getBlockEntity(pos) instanceof
             com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntity host)) return;
+        if (!pos.equals(event.getPos()) &&
+            com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.connectedDirection(host.getBlockState()) != event.getFace()) return;
         // Only own interactions involving CCD. Foreign-only hosts keep their framework's path.
         if (!held.is(CopperDynamics.FLUID_GAUGE_ITEM.get()) && !MixedGaugeHost.hasTypes(host)) return;
-        var result = MixedGaugePlacement.use(held, level, event.getPos(), event.getEntity(),
+        var result = MixedGaugePlacement.use(held, level, pos, event.getEntity(),
             event.getHand(), event.getHitVec());
         if (result == null) return;
         event.setCanceled(true);
