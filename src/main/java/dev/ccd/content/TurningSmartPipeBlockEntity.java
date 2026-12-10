@@ -20,17 +20,15 @@ public final class TurningSmartPipeBlockEntity extends SmartFluidPipeBlockEntity
         // The native axial behaviour and its mounting transform assume FACE and horizontal FACING.
         var filter = new FilteringBehaviour(this, new ValueBoxTransform() {
             @Override public Vec3 getLocalOffset(net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockState state) {
-                // Outer filter face at z=4.15, not the covered inner housing face at z=7.15.
-                // Rotate its centre about the model's [8,12,13] pivot by 45 degrees.
-                double y = (12 + (8.5 - 12 + 8.85) / Math.sqrt(2)) / 16;
-                double z = (13 + (8.5 - 12 - 8.85) / Math.sqrt(2)) / 16;
+                // Same offset as Create's floor-mounted SmartPipeFilterSlot. The supplied
+                // model retains that filter housing and pivot unchanged.
+                double y = 15.45 / 16;
+                double z = 4.625 / 16;
                 var up = Vec3.atLowerCornerOf(TurningSmartPipeBlock.side(state, Direction.UP).getNormal());
                 var south = Vec3.atLowerCornerOf(TurningSmartPipeBlock.side(state, Direction.SOUTH).getNormal());
-                return new Vec3(.5, .5, .5).add(up.scale(y - .5)).add(south.scale(z - .5))
-                    // Native ValueBoxRenderer moves flat items inward by 0.15 * 0.515625 * 0.5
-                    // blocks. Clear that offset and the item's thickness so its front stays visible.
-                    .add(up.subtract(south).normalize().scale(1 / 16d));
+                return new Vec3(.5, .5, .5).add(up.scale(y - .5)).add(south.scale(z - .5));
             }
+            @Override public float getScale() { return super.getScale() * 1.02f; }
             @Override public void rotate(net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockState state,
                 com.mojang.blaze3d.vertex.PoseStack pose) {
                 var right = TurningSmartPipeBlock.side(state, Direction.EAST);
@@ -41,7 +39,6 @@ public final class TurningSmartPipeBlockEntity extends SmartFluidPipeBlockEntity
                     .setColumn(2, new org.joml.Vector3f(south.getStepX(), south.getStepY(), south.getStepZ()));
                 pose.mulPose(new org.joml.Quaternionf().setFromNormalized(frame));
                 pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(45));
-                pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
             }
         }).forFluids().withCallback(stack -> {
             if (level != null && !level.isClientSide()) level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
