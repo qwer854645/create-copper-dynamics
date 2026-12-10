@@ -29,6 +29,9 @@ public final class FluidGaugeBehaviour extends FactoryPanelBehaviour {
     }
     @Override public void tick() {
         if(!dev.ccd.CCDFeatures.enabled(blockEntity.getBlockState()))return;
+        // Numeric connections (including Deployer/Extra Gauges) update count
+        // directly, bypassing setValueSettings. Fluid counts always denote mB.
+        upTo = true;
         super.tick();
     }
 
