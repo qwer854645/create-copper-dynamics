@@ -167,7 +167,7 @@ public final class CopperDynamics {
     public static final DeferredHolder<Item, FluidStockItem> FLUID_STOCK =
         ITEMS.register("fluid_stock", () -> new FluidStockItem(new Item.Properties()));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, FluidGaugeBlock> FLUID_GAUGE =
-        BLOCKS.register("fluid_gauge", () -> new FluidGaugeBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
+        BLOCKS.register("fluid_gauge", () -> new FluidGaugeBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(1.0F).noOcclusion()));
     public static final DeferredHolder<Item, FactoryPanelBlockItem> FLUID_GAUGE_ITEM =
         ITEMS.register("fluid_gauge", () -> new FactoryPanelBlockItem(FLUID_GAUGE.get(), new Item.Properties()));
@@ -175,10 +175,10 @@ public final class CopperDynamics {
         BLOCK_ENTITIES.register("fluid_gauge", () -> BlockEntityType.Builder.of(
             FluidGaugeBlockEntity::new, FLUID_GAUGE.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, FluidPackagerBlock> FLUID_PACKAGER =
-        BLOCKS.register("fluid_packager", () -> new FluidPackagerBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
+        BLOCKS.register("fluid_packager", () -> new FluidPackagerBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.NETHERITE_BLOCK)
             .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.FluidRepackagerBlock> FLUID_REPACKAGER =
-        BLOCKS.register("fluid_repackager", () -> new dev.ccd.content.FluidRepackagerBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
+        BLOCKS.register("fluid_repackager", () -> new dev.ccd.content.FluidRepackagerBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.NETHERITE_BLOCK)
             .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> FLUID_REPACKAGER_ITEM =
         ITEMS.register("fluid_repackager", () -> new BlockItem(FLUID_REPACKAGER.get(),new Item.Properties()));
