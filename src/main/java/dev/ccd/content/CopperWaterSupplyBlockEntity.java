@@ -27,7 +27,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 /** Six cached sided endpoints; only scheduled supply operations inspect the target inventories. */
 public final class CopperWaterSupplyBlockEntity extends CopperWaterBasinBlockEntity {
     private static final int ACTIVE_INTERVAL = 5, IDLE_INTERVAL = 20;
-    public static final int CONDUIT_RADIUS = 128;
+    public static final int CONDUIT_RADIUS = 64;
     private static final int CONDUIT_INTERVAL = 40;
     private record Target(BlockCapabilityCache<IFluidHandler, Direction> cache) {}
     private final List<Target> targets = new ArrayList<>();

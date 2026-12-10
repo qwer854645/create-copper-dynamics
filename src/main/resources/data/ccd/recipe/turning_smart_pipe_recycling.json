@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{"item": "ccd:turning_smart_pipe"}],
+  "result": {"id": "create:smart_fluid_pipe", "count": 1},
+  "neoforge:conditions": [{"type": "ccd:content_enabled", "feature": "turning_smart_pipe"}]
+}

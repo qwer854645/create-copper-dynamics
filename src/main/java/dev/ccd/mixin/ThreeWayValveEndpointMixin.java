@@ -18,6 +18,8 @@ abstract class ThreeWayValveEndpointMixin {
     private void ccd$closedThreeWayPort(LevelAccessor world, BlockFace face, boolean pull,
         CallbackInfoReturnable<Boolean> cir) {
         var state = world.getBlockState(face.getConnectedPos());
+        if (state.getBlock() instanceof dev.ccd.content.TurningSmartPipeBlock
+            && !dev.ccd.content.TurningSmartPipeBlock.open(state, face.getOppositeFace())) cir.setReturnValue(true);
         if (state.getBlock() instanceof ThreeWayValveBlock
             && !ThreeWayValveBlock.open(state, face.getOppositeFace())) cir.setReturnValue(true);
     }

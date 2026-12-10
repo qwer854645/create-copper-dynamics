@@ -1,4 +1,8 @@
 {
+  "block.ccd.turning_smart_pipe": "Turning Smart Fluid Pipe",
+  "block.ccd.turning_smart_pipe.tooltip.summary": "A Smart Fluid Pipe with a _right-angle bend_ and _fluid filtering_.",
+  "ccd.configuration.content.turning_smart_pipe": "Turning Smart Fluid Pipe",
+  "ccd.configuration.content.turning_smart_pipe.tooltip": "Enable the filtered right-angle pipe. Restart the game or server after editing.",
   "ccd.repackager.problem.incomplete": "Waiting for the remaining order fragments",
   "ccd.repackager.problem.invalid": "Invalid cargo, duplicate fragments, or conflicting addresses",
   "ccd.repackager.problem.unscanned": "Additional or duplicate parcels remain for this order",

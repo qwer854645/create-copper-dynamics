@@ -1,4 +1,8 @@
 {
+  "block.ccd.turning_smart_pipe": "转向智能管道",
+  "block.ccd.turning_smart_pipe.tooltip.summary": "让流体_直角转弯_的智能管道，支持_流体过滤_。",
+  "ccd.configuration.content.turning_smart_pipe": "转向智能管道",
+  "ccd.configuration.content.turning_smart_pipe.tooltip": "启用带流体过滤的直角管道。重启游戏或服务器后生效。",
   "ccd.repackager.problem.incomplete": "等待订单的其余分片到齐",
   "ccd.repackager.problem.invalid": "内容无效、分片重复或收件地址不一致",
   "ccd.repackager.problem.unscanned": "该订单仍有额外或重复的包裹",

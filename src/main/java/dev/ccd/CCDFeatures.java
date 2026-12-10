@@ -43,7 +43,7 @@ public final class CCDFeatures {
         section(builder,"transport","Pumps, valves and direct fluid transfer.",new String[]{
             "booster_pump", "turning_booster_pump", "vertical_turning_booster_pump",
             "bidirectional_fluid_pump", "redstone_fluid_pump", "omni_pump", "redstone_fluid_valve",
-            "three_way_valve", "buffer_pump", "portable_fluid_pump", "fluid_transmitter",
+            "three_way_valve", "turning_smart_pipe", "buffer_pump", "portable_fluid_pump", "fluid_transmitter",
             "creative_delivery_fluid_tank", "fluid_access_port", "fluid_bridge", "flow_meter"});
         section(builder,"storage","Storage, handheld access, collection and water supply.",new String[]{"smart_fluid_tank",
             "horizontal_smart_fluid_tank", "faucet", "smart_faucet", "fluid_hatch", "smart_fluid_hatch",

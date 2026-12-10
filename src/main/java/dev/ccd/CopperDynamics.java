@@ -272,6 +272,14 @@ public final class CopperDynamics {
     public static final DeferredHolder<net.minecraft.world.level.block.Block, ThreeWayValveBlock> THREE_WAY_VALVE =
         BLOCKS.register("three_way_valve", () -> new ThreeWayValveBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
+    public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.TurningSmartPipeBlock> TURNING_SMART_PIPE =
+        BLOCKS.register("turning_smart_pipe", () -> new dev.ccd.content.TurningSmartPipeBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_ORANGE).strength(1.5F).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion()));
+    public static final DeferredHolder<Item, BlockItem> TURNING_SMART_PIPE_ITEM =
+        ITEMS.register("turning_smart_pipe", () -> new BlockItem(TURNING_SMART_PIPE.get(), new Item.Properties()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.ccd.content.TurningSmartPipeBlockEntity>> TURNING_SMART_PIPE_BE =
+        BLOCK_ENTITIES.register("turning_smart_pipe", () -> BlockEntityType.Builder.of(
+            dev.ccd.content.TurningSmartPipeBlockEntity::new, TURNING_SMART_PIPE.get()).build(null));
     public static final DeferredHolder<Item, BlockItem> THREE_WAY_VALVE_ITEM =
         ITEMS.register("three_way_valve", () -> new BlockItem(THREE_WAY_VALVE.get(), new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ThreeWayValveBlockEntity>> THREE_WAY_VALVE_BE =
@@ -474,6 +482,7 @@ public final class CopperDynamics {
                 output.accept(OMNI_PUMP_ITEM.get());
                 output.accept(REDSTONE_FLUID_VALVE_ITEM.get());
                 output.accept(THREE_WAY_VALVE_ITEM.get());
+                output.accept(TURNING_SMART_PIPE_ITEM.get());
                 output.accept(BUFFER_PUMP_ITEM.get());
                 output.accept(PORTABLE_PUMP_ITEM.get());
                 output.accept(FLUID_TRANSMITTER_ITEM.get());
