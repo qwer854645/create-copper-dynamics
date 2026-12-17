@@ -33,15 +33,7 @@ public final class TurningSmartPipeBlockEntity extends SmartFluidPipeBlockEntity
             @Override public float getScale() { return super.getScale() * 1.02f; }
             @Override public void rotate(net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockState state,
                 com.mojang.blaze3d.vertex.PoseStack pose) {
-                var right = TurningSmartPipeBlock.side(state, Direction.EAST);
-                var up = TurningSmartPipeBlock.side(state, Direction.UP);
-                var south = TurningSmartPipeBlock.side(state, Direction.SOUTH);
-                var frame = new org.joml.Matrix3f().setColumn(0, new org.joml.Vector3f(right.getStepX(), right.getStepY(), right.getStepZ()))
-                    .setColumn(1, new org.joml.Vector3f(up.getStepX(), up.getStepY(), up.getStepZ()))
-                    .setColumn(2, new org.joml.Vector3f(south.getStepX(), south.getStepY(), south.getStepZ()));
-                pose.mulPose(new org.joml.Quaternionf().setFromNormalized(frame));
-                pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(
-                    getSide() == TurningSmartPipeBlock.side(state, Direction.UP) ? 270 : 90));
+                super.rotate(level, pos, state, pose);
             }
         }).forFluids().withCallback(stack -> {
             if (level != null && !level.isClientSide()) level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
