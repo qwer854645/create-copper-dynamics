@@ -14,10 +14,10 @@ final class TurningSmartPipeShapes {
     static VoxelShape get(BlockState state) {
         return CACHE.computeIfAbsent(state, key -> {
             var shape = Shapes.empty();
-            // Create's four simple floor-mounted smart-pipe housing steps, plus the elbow ports.
+            // Two flat filter housings and the supplied elbow ports.
             double[][] boxes = {{3,3,3,13,13,13},{0,4,4,4,12,12},{0,3,3,2,13,13},
-                {4,4,0,12,12,4},{3,3,0,13,13,2},{3,3,13,13,13,15},
-                {5,13,3,11,14,11},{5,14,4,11,15,10},{5,15,5,11,16,9},{5,16,6,11,17,8}};
+                {4,4,0,12,12,4},{3,3,0,13,13,2},
+                {4,12,4,12,14,12},{4,2,4,12,4,12}};
             for(var box:boxes) {
                 double[] min={16,16,16},max={0,0,0};
                 for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++) {

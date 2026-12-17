@@ -18,15 +18,17 @@ public final class TurningSmartPipeBlockEntity extends SmartFluidPipeBlockEntity
     public TurningSmartPipeBlockEntity(BlockPos pos, BlockState state) { super(CopperDynamics.TURNING_SMART_PIPE_BE.get(), pos, state); }
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         // The native axial behaviour and its mounting transform assume FACE and horizontal FACING.
-        var filter = new FilteringBehaviour(this, new ValueBoxTransform() {
+        var filter = new FilteringBehaviour(this, new ValueBoxTransform.Sided() {
+            @Override protected Vec3 getSouthLocation() { return new Vec3(.5, .5, 14.5 / 16d); }
+            @Override protected boolean isSideActive(BlockState state, Direction face) {
+                return face == TurningSmartPipeBlock.side(state, Direction.UP)
+                    || face == TurningSmartPipeBlock.side(state, Direction.DOWN);
+            }
             @Override public Vec3 getLocalOffset(net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockState state) {
-                // Same offset as Create's floor-mounted SmartPipeFilterSlot. The supplied
-                // model retains that filter housing and pivot unchanged.
-                double y = 15.45 / 16;
-                double z = 4.625 / 16;
+                if (!isSideActive(state, getSide())) return null;
                 var up = Vec3.atLowerCornerOf(TurningSmartPipeBlock.side(state, Direction.UP).getNormal());
-                var south = Vec3.atLowerCornerOf(TurningSmartPipeBlock.side(state, Direction.SOUTH).getNormal());
-                return new Vec3(.5, .5, .5).add(up.scale(y - .5)).add(south.scale(z - .5));
+                double height = getSide() == TurningSmartPipeBlock.side(state, Direction.UP) ? 14.5 : 1.5;
+                return new Vec3(.5, .5, .5).add(up.scale(height / 16d - .5));
             }
             @Override public float getScale() { return super.getScale() * 1.02f; }
             @Override public void rotate(net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockState state,
@@ -38,7 +40,8 @@ public final class TurningSmartPipeBlockEntity extends SmartFluidPipeBlockEntity
                     .setColumn(1, new org.joml.Vector3f(up.getStepX(), up.getStepY(), up.getStepZ()))
                     .setColumn(2, new org.joml.Vector3f(south.getStepX(), south.getStepY(), south.getStepZ()));
                 pose.mulPose(new org.joml.Quaternionf().setFromNormalized(frame));
-                pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(45));
+                pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(
+                    getSide() == TurningSmartPipeBlock.side(state, Direction.UP) ? 270 : 90));
             }
         }).forFluids().withCallback(stack -> {
             if (level != null && !level.isClientSide()) level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
