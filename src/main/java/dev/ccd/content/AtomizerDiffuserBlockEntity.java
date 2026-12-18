@@ -21,7 +21,7 @@ public final class AtomizerDiffuserBlockEntity extends SprinklerBlockEntity {
     public int width(){return scaled(CCDConfig.DIFFUSER_WIDTH.get());}
     public int height(){return scaled(CCDConfig.DIFFUSER_HEIGHT.get());}
     @Override public int reach(){return scale()==0?0:Math.max(1,(int)Math.round(odd(CCDConfig.DIFFUSER_DEPTH.get())*scale()));}
-    private int spread(int distance,int size){return reach()<=1?0:(int)Math.round((size-1)/2d*(distance-1)/(reach()-1));}
+    private int spread(int distance,int size){return (size-1)/2;}
     @Override public int layerRadius(int distance){return Math.max(spread(distance,width()),spread(distance,height()));}
     @Override protected Vec3 transverse(double x,double z){
         return switch(direction().getAxis()){
