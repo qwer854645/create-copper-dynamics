@@ -25,6 +25,7 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
     private static final Map<net.minecraft.world.level.Level,Map<BlockPos,Long>> FERTILIZED=new WeakHashMap<>();
     public static final int CAPACITY=1000, RADIUS=1, DEPTH=8, COST_PER_SECOND=20;
     private boolean fluidSync;
+    private boolean spraying;
     public final SmartFluidTank tank=new SmartFluidTank(CAPACITY, fluid->{setChanged();fluidSync=true;}) {
         @Override public boolean isFluidValid(FluidStack fluid) { return supported(fluid); }
     };
@@ -43,11 +44,27 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
     }
     public IFluidHandler handler(Direction side) { return side==Direction.UP?tank:null; }
     private void resetExposure() { runningTicks=0;plantExposure.clear();previous=FluidStack.EMPTY; }
+    private void setSpraying(boolean value) {
+        if(spraying==value)return;
+        spraying=value;sendData();
+    }
     @Override public void tick() {
         super.tick();
+        if(level!=null&&level.isClientSide()) {
+            if(spraying&&!tank.isEmpty()&&level.getGameTime()%5==0) {
+                var particle=com.simibubi.create.content.fluids.FluidFX.getFluidParticle(tank.getFluid());
+                for(int i=0;i<5;i++)level.addParticle(particle,
+                    worldPosition.getX()+.5+(level.random.nextDouble()-.5)*.7,
+                    worldPosition.getY()+.63,
+                    worldPosition.getZ()+.5+(level.random.nextDouble()-.5)*.7,
+                    (level.random.nextDouble()-.5)*.04,-.12,(level.random.nextDouble()-.5)*.04);
+            }
+            return;
+        }
         if (!(level instanceof ServerLevel server)) return;
         if(fluidSync&&level.getGameTime()%10==0){fluidSync=false;sendData();}
-        if (!dev.ccd.CCDFeatures.enabled(getBlockState()) || level.hasNeighborSignal(worldPosition) || tank.isEmpty()) {resetExposure();return;}
+        if (!dev.ccd.CCDFeatures.enabled(getBlockState()) || level.hasNeighborSignal(worldPosition) || tank.isEmpty()) {resetExposure();setSpraying(false);return;}
+        setSpraying(true);
         var fluid=tank.getFluid().copy();
         if(!previous.isEmpty()&&!FluidStack.isSameFluidSameComponents(previous,fluid))resetExposure();
         previous=fluid.copyWithAmount(1);
@@ -109,8 +126,6 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
                 else entity.addEffect(new net.minecraft.world.effect.MobEffectInstance(effect));
             }
         }
-        if(runningTicks%5==0)server.sendParticles(net.minecraft.core.particles.ParticleTypes.FALLING_WATER,
-            worldPosition.getX()+.5,worldPosition.getY()+.6,worldPosition.getZ()+.5,5,.35,.02,.35,0);
     }
     public boolean covered(BlockPos target) {
         if(level==null || Math.abs(target.getX()-worldPosition.getX())>radius() || Math.abs(target.getZ()-worldPosition.getZ())>radius()
@@ -128,9 +143,11 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
     }
     @Override protected void write(CompoundTag tag,HolderLookup.Provider registries,boolean packet) {
         super.write(tag,registries,packet);tag.put("Tank",tank.writeToNBT(registries,new CompoundTag()));
+        if(packet)tag.putBoolean("Spraying",spraying);
     }
     @Override protected void read(CompoundTag tag,HolderLookup.Provider registries,boolean packet) {
         super.read(tag,registries,packet);tank.readFromNBT(registries,tag.getCompound("Tank"));resetExposure();
+        if(packet)spraying=tag.getBoolean("Spraying");
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip,boolean sneaking) {
         dev.ccd.CCDTooltip.containerContents(tooltip,sneaking,tank);

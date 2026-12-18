@@ -506,7 +506,6 @@ public final class CopperDynamics {
                 output.accept(SMART_COLLECTION_GRATE_ITEM.get());
                 output.accept(FLUID_ATOMIZER_ITEM.get());
                 output.accept(SPRINKLER_ITEM.get());
-                output.accept(dev.ccd.compat.ProcessingMedia.FERTILIZER.bucket.get());
                 output.accept(FLUID_BASIN_ITEM.get());
                 output.accept(COPPER_WATER_BASIN_ITEM.get());
                 output.accept(WIRE_MESH_LAVA_CAGE_ITEM.get());
@@ -541,6 +540,7 @@ public final class CopperDynamics {
                         if(!medium.id.equals("seething_reagent")&&!medium.id.equals("smoking_fluid")
                             &&dev.ccd.compat.ProcessingMedia.requiredMod(medium.id).equals(mod)&&medium.visible())
                             output.accept(medium.bucket.get());
+                output.accept(dev.ccd.compat.ProcessingMedia.FERTILIZER.bucket.get());
             }).build());
         TABS.register(bus);
         bus.addListener(this::registerCapabilities);
