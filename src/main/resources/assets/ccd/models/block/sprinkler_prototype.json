@@ -6,7 +6,7 @@
     "particle": "create:block/copper_underside",
     "copper": "create:block/copper_underside",
     "pipe": "create:block/pipes",
-    "nozzle": "create:block/spout_nozzle"
+    "nozzle": "create:block/item_drain_top"
   },
   "elements": [
     {
@@ -68,10 +68,10 @@
       }
     },
     {
-      "name": "recessed_native_nozzle_plate",
+      "name": "recessed_native_drain_grille",
       "from":[2,10.25,2], "to":[14,10.5,14],
       "faces": {
-        "down":{"uv":[2,2,14,14],"texture":"#nozzle"},
+        "down":{"uv":[0,0,16,16],"texture":"#nozzle"},
         "north":{"uv":[2,12,14,13],"texture":"#nozzle"},
         "south":{"uv":[2,12,14,13],"texture":"#nozzle"},
         "east":{"uv":[2,12,14,13],"texture":"#nozzle"},
