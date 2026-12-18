@@ -64,12 +64,35 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
     @Override public void tick() {
         super.tick();
         if(level!=null&&level.isClientSide()) {
-            if(spraying&&!tank.isEmpty()&&level.getGameTime()%5==0) {
+            if(spraying&&!tank.isEmpty()&&level.getGameTime()%3==0) {
                 var particle=com.simibubi.create.content.fluids.FluidFX.getFluidParticle(tank.getFluid());
-                for(int i=0;i<5;i++){
-                    var offset=SprinklerBlock.orient(new net.minecraft.world.phys.Vec3((level.random.nextDouble()-.5)*.7,.13,(level.random.nextDouble()-.5)*.7),direction());
-                    var velocity=net.minecraft.world.phys.Vec3.atLowerCornerOf(direction().getNormal()).scale(.12);
-                    level.addParticle(particle,worldPosition.getX()+.5+offset.x,worldPosition.getY()+.5+offset.y,worldPosition.getZ()+.5+offset.z,velocity.x,velocity.y,velocity.z);
+                var origin=net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
+                var forward=net.minecraft.world.phys.Vec3.atLowerCornerOf(direction().getNormal());
+                for(int i=0;i<2;i++) {
+                    var outlet=origin.add(SprinklerBlock.orient(new net.minecraft.world.phys.Vec3(
+                        (level.random.nextDouble()-.5)*.6,.13,(level.random.nextDouble()-.5)*.6),direction()));
+                    var velocity=forward.scale(.16);
+                    level.addParticle(particle,outlet.x,outlet.y,outlet.z,velocity.x,velocity.y,velocity.z);
+                }
+                for(int i=0;i<10;i++){
+                    // Populate every layer, rather than relying on short-lived droplets to reach
+                    // the far edge. Their outward motion makes the expanding footprint visible.
+                    int distance=1+level.random.nextInt(reach());
+                    double spread=layerRadius(distance)+.45;
+                    double x=(level.random.nextDouble()*2-1)*spread;
+                    double z=(level.random.nextDouble()*2-1)*spread;
+                    if(i%3==0) {
+                        if(level.random.nextBoolean())x=Math.copySign(spread,x);
+                        else z=Math.copySign(spread,z);
+                    }
+                    var lateral=direction().getAxis().isVertical()
+                        ?new net.minecraft.world.phys.Vec3(x,0,z)
+                        :SprinklerBlock.orient(new net.minecraft.world.phys.Vec3(x,.0,z),direction());
+                    var position=origin.add(forward.scale(distance)).add(lateral);
+                    var target=BlockPos.containing(position);
+                    if(!covered(target)||level.getBlockState(target).canOcclude())continue;
+                    var velocity=forward.scale(.14).add(lateral.scale(.10/distance));
+                    level.addParticle(particle,position.x,position.y,position.z,velocity.x,velocity.y,velocity.z);
                 }
             }
             return;
