@@ -207,7 +207,7 @@ public final class CopperDynamics {
     public static final DeferredHolder<Item,BlockItem> BUFFER_PUMP_ITEM=ITEMS.register("buffer_pump",()->new BlockItem(BUFFER_PUMP.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.BufferPumpBlockEntity>> BUFFER_PUMP_BE=BLOCK_ENTITIES.register("buffer_pump",()->BlockEntityType.Builder.of(dev.ccd.content.BufferPumpBlockEntity::new,BUFFER_PUMP.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.CreativeDeliveryTankBlock> CREATIVE_DELIVERY_TANK =
-        BLOCKS.register("creative_delivery_fluid_tank",()->new dev.ccd.content.CreativeDeliveryTankBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL).strength(3).noOcclusion()));
+        BLOCKS.register("creative_delivery_fluid_tank",()->new dev.ccd.content.CreativeDeliveryTankBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER).strength(3).noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> CREATIVE_DELIVERY_TANK_ITEM=ITEMS.register("creative_delivery_fluid_tank",()->new BlockItem(CREATIVE_DELIVERY_TANK.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.CreativeDeliveryTankBlockEntity>> CREATIVE_DELIVERY_TANK_BE=
         BLOCK_ENTITIES.register("creative_delivery_fluid_tank",()->BlockEntityType.Builder.of(dev.ccd.content.CreativeDeliveryTankBlockEntity::new,CREATIVE_DELIVERY_TANK.get()).build(null));
@@ -304,7 +304,7 @@ public final class CopperDynamics {
             SmartFaucetBlockEntity::new, SMART_FAUCET.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, FluidArmBlock> FLUID_ARM =
-        BLOCKS.register("fluid_arm", () -> new FluidArmBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
+        BLOCKS.register("fluid_arm", () -> new FluidArmBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_YELLOW).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, FluidArmItem> FLUID_ARM_ITEM =
         ITEMS.register("fluid_arm", () -> new FluidArmItem(FLUID_ARM.get(), new Item.Properties()));
