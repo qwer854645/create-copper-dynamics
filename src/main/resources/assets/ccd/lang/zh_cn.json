@@ -15,7 +15,7 @@
   "block.ccd.sprinkler.tooltip.condition2": "喷洒不同介质时",
   "block.ccd.sprinkler.tooltip.behaviour2": "_水_保持耕地湿润并灭火；_肥液_定时施肥；_药水_持续施加药效；_牛奶_立即清除可解除的药效。",
   "block.ccd.sprinkler.tooltip.condition3": "接入红石信号时",
-  "block.ccd.sprinkler.tooltip.behaviour3": "暂停喷洒和流体消耗。实心方块会阻挡喷洒，手持_扳手_可查看范围。",
+  "block.ccd.sprinkler.tooltip.behaviour3": "暂停喷洒和流体消耗。实心方块会阻挡喷洒，佩戴_工程师护目镜_并看向花洒可查看范围。",
   "item.ccd.fertilizer_bucket.tooltip.summary": "供_灌溉花洒_使用的施肥介质。持续淋洒约 _5 秒_，对作物或树苗尝试一次_骨粉施肥_。不收割、不补种。",
   "ccd.configuration.content.sprinkler": "灌溉花洒",
   "block.ccd.turning_smart_pipe": "转向智能管道",
