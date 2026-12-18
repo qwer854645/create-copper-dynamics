@@ -9,12 +9,8 @@ public final class SprinklerClient {
             ||!(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)
             ||!(mc.level.getBlockEntity(hit.getBlockPos()) instanceof dev.ccd.content.SprinklerBlockEntity sprinkler))return;
         var p=hit.getBlockPos();
-        if(sprinkler instanceof dev.ccd.content.AtomizerDiffuserBlockEntity diffuser) {
-            if(diffuser.reach()>0)
-                net.createmod.catnip.outliner.Outliner.getInstance().showAABB(java.util.List.of("ccd_diffuser_bounds",p),
-                    diffuser.coverageBounds()).colored(0x71b9d9).lineWidth(1/32f);
-            return;
-        }
+        // Native Nozzles communicate their working volume through particles, not an outline.
+        if(sprinkler instanceof dev.ccd.content.AtomizerDiffuserBlockEntity)return;
         var selection=new java.util.HashSet<net.minecraft.core.BlockPos>();
         for(int distance=1;distance<=sprinkler.reach();distance++) {
             int radius=sprinkler.layerRadius(distance);
