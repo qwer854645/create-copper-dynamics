@@ -95,6 +95,7 @@ tasks.named('jar', Jar) {
     exclude 'dev/ccd/mixin/DeviceMeasurementMixin*.class'
     exclude 'dev/ccd/mixin/DeviceSyncMeasurementMixin*.class'
     exclude 'data/ccd/structure/empty.nbt', 'data/ccd_opt/**', 'data/ccd_perf/**'
+    exclude 'data/ccd/deployer/fluid_association/local_probe.json'
     filesMatching('ccd.mixins.json') {
         filter { line ->
             ['PerformanceGameTestPacingMixin', 'DeviceMeasurementMixin', 'DeviceSyncMeasurementMixin']

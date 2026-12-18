@@ -41,6 +41,8 @@ public final class FluidStockItem extends Item {
     public static FluidStack sample(ItemStack stack, net.minecraft.world.level.Level level) {
         var fluid = sample(stack);
         if (!fluid.isEmpty() || stack.isEmpty() || level == null) return fluid;
+        var associated = dev.ccd.compat.DeployerFluidAssociations.sample(level, stack);
+        if (!associated.isEmpty()) return associated;
         return com.simibubi.create.AllRecipeTypes.EMPTYING
             .<net.minecraft.world.item.crafting.SingleRecipeInput, com.simibubi.create.content.fluids.transfer.EmptyingRecipe>find(
                 new net.minecraft.world.item.crafting.SingleRecipeInput(stack.copyWithCount(1)), level)
