@@ -1,7 +1,7 @@
 {
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
-	"ambientocclusion": false,
+	"ambientocclusion": true,
 	"render_type": "minecraft:cutout_mipped",
 	"textures": {
 		"particle": "ccd:block/fluid_packager/packager_particle",
