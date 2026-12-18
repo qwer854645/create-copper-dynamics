@@ -97,7 +97,7 @@ public final class CopperDynamics {
         DeferredRegister.create(com.simibubi.create.api.registry.CreateRegistries.MOUNTED_FLUID_STORAGE_TYPE, ID);
     public static final DeferredHolder<com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType<?>,dev.ccd.logistics.SmartTankMountedStorage.Type> MOUNTED_SMART_TANK =
         MOUNTED_FLUIDS.register("smart_fluid_tank",dev.ccd.logistics.SmartTankMountedStorage.Type::new);
-    public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.TankBlazeBurnerBlock> TANK_BURNER=BLOCKS.register("tank_blaze_burner",()->new dev.ccd.content.TankBlazeBurnerBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL).strength(3.5f).requiresCorrectToolForDrops().noOcclusion().lightLevel(com.simibubi.create.content.processing.burner.BlazeBurnerBlock::getLight)));
+    public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.TankBlazeBurnerBlock> TANK_BURNER=BLOCKS.register("tank_blaze_burner",()->new dev.ccd.content.TankBlazeBurnerBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER).strength(3.5f).requiresCorrectToolForDrops().noOcclusion().lightLevel(com.simibubi.create.content.processing.burner.BlazeBurnerBlock::getLight)));
     public static final DeferredHolder<Item,BlockItem> TANK_BURNER_ITEM=ITEMS.register("tank_blaze_burner",()->new BlockItem(TANK_BURNER.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.TankBlazeBurnerBlockEntity>> TANK_BURNER_BE=BLOCK_ENTITIES.register("tank_blaze_burner",()->BlockEntityType.Builder.of(dev.ccd.content.TankBlazeBurnerBlockEntity::new,TANK_BURNER.get()).build(null));
     public static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, ID);
@@ -207,7 +207,7 @@ public final class CopperDynamics {
     public static final DeferredHolder<Item,BlockItem> BUFFER_PUMP_ITEM=ITEMS.register("buffer_pump",()->new BlockItem(BUFFER_PUMP.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.BufferPumpBlockEntity>> BUFFER_PUMP_BE=BLOCK_ENTITIES.register("buffer_pump",()->BlockEntityType.Builder.of(dev.ccd.content.BufferPumpBlockEntity::new,BUFFER_PUMP.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.CreativeDeliveryTankBlock> CREATIVE_DELIVERY_TANK =
-        BLOCKS.register("creative_delivery_fluid_tank",()->new dev.ccd.content.CreativeDeliveryTankBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER).strength(3).noOcclusion()));
+        BLOCKS.register("creative_delivery_fluid_tank",()->new dev.ccd.content.CreativeDeliveryTankBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL).strength(3).noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> CREATIVE_DELIVERY_TANK_ITEM=ITEMS.register("creative_delivery_fluid_tank",()->new BlockItem(CREATIVE_DELIVERY_TANK.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.CreativeDeliveryTankBlockEntity>> CREATIVE_DELIVERY_TANK_BE=
         BLOCK_ENTITIES.register("creative_delivery_fluid_tank",()->BlockEntityType.Builder.of(dev.ccd.content.CreativeDeliveryTankBlockEntity::new,CREATIVE_DELIVERY_TANK.get()).build(null));
@@ -420,7 +420,7 @@ public final class CopperDynamics {
         BLOCKS.register("fluid_access_port", () -> new dev.ccd.content.FluidAccessBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_ORANGE).strength(2).requiresCorrectToolForDrops(), false));
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.FluidAccessBlock> FLUID_BRIDGE =
-        BLOCKS.register("fluid_bridge", () -> new dev.ccd.content.FluidAccessBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
+        BLOCKS.register("fluid_bridge", () -> new dev.ccd.content.FluidAccessBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_YELLOW).strength(2).requiresCorrectToolForDrops(), true));
     public static final DeferredHolder<Item, BlockItem> FLUID_ACCESS_PORT_ITEM =
         ITEMS.register("fluid_access_port", () -> new BlockItem(FLUID_ACCESS_PORT.get(), new Item.Properties()));
