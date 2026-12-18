@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "loader": "neoforge:composite",
-  "ambientocclusion": false,
+  "ambientocclusion": true,
   "textures": {
     "particle": "minecraft:block/prismarine"
   },

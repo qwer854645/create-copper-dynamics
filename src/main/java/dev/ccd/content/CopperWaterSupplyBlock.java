@@ -25,6 +25,10 @@ public final class CopperWaterSupplyBlock extends CopperWaterBasinBlock {
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
     }
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }
+    @Override public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+        // Full picking/collision bounds must not make the transparent cage an AO occluder.
+        return 1.0F;
+    }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(POWERED);

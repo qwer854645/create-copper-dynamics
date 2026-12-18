@@ -28,6 +28,10 @@ public final class FluidAtomizerBlock extends EncasedFanBlock {
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
     }
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }
+    @Override public float getShadeBrightness(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        // The outline encloses an open frame, not an opaque cube that should darken inset faces.
+        return 1.0F;
+    }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(POWERED);
