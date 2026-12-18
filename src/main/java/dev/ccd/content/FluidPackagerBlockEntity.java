@@ -317,11 +317,13 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
             ? level.getCapability(Capabilities.ItemHandler.BLOCK, targetFluidPos(), facing) : null;
         var targetState=level.getBlockState(targetFluidPos());
         var unpacking=com.simibubi.create.api.packager.unpacking.UnpackingHandler.REGISTRY.get(targetState);
-        boolean customUnpacking=unpacking!=null;
+        var context=PackageItem.getOrderContext(box);
+        boolean controllerFallback=unpacking!=null && net.neoforged.fml.ModList.get().isLoaded("createfactorycontroller")
+            && dev.ccd.compat.factorycontroller.FactoryControllerCompat.isFallbackUnpacking(unpacking,context);
+        boolean customUnpacking=unpacking!=null && !controllerFallback;
         if(unpacking==null)unpacking=com.simibubi.create.api.packager.unpacking.UnpackingHandler.DEFAULT;
         var nativeItems=new java.util.ArrayList<ItemStack>();
         for(int slot=0;slot<items.getSlots();slot++)if(!items.getStackInSlot(slot).isEmpty())nativeItems.add(items.getStackInSlot(slot).copy());
-        var context=PackageItem.getOrderContext(box);
         boolean supportsItems = targetItems != null || customUnpacking;
         boolean acceptItems = !itemCargo || supportsItems && unpacking.unpack(level,targetFluidPos(),targetState,facing,
             nativeItems.stream().map(ItemStack::copy).collect(java.util.stream.Collectors.toCollection(java.util.ArrayList::new)),context,true);

@@ -443,6 +443,8 @@ public final class CopperDynamics {
             dev.ccd.content.HorizontalSmartTankBlockEntity::new, HORIZONTAL_SMART_TANK.get()).build(null));
 
     public CopperDynamics(IEventBus bus, ModContainer container) {
+        if (net.neoforged.fml.ModList.get().isLoaded("createfactorycontroller"))
+            dev.ccd.compat.factorycontroller.FactoryControllerCompat.register(bus);
         dev.ccd.content.MetalPackages.register();
         container.registerConfig(ModConfig.Type.SERVER, CCDConfig.SPEC);
         container.registerConfig(ModConfig.Type.COMMON, CCDFeatures.SPEC, "ccd-content.toml");
