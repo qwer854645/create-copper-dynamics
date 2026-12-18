@@ -9,7 +9,7 @@ public final class SprinklerClient {
             ||!(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)
             ||!(mc.level.getBlockEntity(hit.getBlockPos()) instanceof dev.ccd.content.SprinklerBlockEntity sprinkler))return;
         var p=hit.getBlockPos();
-        var selection=new java.util.ArrayList<net.minecraft.core.BlockPos>();
+        var selection=new java.util.HashSet<net.minecraft.core.BlockPos>();
         for(int distance=1;distance<=sprinkler.reach();distance++) {
             int radius=sprinkler.layerRadius(distance);
             var center=p.relative(sprinkler.direction(),distance);
@@ -18,8 +18,24 @@ public final class SprinklerClient {
                 if(sprinkler.covered(target))selection.add(target);
             }
         }
-        net.createmod.catnip.outliner.Outliner.getInstance().showCluster(java.util.List.of("ccd_sprinkler",p),selection)
-            .colored(0xffffff).disableLineNormals().lineWidth(1/16f)
-            .withFaceTexture(com.simibubi.create.AllSpecialTextures.HIGHLIGHT_CHECKERED);
+        var edges=new java.util.HashSet<Edge>();
+        for(var cell:selection)for(int axis=0;axis<3;axis++)for(int a=0;a<2;a++)for(int b=0;b<2;b++) {
+            int[] offset=new int[3];offset[(axis+1)%3]=a;offset[(axis+2)%3]=b;
+            edges.add(new Edge(cell.offset(offset[0],offset[1],offset[2]),axis));
+        }
+        for(var edge:edges) {
+            boolean[] filled=new boolean[4];int count=0;
+            for(int a=0;a<2;a++)for(int b=0;b<2;b++) {
+                int[] offset=new int[3];offset[(edge.axis+1)%3]=a-1;offset[(edge.axis+2)%3]=b-1;
+                if(selection.contains(edge.start.offset(offset[0],offset[1],offset[2]))) {filled[a*2+b]=true;count++;}
+            }
+            // Two adjacent voxels form a flat surface: its grid seam is not an outline.
+            if(count==0||count==4||count==2&&!(filled[0]&&filled[3]||filled[1]&&filled[2]))continue;
+            var start=net.minecraft.world.phys.Vec3.atLowerCornerOf(edge.start);
+            var end=start.add(edge.axis==0?1:0,edge.axis==1?1:0,edge.axis==2?1:0);
+            net.createmod.catnip.outliner.Outliner.getInstance().showLine(java.util.List.of("ccd_sprinkler_edge",p,edge),start,end)
+                .colored(0x71b9d9).lineWidth(1/32f);
+        }
     }
+    private record Edge(net.minecraft.core.BlockPos start,int axis) {}
 }
