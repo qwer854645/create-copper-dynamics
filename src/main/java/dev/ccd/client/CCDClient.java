@@ -94,6 +94,7 @@ public final class CCDClient {
         event.registerBlockEntityRenderer(CopperDynamics.SMART_FLUID_HATCH_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.TURNING_SMART_PIPE_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.SPRINKLER_BE.get(), SmartBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(CopperDynamics.ATOMIZER_DIFFUSER_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.SMART_FLUID_TANK_BE.get(), SmartFluidTankRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.HORIZONTAL_SMART_TANK_BE.get(), SmartFluidTankRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.COPPER_WATER_BASIN_BE.get(),

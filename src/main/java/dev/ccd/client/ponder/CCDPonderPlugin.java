@@ -25,7 +25,7 @@ public final class CCDPonderPlugin implements PonderPlugin {
         group(helper,HIGH_LOGISTICS,
             "fluid_packager","fluid_repackager","fluid_gauge");
         group(helper,FLUIDS,
-            "fluid_atomizer","fluid_arm","faucet","smart_faucet","tank_blaze_burner");
+            "fluid_atomizer","atomizer_diffuser","fluid_arm","faucet","smart_faucet","tank_blaze_burner");
         group(helper,FLUIDS,
             "copper_collection_grate","smart_collection_grate","copper_water_basin","copper_water_supply","wire_mesh_lava_cage");
         group(helper,KINETIC_APPLIANCES,"booster_pump","turning_booster_pump","vertical_turning_booster_pump","bidirectional_fluid_pump","redstone_fluid_pump","portable_fluid_pump","buffer_pump","omni_pump","fluid_arm","fluid_atomizer");

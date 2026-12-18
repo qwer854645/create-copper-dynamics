@@ -12,9 +12,8 @@ public final class SprinklerClient {
         var selection=new java.util.HashSet<net.minecraft.core.BlockPos>();
         for(int distance=1;distance<=sprinkler.reach();distance++) {
             int radius=sprinkler.layerRadius(distance);
-            var center=p.relative(sprinkler.direction(),distance);
             for(int x=-radius;x<=radius;x++)for(int z=-radius;z<=radius;z++) {
-                var target=center.offset(x,0,z);
+                var target=sprinkler.targetAt(distance,x,z);
                 if(sprinkler.covered(target))selection.add(target);
             }
         }

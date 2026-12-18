@@ -174,6 +174,11 @@ public final class CopperDynamics {
     public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.SprinklerBlock> SPRINKLER=
         BLOCKS.register("sprinkler",()->new dev.ccd.content.SprinklerBlock(BlockBehaviour.Properties.of().strength(2).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> SPRINKLER_ITEM=ITEMS.register("sprinkler",()->new BlockItem(SPRINKLER.get(),new Item.Properties()));
+    public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.AtomizerDiffuserBlock> ATOMIZER_DIFFUSER=
+        BLOCKS.register("atomizer_diffuser",()->new dev.ccd.content.AtomizerDiffuserBlock(BlockBehaviour.Properties.of().strength(1.5f).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion()));
+    public static final DeferredHolder<Item,BlockItem> ATOMIZER_DIFFUSER_ITEM=ITEMS.register("atomizer_diffuser",()->new BlockItem(ATOMIZER_DIFFUSER.get(),new Item.Properties()));
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.AtomizerDiffuserBlockEntity>> ATOMIZER_DIFFUSER_BE=
+        BLOCK_ENTITIES.register("atomizer_diffuser",()->BlockEntityType.Builder.of(dev.ccd.content.AtomizerDiffuserBlockEntity::new,ATOMIZER_DIFFUSER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.SprinklerBlockEntity>> SPRINKLER_BE=
         BLOCK_ENTITIES.register("sprinkler",()->BlockEntityType.Builder.of(dev.ccd.content.SprinklerBlockEntity::new,SPRINKLER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidGaugeBlockEntity>> FLUID_GAUGE_BE =
@@ -505,6 +510,7 @@ public final class CopperDynamics {
                 output.accept(COPPER_COLLECTION_GRATE_ITEM.get());
                 output.accept(SMART_COLLECTION_GRATE_ITEM.get());
                 output.accept(FLUID_ATOMIZER_ITEM.get());
+                output.accept(ATOMIZER_DIFFUSER_ITEM.get());
                 output.accept(SPRINKLER_ITEM.get());
                 output.accept(FLUID_BASIN_ITEM.get());
                 output.accept(COPPER_WATER_BASIN_ITEM.get());

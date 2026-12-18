@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.*;
 
-public final class SprinklerBlock extends net.minecraft.world.level.block.DirectionalBlock implements IBE<SprinklerBlockEntity>, IWrenchable {
+public class SprinklerBlock extends net.minecraft.world.level.block.DirectionalBlock implements IBE<SprinklerBlockEntity>, IWrenchable {
     public static final MapCodec<SprinklerBlock> CODEC = simpleCodec(SprinklerBlock::new);
     private static final VoxelShape SHAPE = Shapes.or(box(1,10.25,1,15,12,15),box(3,12,3,13,14,13),box(3,14,3,13,16,13));
     public SprinklerBlock(Properties properties) { super(properties);registerDefaultState(defaultBlockState().setValue(FACING,net.minecraft.core.Direction.DOWN)); }

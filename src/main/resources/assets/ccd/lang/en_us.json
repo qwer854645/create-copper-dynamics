@@ -1,4 +1,9 @@
 {
+  "block.ccd.atomizer_diffuser": "Atomizer Diffuser",
+  "block.ccd.atomizer_diffuser.tooltip.summary": "Mount on an _Atomizer_ outlet to spread water, fertilizer, potions or milk. Coverage increases with _rotation speed_.",
+  "block.ccd.atomizer_diffuser.tooltip.condition1": "When running",
+  "block.ccd.atomizer_diffuser.tooltip.behaviour1": "Uses the Atomizer's fluid and power, consuming _20 mB/s_ even without targets. Has no tank or pipe ports. Wear _Engineer's Goggles_ to view coverage.",
+  "ccd.diffuser.range": "Spray coverage: %s×%s×%s",
   "block.ccd.sprinkler": "Sprinkler",
   "ccd.sprinkler.range": "Spray Coverage",
   "fluid_type.ccd.fertilizer": "Fertilizer Solution",

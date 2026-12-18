@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shapeless","ingredients":[{"item":"create:nozzle"},{"item":"create:copper_sheet"}],"result":{"id":"ccd:atomizer_diffuser","count":1},"neoforge:conditions":[{"type":"ccd:content_enabled","feature":"fluid_atomizer"}]}

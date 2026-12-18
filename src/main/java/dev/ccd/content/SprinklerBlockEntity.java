@@ -21,8 +21,21 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Continuous area application: fluid costs depend on running time, never on target count. */
-public final class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
     private static final Map<net.minecraft.world.level.Level,Map<BlockPos,Long>> FERTILIZED=new WeakHashMap<>();
+    private static final Map<net.minecraft.world.level.Level,Set<BlockPos>> IRRIGATORS=new WeakHashMap<>();
+    public static boolean isIrrigated(net.minecraft.world.level.LevelReader world,BlockPos target){
+        if(!(world instanceof net.minecraft.world.level.Level level))return false;
+        var positions=IRRIGATORS.get(level);if(positions==null)return false;
+        var iterator=positions.iterator();
+        while(iterator.hasNext()){
+            var pos=iterator.next();
+            if(!level.hasChunkAt(pos)){iterator.remove();continue;}
+            if(!(level.getBlockEntity(pos) instanceof SprinklerBlockEntity sprinkler)||sprinkler.isRemoved()){iterator.remove();continue;}
+            if(sprinkler.irrigates(target))return true;
+        }
+        return false;
+    }
     public static final int CAPACITY=1000, RADIUS=3, DEPTH=5, COST_PER_SECOND=20;
     private boolean fluidSync;
     private boolean spraying;
@@ -35,6 +48,14 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
     private long lastSpray=Long.MIN_VALUE;
     private Direction previousDirection;
     public SprinklerBlockEntity(BlockPos pos, BlockState state) { super(CopperDynamics.SPRINKLER_BE.get(),pos,state); }
+    protected SprinklerBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type,BlockPos pos,BlockState state){super(type,pos,state);}
+    protected FluidStack sprayFluid(){return tank.getFluid().copy();}
+    protected boolean canSpray(){return !tank.isEmpty();}
+    protected void consumeSpray(){tank.drain(1,IFluidHandler.FluidAction.EXECUTE);}
+    public BlockPos targetAt(int distance,int x,int z){return worldPosition.offset(x,0,z).relative(direction(),distance);}
+    protected net.minecraft.world.phys.Vec3 transverse(double x,double z){
+        return direction().getAxis().isVertical()?new net.minecraft.world.phys.Vec3(x,0,z):SprinklerBlock.orient(new net.minecraft.world.phys.Vec3(x,0,z),direction());
+    }
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
     public int radius(){return RADIUS;}
     public static boolean supported(FluidStack fluid) {
@@ -64,8 +85,8 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
     @Override public void tick() {
         super.tick();
         if(level!=null&&level.isClientSide()) {
-            if(spraying&&!tank.isEmpty()&&level.getGameTime()%3==0) {
-                var particle=com.simibubi.create.content.fluids.FluidFX.getFluidParticle(tank.getFluid());
+            if(spraying&&!sprayFluid().isEmpty()&&level.getGameTime()%3==0 && reach()>0) {
+                var particle=com.simibubi.create.content.fluids.FluidFX.getFluidParticle(sprayFluid());
                 var origin=net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
                 var forward=net.minecraft.world.phys.Vec3.atLowerCornerOf(direction().getNormal());
                 for(int i=0;i<2;i++) {
@@ -85,9 +106,8 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
                         if(level.random.nextBoolean())x=Math.copySign(spread,x);
                         else z=Math.copySign(spread,z);
                     }
-                    var lateral=direction().getAxis().isVertical()
-                        ?new net.minecraft.world.phys.Vec3(x,0,z)
-                        :SprinklerBlock.orient(new net.minecraft.world.phys.Vec3(x,.0,z),direction());
+                    var lateral=net.minecraft.world.phys.Vec3.atLowerCornerOf(targetAt(distance,0,0).subtract(worldPosition.relative(direction(),distance)))
+                        .add(transverse(x,z));
                     var position=origin.add(forward.scale(distance)).add(lateral);
                     var target=BlockPos.containing(position);
                     if(!covered(target)||level.getBlockState(target).canOcclude())continue;
@@ -100,23 +120,25 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
         if (!(level instanceof ServerLevel server)) return;
         if(previousDirection!=direction()){resetExposure();previousDirection=direction();invalidateCapabilities();}
         if(fluidSync&&level.getGameTime()%10==0){fluidSync=false;sendData();}
-        if (!dev.ccd.CCDFeatures.enabled(getBlockState()) || level.hasNeighborSignal(worldPosition) || tank.isEmpty()) {resetExposure();setSpraying(false);return;}
+        if (!dev.ccd.CCDFeatures.enabled(getBlockState()) || level.hasNeighborSignal(worldPosition) || !canSpray()) {resetExposure();setSpraying(false);return;}
         setSpraying(true);
-        var fluid=tank.getFluid().copy();
+        var fluid=sprayFluid();
         if(!previous.isEmpty()&&!FluidStack.isSameFluidSameComponents(previous,fluid))resetExposure();
         previous=fluid.copyWithAmount(1);
         // One mB per tick, exactly 20 mB/s, including when the covered area is empty.
-        tank.drain(1,IFluidHandler.FluidAction.EXECUTE);
+        consumeSpray();
         lastSpray=level.getGameTime();
         runningTicks++;
         boolean water=fluid.getFluid().isSame(Fluids.WATER);
+        var irrigators=IRRIGATORS.computeIfAbsent(level,ignored->new HashSet<>());
+        if(water)irrigators.add(worldPosition);else irrigators.remove(worldPosition);
         boolean fertilizer=fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get());
         if(runningTicks%20==0 || runningTicks==1) {
             var seenPlants=new HashSet<BlockPos>();
             int width=layerRadius(reach());
             for(int x=-width;x<=width;x++)for(int z=-width;z<=width;z++) {
                 for(int distance=1;distance<=reach();distance++) {
-                    var pos=worldPosition.offset(x,0,z).relative(direction(),distance);
+                    var pos=targetAt(distance,x,z);
                     if(Math.abs(x)>layerRadius(distance)||Math.abs(z)>layerRadius(distance)||!covered(pos))continue;
                     var state=level.getBlockState(pos);
                     if(water) {

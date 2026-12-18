@@ -15,16 +15,6 @@ abstract class SprinklerFarmlandMixin {
     @Inject(method="isNearWater",at=@At("RETURN"),cancellable=true)
     private static void ccd$irrigation(LevelReader level,BlockPos pos,CallbackInfoReturnable<Boolean> cir) {
         if(cir.getReturnValue())return;
-        var cursor=new BlockPos.MutableBlockPos();
-        for(int y=-3;y<=SprinklerBlockEntity.DEPTH;y++)
-            for(int x=-8;x<=8;x++)
-                for(int z=-8;z<=8;z++) {
-                    if(y!=0&&(Math.abs(x)>SprinklerBlockEntity.RADIUS||Math.abs(z)>SprinklerBlockEntity.RADIUS))continue;
-                    if(y==0&&x!=0&&z!=0)continue;
-                    cursor.setWithOffset(pos,x,y,z);
-                    if(level.hasChunkAt(cursor)&&level.getBlockEntity(cursor) instanceof SprinklerBlockEntity sprinkler&&sprinkler.irrigates(pos)) {
-                        cir.setReturnValue(true);return;
-                    }
-                }
+        if(SprinklerBlockEntity.isIrrigated(level,pos))cir.setReturnValue(true);
     }
 }

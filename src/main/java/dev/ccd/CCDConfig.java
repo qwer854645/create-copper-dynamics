@@ -5,6 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /** Server-side transport settings. Reopen the world after editing. */
 public final class CCDConfig {
     public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.IntValue DIFFUSER_WIDTH, DIFFUSER_HEIGHT, DIFFUSER_DEPTH;
     public static final ModConfigSpec.DoubleValue PUMP_STRESS_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue PUMP_PRESSURE_MULTIPLIER;
     public static final ModConfigSpec.IntValue PUMP_RANGE_MULTIPLIER;
@@ -19,6 +20,11 @@ public final class CCDConfig {
 
     static {
         var builder = new ModConfigSpec.Builder();
+        builder.push("atomizerDiffuser");
+        DIFFUSER_WIDTH=builder.comment("Maximum local width. Even values round up to the next odd number.").defineInRange("width",15,1,63);
+        DIFFUSER_HEIGHT=builder.comment("Maximum local height. Even values round up to the next odd number.").defineInRange("height",15,1,63);
+        DIFFUSER_DEPTH=builder.comment("Maximum forward depth. Even values round up to the next odd number.").defineInRange("depth",9,1,31);
+        builder.pop();
         builder.translation("ccd.configuration.boosterPump").push("boosterPump");
         PUMP_STRESS_MULTIPLIER = builder.comment("Stress cost as a multiple of a Mechanical Pump at the same speed.")
             .translation("ccd.configuration.boosterPump.stressMultiplier")

@@ -83,6 +83,13 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     public IFluidHandler fluidHandler(Direction side) { return isFluidSide(side) ? externalPort : null; }
     public boolean mistActive() { return mistActive; }
     public FluidStack displayFluid() { return tank.getPrimaryHandler().getFluid().copy(); }
+    public boolean hasDiffuser(){
+        var facing=getAirflowOriginSide();
+        return level!=null&&level.hasChunkAt(worldPosition.relative(facing))
+            &&level.getBlockState(worldPosition.relative(facing)).getBlock() instanceof AtomizerDiffuserBlock
+            &&level.getBlockState(worldPosition.relative(facing)).getValue(AtomizerDiffuserBlock.FACING)==facing;
+    }
+    public void consumeDiffuserFluid(){tank.getPrimaryHandler().drain(1,FluidAction.EXECUTE);}
     public FluidStack activeFluid() { return activeFluid.copy(); }
     private FanProcessingType activeType() { return level != null && level.isClientSide() ? clientType : active == null ? null : active.type(); }
     public FanProcessingType nativeFallback() {
@@ -111,6 +118,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         }
     }
     private void prepareMist() {
+        if(hasDiffuser()){stopMist();return;}
         if (getSpeed() == 0) { stopMist(); return; }
         if (activeRevision == AtomizingRules.revision() && active != null && active.recipe() != null && Math.abs(getSpeed()) < active.recipe().minimumRpm()) { stopMist(); return; }
         FluidStack available = tank.getPrimaryHandler().getFluid();
