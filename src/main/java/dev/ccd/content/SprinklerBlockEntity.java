@@ -23,7 +23,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /** Continuous area application: fluid costs depend on running time, never on target count. */
 public final class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
     private static final Map<net.minecraft.world.level.Level,Map<BlockPos,Long>> FERTILIZED=new WeakHashMap<>();
-    public static final int CAPACITY=1000, RADIUS=6, DEPTH=8, COST_PER_SECOND=20;
+    public static final int CAPACITY=1000, RADIUS=1, DEPTH=8, COST_PER_SECOND=20;
     private boolean fluidSync;
     public final SmartFluidTank tank=new SmartFluidTank(CAPACITY, fluid->{setChanged();fluidSync=true;}) {
         @Override public boolean isFluidValid(FluidStack fluid) { return supported(fluid); }
@@ -32,18 +32,10 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
     private final Map<BlockPos,Integer> plantExposure=new HashMap<>();
     private FluidStack previous=FluidStack.EMPTY;
     private int runningTicks;
-    private com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour range;
     private long lastSpray=Long.MIN_VALUE;
     public SprinklerBlockEntity(BlockPos pos, BlockState state) { super(CopperDynamics.SPRINKLER_BE.get(),pos,state); }
-    @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        range=new com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour(
-            Component.translatable("ccd.sprinkler.range"),this,new com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform.Sided(){
-                @Override protected net.minecraft.world.phys.Vec3 getSouthLocation(){return new net.minecraft.world.phys.Vec3(.5,11.25/16d,15.5/16d);}
-                @Override protected boolean isSideActive(BlockState state,Direction side){return side.getAxis().isHorizontal();}
-            }).between(1,8).requiresWrench().withFormatter(value->(value*2+1)+"×"+(value*2+1));
-        range.setValue(RADIUS);behaviours.add(range);
-    }
-    public int radius(){return range==null?RADIUS:range.getValue();}
+    @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+    public int radius(){return RADIUS;}
     public static boolean supported(FluidStack fluid) {
         return !fluid.isEmpty() && (fluid.getFluid().isSame(Fluids.WATER)
             || fluid.getFluid().isSame(net.neoforged.neoforge.common.NeoForgeMod.MILK.get())
