@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " P ",
-    "GBG",
-    " M "
+    " G ",
+    "PMP",
+    " G "
   ],
   "key": {
     "P": {
@@ -12,9 +12,6 @@
     },
     "G": {
       "item": "create:gearbox"
-    },
-    "B": {
-      "item": "ccd:buffer_pump"
     },
     "M": {
       "item": "create:precision_mechanism"
@@ -25,10 +22,6 @@
     "count": 1
   },
   "neoforge:conditions": [
-    {
-      "type": "ccd:content_enabled",
-      "feature": "buffer_pump"
-    },
     {
       "type": "ccd:content_enabled",
       "feature": "omni_pump"
