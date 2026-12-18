@@ -212,7 +212,7 @@ public final class CopperDynamics {
     public static final DeferredHolder<Item,BlockItem> BUFFER_PUMP_ITEM=ITEMS.register("buffer_pump",()->new BlockItem(BUFFER_PUMP.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.BufferPumpBlockEntity>> BUFFER_PUMP_BE=BLOCK_ENTITIES.register("buffer_pump",()->BlockEntityType.Builder.of(dev.ccd.content.BufferPumpBlockEntity::new,BUFFER_PUMP.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.CreativeDeliveryTankBlock> CREATIVE_DELIVERY_TANK =
-        BLOCKS.register("creative_delivery_fluid_tank",()->new dev.ccd.content.CreativeDeliveryTankBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL).strength(3).noOcclusion()));
+        BLOCKS.register("creative_delivery_fluid_tank",()->new dev.ccd.content.CreativeDeliveryTankBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER).strength(3).noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> CREATIVE_DELIVERY_TANK_ITEM=ITEMS.register("creative_delivery_fluid_tank",()->new BlockItem(CREATIVE_DELIVERY_TANK.get(),new Item.Properties()));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.CreativeDeliveryTankBlockEntity>> CREATIVE_DELIVERY_TANK_BE=
         BLOCK_ENTITIES.register("creative_delivery_fluid_tank",()->BlockEntityType.Builder.of(dev.ccd.content.CreativeDeliveryTankBlockEntity::new,CREATIVE_DELIVERY_TANK.get()).build(null));
@@ -300,7 +300,7 @@ public final class CopperDynamics {
         BLOCK_ENTITIES.register("faucet", () -> BlockEntityType.Builder.of(FaucetBlockEntity::new, FAUCET.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, SmartFaucetBlock> SMART_FAUCET =
-        BLOCKS.register("smart_faucet", () -> new SmartFaucetBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
+        BLOCKS.register("smart_faucet", () -> new SmartFaucetBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_YELLOW).strength(2.0F).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> SMART_FAUCET_ITEM =
         ITEMS.register("smart_faucet", () -> new BlockItem(SMART_FAUCET.get(), new Item.Properties()));
@@ -346,7 +346,7 @@ public final class CopperDynamics {
     public static final DeferredHolder<net.minecraft.world.level.block.Block, SmartFluidTankBlock> SMART_FLUID_TANK =
         BLOCKS.register("smart_fluid_tank", () -> new SmartFluidTankBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_YELLOW).strength(3.0F).requiresCorrectToolForDrops().noOcclusion()
-            .sound(net.minecraft.world.level.block.SoundType.METAL)));
+            .sound(net.minecraft.world.level.block.SoundType.COPPER)));
     public static final DeferredHolder<Item, BlockItem> SMART_FLUID_TANK_ITEM =
         ITEMS.register("smart_fluid_tank", () -> new com.simibubi.create.content.fluids.tank.FluidTankItem(
             SMART_FLUID_TANK.get(), new Item.Properties()));
@@ -439,7 +439,7 @@ public final class CopperDynamics {
             (pos,state) -> new dev.ccd.content.FluidAccessBlockEntity(CopperDynamics.FLUID_BRIDGE_BE.get(),pos,state), FLUID_BRIDGE.get()).build(null));
 
     public static final DeferredHolder<net.minecraft.world.level.block.Block, dev.ccd.content.HorizontalSmartTankBlock> HORIZONTAL_SMART_TANK =
-        BLOCKS.register("horizontal_smart_fluid_tank", () -> new dev.ccd.content.HorizontalSmartTankBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.METAL)
+        BLOCKS.register("horizontal_smart_fluid_tank", () -> new dev.ccd.content.HorizontalSmartTankBlock(BlockBehaviour.Properties.of().sound(net.minecraft.world.level.block.SoundType.COPPER)
             .mapColor(MapColor.COLOR_YELLOW).strength(3).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> HORIZONTAL_SMART_TANK_ITEM =
         ITEMS.register("horizontal_smart_fluid_tank", () -> new dev.ccd.content.HorizontalSmartTankItem(HORIZONTAL_SMART_TANK.get(), new Item.Properties()));

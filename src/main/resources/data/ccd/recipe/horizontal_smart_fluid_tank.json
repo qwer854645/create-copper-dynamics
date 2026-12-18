@@ -1,16 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " T ",
-    "CFC",
-    " T "
+    "CFC"
   ],
   "key": {
     "C": {
       "item": "create:railway_casing"
-    },
-    "T": {
-      "item": "create:electron_tube"
     },
     "F": {
       "item": "create:fluid_tank"
