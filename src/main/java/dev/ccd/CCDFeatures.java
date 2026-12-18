@@ -23,7 +23,7 @@ public final class CCDFeatures {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue REBIRTH_NAME;
     public static final Map<String,String> FLUID_CATEGORIES = Map.ofEntries(
-        Map.entry("slime","base_fluids"), Map.entry("haunting","base_fluids"), Map.entry("smoking_fluid","base_fluids"),
+        Map.entry("slime","base_fluids"), Map.entry("haunting","base_fluids"), Map.entry("smoking_fluid","base_fluids"), Map.entry("fertilizer","base_fluids"),
         Map.entry("enriching_reagent","nuclear_fluids"),
         Map.entry("soul_stripping_reagent","nether_industry_fluids"),
         Map.entry("explosive_slurry","more_catalysts_fluids"), Map.entry("resonant_solution","more_catalysts_fluids"),
@@ -52,7 +52,7 @@ public final class CCDFeatures {
             "fluid_arm", "fluid_packager", "fluid_repackager", "fluid_gauge", "fluid_package", "composite_package"});
         section(builder,"tools","Handheld fluid containers and filter configuration.",new String[]{
             "fluid_filter", "fluid_attribute_filter", "copper_bucket", "brass_bucket"});
-        section(builder,"processing","Burner and atomizer devices; fluid media are configured separately by origin.",new String[]{"tank_blaze_burner","fluid_atomizer","fluid_basin","vanilla_burner_pipe_fueling"});
+        section(builder,"processing","Burner and atomizer devices; fluid media are configured separately by origin.",new String[]{"tank_blaze_burner","fluid_atomizer","sprinkler","fluid_basin","vanilla_burner_pipe_fueling"});
         section(builder,"fluids","Processing origin categories. Each switch controls all listed source/flowing fluids, blocks, buckets, CCD recipes and effects. Does not disable the upstream mod.",new String[]{
             "seething_reagent","powder_snow","quicksand","base_fluids","nuclear_fluids","nether_industry_fluids","more_catalysts_fluids"});
         builder.pop();

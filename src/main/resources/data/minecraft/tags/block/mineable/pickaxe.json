@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "ccd:sprinkler",
     "ccd:turning_smart_pipe",
     "ccd:fluid_packager",
     "ccd:fluid_gauge",

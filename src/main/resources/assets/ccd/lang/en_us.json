@@ -1,4 +1,10 @@
 {
+  "block.ccd.sprinkler": "Sprinkler",
+  "ccd.sprinkler.range": "Spray Coverage",
+  "fluid_type.ccd.fertilizer": "Fertilizer Solution",
+  "item.ccd.fertilizer_bucket": "Fertilizer Solution Bucket",
+  "ccd.sprinkler.coverage": "Coverage: %s×%s, %s blocks below",
+  "ccd.configuration.content.sprinkler": "Sprinkler",
   "block.ccd.turning_smart_pipe": "Turning Smart Fluid Pipe",
   "ccd.configuration.content.turning_smart_pipe": "Turning Smart Fluid Pipe",
   "ccd.configuration.content.turning_smart_pipe.tooltip": "Enable the filtered right-angle pipe. Restart the game or server after editing.",

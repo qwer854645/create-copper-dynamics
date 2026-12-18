@@ -171,6 +171,11 @@ public final class CopperDynamics {
             .mapColor(MapColor.COLOR_ORANGE).strength(1.0F).noOcclusion()));
     public static final DeferredHolder<Item, FactoryPanelBlockItem> FLUID_GAUGE_ITEM =
         ITEMS.register("fluid_gauge", () -> new FactoryPanelBlockItem(FLUID_GAUGE.get(), new Item.Properties()));
+    public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.SprinklerBlock> SPRINKLER=
+        BLOCKS.register("sprinkler",()->new dev.ccd.content.SprinklerBlock(BlockBehaviour.Properties.of().strength(2).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion()));
+    public static final DeferredHolder<Item,BlockItem> SPRINKLER_ITEM=ITEMS.register("sprinkler",()->new BlockItem(SPRINKLER.get(),new Item.Properties()));
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.SprinklerBlockEntity>> SPRINKLER_BE=
+        BLOCK_ENTITIES.register("sprinkler",()->BlockEntityType.Builder.of(dev.ccd.content.SprinklerBlockEntity::new,SPRINKLER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidGaugeBlockEntity>> FLUID_GAUGE_BE =
         BLOCK_ENTITIES.register("fluid_gauge", () -> BlockEntityType.Builder.of(
             FluidGaugeBlockEntity::new, FLUID_GAUGE.get()).build(null));
@@ -500,6 +505,8 @@ public final class CopperDynamics {
                 output.accept(COPPER_COLLECTION_GRATE_ITEM.get());
                 output.accept(SMART_COLLECTION_GRATE_ITEM.get());
                 output.accept(FLUID_ATOMIZER_ITEM.get());
+                output.accept(SPRINKLER_ITEM.get());
+                output.accept(dev.ccd.compat.ProcessingMedia.FERTILIZER.bucket.get());
                 output.accept(FLUID_BASIN_ITEM.get());
                 output.accept(COPPER_WATER_BASIN_ITEM.get());
                 output.accept(WIRE_MESH_LAVA_CAGE_ITEM.get());
@@ -584,6 +591,7 @@ public final class CopperDynamics {
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,SPRINKLER_BE.get(),(be,side)->CCDFeatures.enabled(be.getBlockState())?be.handler(side):null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FLUID_BASIN_BE.get(),
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.items() : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLUID_BASIN_BE.get(),

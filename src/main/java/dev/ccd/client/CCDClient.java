@@ -93,6 +93,7 @@ public final class CCDClient {
         event.registerBlockEntityRenderer(CopperDynamics.FLUID_ARM_BE.get(), FluidArmRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.SMART_FLUID_HATCH_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.TURNING_SMART_PIPE_BE.get(), SmartBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(CopperDynamics.SPRINKLER_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.SMART_FLUID_TANK_BE.get(), SmartFluidTankRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.HORIZONTAL_SMART_TANK_BE.get(), SmartFluidTankRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.COPPER_WATER_BASIN_BE.get(),
@@ -107,9 +108,15 @@ public final class CCDClient {
     @SubscribeEvent public static void fluidExtensions(RegisterClientExtensionsEvent event) {
         event.registerFluidType(new ImmersedFluidExtension("block/fluid/haunting/still", "block/fluid/haunting/flow", "haunting"), CCDFluids.HAUNTING_TYPE.get());
         event.registerFluidType(new ImmersedFluidExtension("block/fluid/slime/still", "block/fluid/slime/flow", "slime"), CCDFluids.SLIME_TYPE.get());
-        for (var medium : dev.ccd.compat.ProcessingMedia.ALL)
+        event.registerFluidType(new net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions() {
+                    @Override public ResourceLocation getStillTexture(){return ResourceLocation.withDefaultNamespace("block/water_still");}
+                    @Override public ResourceLocation getFlowingTexture(){return ResourceLocation.withDefaultNamespace("block/water_flow");}
+                    @Override public int getTintColor(){return 0xffd8cf9b;}
+                },dev.ccd.compat.ProcessingMedia.FERTILIZER.type.get());
+        for (var medium : dev.ccd.compat.ProcessingMedia.ALL) {
             event.registerFluidType(new ImmersedFluidExtension("block/fluid/" + medium.id + "/still",
                 "block/fluid/" + medium.id + "/flow", medium.id), medium.type.get());
+        }
         event.registerFluidType(new ImmersedFluidExtension("block/quicksand_still", "block/quicksand_flow", "quicksand"), CCDFluids.QUICKSAND_TYPE.get());
         event.registerFluidType(new ImmersedFluidExtension("block/powder_snow", "block/powder_snow", "powder_snow") {
             @Override public ResourceLocation getStillTexture() { return ResourceLocation.withDefaultNamespace("block/powder_snow"); }

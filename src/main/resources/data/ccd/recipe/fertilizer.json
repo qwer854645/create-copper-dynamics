@@ -1,0 +1,1 @@
+{"type":"create:mixing","ingredients":[{"item":"minecraft:bone_meal"},{"type":"neoforge:single","fluid":"minecraft:water","amount":250}],"results":[{"id":"ccd:fertilizer","amount":250}],"neoforge:conditions":[{"type":"ccd:content_enabled","feature":"base_fluids"}]}

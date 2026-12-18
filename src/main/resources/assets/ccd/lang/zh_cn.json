@@ -1,4 +1,10 @@
 {
+  "block.ccd.sprinkler": "灌溉花洒",
+  "ccd.sprinkler.range": "喷洒范围",
+  "fluid_type.ccd.fertilizer": "肥液",
+  "item.ccd.fertilizer_bucket": "肥液桶",
+  "ccd.sprinkler.coverage": "覆盖：%s×%s，向下 %s 格",
+  "ccd.configuration.content.sprinkler": "灌溉花洒",
   "block.ccd.turning_smart_pipe": "转向智能管道",
   "ccd.configuration.content.turning_smart_pipe": "转向智能管道",
   "ccd.configuration.content.turning_smart_pipe.tooltip": "启用带流体过滤的直角管道。重启游戏或服务器后生效。",
