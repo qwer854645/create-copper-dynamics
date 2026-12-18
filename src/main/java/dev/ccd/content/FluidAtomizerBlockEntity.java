@@ -89,7 +89,21 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
             &&level.getBlockState(worldPosition.relative(facing)).getBlock() instanceof AtomizerDiffuserBlock
             &&level.getBlockState(worldPosition.relative(facing)).getValue(AtomizerDiffuserBlock.FACING)==facing;
     }
-    public void consumeDiffuserFluid(){tank.getPrimaryHandler().drain(1,FluidAction.EXECUTE);}
+    private long diffuserPaidUntil;
+    private FluidStack diffuserMedium=FluidStack.EMPTY;
+    public boolean payDiffuserFluid(){
+        var fluid=displayFluid();
+        if(fluid.isEmpty())return false;
+        if(FluidStack.isSameFluidSameComponents(fluid,diffuserMedium)&&level.getGameTime()<diffuserPaidUntil)return true;
+        int base=fluid.has(DataComponents.POTION_CONTENTS)||fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get())
+            ?dev.ccd.CCDConfig.ATOMIZER_POTION_COST.get():dev.ccd.CCDConfig.ATOMIZER_NORMAL_COST.get();
+        int cost=consumptionAmount(base,fluid);
+        if(fluid.getAmount()<cost)return false;
+        tank.getPrimaryHandler().drain(cost,FluidAction.EXECUTE);
+        diffuserMedium=fluid.copyWithAmount(1);diffuserPaidUntil=level.getGameTime()+20;
+        return true;
+    }
+    public void consumeDiffuserFluid(){} // Payment is reserved once per interval by payDiffuserFluid.
     public FluidStack activeFluid() { return activeFluid.copy(); }
     private FanProcessingType activeType() { return level != null && level.isClientSide() ? clientType : active == null ? null : active.type(); }
     public FanProcessingType nativeFallback() {

@@ -25,7 +25,7 @@ public final class AtomizingRules {
         public String key() {
             return recipe!=null ? id : type==null ? id : typeKey(type);
         }
-        public boolean hasAction() { return type != null || potion || recipe != null
+        public boolean hasAction() { return type != null || potion || id.equals("ccd:fertilizer") || recipe != null
             && (!recipe.effects().isEmpty() || recipe.damage() > 0 || !recipe.entityScript().isEmpty()); }
     }
     public static long revision() { return REVISION.get(); }
@@ -83,6 +83,8 @@ public final class AtomizingRules {
         return cached.recipes;
     }
     private static Selection fallback(Level level,FluidStack fluid){
+        if(fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get()))
+            return new Selection("ccd:fertilizer",null,null,CCDConfig.ATOMIZER_POTION_COST.get(),20,false);
         var mapped=dev.ccd.api.FluidProcessingMappings.select(fluid);
         if(mapped!=null)return new Selection("ccd:mapped/"+com.simibubi.create.api.registry.CreateBuiltInRegistries.FAN_PROCESSING_TYPE.getKey(mapped),null,mapped,CCDConfig.ATOMIZER_NORMAL_COST.get(),20,false);
         if (AllFluids.POTION.is(fluid.getFluid()))
