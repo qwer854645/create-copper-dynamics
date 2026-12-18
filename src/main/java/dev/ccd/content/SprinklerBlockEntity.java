@@ -134,6 +134,12 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip,boolean sneaking) {
         dev.ccd.CCDTooltip.containerContents(tooltip,sneaking,tank);
-        dev.ccd.CCDTooltip.line(tooltip,"ccd.sprinkler.coverage",radius()*2+1,radius()*2+1,DEPTH);return true;
+        if(sneaking) {
+            dev.ccd.CCDTooltip.stat(tooltip,"ccd.sprinkler.coverage_label",
+                Component.translatable("ccd.sprinkler.coverage",radius()*2+1,radius()*2+1,DEPTH).withStyle(net.minecraft.ChatFormatting.AQUA));
+            dev.ccd.CCDTooltip.stat(tooltip,"ccd.sprinkler.consumption_label",
+                dev.ccd.CCDTooltip.amount(COST_PER_SECOND).append(Component.translatable("ccd.sprinkler.per_second")));
+        }
+        return true;
     }
 }
