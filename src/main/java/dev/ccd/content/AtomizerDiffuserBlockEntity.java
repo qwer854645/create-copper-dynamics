@@ -10,6 +10,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 public final class AtomizerDiffuserBlockEntity extends SprinklerBlockEntity {
     public AtomizerDiffuserBlockEntity(BlockPos pos,BlockState state){super(CopperDynamics.ATOMIZER_DIFFUSER_BE.get(),pos,state);}
+    @Override public void addBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours){}
+    @Override public Direction direction(){return getBlockState().getValue(AtomizerDiffuserBlock.FACING);}
+    @Override protected boolean continuousEntityEffects(){return true;}
     public FluidAtomizerBlockEntity source(){
         return level!=null&&level.hasChunkAt(worldPosition.relative(direction().getOpposite()))
             &&level.getBlockEntity(worldPosition.relative(direction().getOpposite())) instanceof FluidAtomizerBlockEntity source

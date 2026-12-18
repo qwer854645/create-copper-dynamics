@@ -17,8 +17,10 @@ public class SprinklerBlock extends net.minecraft.world.level.block.DirectionalB
     public SprinklerBlock(Properties properties) { super(properties);registerDefaultState(defaultBlockState().setValue(FACING,net.minecraft.core.Direction.DOWN)); }
     @Override protected MapCodec<? extends net.minecraft.world.level.block.DirectionalBlock> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING);}
-    @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context){return defaultBlockState().setValue(FACING,context.getClickedFace());}
+    protected boolean directional(){return false;}
+    @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context){return defaultBlockState().setValue(FACING,directional()?context.getClickedFace():net.minecraft.core.Direction.DOWN);}
     @Override public BlockState getRotatedBlockState(BlockState state,net.minecraft.core.Direction side){
+        if(!directional())return state.setValue(FACING,net.minecraft.core.Direction.DOWN);
         var facing=state.getValue(FACING);var axis=side.getAxis()==facing.getAxis()?(facing.getAxis()==net.minecraft.core.Direction.Axis.Y?net.minecraft.core.Direction.Axis.X:net.minecraft.core.Direction.Axis.Y):side.getAxis();
         return state.setValue(FACING,facing.getClockWise(axis));
     }
@@ -32,8 +34,8 @@ public class SprinklerBlock extends net.minecraft.world.level.block.DirectionalB
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         var result=Shapes.empty();
         for(var box:SHAPE.toAabbs()){
-            var a=orient(new net.minecraft.world.phys.Vec3(box.minX-.5,box.minY-.5,box.minZ-.5),state.getValue(FACING));
-            var b=orient(new net.minecraft.world.phys.Vec3(box.maxX-.5,box.maxY-.5,box.maxZ-.5),state.getValue(FACING));
+            var a=orient(new net.minecraft.world.phys.Vec3(box.minX-.5,box.minY-.5,box.minZ-.5),directional()?state.getValue(FACING):net.minecraft.core.Direction.DOWN);
+            var b=orient(new net.minecraft.world.phys.Vec3(box.maxX-.5,box.maxY-.5,box.maxZ-.5),directional()?state.getValue(FACING):net.minecraft.core.Direction.DOWN);
             result=Shapes.or(result,Shapes.create(new net.minecraft.world.phys.AABB(a.add(.5,.5,.5),b.add(.5,.5,.5))));
         }
         return result;

@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
@@ -36,7 +37,9 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
         }
         return false;
     }
-    public static final int CAPACITY=1000, RADIUS=3, DEPTH=5, COST_PER_SECOND=20;
+    public static final int CAPACITY=1000, RADIUS=6, DEPTH=8, COST_PER_SECOND=20;
+    private com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour range;
+    private final Map<UUID,Integer> entityExposure=new HashMap<>();
     private boolean fluidSync;
     private boolean spraying;
     public final SmartFluidTank tank=new SmartFluidTank(CAPACITY, fluid->{setChanged();fluidSync=true;}) {
@@ -56,17 +59,24 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
     protected net.minecraft.world.phys.Vec3 transverse(double x,double z){
         return direction().getAxis().isVertical()?new net.minecraft.world.phys.Vec3(x,0,z):SprinklerBlock.orient(new net.minecraft.world.phys.Vec3(x,0,z),direction());
     }
-    @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
-    public int radius(){return RADIUS;}
+    @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+        range=new com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour(
+            Component.translatable("ccd.sprinkler.range"),this,new com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform.Sided(){
+                @Override protected Vec3 getSouthLocation(){return new Vec3(.5,11.25/16d,15.5/16d);}
+                @Override protected boolean isSideActive(BlockState state,Direction side){return side.getAxis().isHorizontal();}
+            }).between(1,8).requiresWrench().withFormatter(value->(value*2+1)+"×"+(value*2+1));
+        range.setValue(RADIUS);behaviours.add(range);
+    }
+    public int radius(){return range==null?RADIUS:range.getValue();}
     public static boolean supported(FluidStack fluid) {
         return !fluid.isEmpty() && (fluid.getFluid().isSame(Fluids.WATER)
             || fluid.getFluid().isSame(net.neoforged.neoforge.common.NeoForgeMod.MILK.get())
             || fluid.has(DataComponents.POTION_CONTENTS)
             || fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get()));
     }
-    public Direction direction(){return getBlockState().getValue(SprinklerBlock.FACING);}
-    public int reach(){return direction()==Direction.UP?3:direction()==Direction.DOWN?DEPTH:8;}
-    public int layerRadius(int distance){return direction().getAxis().isVertical()?Math.min(distance-1,RADIUS):0;}
+    public Direction direction(){return Direction.DOWN;}
+    public int reach(){return DEPTH;}
+    public int layerRadius(int distance){return radius();}
     public AABB layerBounds(int distance){
         var p=worldPosition.relative(direction(),distance);int r=layerRadius(distance);
         return new AABB(p).inflate(r,0,r);
@@ -77,7 +87,8 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
         return new AABB(p.relative(d)).minmax(new AABB(p.relative(d,reach())));
     }
     public IFluidHandler handler(Direction side) { return side==direction().getOpposite()?tank:null; }
-    private void resetExposure() { runningTicks=0;plantExposure.clear();previous=FluidStack.EMPTY; }
+    private void resetExposure() { runningTicks=0;plantExposure.clear();entityExposure.clear();previous=FluidStack.EMPTY; }
+    protected boolean continuousEntityEffects(){return false;}
     private void setSpraying(boolean value) {
         if(spraying==value)return;
         spraying=value;sendData();
@@ -85,6 +96,7 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
     @Override public void tick() {
         super.tick();
         if(level!=null&&level.isClientSide()) {
+            if(!(this instanceof AtomizerDiffuserBlockEntity))return;
             if(spraying&&!sprayFluid().isEmpty()&&level.getGameTime()%3==0 && reach()>0) {
                 var particle=com.simibubi.create.content.fluids.FluidFX.getFluidParticle(sprayFluid());
                 var origin=net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
@@ -129,6 +141,9 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
         consumeSpray();
         lastSpray=level.getGameTime();
         runningTicks++;
+        if(!(this instanceof AtomizerDiffuserBlockEntity)&&runningTicks%5==0)
+            server.sendParticles(net.minecraft.core.particles.ParticleTypes.FALLING_WATER,worldPosition.getX()+.5,
+                worldPosition.getY()+.6,worldPosition.getZ()+.5,5,.35,.02,.35,0);
         boolean water=fluid.getFluid().isSame(Fluids.WATER);
         var irrigators=IRRIGATORS.computeIfAbsent(level,ignored->new HashSet<>());
         if(water)irrigators.add(worldPosition);else irrigators.remove(worldPosition);
@@ -169,9 +184,12 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
             }
             plantExposure.keySet().retainAll(seenPlants);
         }
+        var seenEntities=new HashSet<UUID>();
         for(var entity:level.getEntitiesOfClass(LivingEntity.class,coverageBounds())) {
             if(!covered(entity.blockPosition()))continue;
+            seenEntities.add(entity.getUUID());
             if(water)entity.clearFire();
+            if(!continuousEntityEffects()&&entityExposure.merge(entity.getUUID(),1,Integer::sum)%100!=0)continue;
             if(fluid.getFluid().isSame(net.neoforged.neoforge.common.NeoForgeMod.MILK.get()))entity.removeEffectsCuredBy(net.neoforged.neoforge.common.EffectCures.MILK);
             for(var effect:fluid.getOrDefault(DataComponents.POTION_CONTENTS,PotionContents.EMPTY).getAllEffects()) {
                 if(effect.getEffect().value().isInstantenous()) {
@@ -185,6 +203,7 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
                 else entity.addEffect(new net.minecraft.world.effect.MobEffectInstance(effect));
             }
         }
+        entityExposure.keySet().retainAll(seenEntities);
     }
     public boolean covered(BlockPos target) {
         if(level==null || !coverageBounds().contains(net.minecraft.world.phys.Vec3.atCenterOf(target)))return false;
@@ -221,8 +240,7 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
         dev.ccd.CCDTooltip.containerContents(tooltip,sneaking,tank);
         if(sneaking) {
             dev.ccd.CCDTooltip.stat(tooltip,"ccd.sprinkler.coverage_label",
-                Component.translatable(direction().getAxis().isVertical()?"ccd.sprinkler.coverage.vertical":"ccd.sprinkler.coverage.side",
-                    Component.translatable("ccd.direction."+direction().getName()),reach()).withStyle(net.minecraft.ChatFormatting.AQUA));
+                Component.translatable("ccd.sprinkler.coverage",radius()*2+1,radius()*2+1,reach()).withStyle(net.minecraft.ChatFormatting.AQUA));
             dev.ccd.CCDTooltip.stat(tooltip,"ccd.sprinkler.consumption_label",
                 dev.ccd.CCDTooltip.amount(COST_PER_SECOND).append(Component.translatable("ccd.sprinkler.per_second")));
         }
