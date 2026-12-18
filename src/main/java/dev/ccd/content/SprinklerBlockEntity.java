@@ -28,7 +28,6 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
     public final SmartFluidTank tank=new SmartFluidTank(CAPACITY, fluid->{setChanged();fluidSync=true;}) {
         @Override public boolean isFluidValid(FluidStack fluid) { return supported(fluid); }
     };
-    private final Map<UUID,Integer> exposure=new HashMap<>();
     private final Map<BlockPos,Integer> plantExposure=new HashMap<>();
     private FluidStack previous=FluidStack.EMPTY;
     private int runningTicks;
@@ -43,7 +42,7 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
             || fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get()));
     }
     public IFluidHandler handler(Direction side) { return side==Direction.UP?tank:null; }
-    private void resetExposure() { runningTicks=0;exposure.clear();plantExposure.clear();previous=FluidStack.EMPTY; }
+    private void resetExposure() { runningTicks=0;plantExposure.clear();previous=FluidStack.EMPTY; }
     @Override public void tick() {
         super.tick();
         if (!(level instanceof ServerLevel server)) return;
@@ -94,23 +93,22 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
             }
             plantExposure.keySet().retainAll(seenPlants);
         }
-        var seen=new HashSet<UUID>();
         for(var entity:level.getEntitiesOfClass(LivingEntity.class,new AABB(worldPosition).inflate(radius(),0,radius()).expandTowards(0,-DEPTH,0))) {
             if(!covered(entity.blockPosition()))continue;
-            seen.add(entity.getUUID());int ticks=exposure.merge(entity.getUUID(),1,Integer::sum);
             if(water)entity.clearFire();
-            if(ticks%100!=0)continue;
-            var data=entity.getPersistentData();
-            String key="CCDSprinkler_"+net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid.getFluid());
-            if(data.contains(key)&&level.getGameTime()-data.getLong(key)<100)continue;
-            data.putLong(key,level.getGameTime());
             if(fluid.getFluid().isSame(net.neoforged.neoforge.common.NeoForgeMod.MILK.get()))entity.removeEffectsCuredBy(net.neoforged.neoforge.common.EffectCures.MILK);
             for(var effect:fluid.getOrDefault(DataComponents.POTION_CONTENTS,PotionContents.EMPTY).getAllEffects()) {
-                if(effect.getEffect().value().isInstantenous())effect.getEffect().value().applyInstantenousEffect(null,null,entity,effect.getAmplifier(),1);
+                if(effect.getEffect().value().isInstantenous()) {
+                    // Overlapping sprinklers must not multiply an instant effect in the same tick.
+                    var data=entity.getPersistentData();
+                    String key="CCDSprinklerInstant_"+net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value());
+                    if(data.contains(key)&&data.getLong(key)==level.getGameTime())continue;
+                    data.putLong(key,level.getGameTime());
+                    effect.getEffect().value().applyInstantenousEffect(null,null,entity,effect.getAmplifier(),1);
+                }
                 else entity.addEffect(new net.minecraft.world.effect.MobEffectInstance(effect));
             }
         }
-        exposure.keySet().retainAll(seen);
         if(runningTicks%5==0)server.sendParticles(net.minecraft.core.particles.ParticleTypes.FALLING_WATER,
             worldPosition.getX()+.5,worldPosition.getY()+.6,worldPosition.getZ()+.5,5,.35,.02,.35,0);
     }
