@@ -1,1 +1,1 @@
-{"variants":{"":{"model":"ccd:block/sprinkler_prototype"}}}
+{"variants":{"facing=down":{"model":"ccd:block/sprinkler_prototype"},"facing=up":{"model":"ccd:block/sprinkler_prototype","x":180},"facing=north":{"model":"ccd:block/sprinkler_prototype","x":90},"facing=south":{"model":"ccd:block/sprinkler_prototype","x":90,"y":180},"facing=east":{"model":"ccd:block/sprinkler_prototype","x":90,"y":90},"facing=west":{"model":"ccd:block/sprinkler_prototype","x":90,"y":270}}}

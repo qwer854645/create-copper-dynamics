@@ -33,6 +33,7 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
     private FluidStack previous=FluidStack.EMPTY;
     private int runningTicks;
     private long lastSpray=Long.MIN_VALUE;
+    private Direction previousDirection;
     public SprinklerBlockEntity(BlockPos pos, BlockState state) { super(CopperDynamics.SPRINKLER_BE.get(),pos,state); }
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
     public int radius(){return RADIUS;}
@@ -42,7 +43,14 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
             || fluid.has(DataComponents.POTION_CONTENTS)
             || fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get()));
     }
-    public IFluidHandler handler(Direction side) { return side==Direction.UP?tank:null; }
+    public Direction direction(){return getBlockState().getValue(SprinklerBlock.FACING);}
+    public int reach(){return direction()==Direction.UP?3:DEPTH;}
+    public AABB coverageBounds(){
+        var p=worldPosition;var d=direction();
+        if(d.getAxis().isVertical())return new AABB(p.getX()-1,d==Direction.UP?p.getY()+1:p.getY()-DEPTH,p.getZ()-1,p.getX()+2,d==Direction.UP?p.getY()+4:p.getY(),p.getZ()+2);
+        return new AABB(p.relative(d)).minmax(new AABB(p.relative(d,reach())));
+    }
+    public IFluidHandler handler(Direction side) { return side==direction().getOpposite()?tank:null; }
     private void resetExposure() { runningTicks=0;plantExposure.clear();previous=FluidStack.EMPTY; }
     private void setSpraying(boolean value) {
         if(spraying==value)return;
@@ -53,15 +61,16 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
         if(level!=null&&level.isClientSide()) {
             if(spraying&&!tank.isEmpty()&&level.getGameTime()%5==0) {
                 var particle=com.simibubi.create.content.fluids.FluidFX.getFluidParticle(tank.getFluid());
-                for(int i=0;i<5;i++)level.addParticle(particle,
-                    worldPosition.getX()+.5+(level.random.nextDouble()-.5)*.7,
-                    worldPosition.getY()+.63,
-                    worldPosition.getZ()+.5+(level.random.nextDouble()-.5)*.7,
-                    (level.random.nextDouble()-.5)*.04,-.12,(level.random.nextDouble()-.5)*.04);
+                for(int i=0;i<5;i++){
+                    var offset=SprinklerBlock.orient(new net.minecraft.world.phys.Vec3((level.random.nextDouble()-.5)*.7,.13,(level.random.nextDouble()-.5)*.7),direction());
+                    var velocity=net.minecraft.world.phys.Vec3.atLowerCornerOf(direction().getNormal()).scale(.12);
+                    level.addParticle(particle,worldPosition.getX()+.5+offset.x,worldPosition.getY()+.5+offset.y,worldPosition.getZ()+.5+offset.z,velocity.x,velocity.y,velocity.z);
+                }
             }
             return;
         }
         if (!(level instanceof ServerLevel server)) return;
+        if(previousDirection!=direction()){resetExposure();previousDirection=direction();invalidateCapabilities();}
         if(fluidSync&&level.getGameTime()%10==0){fluidSync=false;sendData();}
         if (!dev.ccd.CCDFeatures.enabled(getBlockState()) || level.hasNeighborSignal(worldPosition) || tank.isEmpty()) {resetExposure();setSpraying(false);return;}
         setSpraying(true);
@@ -76,9 +85,10 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
         boolean fertilizer=fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get());
         if(runningTicks%20==0 || runningTicks==1) {
             var seenPlants=new HashSet<BlockPos>();
-            for(int x=-radius();x<=radius();x++)for(int z=-radius();z<=radius();z++) {
-                for(int y=1;y<=DEPTH;y++) {
-                    var pos=worldPosition.offset(x,-y,z);
+            int width=direction().getAxis().isVertical()?radius():0;
+            for(int x=-width;x<=width;x++)for(int z=-width;z<=width;z++) {
+                for(int distance=1;distance<=reach();distance++) {
+                    var pos=worldPosition.offset(x,0,z).relative(direction(),distance);
                     if(!level.hasChunkAt(pos))break;
                     var state=level.getBlockState(pos);
                     if(water) {
@@ -110,7 +120,7 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
             }
             plantExposure.keySet().retainAll(seenPlants);
         }
-        for(var entity:level.getEntitiesOfClass(LivingEntity.class,new AABB(worldPosition).inflate(radius(),0,radius()).expandTowards(0,-DEPTH,0))) {
+        for(var entity:level.getEntitiesOfClass(LivingEntity.class,coverageBounds())) {
             if(!covered(entity.blockPosition()))continue;
             if(water)entity.clearFire();
             if(fluid.getFluid().isSame(net.neoforged.neoforge.common.NeoForgeMod.MILK.get()))entity.removeEffectsCuredBy(net.neoforged.neoforge.common.EffectCures.MILK);
@@ -128,10 +138,12 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
         }
     }
     public boolean covered(BlockPos target) {
-        if(level==null || Math.abs(target.getX()-worldPosition.getX())>radius() || Math.abs(target.getZ()-worldPosition.getZ())>radius()
-            || target.getY()>=worldPosition.getY() || target.getY()<worldPosition.getY()-DEPTH)return false;
-        for(int y=worldPosition.getY()-1;y>target.getY();y--) {
-            var pos=new BlockPos(target.getX(),y,target.getZ());
+        if(level==null || !coverageBounds().contains(net.minecraft.world.phys.Vec3.atCenterOf(target)))return false;
+        var d=direction();
+        int distance=Math.abs(target.getX()-worldPosition.getX())*Math.abs(d.getStepX())
+            +Math.abs(target.getY()-worldPosition.getY())*Math.abs(d.getStepY())+Math.abs(target.getZ()-worldPosition.getZ())*Math.abs(d.getStepZ());
+        for(int step=1;step<distance;step++) {
+            var pos=target.relative(d.getOpposite(),distance-step);
             if(!level.hasChunkAt(pos)||level.getBlockState(pos).canOcclude())return false;
         }
         return true;
@@ -153,7 +165,8 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
         dev.ccd.CCDTooltip.containerContents(tooltip,sneaking,tank);
         if(sneaking) {
             dev.ccd.CCDTooltip.stat(tooltip,"ccd.sprinkler.coverage_label",
-                Component.translatable("ccd.sprinkler.coverage",radius()*2+1,radius()*2+1,DEPTH).withStyle(net.minecraft.ChatFormatting.AQUA));
+                Component.translatable(direction().getAxis().isVertical()?"ccd.sprinkler.coverage.vertical":"ccd.sprinkler.coverage.side",
+                    Component.translatable("ccd.direction."+direction().getName()),reach()).withStyle(net.minecraft.ChatFormatting.AQUA));
             dev.ccd.CCDTooltip.stat(tooltip,"ccd.sprinkler.consumption_label",
                 dev.ccd.CCDTooltip.amount(COST_PER_SECOND).append(Component.translatable("ccd.sprinkler.per_second")));
         }
