@@ -2,7 +2,7 @@
   "block.ccd.atomizer_diffuser": "雾化器分散网",
   "block.ccd.atomizer_diffuser.tooltip.summary": "安装在_雾化器_出风面，将水、肥液、药水或牛奶扩散到前方区域。范围随_转速_增加。",
   "block.ccd.atomizer_diffuser.tooltip.condition1": "运行时",
-  "block.ccd.atomizer_diffuser.tooltip.behaviour1": "由雾化器提供流体和动力，沿用雾化器的_耗液设置_，肥液按_药水档_消耗，没有目标也消耗。分散网不存液、不接管。扩散粒子表现作用范围，_工程师护目镜_显示范围数值。",
+  "block.ccd.atomizer_diffuser.tooltip.behaviour1": "由雾化器提供流体和动力，沿用雾化器的_耗液设置_，肥液按_药水档_消耗，没有目标也消耗。分散网不存液、不接管。佩戴_工程师护目镜_查看范围。",
   "ccd.diffuser.range": "喷洒范围：%s×%s×%s",
   "block.ccd.sprinkler": "灌溉花洒",
   "ccd.sprinkler.range": "喷洒范围",
