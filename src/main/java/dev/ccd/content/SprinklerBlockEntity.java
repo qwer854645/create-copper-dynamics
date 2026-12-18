@@ -23,7 +23,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /** Continuous area application: fluid costs depend on running time, never on target count. */
 public final class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
     private static final Map<net.minecraft.world.level.Level,Map<BlockPos,Long>> FERTILIZED=new WeakHashMap<>();
-    public static final int CAPACITY=1000, RADIUS=1, DEPTH=8, COST_PER_SECOND=20;
+    public static final int CAPACITY=1000, RADIUS=3, DEPTH=5, COST_PER_SECOND=20;
     private boolean fluidSync;
     private boolean spraying;
     public final SmartFluidTank tank=new SmartFluidTank(CAPACITY, fluid->{setChanged();fluidSync=true;}) {
@@ -44,10 +44,15 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
             || fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get()));
     }
     public Direction direction(){return getBlockState().getValue(SprinklerBlock.FACING);}
-    public int reach(){return direction()==Direction.UP?3:DEPTH;}
+    public int reach(){return direction()==Direction.UP?3:direction()==Direction.DOWN?DEPTH:8;}
+    public int layerRadius(int distance){return direction().getAxis().isVertical()?Math.min(distance-1,RADIUS):0;}
+    public AABB layerBounds(int distance){
+        var p=worldPosition.relative(direction(),distance);int r=layerRadius(distance);
+        return new AABB(p).inflate(r,0,r);
+    }
     public AABB coverageBounds(){
         var p=worldPosition;var d=direction();
-        if(d.getAxis().isVertical())return new AABB(p.getX()-1,d==Direction.UP?p.getY()+1:p.getY()-DEPTH,p.getZ()-1,p.getX()+2,d==Direction.UP?p.getY()+4:p.getY(),p.getZ()+2);
+        if(d.getAxis().isVertical())return layerBounds(1).minmax(layerBounds(reach()));
         return new AABB(p.relative(d)).minmax(new AABB(p.relative(d,reach())));
     }
     public IFluidHandler handler(Direction side) { return side==direction().getOpposite()?tank:null; }
@@ -85,11 +90,11 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
         boolean fertilizer=fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get());
         if(runningTicks%20==0 || runningTicks==1) {
             var seenPlants=new HashSet<BlockPos>();
-            int width=direction().getAxis().isVertical()?radius():0;
+            int width=layerRadius(reach());
             for(int x=-width;x<=width;x++)for(int z=-width;z<=width;z++) {
                 for(int distance=1;distance<=reach();distance++) {
                     var pos=worldPosition.offset(x,0,z).relative(direction(),distance);
-                    if(!level.hasChunkAt(pos))break;
+                    if(Math.abs(x)>layerRadius(distance)||Math.abs(z)>layerRadius(distance)||!covered(pos))continue;
                     var state=level.getBlockState(pos);
                     if(water) {
                         if(state.getBlock() instanceof FarmBlock && state.getValue(FarmBlock.MOISTURE)!=7)
@@ -115,7 +120,6 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
                             }
                         }
                     }
-                    if(state.canOcclude())break;
                 }
             }
             plantExposure.keySet().retainAll(seenPlants);
@@ -142,8 +146,15 @@ public final class SprinklerBlockEntity extends SmartBlockEntity implements IHav
         var d=direction();
         int distance=Math.abs(target.getX()-worldPosition.getX())*Math.abs(d.getStepX())
             +Math.abs(target.getY()-worldPosition.getY())*Math.abs(d.getStepY())+Math.abs(target.getZ()-worldPosition.getZ())*Math.abs(d.getStepZ());
-        for(int step=1;step<distance;step++) {
-            var pos=target.relative(d.getOpposite(),distance-step);
+        if(d.getAxis().isVertical()&&(Math.abs(target.getX()-worldPosition.getX())>layerRadius(distance)
+            ||Math.abs(target.getZ()-worldPosition.getZ())>layerRadius(distance)))return false;
+        var start=net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
+        var end=net.minecraft.world.phys.Vec3.atCenterOf(target);
+        int steps=(int)Math.ceil(start.distanceTo(end)*16);
+        var checked=new HashSet<BlockPos>();
+        for(int step=1;step<=steps;step++) {
+            var pos=BlockPos.containing(start.lerp(end,step/(double)steps));
+            if(pos.equals(worldPosition)||pos.equals(target)||!checked.add(pos))continue;
             if(!level.hasChunkAt(pos)||level.getBlockState(pos).canOcclude())return false;
         }
         return true;

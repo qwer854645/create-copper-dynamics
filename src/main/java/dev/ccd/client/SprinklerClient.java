@@ -9,8 +9,8 @@ public final class SprinklerClient {
             ||!(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)
             ||!(mc.level.getBlockEntity(hit.getBlockPos()) instanceof dev.ccd.content.SprinklerBlockEntity sprinkler))return;
         int r=sprinkler.radius();var p=hit.getBlockPos();
-        net.createmod.catnip.outliner.Outliner.getInstance().showAABB(java.util.List.of("ccd_sprinkler",p),
-            sprinkler.coverageBounds())
-            .colored(0x71b9d9).lineWidth(1/32f);
+        for(int distance=1;distance<=sprinkler.reach();distance++)
+            net.createmod.catnip.outliner.Outliner.getInstance().showAABB(java.util.List.of("ccd_sprinkler",p,distance),
+                sprinkler.layerBounds(distance)).colored(0x71b9d9).lineWidth(1/32f);
     }
 }

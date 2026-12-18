@@ -17,9 +17,9 @@ abstract class SprinklerFarmlandMixin {
         if(cir.getReturnValue())return;
         var cursor=new BlockPos.MutableBlockPos();
         for(int y=-3;y<=SprinklerBlockEntity.DEPTH;y++)
-            for(int x=-SprinklerBlockEntity.DEPTH;x<=SprinklerBlockEntity.DEPTH;x++)
-                for(int z=-SprinklerBlockEntity.DEPTH;z<=SprinklerBlockEntity.DEPTH;z++) {
-                    if(y!=0&&(Math.abs(x)>1||Math.abs(z)>1))continue;
+            for(int x=-8;x<=8;x++)
+                for(int z=-8;z<=8;z++) {
+                    if(y!=0&&(Math.abs(x)>SprinklerBlockEntity.RADIUS||Math.abs(z)>SprinklerBlockEntity.RADIUS))continue;
                     if(y==0&&x!=0&&z!=0)continue;
                     cursor.setWithOffset(pos,x,y,z);
                     if(level.hasChunkAt(cursor)&&level.getBlockEntity(cursor) instanceof SprinklerBlockEntity sprinkler&&sprinkler.irrigates(pos)) {
