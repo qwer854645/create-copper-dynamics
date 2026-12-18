@@ -89,6 +89,7 @@ tasks.named('jar', Jar) {
     exclude 'dev/ccd/gametest/**'
     exclude 'dev/ccd/client/ImproveClientValidation*.class'
     exclude 'dev/ccd/client/TankModelValidation*.class'
+    exclude 'dev/ccd/client/FactoryControllerLocalValidation*.class'
     exclude 'dev/ccd/logistics/DeviceMeasurements*.class'
     exclude 'dev/ccd/mixin/PerformanceGameTestPacingMixin*.class'
     exclude 'dev/ccd/mixin/DeviceMeasurementMixin*.class'
