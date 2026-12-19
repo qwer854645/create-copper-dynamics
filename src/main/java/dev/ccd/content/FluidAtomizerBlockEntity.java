@@ -209,6 +209,24 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
             }
         }
     }
+    /** Area application deliberately excludes fan item processing while retaining medium contact effects. */
+    public void applyIrrigatorContact(LivingEntity target,FluidStack fluid){
+        dev.ccd.compat.FluidWorldEffects.applyMist(target,fluid.getFluidType());
+        var selection=chooseProcessing(fluid);
+        if(selection==null||selection.recipe()==null)return;
+        var recipe=selection.recipe();
+        if(!recipe.entityTypes().isEmpty()&&!recipe.entityTypes().contains(BuiltInRegistries.ENTITY_TYPE.getKey(target.getType())))return;
+        String stamp="CCDIrrigatorContact";var data=target.getPersistentData();long now=level.getGameTime();
+        if(data.contains(stamp)&&now-data.getLong(stamp)<recipe.entityInterval())return;
+        data.putLong(stamp,now);
+        for(var effect:recipe.effects())applyEffect(target,effect,.5);
+        if(recipe.damage()>0)target.hurt(level.damageSources().magic(),recipe.damage());
+        if(!recipe.entityScript().isEmpty()){
+            var result=AtomizerScripts.processEntity(recipe.entityScript(),new AtomizerScripts.EntityContext(
+                BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()),target.getUUID(),target.getHealth(),fluid,getSpeed(),worldPosition,level.dimension().location()));
+            if(result!=null){for(var effect:result.effects())applyEffect(target,effect,.5);if(result.damage()>0)target.hurt(level.damageSources().magic(),result.damage());}
+        }
+    }
     public static MobEffectInstance mistPotionEffect(MobEffectInstance effect){
         int duration=effect.isInfiniteDuration()?600:Math.max(1,Math.min(600,effect.getDuration()/4));
         return new MobEffectInstance(effect.getEffect(),duration,Math.min(255,effect.getAmplifier()+1),effect.isAmbient(),effect.isVisible(),effect.showIcon());
@@ -249,7 +267,8 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     private static final class MistAirCurrent extends AirCurrent {
         private final FluidAtomizerBlockEntity owner;
         private MistAirCurrent(FluidAtomizerBlockEntity owner) { super(owner); this.owner = owner; }
-        @Override public FanProcessingType getTypeAt(float offset) {
+          @Override public FanProcessingType getTypeAt(float offset) {
+              if(owner.hasDiffuser())return null;
             var nativeType = super.getTypeAt(offset);
             return nativeType != null ? nativeType : owner.mistActive && offset >= 0 && offset <= maxDistance ? owner.activeType() : null;
         }

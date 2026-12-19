@@ -146,6 +146,8 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
         }
         for(var entity:level.getEntitiesOfClass(LivingEntity.class,coverageBounds())) {
             if(!covered(entity.blockPosition()))continue;
+            if(this instanceof AtomizerDiffuserBlockEntity irrigator&&irrigator.source()!=null)
+                irrigator.source().applyIrrigatorContact(entity,fluid);
             if(water)entity.clearFire();
             if(fluid.getFluid().isSame(net.neoforged.neoforge.common.NeoForgeMod.MILK.get()))entity.removeEffectsCuredBy(net.neoforged.neoforge.common.EffectCures.MILK);
             for(var effect:fluid.getOrDefault(DataComponents.POTION_CONTENTS,PotionContents.EMPTY).getAllEffects()) {

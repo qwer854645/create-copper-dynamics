@@ -48,7 +48,8 @@ public final class AtomizerDiffuserBlockEntity extends SprinklerBlockEntity {
     }
     @Override protected FluidStack sprayFluid(){var source=source();return source==null?FluidStack.EMPTY:source.displayFluid();}
     @Override protected boolean canSpray(){var source=source();return source!=null&&source.getSpeed()!=0&&!source.isOverStressed()
-        &&dev.ccd.CCDFeatures.enabled(source.getBlockState())&&!level.hasNeighborSignal(source.getBlockPos())&&supported(sprayFluid())&&source.payDiffuserFluid();}
+        &&dev.ccd.CCDFeatures.enabled(source.getBlockState())&&!level.hasNeighborSignal(source.getBlockPos())
+        &&(supported(sprayFluid())||dev.ccd.atomizing.AtomizingRules.select(level,sprayFluid())!=null)&&source.payDiffuserFluid();}
     @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip,boolean sneaking){
         var fluid=sprayFluid();if(!fluid.isEmpty())dev.ccd.CCDTooltip.line(tooltip,"ccd.diffuser.range",width(),height(),reach());return !fluid.isEmpty();
     }
