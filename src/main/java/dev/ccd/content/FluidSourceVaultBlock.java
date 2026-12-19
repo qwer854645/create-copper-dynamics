@@ -44,6 +44,8 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
         return transform(state,new com.simibubi.create.content.contraptions.StructureTransform(BlockPos.ZERO,Direction.Axis.Y,Rotation.NONE,mirror));
     }
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context){return FluidSourceVaultShapes.get(state);}
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(BlockState state,BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context){return FluidSourceVaultShapes.get(state);}
     @Override public int getLightBlock(BlockState state,BlockGetter level,BlockPos pos){return 0;}
     @Override public boolean propagatesSkylightDown(BlockState state,BlockGetter level,BlockPos pos){return true;}
     @Override public net.minecraft.world.InteractionResult onSneakWrenched(BlockState state,net.minecraft.world.item.context.UseOnContext context){
