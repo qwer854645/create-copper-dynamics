@@ -276,8 +276,13 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         CCDTooltip.heading(tooltip, "ccd.gui.goggles.atomizer");
         CCDTooltip.line(tooltip, mistActive ? ChatFormatting.AQUA : ChatFormatting.GRAY,
             mistActive ? "ccd.atomizer.active" : "ccd.atomizer.idle");
-        var current=level==null?null:chooseProcessing(tank.getPrimaryHandler().getFluid());
-        CCDTooltip.stat(tooltip,"ccd.atomizer.processing",dev.ccd.compat.ProcessingNames.describe(current).copy().withStyle(ChatFormatting.AQUA));
+        var fluid=tank.getPrimaryHandler().getFluid();
+        var current=level==null?null:chooseProcessing(fluid);
+        if(!fluid.isEmpty()) {
+            var description=hasDiffuser()||current==null||current.type()==null
+                ?dev.ccd.compat.ProcessingNames.describeFluid(fluid):dev.ccd.compat.ProcessingNames.describe(current);
+            CCDTooltip.stat(tooltip,"ccd.atomizer.processing",description.copy().withStyle(ChatFormatting.AQUA));
+        }
         return true;
     }
     private static final class MistAirCurrent extends AirCurrent {

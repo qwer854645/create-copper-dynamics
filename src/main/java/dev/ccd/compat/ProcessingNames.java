@@ -8,6 +8,14 @@ import net.minecraft.resources.ResourceLocation;
 /** Resolve names from the current language; custom recipes can provide recipe.namespace.path. */
 public final class ProcessingNames {
     private ProcessingNames() {}
+    public static Component describeFluid(net.neoforged.neoforge.fluids.FluidStack fluid) {
+        var id=net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid.getFluid());
+        String key="ccd.mod_name."+id.getNamespace();
+        String fallback=net.neoforged.fml.ModList.get().getModContainerById(id.getNamespace())
+            .map(container->container.getModInfo().getDisplayName())
+            .orElse(id.getNamespace().equals("minecraft")?"Minecraft":id.getNamespace());
+        return Component.translatable("ccd.atomizer.processing.name",Component.translatableWithFallback(key,fallback),FluidNames.name(fluid));
+    }
     public static Component describe(AtomizingRules.Selection selection) {
         if(selection==null)return Component.translatable("ccd.atomizer.processing.none");
         var id=ResourceLocation.tryParse(selection.key());
