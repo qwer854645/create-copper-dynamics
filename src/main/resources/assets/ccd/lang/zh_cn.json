@@ -40,7 +40,6 @@
   "ccd.valve.state": "阀门状态：",
   "ccd.valve.route": "当前通路：",
   "block.ccd.fluid_source_vault": "无限流体库",
-  "item.ccd.incomplete_fluid_source_vault": "未完成的无限流体库",
   "ccd.gui.goggles.source_vault": "无限流体库：",
   "ccd.source_vault.fluid": "流体：",
   "ccd.source_vault.fill_label": "充填量：",

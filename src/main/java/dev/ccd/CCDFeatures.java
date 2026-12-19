@@ -108,7 +108,6 @@ public final class CCDFeatures {
     }
     public static String feature(String path) {
         if(path.equals("atomizer_diffuser"))return "fluid_atomizer";
-        if (path.equals("incomplete_fluid_source_vault")) return "fluid_source_vault";
         if (path.startsWith("flowing_")) path = path.substring(8);
         if (path.endsWith("_bucket") && !path.equals("copper_bucket") && !path.equals("brass_bucket"))
             path = path.substring(0, path.length() - 7);
