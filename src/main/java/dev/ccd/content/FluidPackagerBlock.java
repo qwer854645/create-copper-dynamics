@@ -21,7 +21,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public final class FluidPackagerBlock extends PackagerBlock {
-    public FluidPackagerBlock(Properties properties) { super(properties); }
+    public FluidPackagerBlock(Properties properties) { super(properties.isRedstoneConductor((state,level,pos)->false)); }
     @Override public BlockEntityType<? extends PackagerBlockEntity> getBlockEntityType() {
         return CopperDynamics.FLUID_PACKAGER_BE.get();
     }

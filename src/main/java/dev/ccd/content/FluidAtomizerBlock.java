@@ -24,7 +24,7 @@ public final class FluidAtomizerBlock extends EncasedFanBlock {
     public static final MapCodec<FluidAtomizerBlock> CODEC = simpleCodec(FluidAtomizerBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public FluidAtomizerBlock(Properties properties) {
-        super(properties);
+        super(properties.isRedstoneConductor((state,level,pos)->false));
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
     }
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }

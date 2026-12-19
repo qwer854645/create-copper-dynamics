@@ -36,7 +36,7 @@ public final class ThreeWayValveBlock extends DirectionalBlock
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     public ThreeWayValveBlock(Properties properties) {
-        super(properties);
+        super(properties.isRedstoneConductor((state,level,pos)->false));
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.SOUTH).setValue(ROLL, 0)
             .setValue(POWERED, false).setValue(WATERLOGGED, false));
     }

@@ -33,7 +33,7 @@ public final class FluidAccessBlock extends DirectionalBlock implements IBE<Flui
     private final boolean bridge;
     private final MapCodec<FluidAccessBlock> codec;
     public FluidAccessBlock(Properties properties, boolean bridge) {
-        super(properties);
+        super(properties.isRedstoneConductor((state,level,pos)->false));
         this.bridge = bridge;
         codec = simpleCodec(p -> new FluidAccessBlock(p, bridge));
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(POWERED, false)

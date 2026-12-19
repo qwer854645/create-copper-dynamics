@@ -16,7 +16,7 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
     public static final IntegerProperty X=IntegerProperty.create("x",0,2),Y=IntegerProperty.create("y",0,2),Z=IntegerProperty.create("z",0,2);
     public static final net.minecraft.world.level.block.state.properties.DirectionProperty UP=net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
     public static final com.mojang.serialization.MapCodec<FluidSourceVaultBlock> CODEC=simpleCodec(FluidSourceVaultBlock::new);
-    public FluidSourceVaultBlock(Properties properties){super(properties);registerDefaultState(stateDefinition.any().setValue(X,1).setValue(Y,0).setValue(Z,1).setValue(UP,Direction.UP));}
+    public FluidSourceVaultBlock(Properties properties){super(properties.isRedstoneConductor((state,level,pos)->false));registerDefaultState(stateDefinition.any().setValue(X,1).setValue(Y,0).setValue(Z,1).setValue(UP,Direction.UP));}
     @Override protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec(){return CODEC;}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(X,Y,Z,UP);}
     public static BlockPos root(BlockPos pos,BlockState state){return pos.offset(1-state.getValue(X),1-state.getValue(Y),1-state.getValue(Z)).relative(state.getValue(UP).getOpposite());}

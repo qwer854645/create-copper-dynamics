@@ -21,7 +21,7 @@ public final class CopperWaterSupplyBlock extends CopperWaterBasinBlock {
     public static final MapCodec<CopperWaterSupplyBlock> CODEC = simpleCodec(CopperWaterSupplyBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public CopperWaterSupplyBlock(Properties properties) {
-        super(properties);
+        super(properties.isRedstoneConductor((state,level,pos)->false));
         registerDefaultState(defaultBlockState().setValue(POWERED, false));
     }
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }

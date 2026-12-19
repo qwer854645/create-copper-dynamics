@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.Block;
 
 public final class CreativeDeliveryTankBlock extends DirectionalBlock implements IBE<CreativeDeliveryTankBlockEntity>, IWrenchable {
-    public CreativeDeliveryTankBlock(Properties properties){super(properties);registerDefaultState(defaultBlockState().setValue(FACING,net.minecraft.core.Direction.UP));}
+    public CreativeDeliveryTankBlock(Properties properties){super(properties.isRedstoneConductor((state,level,pos)->false));registerDefaultState(defaultBlockState().setValue(FACING,net.minecraft.core.Direction.UP));}
     @Override protected com.mojang.serialization.MapCodec<? extends DirectionalBlock> codec(){return simpleCodec(CreativeDeliveryTankBlock::new);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING);}
     @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context){var connection=PumpPlacement.preferredConnection(context);return defaultBlockState().setValue(FACING,connection==null?context.getClickedFace():connection);}
