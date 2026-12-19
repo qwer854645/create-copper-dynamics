@@ -16,8 +16,8 @@ public final class AtomizerDiffuserBlock extends SprinklerBlock {
     @Override protected boolean directional(){return true;}
     @Override protected MapCodec<? extends DirectionalBlock> codec(){return CODEC;}
     @Override public BlockEntityType<? extends SprinklerBlockEntity> getBlockEntityType(){return CopperDynamics.ATOMIZER_DIFFUSER_BE.get();}
-    @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context){
-        return com.simibubi.create.AllShapes.NOZZLE.get(state.getValue(FACING));
+    @Override protected net.minecraft.world.phys.shapes.VoxelShape baseShape(){
+        return net.minecraft.world.phys.shapes.Shapes.or(box(1,8,1,15,12,15),box(3,12,3,13,14,13),box(2,14,2,14,16,14));
     }
     @Override public boolean canSurvive(BlockState state,LevelReader level,BlockPos pos){
         Direction facing=state.getValue(FACING);

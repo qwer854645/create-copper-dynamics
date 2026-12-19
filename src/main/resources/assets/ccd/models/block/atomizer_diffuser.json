@@ -1,1 +1,69 @@
-{"parent":"create:block/nozzle/block","textures":{"particle":"create:block/copper_underside"}}
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"render_type": "minecraft:cutout_mipped",
+	"textures": {
+		"3": "create:block/portable_fluid_interface",
+		"particle": "create:block/fluid_tank_inner",
+		"copper": "create:block/fluid_tank_inner",
+		"pipe": "create:block/pipes",
+		"nozzle": "create:block/item_drain_top"
+	},
+	"elements": [
+		{
+			"name": "native_top_pipe_rim",
+			"from": [2, 14, 2],
+			"to": [14, 16, 14],
+			"faces": {
+				"north": {"uv": [14.5, 14.5, 15.5, 8.5], "rotation": 90, "texture": "#3"},
+				"east": {"uv": [14.5, 14.5, 15.5, 8.5], "rotation": 90, "texture": "#3"},
+				"south": {"uv": [14.5, 14.5, 15.5, 8.5], "rotation": 90, "texture": "#3"},
+				"west": {"uv": [14.5, 14.5, 15.5, 8.5], "rotation": 90, "texture": "#3"},
+				"up": {"uv": [9, 8.5, 15, 14.5], "texture": "#3"},
+				"down": {"uv": [2, 2, 14, 14], "texture": "#copper"}
+			}
+		},
+		{
+			"name": "distribution_housing",
+			"from": [3, 12, 3],
+			"to": [13, 14, 13],
+			"faces": {
+				"north": {"uv": [10.5, 11, 9.5, 16], "rotation": 90, "texture": "#pipe"},
+				"east": {"uv": [10.5, 11, 9.5, 16], "rotation": 90, "texture": "#pipe"},
+				"south": {"uv": [10.5, 11, 9.5, 16], "rotation": 90, "texture": "#pipe"},
+				"west": {"uv": [10.5, 11, 9.5, 16], "rotation": 90, "texture": "#pipe"},
+				"up": {"uv": [11, 11, 16, 16], "texture": "#pipe"},
+				"down": {"uv": [11, 11, 16, 16], "texture": "#pipe"}
+			}
+		},
+		{
+			"name": "recessed_native_drain_grille",
+			"from": [1, 10, 1],
+			"to": [15, 12, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 1, 0]},
+			"faces": {
+				"north": {"uv": [1, 1, 15, 3], "texture": "#copper"},
+				"east": {"uv": [1, 1, 15, 3], "texture": "#copper"},
+				"south": {"uv": [1, 1, 15, 3], "texture": "#copper"},
+				"west": {"uv": [1, 1, 15, 3], "texture": "#copper"},
+				"up": {"uv": [1, 1, 15, 15], "texture": "#copper"},
+				"down": {"uv": [8.5, 8, 15.5, 15], "texture": "#3"}
+			}
+		},
+		{
+			"name": "recessed_native_drain_grille",
+			"from": [1, 8, 1],
+			"to": [15, 10, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, -1, 0]},
+			"faces": {
+				"north": {"uv": [1, 0, 15, 2], "texture": "#nozzle"},
+				"east": {"uv": [1, 0, 15, 2], "texture": "#nozzle"},
+				"south": {"uv": [1, 0, 15, 2], "texture": "#nozzle"},
+				"west": {"uv": [1, 0, 15, 2], "texture": "#nozzle"},
+				"down": {"uv": [1, 1, 15, 15], "texture": "#nozzle"}
+			}
+		}
+	]
+}

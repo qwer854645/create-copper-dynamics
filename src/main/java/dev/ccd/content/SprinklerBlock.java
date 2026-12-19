@@ -14,6 +14,7 @@ import net.minecraft.world.phys.shapes.*;
 public class SprinklerBlock extends net.minecraft.world.level.block.DirectionalBlock implements IBE<SprinklerBlockEntity>, IWrenchable {
     public static final MapCodec<SprinklerBlock> CODEC = simpleCodec(SprinklerBlock::new);
     private static final VoxelShape SHAPE = Shapes.or(box(1,10.25,1,15,12,15),box(3,12,3,13,14,13),box(3,14,3,13,16,13));
+    protected VoxelShape baseShape(){return SHAPE;}
     public SprinklerBlock(Properties properties) { super(properties);registerDefaultState(defaultBlockState().setValue(FACING,net.minecraft.core.Direction.DOWN)); }
     @Override protected MapCodec<? extends net.minecraft.world.level.block.DirectionalBlock> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING);}
@@ -33,7 +34,7 @@ public class SprinklerBlock extends net.minecraft.world.level.block.DirectionalB
     }
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         var result=Shapes.empty();
-        for(var box:SHAPE.toAabbs()){
+        for(var box:baseShape().toAabbs()){
             var a=orient(new net.minecraft.world.phys.Vec3(box.minX-.5,box.minY-.5,box.minZ-.5),directional()?state.getValue(FACING):net.minecraft.core.Direction.DOWN);
             var b=orient(new net.minecraft.world.phys.Vec3(box.maxX-.5,box.maxY-.5,box.maxZ-.5),directional()?state.getValue(FACING):net.minecraft.core.Direction.DOWN);
             result=Shapes.or(result,Shapes.create(new net.minecraft.world.phys.AABB(a.add(.5,.5,.5),b.add(.5,.5,.5))));
