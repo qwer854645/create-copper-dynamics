@@ -3,11 +3,11 @@
   "pattern": [
     "SBBBPBBBS",
     "BSSSPSSSB",
-    "BS  P  SB",
-    "BS BPB SB",
-    "PPPPTPPPP",
-    "BS BPB SB",
-    "BS  P  SB",
+    "BSPPPPPSB",
+    "BSPTTTPSB",
+    "PPPTTTPPP",
+    "BSPTTTPSB",
+    "BSPPPPPSB",
     "BSSSPSSSB",
     "SBBBPBBBS"
   ],
