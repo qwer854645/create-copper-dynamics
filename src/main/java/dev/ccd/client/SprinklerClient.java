@@ -16,8 +16,5 @@ public final class SprinklerClient {
                     diffuser.coverageBounds()).colored(0x71b9d9).lineWidth(1/32f);
             return;
         }
-        if(!mc.player.getMainHandItem().is(net.neoforged.neoforge.common.Tags.Items.TOOLS_WRENCH))return;
-        net.createmod.catnip.outliner.Outliner.getInstance().showAABB(java.util.List.of("ccd_sprinkler_bounds",p),
-            sprinkler.coverageBounds()).colored(0x71b9d9).lineWidth(1/32f);
     }
 }

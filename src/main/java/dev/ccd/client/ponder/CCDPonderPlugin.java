@@ -19,7 +19,7 @@ public final class CCDPonderPlugin implements PonderPlugin {
         for(String item:new String[]{"cauldron"})
             helper.addTagToComponent(ResourceLocation.withDefaultNamespace(item),id("fluid_arm_targets"));
         group(helper,FLUIDS,
-            "booster_pump","turning_booster_pump","vertical_turning_booster_pump","bidirectional_fluid_pump","redstone_fluid_pump","portable_fluid_pump","buffer_pump","omni_pump","fluid_transmitter","flow_meter","redstone_fluid_valve","three_way_valve","turning_smart_pipe","sprinkler");
+            "booster_pump","turning_booster_pump","vertical_turning_booster_pump","bidirectional_fluid_pump","redstone_fluid_pump","portable_fluid_pump","buffer_pump","omni_pump","fluid_transmitter","flow_meter","redstone_fluid_valve","three_way_valve","turning_smart_pipe");
         group(helper,FLUIDS,
             "smart_fluid_tank","horizontal_smart_fluid_tank","fluid_source_vault","fluid_basin","creative_delivery_fluid_tank","fluid_hatch","smart_fluid_hatch","fluid_access_port","fluid_bridge");
         group(helper,HIGH_LOGISTICS,

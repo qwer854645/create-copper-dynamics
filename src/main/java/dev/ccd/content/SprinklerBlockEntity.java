@@ -22,7 +22,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Continuous area application: fluid costs depend on running time, never on target count. */
-public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public abstract class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
     private static final Map<net.minecraft.world.level.Level,Map<BlockPos,Long>> FERTILIZED=new WeakHashMap<>();
     private static final Map<net.minecraft.world.level.Level,Set<BlockPos>> IRRIGATORS=new WeakHashMap<>();
     public static boolean isIrrigated(net.minecraft.world.level.LevelReader world,BlockPos target){
@@ -38,7 +38,6 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
         return false;
     }
     public static final int CAPACITY=1000, RADIUS=6, DEPTH=8, COST_PER_SECOND=20;
-    private com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour range;
     private final Map<UUID,Integer> entityExposure=new HashMap<>();
     private boolean fluidSync;
     private boolean spraying;
@@ -50,7 +49,6 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
     private int runningTicks;
     private long lastSpray=Long.MIN_VALUE;
     private Direction previousDirection;
-    public SprinklerBlockEntity(BlockPos pos, BlockState state) { super(CopperDynamics.SPRINKLER_BE.get(),pos,state); }
     protected SprinklerBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type,BlockPos pos,BlockState state){super(type,pos,state);}
     protected FluidStack sprayFluid(){return tank.getFluid().copy();}
     protected boolean canSpray(){return !tank.isEmpty();}
@@ -59,15 +57,8 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
     protected net.minecraft.world.phys.Vec3 transverse(double x,double z){
         return direction().getAxis().isVertical()?new net.minecraft.world.phys.Vec3(x,0,z):SprinklerBlock.orient(new net.minecraft.world.phys.Vec3(x,0,z),direction());
     }
-    @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        range=new com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour(
-            Component.translatable("ccd.sprinkler.range"),this,new com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform.Sided(){
-                @Override protected Vec3 getSouthLocation(){return new Vec3(.5,11.25/16d,15.5/16d);}
-                @Override protected boolean isSideActive(BlockState state,Direction side){return side.getAxis().isHorizontal();}
-            }).between(1,8).requiresWrench().withFormatter(value->(value*2+1)+"×"+(value*2+1));
-        range.setValue(RADIUS);behaviours.add(range);
-    }
-    public int radius(){return range==null?RADIUS:range.getValue();}
+    @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
+    public int radius(){return RADIUS;}
     public static boolean supported(FluidStack fluid) {
         return !fluid.isEmpty() && (fluid.getFluid().isSame(Fluids.WATER)
             || fluid.getFluid().isSame(net.neoforged.neoforge.common.NeoForgeMod.MILK.get())
@@ -237,13 +228,6 @@ public class SprinklerBlockEntity extends SmartBlockEntity implements IHaveGoggl
         if(packet)spraying=tag.getBoolean("Spraying");
     }
     @Override public boolean addToGoggleTooltip(List<Component> tooltip,boolean sneaking) {
-        dev.ccd.CCDTooltip.containerContents(tooltip,sneaking,tank);
-        if(sneaking) {
-            dev.ccd.CCDTooltip.stat(tooltip,"ccd.sprinkler.coverage_label",
-                Component.translatable("ccd.sprinkler.coverage",radius()*2+1,radius()*2+1,reach()).withStyle(net.minecraft.ChatFormatting.AQUA));
-            dev.ccd.CCDTooltip.stat(tooltip,"ccd.sprinkler.consumption_label",
-                dev.ccd.CCDTooltip.amount(COST_PER_SECOND).append(Component.translatable("ccd.sprinkler.per_second")));
-        }
-        return true;
+        return false;
     }
 }

@@ -11,12 +11,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.*;
 
-public class SprinklerBlock extends net.minecraft.world.level.block.DirectionalBlock implements IBE<SprinklerBlockEntity>, IWrenchable {
-    public static final MapCodec<SprinklerBlock> CODEC = simpleCodec(SprinklerBlock::new);
+public abstract class SprinklerBlock extends net.minecraft.world.level.block.DirectionalBlock implements IBE<SprinklerBlockEntity>, IWrenchable {
     private static final VoxelShape SHAPE = Shapes.or(box(1,10.25,1,15,12,15),box(3,12,3,13,14,13),box(3,14,3,13,16,13));
     protected VoxelShape baseShape(){return SHAPE;}
     public SprinklerBlock(Properties properties) { super(properties);registerDefaultState(defaultBlockState().setValue(FACING,net.minecraft.core.Direction.DOWN)); }
-    @Override protected MapCodec<? extends net.minecraft.world.level.block.DirectionalBlock> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING);}
     protected boolean directional(){return false;}
     @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context){return defaultBlockState().setValue(FACING,directional()?context.getClickedFace():net.minecraft.core.Direction.DOWN);}
@@ -43,7 +41,7 @@ public class SprinklerBlock extends net.minecraft.world.level.block.DirectionalB
     }
     @Override public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) { return 1; }
     @Override public Class<SprinklerBlockEntity> getBlockEntityClass() { return SprinklerBlockEntity.class; }
-    @Override public BlockEntityType<? extends SprinklerBlockEntity> getBlockEntityType() { return CopperDynamics.SPRINKLER_BE.get(); }
+    @Override public abstract BlockEntityType<? extends SprinklerBlockEntity> getBlockEntityType();
     @Override public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!state.is(next.getBlock())) IBE.onRemove(state,level,pos,next);
         super.onRemove(state,level,pos,next,moving);
