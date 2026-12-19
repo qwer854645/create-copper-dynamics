@@ -30,10 +30,10 @@ final class MachineShapes {
     private static final VoxelShape REDSTONE = boxes(
         2,2,2,14,14,14, 4,4,0,12,12,4, 3,3,0,13,13,2,
         4,4,12,12,12,16, 3,3,14,13,13,16);
-    // Keep the glass volume solid; use a stable stepped envelope for the 18-pixel rotating cog.
+    // Like the native pump, use a square body envelope rather than following rotating gear teeth.
     private static final VoxelShape BUFFER = boxes(
         0,0,0,16,6,16,
-        -1,6,4,17,13,12, 4,6,-1,12,13,17, 1,6,1,15,13,15,
+        0,6,0,16,13,16,
         2,13,2,14,16,14);
     private static final VoxelShape METER_BODY = boxes(
         1.95,2,.95,13.95,14,14.95, 1,0,0,15,2,16,

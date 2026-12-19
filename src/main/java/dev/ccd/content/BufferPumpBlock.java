@@ -64,4 +64,5 @@ public final class BufferPumpBlock extends PumpBlock {
         return super.useItemOn(stack,state,level,pos,player,hand,hit);
     }
     @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context){return MachineShapes.get(state);}
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(BlockState state,net.minecraft.world.level.BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context){return MachineShapes.get(state);}
 }
