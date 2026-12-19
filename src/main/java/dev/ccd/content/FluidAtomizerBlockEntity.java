@@ -44,6 +44,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     private boolean mistActive, paidMist;
     private String processingContext = "";
     private String selectedProcessing="";
+    private final java.util.Map<BlockPos,Integer> fertilizerExposure=new java.util.HashMap<>();
     public String selectedProcessing(){return selectedProcessing;}
     private AtomizingRules.Selection chooseProcessing(FluidStack fluid){
         var options=AtomizingRules.candidates(level,fluid);
@@ -124,6 +125,7 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;
         if (level != null && !level.isClientSide()) prepareMist();
         super.tick();
+        if(level instanceof net.minecraft.server.level.ServerLevel server)fertilizeAirflow(server);
         if (level != null && level.isClientSide() && mistActive && level.getGameTime() % 5 == 0 && airCurrent.maxDistance > .25f) {
             Vec3 offset = Vec3.atLowerCornerOf(getAirflowOriginSide().getNormal());
             Vec3 pos = Vec3.atCenterOf(worldPosition).add(offset.scale(.7));
@@ -164,6 +166,20 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     }
     public static int consumptionAmount(int baseAmount) {
         return (int) Math.min(Integer.MAX_VALUE, Math.ceil(baseAmount * dev.ccd.CCDConfig.ATOMIZER_CONSUMPTION_MULTIPLIER.get()));
+    }
+    private void fertilizeAirflow(net.minecraft.server.level.ServerLevel server){
+        if(hasDiffuser()||!mistActive||!activeFluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get())
+            ||airCurrent.bounds==null||airCurrent.maxDistance<=0){fertilizerExposure.clear();return;}
+        var seen=new java.util.HashSet<BlockPos>();
+        var bounds=airCurrent.bounds;
+        for(var cursor:BlockPos.betweenClosed(BlockPos.containing(bounds.minX,bounds.minY,bounds.minZ),
+            BlockPos.containing(Math.nextDown(bounds.maxX),Math.nextDown(bounds.maxY),Math.nextDown(bounds.maxZ)))){
+            if(!server.hasChunkAt(cursor)||!FertilizerApplication.allowed(server.getBlockState(cursor)))continue;
+            var pos=cursor.immutable();seen.add(pos);
+            int ticks=fertilizerExposure.merge(pos,1,Integer::sum);
+            if(ticks>=200){fertilizerExposure.put(pos,0);FertilizerApplication.apply(server,pos);}
+        }
+        fertilizerExposure.keySet().retainAll(seen);
     }
     public static int consumptionAmount(int baseAmount,FluidStack fluid) {
         if(!fluid.isEmpty()){
