@@ -131,6 +131,10 @@ public final class CopperDynamics {
         () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(ID, "atomizing")));
     public static final DeferredHolder<RecipeSerializer<?>, AtomizingRecipe.Serializer> ATOMIZING_SERIALIZER =
         RECIPE_SERIALIZERS.register("atomizing", AtomizingRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeType<?>,RecipeType<dev.ccd.atomizing.IrrigationRecipe>> IRRIGATION_TYPE=
+        RECIPE_TYPES.register("irrigation",()->RecipeType.simple(ResourceLocation.parse("ccd:irrigation")));
+    public static final DeferredHolder<RecipeSerializer<?>,dev.ccd.atomizing.IrrigationRecipe.Serializer> IRRIGATION_SERIALIZER=
+        RECIPE_SERIALIZERS.register("irrigation",dev.ccd.atomizing.IrrigationRecipe.Serializer::new);
     public static final DeferredHolder<ArmInteractionPointType, FluidArmPoint.Type> FLUID_ARM_POINT =
         ARM_POINTS.register("fluid_arm_point", FluidArmPoint.Type::new);
 

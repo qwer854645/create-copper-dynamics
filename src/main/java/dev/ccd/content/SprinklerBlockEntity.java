@@ -36,6 +36,7 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
     }
     private boolean spraying;
     private final Map<BlockPos,Integer> plantExposure=new HashMap<>();
+    private final Map<BlockPos,Integer> ruleExposure=new HashMap<>();
     private FluidStack previous=FluidStack.EMPTY;
     private int runningTicks;
     private long lastSpray=Long.MIN_VALUE;
@@ -57,7 +58,7 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
     public abstract int layerRadius(int distance);
     public abstract AABB layerBounds(int distance);
     public abstract AABB coverageBounds();
-    private void resetExposure() { runningTicks=0;plantExposure.clear();previous=FluidStack.EMPTY; }
+    private void resetExposure() { runningTicks=0;plantExposure.clear();ruleExposure.clear();previous=FluidStack.EMPTY; }
     private void setSpraying(boolean value) {
         if(spraying==value)return;
         spraying=value;sendData();
@@ -65,6 +66,8 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
     @Override public void tick() {
         super.tick();
         if(level!=null&&level.isClientSide()) {
+            if(spraying&&!sprayFluid().isEmpty())dev.ccd.client.IrrigationSound.tick(level,
+                dev.ccd.compat.SableIrrigation.toWorld(dev.ccd.compat.SableIrrigation.space(level,worldPosition),Vec3.atCenterOf(worldPosition)));
             if(spraying&&!sprayFluid().isEmpty()&&level.getGameTime()%3==0 && reach()>0) {
                 var particle=com.simibubi.create.content.fluids.FluidFX.getFluidParticle(sprayFluid());
                 var space=dev.ccd.compat.SableIrrigation.space(level,worldPosition);
@@ -116,7 +119,9 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
         if(water)irrigators.add(worldPosition);else irrigators.remove(worldPosition);
         boolean fertilizer=fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get());
         if(runningTicks%20==0 || runningTicks==1) {
+            var rules=dev.ccd.atomizing.IrrigationRules.matching(server,fluid);
             var seenPlants=new HashSet<BlockPos>();
+            var seenRuleTargets=new HashSet<BlockPos>();
             var targets=new HashSet<BlockPos>();
             var space=dev.ccd.compat.SableIrrigation.space(level,worldPosition);
             int width=layerRadius(reach());
@@ -131,6 +136,11 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
             for(var pos:targets){
                     if(!level.hasChunkAt(pos)||!coversBlock(pos))continue;
                     var state=level.getBlockState(pos);
+                    if(!rules.isEmpty()) {
+                        seenRuleTargets.add(pos.immutable());
+                        dev.ccd.atomizing.IrrigationRules.apply(server,pos,
+                            ruleExposure.merge(pos.immutable(),runningTicks==1?1:20,Integer::sum),rules);
+                    }
                     if(water) {
                         if(state.getBlock() instanceof FarmBlock && state.getValue(FarmBlock.MOISTURE)!=7)
                             level.setBlockAndUpdate(pos,state.setValue(FarmBlock.MOISTURE,7));
@@ -155,6 +165,7 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
                     }
             }
             plantExposure.keySet().retainAll(seenPlants);
+            ruleExposure.keySet().retainAll(seenRuleTargets);
         }
         var space=dev.ccd.compat.SableIrrigation.space(level,worldPosition);
         for(var entity:level.getEntitiesOfClass(LivingEntity.class,dev.ccd.compat.SableIrrigation.toWorld(space,coverageBounds()))) {
@@ -162,7 +173,7 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
             if(!covered(BlockPos.containing(local)))continue;
             if(this instanceof AtomizerDiffuserBlockEntity irrigator&&irrigator.source()!=null)
                 irrigator.source().applyIrrigatorContact(entity,fluid);
-            if(water)entity.clearFire();
+            if(water)IrrigationWaterEffects.apply(entity);
             if(fluid.getFluid().isSame(net.neoforged.neoforge.common.NeoForgeMod.MILK.get()))entity.removeEffectsCuredBy(net.neoforged.neoforge.common.EffectCures.MILK);
             for(var effect:fluid.getOrDefault(DataComponents.POTION_CONTENTS,PotionContents.EMPTY).getAllEffects()) {
                 if(effect.getEffect().value().isInstantenous()) {

@@ -37,3 +37,4 @@ docs/*
 !docs/fluid-processing-mappings.md
 !docs/default-fluid-processing-mappings.md
 !docs/kubejs-fluid-interactions.md
+!docs/irrigation-recipes.md
