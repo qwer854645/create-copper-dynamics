@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [{"item": "ccd:fluid_source_vault"}],
+  "result": {"id": "ccd:fluid_source_vault", "count": 1},
+  "neoforge:conditions": [{"type": "ccd:content_enabled", "feature": "fluid_source_vault"}]
+}
