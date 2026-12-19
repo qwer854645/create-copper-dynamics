@@ -1,31 +1,24 @@
 {
-  "type": "create:sequenced_assembly",
-  "ingredient": {"item": "ccd:smart_fluid_tank"},
-  "transitional_item": {"id": "ccd:incomplete_fluid_source_vault"},
-  "loops": 50,
-  "sequence": [
-    {
-      "type": "create:deploying",
-      "ingredients": [{"item": "ccd:incomplete_fluid_source_vault"}, {"tag": "c:ingots/brass"}],
-      "results": [{"id": "ccd:incomplete_fluid_source_vault"}]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [{"item": "ccd:incomplete_fluid_source_vault"}, {"item": "create:fluid_pipe"}],
-      "results": [{"id": "ccd:incomplete_fluid_source_vault"}]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [{"item": "ccd:incomplete_fluid_source_vault"}, {"item": "create:sturdy_sheet"}],
-      "results": [{"id": "ccd:incomplete_fluid_source_vault"}]
-    },
-    {
-      "type": "create:pressing",
-      "ingredients": [{"item": "ccd:incomplete_fluid_source_vault"}],
-      "results": [{"id": "ccd:incomplete_fluid_source_vault"}]
-    }
+  "type": "create:mechanical_crafting",
+  "pattern": [
+    "SBBBPBBBS",
+    "BSSSPSSSB",
+    "BS  P  SB",
+    "BS BPB SB",
+    "PPPPTPPPP",
+    "BS BPB SB",
+    "BS  P  SB",
+    "BSSSPSSSB",
+    "SBBBPBBBS"
   ],
-  "results": [{"id": "ccd:fluid_source_vault", "count": 1}],
+  "key": {
+    "S": {"item": "create:sturdy_sheet"},
+    "B": {"tag": "c:ingots/brass"},
+    "P": {"item": "create:fluid_pipe"},
+    "T": {"item": "ccd:smart_fluid_tank"}
+  },
+  "accept_mirrored": false,
+  "result": {"id": "ccd:fluid_source_vault", "count": 1},
   "neoforge:conditions": [
     {"type": "ccd:content_enabled", "feature": "fluid_source_vault"},
     {"type": "ccd:content_enabled", "feature": "smart_fluid_tank"}
