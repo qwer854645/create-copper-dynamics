@@ -155,8 +155,7 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
                             CampfireBlock.dowse(null,level,pos,state);level.setBlockAndUpdate(pos,state.setValue(CampfireBlock.LIT,false));
                         }
                     }
-                    if(fertilizer && (state.getBlock() instanceof CropBlock || state.getBlock() instanceof StemBlock || state.getBlock() instanceof SaplingBlock)
-                        && state.getBlock() instanceof BonemealableBlock plant) {
+                    if(fertilizer && FertilizerApplication.allowed(state)) {
                         seenPlants.add(pos.immutable());
                         int ticks=plantExposure.merge(pos.immutable(),runningTicks==1?1:20,Integer::sum);
                         if(ticks>=100) {
@@ -165,9 +164,8 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
                             chunkData.entrySet().removeIf(entry->level.getGameTime()-entry.getValue()>=100);
                             long last=chunkData.getOrDefault(pos.immutable(),Long.MIN_VALUE);
                             if((last==Long.MIN_VALUE||level.getGameTime()-last>=100)
-                                &&plant.isValidBonemealTarget(level,pos,state)&&plant.isBonemealSuccess(level,level.random,pos,state)) {
+                                &&FertilizerApplication.apply(server,pos)) {
                                 chunkData.put(pos.immutable(),level.getGameTime());
-                                plant.performBonemeal(server,level.random,pos,state);level.levelEvent(1505,pos,0);
                             }
                         }
                     }
