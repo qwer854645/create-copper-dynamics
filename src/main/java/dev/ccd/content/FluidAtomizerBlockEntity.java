@@ -103,7 +103,6 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
         diffuserMedium=fluid.copyWithAmount(1);diffuserPaidUntil=level.getGameTime()+20;
         return true;
     }
-    public void consumeDiffuserFluid(){} // Payment is reserved once per interval by payDiffuserFluid.
     public FluidStack activeFluid() { return activeFluid.copy(); }
     private FanProcessingType activeType() { return level != null && level.isClientSide() ? clientType : active == null ? null : active.type(); }
     public FanProcessingType nativeFallback() {

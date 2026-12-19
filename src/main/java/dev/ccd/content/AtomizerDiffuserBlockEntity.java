@@ -6,13 +6,11 @@ import net.minecraft.core.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 public final class AtomizerDiffuserBlockEntity extends SprinklerBlockEntity {
     public AtomizerDiffuserBlockEntity(BlockPos pos,BlockState state){super(CopperDynamics.ATOMIZER_DIFFUSER_BE.get(),pos,state);}
     @Override public void addBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours){}
     @Override public Direction direction(){return getBlockState().getValue(AtomizerDiffuserBlock.FACING);}
-    @Override protected boolean continuousEntityEffects(){return true;}
     public FluidAtomizerBlockEntity source(){
         return level!=null&&level.hasChunkAt(worldPosition.relative(direction().getOpposite()))
             &&level.getBlockEntity(worldPosition.relative(direction().getOpposite())) instanceof FluidAtomizerBlockEntity source
@@ -48,11 +46,9 @@ public final class AtomizerDiffuserBlockEntity extends SprinklerBlockEntity {
         }
         return true;
     }
-    @Override public IFluidHandler handler(Direction side){return null;}
     @Override protected FluidStack sprayFluid(){var source=source();return source==null?FluidStack.EMPTY:source.displayFluid();}
     @Override protected boolean canSpray(){var source=source();return source!=null&&source.getSpeed()!=0&&!source.isOverStressed()
         &&dev.ccd.CCDFeatures.enabled(source.getBlockState())&&!level.hasNeighborSignal(source.getBlockPos())&&supported(sprayFluid())&&source.payDiffuserFluid();}
-    @Override protected void consumeSpray(){var source=source();if(source!=null)source.consumeDiffuserFluid();}
     @Override public boolean addToGoggleTooltip(java.util.List<net.minecraft.network.chat.Component> tooltip,boolean sneaking){
         var fluid=sprayFluid();if(!fluid.isEmpty())dev.ccd.CCDTooltip.line(tooltip,"ccd.diffuser.range",width(),height(),reach());return !fluid.isEmpty();
     }

@@ -1,9 +1,7 @@
 package dev.ccd.content;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
-import dev.ccd.CopperDynamics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -12,14 +10,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.*;
 
 public abstract class SprinklerBlock extends net.minecraft.world.level.block.DirectionalBlock implements IBE<SprinklerBlockEntity>, IWrenchable {
-    private static final VoxelShape SHAPE = Shapes.or(box(1,10.25,1,15,12,15),box(3,12,3,13,14,13),box(3,14,3,13,16,13));
-    protected VoxelShape baseShape(){return SHAPE;}
+    protected abstract VoxelShape baseShape();
     public SprinklerBlock(Properties properties) { super(properties);registerDefaultState(defaultBlockState().setValue(FACING,net.minecraft.core.Direction.DOWN)); }
     @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING);}
-    protected boolean directional(){return false;}
-    @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context){return defaultBlockState().setValue(FACING,directional()?context.getClickedFace():net.minecraft.core.Direction.DOWN);}
+    @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context){return defaultBlockState().setValue(FACING,context.getClickedFace());}
     @Override public BlockState getRotatedBlockState(BlockState state,net.minecraft.core.Direction side){
-        if(!directional())return state.setValue(FACING,net.minecraft.core.Direction.DOWN);
         var facing=state.getValue(FACING);var axis=side.getAxis()==facing.getAxis()?(facing.getAxis()==net.minecraft.core.Direction.Axis.Y?net.minecraft.core.Direction.Axis.X:net.minecraft.core.Direction.Axis.Y):side.getAxis();
         return state.setValue(FACING,facing.getClockWise(axis));
     }
@@ -33,8 +28,8 @@ public abstract class SprinklerBlock extends net.minecraft.world.level.block.Dir
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         var result=Shapes.empty();
         for(var box:baseShape().toAabbs()){
-            var a=orient(new net.minecraft.world.phys.Vec3(box.minX-.5,box.minY-.5,box.minZ-.5),directional()?state.getValue(FACING):net.minecraft.core.Direction.DOWN);
-            var b=orient(new net.minecraft.world.phys.Vec3(box.maxX-.5,box.maxY-.5,box.maxZ-.5),directional()?state.getValue(FACING):net.minecraft.core.Direction.DOWN);
+            var a=orient(new net.minecraft.world.phys.Vec3(box.minX-.5,box.minY-.5,box.minZ-.5),state.getValue(FACING));
+            var b=orient(new net.minecraft.world.phys.Vec3(box.maxX-.5,box.maxY-.5,box.maxZ-.5),state.getValue(FACING));
             result=Shapes.or(result,Shapes.create(new net.minecraft.world.phys.AABB(a.add(.5,.5,.5),b.add(.5,.5,.5))));
         }
         return result;

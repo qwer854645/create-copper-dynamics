@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class AtomizerDiffuserBlock extends SprinklerBlock {
     public static final MapCodec<AtomizerDiffuserBlock> CODEC=simpleCodec(AtomizerDiffuserBlock::new);
     public AtomizerDiffuserBlock(Properties properties){super(properties);}
-    @Override protected boolean directional(){return true;}
     @Override protected MapCodec<? extends DirectionalBlock> codec(){return CODEC;}
     @Override public BlockEntityType<? extends SprinklerBlockEntity> getBlockEntityType(){return CopperDynamics.ATOMIZER_DIFFUSER_BE.get();}
     @Override protected net.minecraft.world.phys.shapes.VoxelShape baseShape(){
