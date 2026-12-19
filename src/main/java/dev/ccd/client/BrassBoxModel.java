@@ -55,14 +55,9 @@ public final class BrassBoxModel extends BakedModelWrapper<BakedModel> {
             int index = quad.getTintIndex();
             if (index < 0) { quads.add(quad); continue; }
             if(appearance.fluids().isEmpty()) continue;
-            var sprite = minecraft.getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS)
-                .apply(ResourceLocation.fromNamespaceAndPath("ccd", "item/fluid_canister/fluid"));
-            int tint = -1;
-            if (!appearance.fluids().isEmpty()) {
-                var fluid = appearance.fluids().get(index % appearance.fluids().size());
-                sprite = minecraft.getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).apply(fluid.sprite());
-                tint = fluid.tint();
-            }
+            var fluid = appearance.fluids().get(index % appearance.fluids().size());
+            var sprite = minecraft.getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).apply(fluid.sprite());
+            int tint = fluid.tint();
             int[] vertices = quad.getVertices().clone();
             for (int v = 0; v < 4; v++) {
                 var p = BakedQuadHelper.getXYZ(vertices, v);
