@@ -1,4 +1,11 @@
 {
+  "ccd.configuration.atomizerDiffuser": "Atomizing Irrigator",
+  "ccd.configuration.atomizerDiffuser.width": "Maximum Coverage Width",
+  "ccd.configuration.atomizerDiffuser.width.tooltip": "Maximum local coverage width in blocks at full speed. Even values round up to the next odd number; lower speeds scale coverage down.",
+  "ccd.configuration.atomizerDiffuser.height": "Maximum Coverage Height",
+  "ccd.configuration.atomizerDiffuser.height.tooltip": "Maximum local coverage height in blocks at full speed. Even values round up to the next odd number; lower speeds scale coverage down.",
+  "ccd.configuration.atomizerDiffuser.depth": "Maximum Spray Depth",
+  "ccd.configuration.atomizerDiffuser.depth.tooltip": "Maximum forward spray distance in blocks at full speed. Even values round up to the next odd number; lower speeds scale coverage down.",
   "block.ccd.atomizer_diffuser": "Atomizing Irrigator",
   "block.ccd.atomizer_diffuser.tooltip.summary": "Mount on an _Atomizer_ outlet to spread water, fertilizer, potions or milk. Coverage increases with _rotation speed_.",
   "block.ccd.atomizer_diffuser.tooltip.condition1": "When running",

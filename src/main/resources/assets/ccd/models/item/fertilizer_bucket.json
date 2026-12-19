@@ -1,1 +1,4 @@
-{"parent":"neoforge:item/bucket","fluid":"ccd:fertilizer"}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {"layer0": "ccd:item/fertilizer_bucket"}
+}

@@ -20,10 +20,10 @@ public final class CCDConfig {
 
     static {
         var builder = new ModConfigSpec.Builder();
-        builder.push("atomizerDiffuser");
-        DIFFUSER_WIDTH=builder.comment("Maximum local width. Even values round up to the next odd number.").defineInRange("width",15,1,63);
-        DIFFUSER_HEIGHT=builder.comment("Maximum local height. Even values round up to the next odd number.").defineInRange("height",15,1,63);
-        DIFFUSER_DEPTH=builder.comment("Maximum forward depth. Even values round up to the next odd number.").defineInRange("depth",9,1,31);
+        builder.translation("ccd.configuration.atomizerDiffuser").push("atomizerDiffuser");
+        DIFFUSER_WIDTH=builder.comment("Maximum local width. Even values round up to the next odd number.").translation("ccd.configuration.atomizerDiffuser.width").defineInRange("width",15,1,63);
+        DIFFUSER_HEIGHT=builder.comment("Maximum local height. Even values round up to the next odd number.").translation("ccd.configuration.atomizerDiffuser.height").defineInRange("height",15,1,63);
+        DIFFUSER_DEPTH=builder.comment("Maximum forward depth. Even values round up to the next odd number.").translation("ccd.configuration.atomizerDiffuser.depth").defineInRange("depth",9,1,31);
         builder.pop();
         builder.translation("ccd.configuration.boosterPump").push("boosterPump");
         PUMP_STRESS_MULTIPLIER = builder.comment("Stress cost as a multiple of a Mechanical Pump at the same speed.")
