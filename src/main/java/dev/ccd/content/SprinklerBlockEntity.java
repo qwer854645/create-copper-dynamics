@@ -67,12 +67,15 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
         if(level!=null&&level.isClientSide()) {
             if(spraying&&!sprayFluid().isEmpty()&&level.getGameTime()%3==0 && reach()>0) {
                 var particle=com.simibubi.create.content.fluids.FluidFX.getFluidParticle(sprayFluid());
+                var space=dev.ccd.compat.SableIrrigation.space(level,worldPosition);
                 var origin=net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
                 var forward=net.minecraft.world.phys.Vec3.atLowerCornerOf(direction().getNormal());
                 for(int i=0;i<2;i++) {
                     var outlet=origin.add(SprinklerBlock.orient(new net.minecraft.world.phys.Vec3(
                         (level.random.nextDouble()-.5)*.6,.13,(level.random.nextDouble()-.5)*.6),direction()));
                     var velocity=forward.scale(.16);
+                    velocity=dev.ccd.compat.SableIrrigation.toWorld(space,outlet.add(velocity)).subtract(dev.ccd.compat.SableIrrigation.toWorld(space,outlet));
+                    outlet=dev.ccd.compat.SableIrrigation.toWorld(space,outlet);
                     level.addParticle(particle,outlet.x,outlet.y,outlet.z,velocity.x,velocity.y,velocity.z);
                 }
                 for(int i=0;i<10;i++){
@@ -92,6 +95,8 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
                     var target=BlockPos.containing(position);
                     if(!covered(target)||level.getBlockState(target).canOcclude())continue;
                     var velocity=forward.scale(.14).add(lateral.scale(.10/distance));
+                    velocity=dev.ccd.compat.SableIrrigation.toWorld(space,position.add(velocity)).subtract(dev.ccd.compat.SableIrrigation.toWorld(space,position));
+                    position=dev.ccd.compat.SableIrrigation.toWorld(space,position);
                     level.addParticle(particle,position.x,position.y,position.z,velocity.x,velocity.y,velocity.z);
                 }
             }
@@ -112,11 +117,19 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
         boolean fertilizer=fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get());
         if(runningTicks%20==0 || runningTicks==1) {
             var seenPlants=new HashSet<BlockPos>();
+            var targets=new HashSet<BlockPos>();
+            var space=dev.ccd.compat.SableIrrigation.space(level,worldPosition);
             int width=layerRadius(reach());
             for(int x=-width;x<=width;x++)for(int z=-width;z<=width;z++) {
                 for(int distance=1;distance<=reach();distance++) {
-                    var pos=targetAt(distance,x,z);
-                    if(Math.abs(x)>layerRadius(distance)||Math.abs(z)>layerRadius(distance)||!covered(pos))continue;
+                    var local=targetAt(distance,x,z);
+                    if(Math.abs(x)>layerRadius(distance)||Math.abs(z)>layerRadius(distance))continue;
+                    targets.addAll(dev.ccd.compat.SableIrrigation.blocksAt(level,
+                        dev.ccd.compat.SableIrrigation.toWorld(space,Vec3.atCenterOf(local)),space));
+                }
+            }
+            for(var pos:targets){
+                    if(!level.hasChunkAt(pos)||!coversBlock(pos))continue;
                     var state=level.getBlockState(pos);
                     if(water) {
                         if(state.getBlock() instanceof FarmBlock && state.getValue(FarmBlock.MOISTURE)!=7)
@@ -140,12 +153,13 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
                             }
                         }
                     }
-                }
             }
             plantExposure.keySet().retainAll(seenPlants);
         }
-        for(var entity:level.getEntitiesOfClass(LivingEntity.class,coverageBounds())) {
-            if(!covered(entity.blockPosition()))continue;
+        var space=dev.ccd.compat.SableIrrigation.space(level,worldPosition);
+        for(var entity:level.getEntitiesOfClass(LivingEntity.class,dev.ccd.compat.SableIrrigation.toWorld(space,coverageBounds()))) {
+            var local=dev.ccd.compat.SableIrrigation.toLocal(space,entity.position());
+            if(!covered(BlockPos.containing(local)))continue;
             if(this instanceof AtomizerDiffuserBlockEntity irrigator&&irrigator.source()!=null)
                 irrigator.source().applyIrrigatorContact(entity,fluid);
             if(water)entity.clearFire();
@@ -164,10 +178,14 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
         }
     }
     public abstract boolean covered(BlockPos target);
+    public boolean coversBlock(BlockPos target){
+        var space=dev.ccd.compat.SableIrrigation.space(level,worldPosition);
+        return covered(BlockPos.containing(dev.ccd.compat.SableIrrigation.blockInSource(level,target,space)));
+    }
     public boolean irrigates(BlockPos target) {
         return level!=null && dev.ccd.CCDFeatures.enabled(getBlockState()) && !level.hasNeighborSignal(worldPosition)
             && !previous.isEmpty() && previous.getFluid().isSame(Fluids.WATER)
-            && level.getGameTime()-lastSpray<=1 && covered(target);
+            && level.getGameTime()-lastSpray<=1 && coversBlock(target);
     }
     @Override protected void write(CompoundTag tag,HolderLookup.Provider registries,boolean packet) {
         super.write(tag,registries,packet);

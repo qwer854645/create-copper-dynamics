@@ -40,9 +40,15 @@ public final class AtomizerDiffuserBlockEntity extends SprinklerBlockEntity {
         var delta=target.subtract(worldPosition);var d=direction();int distance=delta.getX()*d.getStepX()+delta.getY()*d.getStepY()+delta.getZ()*d.getStepZ();
         if(distance<1||distance>reach()||!layerBounds(distance).contains(Vec3.atCenterOf(target)))return false;
         var start=Vec3.atCenterOf(worldPosition);var end=Vec3.atCenterOf(target);int steps=(int)Math.ceil(start.distanceTo(end)*16);
+        var space=dev.ccd.compat.SableIrrigation.space(level,worldPosition);
+        var endWorld=dev.ccd.compat.SableIrrigation.toWorld(space,end);
+        var endpoints=dev.ccd.compat.SableIrrigation.blocksAt(level,endWorld,space);
         for(int i=1;i<steps;i++){
             var pos=BlockPos.containing(start.lerp(end,i/(double)steps));
             if(!pos.equals(worldPosition)&&!pos.equals(target)&&(!level.hasChunkAt(pos)||level.getBlockState(pos).canOcclude()))return false;
+            if(space!=null)for(var actual:dev.ccd.compat.SableIrrigation.blocksAt(level,
+                dev.ccd.compat.SableIrrigation.toWorld(space,start.lerp(end,i/(double)steps)),space))
+                if(!actual.equals(worldPosition)&&!endpoints.contains(actual)&&level.hasChunkAt(actual)&&level.getBlockState(actual).canOcclude())return false;
         }
         return true;
     }
