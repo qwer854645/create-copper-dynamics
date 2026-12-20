@@ -535,6 +535,7 @@ public final class CopperDynamics {
                 output.accept(COPPER_BUCKET.get());
                 output.accept(BRASS_BUCKET.get());
                 // CCD media, then base Create processing, then addon media grouped by origin.
+                output.accept(dev.ccd.compat.ProcessingMedia.FERTILIZER.bucket.get());
                 output.accept(QUICKSAND_BUCKET.get());
                 output.accept(SLIME_BUCKET.get());
                 for(var medium:dev.ccd.compat.ProcessingMedia.ALL)
@@ -548,7 +549,6 @@ public final class CopperDynamics {
                         if(!medium.id.equals("seething_reagent")&&!medium.id.equals("smoking_fluid")
                             &&dev.ccd.compat.ProcessingMedia.requiredMod(medium.id).equals(mod)&&medium.visible())
                             output.accept(medium.bucket.get());
-                output.accept(dev.ccd.compat.ProcessingMedia.FERTILIZER.bucket.get());
             }).build());
         TABS.register(bus);
         bus.addListener(this::registerCapabilities);
