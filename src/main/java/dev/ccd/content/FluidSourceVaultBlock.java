@@ -103,6 +103,8 @@ public final class FluidSourceVaultBlock extends BaseEntityBlock implements com.
         if(stack.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_WRENCH)
             || stack.copyWithCount(1).getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM)==null)
             return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // Consume container clicks outside creative mode, without falling through to bucket placement.
+        if(!player.isCreative())return net.minecraft.world.ItemInteractionResult.SUCCESS;
         var be=controller(level,pos);if(be==null)return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if(!isFluidPort(pos,state,hit.getDirection()))return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         var inventory=player.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ENTITY);
