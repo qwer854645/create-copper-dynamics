@@ -72,6 +72,12 @@ public final class CopperBucketItem extends Item {
         BlockPos pos = context.getClickedPos();
         // World liquid sources are handled below without requiring a registered filled-bucket item.
         if (player == null || level.getBlockState(pos).getBlock() instanceof LiquidBlock) return InteractionResult.PASS;
+        // The vault owns its creative-only container policy, including this early item hook.
+        if (level.getBlockState(pos).getBlock() instanceof FluidSourceVaultBlock) {
+            var result=level.getBlockState(pos).useItemOn(context.getItemInHand(),level,player,context.getHand(),
+                new BlockHitResult(context.getClickLocation(),context.getClickedFace(),pos,context.isInside()));
+            return result.consumesAction()?InteractionResult.SUCCESS:InteractionResult.FAIL;
+        }
         var target = level.getBlockEntity(pos) instanceof FluidHatchBlockEntity hatch
             ? hatch.interactionHandler(context.getClickedFace())
             : level.getBlockEntity(pos) instanceof FluidAtomizerBlockEntity atomizer ? atomizer.fluidHandler(null)
@@ -88,7 +94,7 @@ public final class CopperBucketItem extends Item {
         FluidActionResult result = insert
             ? FluidUtil.tryEmptyContainer(stack, target, capacity, player, true)
             : FluidUtil.tryFillContainer(stack, target, capacity, player, true);
-        if (!result.isSuccess()) return level.getBlockState(pos).getBlock() instanceof FluidSourceVaultBlock?InteractionResult.PASS:InteractionResult.FAIL;
+        if (!result.isSuccess()) return InteractionResult.FAIL;
         player.setItemInHand(context.getHand(), result.getResult());
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResult.CONSUME;
@@ -131,7 +137,7 @@ public final class CopperBucketItem extends Item {
         BlockPos pos = hit.getBlockPos();
         var state = level.getBlockState(pos);
         // A rejected machine interaction must never turn into pouring beside that machine.
-        if (!(state.getBlock() instanceof LiquidBlock) && !(state.getBlock() instanceof FluidSourceVaultBlock) && level.getCapability(Capabilities.FluidHandler.BLOCK, pos, hit.getDirection()) != null)
+        if (!(state.getBlock() instanceof LiquidBlock) && level.getCapability(Capabilities.FluidHandler.BLOCK, pos, hit.getDirection()) != null)
             return new PlacementTarget(pos, true);
         boolean waterlog = state.getBlock() instanceof LiquidBlockContainer container
             && container.canPlaceLiquid(player, level, pos, state, fluid.getFluid());

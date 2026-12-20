@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Optional Jade default storage bridge; the actual shell capability stays restricted. */
+/** Optional Jade inspection bridge for multiblock shells without their own block entity. */
 @Pseudo
 @Mixin(targets="snownee.jade.util.CommonProxy",remap=false)
 abstract class JadeVaultDisplayMixin {

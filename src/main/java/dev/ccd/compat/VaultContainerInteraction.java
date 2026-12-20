@@ -9,14 +9,14 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-/** Sneaking normally skips block use; handle vault ports before BucketItem places fluid. */
+/** Route container clicks through the vault's creative-only policy, including sneaking. */
 @EventBusSubscriber(modid=CopperDynamics.ID)
 public final class VaultContainerInteraction {
     private VaultContainerInteraction() {}
     @SubscribeEvent
     public static void use(PlayerInteractEvent.RightClickBlock event){
         var level=event.getLevel();var pos=event.getPos();var state=level.getBlockState(pos);
-        if(!(state.getBlock() instanceof FluidSourceVaultBlock)||!event.getEntity().isShiftKeyDown())return;
+        if(!(state.getBlock() instanceof FluidSourceVaultBlock))return;
         var stack=event.getItemStack();
         if(stack.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_WRENCH)
             ||stack.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM)==null)return;

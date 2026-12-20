@@ -6,7 +6,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** Inspection only: never exposes a transfer capability on the vault shell. */
+/** Read-only inspection snapshot of the shared controller, including entity-less shell cells. */
 public final class VaultDisplayStorage {
     private VaultDisplayStorage() {}
     public static IFluidHandler snapshot(Level level,BlockPos pos){
