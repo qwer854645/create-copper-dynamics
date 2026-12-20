@@ -45,7 +45,7 @@ public final class CCDPonderScenes {
         s.world().showSection(volume,Direction.DOWN);s.idle(20);
         for(var direction:java.util.List.of(Direction.NORTH,Direction.SOUTH,Direction.WEST,Direction.EAST))
             s.overlay().showOutline(PonderPalette.GREEN,"port_"+direction,u.select().position(root.relative(direction)),70);
-        say(s,u,root.west(),"Transfer fluids through the four ports along its base");
+        say(s,u,root.west(),"Insert or extract fluids through any exterior face");
         clickFace(s,u,root.west(),Direction.WEST,new ItemStack(Items.WATER_BUCKET));
         for(int i=1;i<=5;i++){vaultLevel(s,root,i*.1f);s.idle(8);}
         say(s,u,root,"Fill it with an eligible fluid to unlock a bottomless supply");

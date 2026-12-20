@@ -646,7 +646,7 @@
   "item.ccd.corrupting_fluid_bucket.tooltip.behaviour1": "施加_凋零_与_虚弱_效果。",
   "ccd.ponder.infinite_vault.header": "建立无限流体供应",
   "ccd.ponder.infinite_vault.text_1": "无限流体库需要 3×3×3 的放置空间",
-  "ccd.ponder.infinite_vault.text_2": "通过底部的四个接口输入或抽取流体",
+  "ccd.ponder.infinite_vault.text_2": "通过任意外表面输入或抽取流体",
   "ccd.ponder.infinite_vault.text_3": "装入允许无限供应的流体，注满后即可无限抽取",
   "ccd.ponder.infinite_vault.text_4": "未注满前，抽取流体会消耗库中的存量",
   "ccd.ponder.infinite_vault.text_5": "注满后，动力泵便可源源不断地从中抽取流体",

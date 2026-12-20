@@ -646,7 +646,7 @@
   "item.ccd.corrupting_fluid_bucket.tooltip.behaviour1": "Applies _Wither_ and _Weakness_.",
   "ccd.ponder.infinite_vault.header": "Establishing a Bottomless Fluid Supply",
   "ccd.ponder.infinite_vault.text_1": "The Infinite Fluid Vault takes up a 3x3x3 space",
-  "ccd.ponder.infinite_vault.text_2": "Transfer fluids through the four ports along its base",
+  "ccd.ponder.infinite_vault.text_2": "Insert or extract fluids through any exterior face",
   "ccd.ponder.infinite_vault.text_3": "Fill it with an eligible fluid to unlock a bottomless supply",
   "ccd.ponder.infinite_vault.text_4": "Before it is full, draining fluid lowers the stored amount",
   "ccd.ponder.infinite_vault.text_5": "Once full, Pumps can draw from it endlessly without depleting it",

@@ -22,9 +22,15 @@ final class FluidSourceVaultShapes {
     private static List<AABB> parts() {
         var boxes = new ArrayList<AABB>();
         // Closed glass volume: retain a solid tank, but inset the broad glass faces from the frame.
-        boxes.add(new AABB(-12,-6,-12,28,22,28));
-        boxes.add(new AABB(-14,-14,-14,30,-6,30));
-        boxes.add(new AABB(-14,22,-14,30,30,30));
+        boxes.add(new AABB(-12,-12,-12,28,28,28));
+        // Top and bottom are now recessed glass surrounded by four frame bars,
+        // rather than solid slabs across the centre of each face.
+        for(int y:new int[]{-14,22}) {
+            boxes.add(new AABB(-14,y,-14,30,y+8,-6));
+            boxes.add(new AABB(-14,y,22,30,y+8,30));
+            boxes.add(new AABB(-14,y,-6,-6,y+8,22));
+            boxes.add(new AABB(22,y,-6,30,y+8,22));
+        }
         for(int x:new int[]{-14,22})for(int z:new int[]{-14,22})
             boxes.add(new AABB(x,-6,z,x+8,22,z+8));
         // Corner reinforcement. Three short arms, rather than a full corner cube.
@@ -34,14 +40,6 @@ final class FluidSourceVaultShapes {
             boxes.add(new AABB(x<0?-10:16,y,z,x<0?0:26,y+6,z+6));
             boxes.add(new AABB(x,y,z<0?-10:16,x+6,y+6,z<0?0:26));
         }
-        boxes.add(new AABB(3,-13,-16,13,-3,-13));
-        boxes.add(new AABB(3,-13,29,13,-3,32));
-        boxes.add(new AABB(-16,-13,3,-13,-3,13));
-        boxes.add(new AABB(29,-13,3,32,-3,13));
-        boxes.add(new AABB(24,-15,1,31,-1,15));
-        boxes.add(new AABB(-15,-15,1,-8,-1,15));
-        boxes.add(new AABB(1,-15,24,15,-1,31));
-        boxes.add(new AABB(1,-15,-15,15,-1,-8));
         return List.copyOf(boxes);
     }
 
