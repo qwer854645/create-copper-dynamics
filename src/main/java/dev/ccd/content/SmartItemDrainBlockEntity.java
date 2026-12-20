@@ -68,8 +68,7 @@ public final class SmartItemDrainBlockEntity extends ItemDrainBlockEntity {
     private boolean handheldExchange;
     public boolean exchange(net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,net.minecraft.world.item.ItemStack stack){
         handheldExchange=true;
-        try{return com.simibubi.create.foundation.fluid.FluidHelper.tryEmptyItemIntoBE(level,player,hand,stack,this)
-            ||com.simibubi.create.foundation.fluid.FluidHelper.tryFillItemFromBE(level,player,hand,stack,this);}
+        try{return com.simibubi.create.foundation.fluid.FluidHelper.tryEmptyItemIntoBE(level,player,hand,stack,this);}
         finally{handheldExchange=false;}
     }
     public com.simibubi.create.foundation.fluid.SmartFluidTank destination(FluidStack fluid){
