@@ -64,6 +64,18 @@
 				"west": {"uv": [1, 0, 15, 2], "texture": "#nozzle"},
 				"down": {"uv": [1, 1, 15, 15], "texture": "#nozzle"}
 			}
+		},
+		{
+			"name": "recessed_native_drain_grille",
+			"from": [1, 10, 1],
+			"to": [15, 8, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 1, 0]},
+			"faces": {
+				"north": {"uv": [1, 2, 15, 0], "texture": "#nozzle"},
+				"east": {"uv": [1, 2, 15, 0], "texture": "#nozzle"},
+				"south": {"uv": [1, 2, 15, 0], "texture": "#nozzle"},
+				"west": {"uv": [1, 2, 15, 0], "texture": "#nozzle"}
+			}
 		}
 	]
 }
