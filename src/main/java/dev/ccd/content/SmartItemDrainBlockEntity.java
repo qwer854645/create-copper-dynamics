@@ -17,7 +17,7 @@ public final class SmartItemDrainBlockEntity extends ItemDrainBlockEntity {
     public static final ThreadLocal<SmartItemDrainBlockEntity> CONTEXT=new ThreadLocal<>();
     private FilteringBehaviour filtering;
     private com.simibubi.create.foundation.fluid.SmartFluidTank processingDestination;
-    public static final int TANKS=3, CAPACITY=1500;
+    public static final int TANKS=3, CAPACITY=2000;
     public com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour storage(){return ((dev.ccd.mixin.ItemDrainAccessor)(Object)this).ccd$internalTank();}
     public SmartItemDrainBlockEntity(BlockPos pos,BlockState state){super(CopperDynamics.SMART_ITEM_DRAIN_BE.get(),pos,state);}
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours){
