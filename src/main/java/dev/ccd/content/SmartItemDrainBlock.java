@@ -10,9 +10,11 @@ public final class SmartItemDrainBlock extends ItemDrainBlock {
     @Override public BlockEntityType<? extends ItemDrainBlockEntity> getBlockEntityType(){return CopperDynamics.SMART_ITEM_DRAIN_BE.get();}
     @Override protected net.minecraft.world.ItemInteractionResult tryExchange(net.minecraft.world.level.Level level,
         net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,net.minecraft.world.item.ItemStack stack,ItemDrainBlockEntity drain){
-        if(drain instanceof SmartItemDrainBlockEntity smart&&smart.filtered()){
-            var result=SmartDrainEmptying.empty(level,stack.copyWithCount(1),true,smart);
-            if(result.getFirst().isEmpty())return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(drain instanceof SmartItemDrainBlockEntity smart){
+            if(!dev.ccd.CCDFeatures.enabled(smart.getBlockState()))return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if(smart.exchange(player,hand,stack))return net.minecraft.world.ItemInteractionResult.SUCCESS;
+            return com.simibubi.create.content.fluids.transfer.GenericItemEmptying.canItemBeEmptied(level,stack)
+                ?net.minecraft.world.ItemInteractionResult.SUCCESS:net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         return super.tryExchange(level,player,hand,stack,drain);
     }

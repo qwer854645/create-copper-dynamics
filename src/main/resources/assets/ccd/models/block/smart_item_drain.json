@@ -2,6 +2,7 @@
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
+	"render_type": "minecraft:cutout_mipped",
 	"textures": {
 		"0": "ccd:block/aaa/item_drain_side",
 		"1": "ccd:block/aaa/item_drain_top",

@@ -599,7 +599,7 @@ public final class CopperDynamics {
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,SMART_ITEM_DRAIN_BE.get(),(be,side)->CCDFeatures.enabled(be.getBlockState())&&side!=net.minecraft.core.Direction.UP?((dev.ccd.mixin.ItemDrainAccessor)(Object)be).ccd$internalTank().getCapability():null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,SMART_ITEM_DRAIN_BE.get(),(be,side)->CCDFeatures.enabled(be.getBlockState())&&side!=net.minecraft.core.Direction.UP?be.exposedFluids():null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,SMART_ITEM_DRAIN_BE.get(),(be,side)->CCDFeatures.enabled(be.getBlockState())&&side!=null&&side.getAxis().isHorizontal()?((dev.ccd.mixin.ItemDrainAccessor)(Object)be).ccd$itemHandlers().get(side):null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FLUID_BASIN_BE.get(),
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.items() : null);

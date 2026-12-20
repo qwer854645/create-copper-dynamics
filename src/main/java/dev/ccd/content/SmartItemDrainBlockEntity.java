@@ -28,7 +28,8 @@ public final class SmartItemDrainBlockEntity extends ItemDrainBlockEntity {
             .allowExtraction().forbidInsertion();
         ((dev.ccd.mixin.ItemDrainAccessor)(Object)this).ccd$internalTank(replacement);behaviours.add(replacement);
         behaviours.add(filtering=new FilteringBehaviour(this,new ValueBoxTransform.Sided(){
-            @Override protected Vec3 getSouthLocation(){return new Vec3(.5,6.5/16d,16.01/16d);}
+            // Native value-box rendering offsets flat items outward; inset its anchor to keep the icon flush.
+            @Override protected Vec3 getSouthLocation(){return new Vec3(.5,6.5/16d,15.5/16d);}
             @Override protected boolean isSideActive(BlockState state,Direction side){return side.getAxis().isHorizontal();}
             @Override public float getScale(){return .375f;}
         }).forFluids());
@@ -41,8 +42,35 @@ public final class SmartItemDrainBlockEntity extends ItemDrainBlockEntity {
     public boolean filtered(){return !filtering.getFilter().isEmpty();}
     @Override protected void read(net.minecraft.nbt.CompoundTag tag,net.minecraft.core.HolderLookup.Provider registries,boolean packet){
         // Native tank lists restore by index; clear extra slots when loading an older single-slot save.
-        for(var segment:storage().getTanks())((dev.ccd.mixin.DrainTankSegmentAccessor)(Object)segment).ccd$tank().setFluid(FluidStack.EMPTY);
+        var probe=new net.minecraft.nbt.CompoundTag();storage().write(probe,registries,false);
+        for(var key:probe.getAllKeys())if(probe.get(key) instanceof net.minecraft.nbt.ListTag){
+            int savedCount=tag.getList(key,10).size();
+            for(int i=savedCount;i<storage().getTanks().length;i++)
+                ((dev.ccd.mixin.DrainTankSegmentAccessor)(Object)storage().getTanks()[i]).ccd$tank().setFluid(FluidStack.EMPTY);
+        }
         super.read(tag,registries,packet);
+    }
+    public net.neoforged.neoforge.fluids.capability.IFluidHandler exposedFluids(){
+        return new net.neoforged.neoforge.fluids.capability.IFluidHandler(){
+            private net.neoforged.neoforge.fluids.capability.IFluidHandler delegate(){return storage().getCapability();}
+            @Override public int getTanks(){return delegate().getTanks();}
+            @Override public FluidStack getFluidInTank(int tank){return delegate().getFluidInTank(tank);}
+            @Override public int getTankCapacity(int tank){return delegate().getTankCapacity(tank);}
+            @Override public boolean isFluidValid(int tank,FluidStack fluid){return delegate().isFluidValid(tank,fluid);}
+            @Override public int fill(FluidStack fluid,FluidAction action){
+                if(!handheldExchange||!accepts(fluid))return 0;
+                return destination(fluid).fill(fluid,action);
+            }
+            @Override public FluidStack drain(FluidStack fluid,FluidAction action){return delegate().drain(fluid,action);}
+            @Override public FluidStack drain(int amount,FluidAction action){return delegate().drain(amount,action);}
+        };
+    }
+    private boolean handheldExchange;
+    public boolean exchange(net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand,net.minecraft.world.item.ItemStack stack){
+        handheldExchange=true;
+        try{return com.simibubi.create.foundation.fluid.FluidHelper.tryEmptyItemIntoBE(level,player,hand,stack,this)
+            ||com.simibubi.create.foundation.fluid.FluidHelper.tryFillItemFromBE(level,player,hand,stack,this);}
+        finally{handheldExchange=false;}
     }
     public com.simibubi.create.foundation.fluid.SmartFluidTank destination(FluidStack fluid){
         com.simibubi.create.foundation.fluid.SmartFluidTank empty=null;
