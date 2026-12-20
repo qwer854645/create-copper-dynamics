@@ -74,7 +74,8 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
                 var space=dev.ccd.compat.SableIrrigation.space(level,worldPosition);
                 var origin=net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
                 var forward=net.minecraft.world.phys.Vec3.atLowerCornerOf(direction().getNormal());
-                for(int i=0;i<2;i++) {
+                // Keep a visible central jet without letting outlet particles dominate the volume.
+                for(int i=0;i<1;i++) {
                     var outlet=origin.add(SprinklerBlock.orient(new net.minecraft.world.phys.Vec3(
                         (level.random.nextDouble()-.5)*.6,.13,(level.random.nextDouble()-.5)*.6),direction()));
                     var velocity=forward.scale(.16);
@@ -82,14 +83,14 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
                     outlet=dev.ccd.compat.SableIrrigation.toWorld(space,outlet);
                     level.addParticle(particle,outlet.x,outlet.y,outlet.z,velocity.x,velocity.y,velocity.z);
                 }
-                for(int i=0;i<10;i++){
+                for(int i=0;i<14;i++){
                     // Populate every layer, rather than relying on short-lived droplets to reach
                     // the far edge. Their outward motion makes the expanding footprint visible.
                     int distance=1+level.random.nextInt(reach());
                     double spread=layerRadius(distance)+.45;
                     double x=(level.random.nextDouble()*2-1)*spread;
                     double z=(level.random.nextDouble()*2-1)*spread;
-                    if(i%3==0) {
+                    if(i%5==0) {
                         if(level.random.nextBoolean())x=Math.copySign(spread,x);
                         else z=Math.copySign(spread,z);
                     }
