@@ -227,8 +227,38 @@ public final class FluidAtomizerBlockEntity extends EncasedFanBlockEntity {
     }
     /** Area application deliberately excludes fan item processing while retaining medium contact effects. */
     public void applyIrrigatorContact(LivingEntity target,FluidStack fluid){
+        if(level==null||level.isClientSide()||fluid.isEmpty()||!target.isAlive()||target.isSpectator()
+            ||target instanceof net.minecraft.world.entity.player.Player player&&player.isCreative())return;
         dev.ccd.compat.FluidWorldEffects.applyMist(target,fluid.getFluidType());
         var selection=chooseProcessing(fluid);
+        if((selection==null||selection.type()==null)&&dev.ccd.CCDFluids.isPowderSnow(fluid.getFluid())){
+            // Powder snow remains useful without an optional freezing fan addon. Do not fake
+            // submersion or powder-snow collision; retain vanilla freezing immunity and damage tags.
+            String key="CCDIrrigatorPowderSnow";var data=target.getPersistentData();long now=level.getGameTime();
+            if(!data.contains(key)||data.getLong(key)!=now){
+                data.putLong(key,now);target.clearFire();
+                if(target.canFreeze()){
+                    target.setTicksFrozen(Math.min(target.getTicksRequiredToFreeze(),target.getTicksFrozen()+3));
+                    String damage=key+"/damage";
+                    if(target.isFullyFrozen()&&(!data.contains(damage)||now-data.getLong(damage)>=40)){
+                        data.putLong(damage,now);
+                        target.hurt(target.damageSources().freeze(),target.getType().is(net.minecraft.tags.EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)?5:1);
+                    }
+                }
+            }
+        }
+        if(selection!=null&&selection.type()!=null&&target.isAlive()&&!target.isSpectator()
+            &&!(target instanceof net.minecraft.world.entity.player.Player player&&player.isCreative())){
+            // getTypeAt stays null with an irrigator: invoke only the native entity callback,
+            // never the item/transported-stack processing path. Addons retain their own reactions.
+            var type=selection.type();
+            String key="CCDIrrigatorNativeContact/"+CreateBuiltInRegistries.FAN_PROCESSING_TYPE.getKey(type);
+            var data=target.getPersistentData();long now=level.getGameTime();
+            if(!data.contains(key)||data.getLong(key)!=now){
+                data.putLong(key,now);
+                AtomizerProcessing.withSource(this,()->type.affectEntity(target,level));
+            }
+        }
         if(selection==null||selection.recipe()==null)return;
         var recipe=selection.recipe();
         if(!recipe.entityTypes().isEmpty()&&!recipe.entityTypes().contains(BuiltInRegistries.ENTITY_TYPE.getKey(target.getType())))return;

@@ -49,6 +49,7 @@ public abstract class SprinklerBlockEntity extends SmartBlockEntity implements I
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours) {}
     public static boolean supported(FluidStack fluid) {
         return !fluid.isEmpty() && (fluid.getFluid().isSame(Fluids.WATER)
+            || dev.ccd.CCDFluids.isPowderSnow(fluid.getFluid())
             || fluid.getFluid().isSame(net.neoforged.neoforge.common.NeoForgeMod.MILK.get())
             || fluid.has(DataComponents.POTION_CONTENTS)
             || fluid.getFluid().isSame(dev.ccd.compat.ProcessingMedia.FERTILIZER.source.get()));
