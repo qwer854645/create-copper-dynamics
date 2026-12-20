@@ -72,12 +72,6 @@ public final class CopperBucketItem extends Item {
         BlockPos pos = context.getClickedPos();
         // World liquid sources are handled below without requiring a registered filled-bucket item.
         if (player == null || level.getBlockState(pos).getBlock() instanceof LiquidBlock) return InteractionResult.PASS;
-        // The vault owns its creative-only container policy, including this early item hook.
-        if (level.getBlockState(pos).getBlock() instanceof FluidSourceVaultBlock) {
-            var result=level.getBlockState(pos).useItemOn(context.getItemInHand(),level,player,context.getHand(),
-                new BlockHitResult(context.getClickLocation(),context.getClickedFace(),pos,context.isInside()));
-            return result.consumesAction()?InteractionResult.SUCCESS:InteractionResult.FAIL;
-        }
         var target = level.getBlockEntity(pos) instanceof FluidHatchBlockEntity hatch
             ? hatch.interactionHandler(context.getClickedFace())
             : level.getBlockEntity(pos) instanceof FluidAtomizerBlockEntity atomizer ? atomizer.fluidHandler(null)

@@ -9,7 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-/** Route container clicks through the vault's creative-only policy, including sneaking. */
+/** Route container clicks through the shared controller, including sneaking. */
 @EventBusSubscriber(modid=CopperDynamics.ID)
 public final class VaultContainerInteraction {
     private VaultContainerInteraction() {}
