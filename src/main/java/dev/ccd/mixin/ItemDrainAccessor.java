@@ -9,5 +9,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(ItemDrainBlockEntity.class)
 public interface ItemDrainAccessor {
     @Accessor("internalTank") SmartFluidTankBehaviour ccd$internalTank();
+    @Accessor("internalTank") void ccd$internalTank(SmartFluidTankBehaviour tank);
     @Accessor("itemHandlers") java.util.Map<Direction,com.simibubi.create.content.fluids.drain.ItemDrainItemHandler> ccd$itemHandlers();
 }

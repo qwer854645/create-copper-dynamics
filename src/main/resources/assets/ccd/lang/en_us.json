@@ -1,6 +1,6 @@
 {
   "block.ccd.smart_item_drain": "Smart Item Drain",
-  "block.ccd.smart_item_drain.tooltip.summary": "An Item Drain filtered by its _fluid output_. Non-matching items pass through without draining.",
+  "block.ccd.smart_item_drain.tooltip.summary": "An Item Drain filtered by its _fluid output_, with _three 1500 mB tanks_. Items pass through if unmatched or their fluid cannot fit in full.",
   "ccd.configuration.content.smart_item_drain": "Smart Item Drain",
   "ccd.configuration.content.smart_item_drain.tooltip": "Enable the output-fluid-filtered Item Drain. Requires restart.",
   "ccd.configuration.atomizerDiffuser": "Atomizing Irrigator",

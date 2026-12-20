@@ -16,9 +16,17 @@ import net.neoforged.neoforge.fluids.FluidStack;
 public final class SmartItemDrainBlockEntity extends ItemDrainBlockEntity {
     public static final ThreadLocal<SmartItemDrainBlockEntity> CONTEXT=new ThreadLocal<>();
     private FilteringBehaviour filtering;
+    private com.simibubi.create.foundation.fluid.SmartFluidTank processingDestination;
+    public static final int TANKS=3, CAPACITY=1500;
+    public com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour storage(){return ((dev.ccd.mixin.ItemDrainAccessor)(Object)this).ccd$internalTank();}
     public SmartItemDrainBlockEntity(BlockPos pos,BlockState state){super(CopperDynamics.SMART_ITEM_DRAIN_BE.get(),pos,state);}
     @Override public void addBehaviours(List<BlockEntityBehaviour> behaviours){
         super.addBehaviours(behaviours);
+        var old=storage();behaviours.remove(old);
+        var replacement=new com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour(
+            com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour.TYPE,this,TANKS,CAPACITY,false)
+            .allowExtraction().forbidInsertion();
+        ((dev.ccd.mixin.ItemDrainAccessor)(Object)this).ccd$internalTank(replacement);behaviours.add(replacement);
         behaviours.add(filtering=new FilteringBehaviour(this,new ValueBoxTransform.Sided(){
             @Override protected Vec3 getSouthLocation(){return new Vec3(.5,6.5/16d,16.01/16d);}
             @Override protected boolean isSideActive(BlockState state,Direction side){return side.getAxis().isHorizontal();}
@@ -27,10 +35,34 @@ public final class SmartItemDrainBlockEntity extends ItemDrainBlockEntity {
     }
     public boolean accepts(FluidStack fluid){
         var previous=CONTEXT.get();CONTEXT.remove();
-        try{return !fluid.isEmpty()&&filtering.test(fluid);}
+        try{return !fluid.isEmpty()&&filtering.test(fluid)&&destination(fluid)!=null;}
         finally{if(previous!=null)CONTEXT.set(previous);}
     }
     public boolean filtered(){return !filtering.getFilter().isEmpty();}
+    @Override protected void read(net.minecraft.nbt.CompoundTag tag,net.minecraft.core.HolderLookup.Provider registries,boolean packet){
+        // Native tank lists restore by index; clear extra slots when loading an older single-slot save.
+        for(var segment:storage().getTanks())((dev.ccd.mixin.DrainTankSegmentAccessor)(Object)segment).ccd$tank().setFluid(FluidStack.EMPTY);
+        super.read(tag,registries,packet);
+    }
+    public com.simibubi.create.foundation.fluid.SmartFluidTank destination(FluidStack fluid){
+        com.simibubi.create.foundation.fluid.SmartFluidTank empty=null;
+        for(var segment:storage().getTanks()){
+            var tank=((dev.ccd.mixin.DrainTankSegmentAccessor)(Object)segment).ccd$tank();
+            if(tank.isEmpty()){if(empty==null&&fluid.getAmount()<=tank.getCapacity())empty=tank;}
+            else if(FluidStack.isSameFluidSameComponents(tank.getFluid(),fluid))
+                return tank.getCapacity()-tank.getFluidAmount()>=fluid.getAmount()?tank:null;
+        }
+        return empty;
+    }
+    public com.simibubi.create.foundation.fluid.SmartFluidTank processingTank(){
+        return processingDestination==null?storage().getPrimaryHandler():processingDestination;
+    }
+    @Override protected boolean continueProcessing(){
+        var fluid=SmartDrainEmptying.empty(level,getHeldItemStack(),true,this).getFirst();
+        if(processingTicks>=5&&fluid.isEmpty())return false;
+        processingDestination=fluid.isEmpty()?null:destination(fluid);
+        try{return super.continueProcessing();}finally{processingDestination=null;}
+    }
     @Override public void tick(){
         if(!dev.ccd.CCDFeatures.enabled(getBlockState()))return;
         var previous=CONTEXT.get();CONTEXT.set(this);
