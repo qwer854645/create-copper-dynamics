@@ -1,4 +1,8 @@
 {
+  "block.ccd.smart_item_drain": "智能分液池",
+  "block.ccd.smart_item_drain.tooltip.summary": "按_排出流体_过滤的分液池，不匹配的物品会直接通过。",
+  "ccd.configuration.content.smart_item_drain": "智能分液池",
+  "ccd.configuration.content.smart_item_drain.tooltip": "启用按产出流体过滤的分液池。重启后生效。",
   "ccd.configuration.atomizerDiffuser": "雾化灌溉器",
   "ccd.configuration.atomizerDiffuser.width": "最大覆盖宽度",
   "ccd.configuration.atomizerDiffuser.width.tooltip": "满速时相对于喷口的最大覆盖宽度，单位为格。偶数自动加一；低转速时按比例缩小。",

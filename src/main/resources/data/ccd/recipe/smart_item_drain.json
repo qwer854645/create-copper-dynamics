@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" B ","TDT"," S "],"key":{"B":{"item":"create:brass_sheet"},"T":{"item":"create:electron_tube"},"D":{"item":"create:item_drain"},"S":{"item":"create:sturdy_sheet"}},"result":{"id":"ccd:smart_item_drain","count":1},"neoforge:conditions":[{"type":"ccd:content_enabled","feature":"smart_item_drain"}]}

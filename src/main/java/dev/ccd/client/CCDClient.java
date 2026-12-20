@@ -93,6 +93,7 @@ public final class CCDClient {
         event.registerBlockEntityRenderer(CopperDynamics.FLUID_ARM_BE.get(), FluidArmRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.SMART_FLUID_HATCH_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.TURNING_SMART_PIPE_BE.get(), SmartBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(CopperDynamics.SMART_ITEM_DRAIN_BE.get(), com.simibubi.create.content.fluids.drain.ItemDrainRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.ATOMIZER_DIFFUSER_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.SMART_FLUID_TANK_BE.get(), SmartFluidTankRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.HORIZONTAL_SMART_TANK_BE.get(), SmartFluidTankRenderer::new);

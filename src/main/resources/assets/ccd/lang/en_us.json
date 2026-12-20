@@ -1,4 +1,8 @@
 {
+  "block.ccd.smart_item_drain": "Smart Item Drain",
+  "block.ccd.smart_item_drain.tooltip.summary": "An Item Drain filtered by its _fluid output_. Non-matching items pass through without draining.",
+  "ccd.configuration.content.smart_item_drain": "Smart Item Drain",
+  "ccd.configuration.content.smart_item_drain.tooltip": "Enable the output-fluid-filtered Item Drain. Requires restart.",
   "ccd.configuration.atomizerDiffuser": "Atomizing Irrigator",
   "ccd.configuration.atomizerDiffuser.width": "Maximum Coverage Width",
   "ccd.configuration.atomizerDiffuser.width.tooltip": "Maximum local coverage width in blocks at full speed. Even values round up to the next odd number; lower speeds scale coverage down.",

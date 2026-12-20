@@ -175,6 +175,11 @@ public final class CopperDynamics {
             .mapColor(MapColor.COLOR_ORANGE).strength(1.0F).noOcclusion()));
     public static final DeferredHolder<Item, FactoryPanelBlockItem> FLUID_GAUGE_ITEM =
         ITEMS.register("fluid_gauge", () -> new FactoryPanelBlockItem(FLUID_GAUGE.get(), new Item.Properties()));
+    public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.SmartItemDrainBlock> SMART_ITEM_DRAIN=
+        BLOCKS.register("smart_item_drain",()->new dev.ccd.content.SmartItemDrainBlock(BlockBehaviour.Properties.ofFullCopy(AllBlocks.ITEM_DRAIN.get())));
+    public static final DeferredHolder<Item,BlockItem> SMART_ITEM_DRAIN_ITEM=ITEMS.register("smart_item_drain",()->new BlockItem(SMART_ITEM_DRAIN.get(),new Item.Properties()));
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<dev.ccd.content.SmartItemDrainBlockEntity>> SMART_ITEM_DRAIN_BE=
+        BLOCK_ENTITIES.register("smart_item_drain",()->BlockEntityType.Builder.of(dev.ccd.content.SmartItemDrainBlockEntity::new,SMART_ITEM_DRAIN.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.Block,dev.ccd.content.AtomizerDiffuserBlock> ATOMIZER_DIFFUSER=
         BLOCKS.register("atomizer_diffuser",()->new dev.ccd.content.AtomizerDiffuserBlock(BlockBehaviour.Properties.of().strength(1.5f).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion()));
     public static final DeferredHolder<Item,BlockItem> ATOMIZER_DIFFUSER_ITEM=ITEMS.register("atomizer_diffuser",()->new BlockItem(ATOMIZER_DIFFUSER.get(),new Item.Properties()));
@@ -509,6 +514,7 @@ public final class CopperDynamics {
                 output.accept(FLUID_ATOMIZER_ITEM.get());
                 output.accept(ATOMIZER_DIFFUSER_ITEM.get());
                 output.accept(FLUID_BASIN_ITEM.get());
+                output.accept(SMART_ITEM_DRAIN_ITEM.get());
                 output.accept(COPPER_WATER_BASIN_ITEM.get());
                 output.accept(WIRE_MESH_LAVA_CAGE_ITEM.get());
                 output.accept(FLUID_SOURCE_VAULT_ITEM.get());
@@ -593,6 +599,8 @@ public final class CopperDynamics {
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,SMART_ITEM_DRAIN_BE.get(),(be,side)->CCDFeatures.enabled(be.getBlockState())&&side!=net.minecraft.core.Direction.UP?((dev.ccd.mixin.ItemDrainAccessor)(Object)be).ccd$internalTank().getCapability():null);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,SMART_ITEM_DRAIN_BE.get(),(be,side)->CCDFeatures.enabled(be.getBlockState())&&side!=null&&side.getAxis().isHorizontal()?((dev.ccd.mixin.ItemDrainAccessor)(Object)be).ccd$itemHandlers().get(side):null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FLUID_BASIN_BE.get(),
             (be, side) -> dev.ccd.CCDFeatures.enabled(be.getBlockState()) ? be.items() : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLUID_BASIN_BE.get(),

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "ccd:smart_item_drain",
     "ccd:atomizer_diffuser",
     "ccd:turning_smart_pipe",
     "ccd:fluid_packager",
