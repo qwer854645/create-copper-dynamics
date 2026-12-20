@@ -28,8 +28,8 @@ public final class SmartItemDrainBlockEntity extends ItemDrainBlockEntity {
             .allowExtraction().forbidInsertion();
         ((dev.ccd.mixin.ItemDrainAccessor)(Object)this).ccd$internalTank(replacement);behaviours.add(replacement);
         behaviours.add(filtering=new FilteringBehaviour(this,new ValueBoxTransform.Sided(){
-            // Native value-box rendering offsets flat items outward; inset its anchor to keep the icon flush.
-            @Override protected Vec3 getSouthLocation(){return new Vec3(.5,6.5/16d,15.5/16d);}
+            // Keep the native hover outline outside the casing, not inside its opaque face.
+            @Override protected Vec3 getSouthLocation(){return new Vec3(.5,6.5/16d,16.01/16d);}
             @Override protected boolean isSideActive(BlockState state,Direction side){return side.getAxis().isHorizontal();}
             @Override public float getScale(){return .375f;}
         }).forFluids());
