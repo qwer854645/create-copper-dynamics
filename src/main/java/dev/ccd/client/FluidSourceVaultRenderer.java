@@ -35,8 +35,8 @@ public final class FluidSourceVaultRenderer implements BlockEntityRenderer<Fluid
             default->{}
         }
         pose.translate(-.5,-.5,-.5);
-        // Model interior: glass at -12/28 and floor/ceiling at -6/22 pixels.
-        float bottom=-5.99f/16,top=bottom+(27.98f/16)*fill;
+        // All six glass faces are recessed to -12/28 pixels in the revised model.
+        float bottom=-11.99f/16,top=bottom+(39.98f/16)*fill;
         NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fluid,
             -11.99f/16,bottom,-11.99f/16,27.99f/16,top,27.99f/16,
             buffers,pose,light,false,true);
