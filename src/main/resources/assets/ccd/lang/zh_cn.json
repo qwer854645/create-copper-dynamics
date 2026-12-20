@@ -11,7 +11,7 @@
   "ccd.diffuser.range": "喷洒范围：%s×%s×%s",
   "fluid_type.ccd.fertilizer": "营养液",
   "item.ccd.fertilizer_bucket": "营养液桶",
-  "item.ccd.fertilizer_bucket.tooltip.summary": "用于_雾化器_或_雾化灌溉器_的施肥介质。普通雾化气流持续覆盖约 _10 秒_，灌溉器约 _5 秒_，尝试一次_原生骨粉施肥_，排除草地和苔藓。不收割、不补种。",
+  "item.ccd.fertilizer_bucket.tooltip.summary": "用于_雾化器_或_雾化灌溉器_的施肥介质，能对被气流覆盖的作物施加_骨粉效果_。",
   "block.ccd.turning_smart_pipe": "转向智能管道",
   "ccd.configuration.content.turning_smart_pipe": "转向智能管道",
   "ccd.configuration.content.turning_smart_pipe.tooltip": "启用带流体过滤的直角管道。重启游戏或服务器后生效。",

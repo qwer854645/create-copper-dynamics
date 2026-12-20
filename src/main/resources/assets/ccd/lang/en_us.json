@@ -11,7 +11,7 @@
   "ccd.diffuser.range": "Spray coverage: %s×%s×%s",
   "fluid_type.ccd.fertilizer": "Nutrient Solution",
   "item.ccd.fertilizer_bucket": "Nutrient Solution Bucket",
-  "item.ccd.fertilizer_bucket.tooltip.summary": "Fertilizes supported plants through an _Atomizer_ or _Atomizing Irrigator_. Continuous exposure attempts _native bone meal application_ about every _10 seconds_ with normal airflow, or _5 seconds_ with an irrigator. Excludes grass and moss. Does not harvest or replant.",
+  "item.ccd.fertilizer_bucket.tooltip.summary": "A fertilizing fluid for the _Atomizer_ or _Atomizing Irrigator_, applying _bone meal effects_ to crops covered by the airflow.",
   "block.ccd.turning_smart_pipe": "Turning Smart Fluid Pipe",
   "ccd.configuration.content.turning_smart_pipe": "Turning Smart Fluid Pipe",
   "ccd.configuration.content.turning_smart_pipe.tooltip": "Enable the filtered right-angle pipe. Restart the game or server after editing.",
