@@ -589,7 +589,7 @@
   "item.ccd.quicksand_bucket.tooltip.behaviour1": "Use with a Fan or Atomizer; also supports compatible _sanding_ addons.",
   "item.ccd.quicksand_bucket.tooltip.condition2": "On Fluid or Airflow Contact",
   "item.ccd.quicksand_bucket.tooltip.behaviour2": "Slows movement and prevents rising; deals _suffocation damage_ when submerged or in its airflow.",
-  "item.ccd.slime_bucket.tooltip.summary": "Glues items in an air current with a _Slimeball_.",
+  "item.ccd.slime_bucket.tooltip.summary": "Processes items in an air current into the result of crafting them with a _Slimeball_.",
   "item.ccd.slime_bucket.tooltip.condition1": "On Fluid or Airflow Contact",
   "item.ccd.slime_bucket.tooltip.behaviour1": "Impedes movement and jumping, while applying _Slowness_.",
   "item.ccd.haunting_bucket.tooltip.summary": "Enables _bulk haunting_ with an Encased Fan or Fluid Atomizer.",

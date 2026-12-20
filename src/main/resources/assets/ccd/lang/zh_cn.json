@@ -589,7 +589,7 @@
   "item.ccd.quicksand_bucket.tooltip.behaviour1": "搭配鼓风机或雾化器使用，也适配兼容的_磨砂_附属配方。",
   "item.ccd.quicksand_bucket.tooltip.condition2": "接触流体或气流时",
   "item.ccd.quicksand_bucket.tooltip.behaviour2": "拖慢移动并阻止上升；没过头部或处于气流中时会造成_窒息伤害_。",
-  "item.ccd.slime_bucket.tooltip.summary": "能将气流中的物品与_粘液球_粘合成对应产物。",
+  "item.ccd.slime_bucket.tooltip.summary": "能将气流中的物品加工成其与_粘液球_合成的对应产物。",
   "item.ccd.slime_bucket.tooltip.condition1": "接触流体或气流时",
   "item.ccd.slime_bucket.tooltip.behaviour1": "阻碍移动与跳跃，并施加_缓慢_效果。",
   "item.ccd.haunting_bucket.tooltip.summary": "搭配鼓风机或雾化器，可用于_批量缠魂_。",
