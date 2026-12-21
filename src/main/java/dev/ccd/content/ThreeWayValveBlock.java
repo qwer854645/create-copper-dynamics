@@ -41,6 +41,12 @@ public final class ThreeWayValveBlock extends DirectionalBlock
             .setValue(POWERED, false).setValue(WATERLOGGED, false));
     }
     @Override protected MapCodec<? extends DirectionalBlock> codec() { return CODEC; }
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,
+        net.minecraft.world.level.BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context){return MachineShapes.get(state);}
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(BlockState state,
+        net.minecraft.world.level.BlockGetter level,BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context){return MachineShapes.get(state);}
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getInteractionShape(BlockState state,
+        net.minecraft.world.level.BlockGetter level,BlockPos pos){return MachineShapes.get(state);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, ROLL, POWERED, WATERLOGGED);
     }

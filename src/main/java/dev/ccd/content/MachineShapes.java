@@ -61,6 +61,18 @@ final class MachineShapes {
     static VoxelShape get(BlockState state) { return CACHE.computeIfAbsent(state, MachineShapes::build); }
 
     private static VoxelShape build(BlockState state) {
+        if(state.getBlock() instanceof ThreeWayValveBlock){
+            var front=state.getValue(ThreeWayValveBlock.FACING);
+            var branch=ThreeWayValveBlock.branch(state);
+            var shape=boxes(3,3,3,13,13,13);
+            for(var side:new Direction[]{front,front.getOpposite(),branch})
+                shape=Shapes.or(shape,fromNorth(OMNI_PORT,side));
+            // Both gauges lie on the axis perpendicular to the three-port plane.
+            var normal=front.getAxis()!=Direction.Axis.X&&branch.getAxis()!=Direction.Axis.X?Direction.EAST
+                :front.getAxis()!=Direction.Axis.Y&&branch.getAxis()!=Direction.Axis.Y?Direction.UP:Direction.SOUTH;
+            var dial=boxes(3,3,1.98,13,13,3);
+            return Shapes.or(shape,fromNorth(dial,normal),fromNorth(dial,normal.getOpposite())).optimize();
+        }
         if (state.getBlock() instanceof OmniPumpBlock) {
             var shape = OMNI_BODY;
             for (var side : Direction.values()) {
