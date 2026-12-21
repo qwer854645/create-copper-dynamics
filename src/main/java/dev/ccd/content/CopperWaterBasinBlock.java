@@ -25,9 +25,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Native tank block with a fixed water source and explicit fill/disposal handheld modes. */
 public class CopperWaterBasinBlock extends FluidTankBlock {
     public static final MapCodec<CopperWaterBasinBlock> CODEC = simpleCodec(CopperWaterBasinBlock::new);
-    private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 0, 0, 16, 4, 16),
-        Block.box(0, 4, 0, 16, 14, 1), Block.box(0, 4, 15, 16, 14, 16),
-        Block.box(0, 4, 1, 1, 14, 15), Block.box(15, 4, 1, 16, 14, 15));
+    private static final VoxelShape SHAPE = Shapes.or(
+        Block.box(1, 0, 1, 15, 1, 15), Block.box(0, 1, 0, 16, 9, 16),
+        Block.box(0, 9, 0, 16, 16, 2), Block.box(0, 9, 14, 16, 16, 16),
+        Block.box(0, 9, 2, 2, 16, 14), Block.box(14, 9, 2, 16, 16, 14),
+        Block.box(7, 16, 0, 9, 20, 2), Block.box(7, 18, 2, 9, 20, 5),
+        Block.box(6.5, 17, 2.5, 9.5, 18, 5.5), Block.box(7, 16, 3, 9, 18, 5),
+        Block.box(6, 20, 3.5, 10, 21, 4.5)).optimize();
 
     public CopperWaterBasinBlock(Properties properties) { super(properties, true); }
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }
