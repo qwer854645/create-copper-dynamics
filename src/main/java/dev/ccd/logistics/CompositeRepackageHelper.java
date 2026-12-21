@@ -80,7 +80,8 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
         if (inventory == null) return false;
         for (int i = 0; i < inventory.getSlots(); i++) {
             ItemStack parcel = inventory.extractItem(i, 1, true);
-            if (CompositePackageItem.isSealed(parcel) && PackageItem.getOrderId(parcel) == order) return true;
+            if ((CompositePackageItem.isSealed(parcel)||dev.ccd.compat.CCBPackageCompat.hasGas(parcel))
+                && PackageItem.getOrderId(parcel) == order) return true;
         }
         return false;
     }

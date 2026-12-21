@@ -76,8 +76,12 @@ public final class CCBPackageCompat {
             changed|=rest.getAmount()!=fluid.getAmount();if(!rest.isEmpty())remaining.add(rest);
         }
         if(changed){
+            boolean single=box.has(CopperDynamics.FLUID_CARGO.get());
             removeFluid(box);
-            if(!remaining.isEmpty())box.set(CopperDynamics.COMPOSITE_FLUIDS.get(),new CompositeFluids(remaining.stream().map(FluidCargo::new).toList()));
+            if(!remaining.isEmpty()){
+                if(single)box.set(CopperDynamics.FLUID_CARGO.get(),new FluidCargo(remaining.getFirst()));
+                else box.set(CopperDynamics.COMPOSITE_FLUIDS.get(),new CompositeFluids(remaining.stream().map(FluidCargo::new).toList()));
+            }
         }
         return changed;
     }
