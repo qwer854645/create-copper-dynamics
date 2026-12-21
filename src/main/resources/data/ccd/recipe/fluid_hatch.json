@@ -6,9 +6,6 @@
       "item": "create:item_hatch"
     },
     {
-      "item": "create:fluid_pipe"
-    },
-    {
       "item": "create:copper_sheet"
     }
   ],
