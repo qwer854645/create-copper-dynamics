@@ -35,11 +35,12 @@ public class FaucetBlock extends HorizontalDirectionalBlock
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private static final VoxelShape BODY = Shapes.or(
-        Block.box(3, 3, 0, 13, 13, 4),
-        Block.box(4, 4, 4, 12, 14, 12),
-        Block.box(6, 1, 6, 10, 4, 10)).optimize();
-    protected static final VoxelShape CLOSED_SHAPE = BODY;
-    protected static final VoxelShape OPEN_SHAPE = BODY;
+        Block.box(4, 4, 0, 12, 12, 4), Block.box(3, 3, 0, 13, 13, 2),
+        Block.box(5, 5, 3, 11, 11, 5), Block.box(6, 6, 5, 10, 10, 11),
+        Block.box(5, 4, 6, 11, 6, 12), Block.box(6, 1, 7, 10, 4, 11),
+        Block.box(7, 10, 8, 9, 11, 10)).optimize();
+    protected static final VoxelShape CLOSED_SHAPE = Shapes.or(BODY,Block.box(7,11,5,9,13,13)).optimize();
+    protected static final VoxelShape OPEN_SHAPE = Shapes.or(BODY,Block.box(4,11,8,12,13,10)).optimize();
     private static final VoxelShaper CLOSED_SHAPES = VoxelShaper.forHorizontal(CLOSED_SHAPE, Direction.SOUTH);
     private static final VoxelShaper OPEN_SHAPES = VoxelShaper.forHorizontal(OPEN_SHAPE, Direction.SOUTH);
     public FaucetBlock(Properties properties) {
