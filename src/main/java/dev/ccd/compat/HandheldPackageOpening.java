@@ -36,6 +36,9 @@ public final class HandheldPackageOpening {
         InteractionHand vesselHand=parcelHand==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
         ItemStack parcel=player.getItemInHand(parcelHand),vessels=player.getItemInHand(vesselHand);
         if(!FluidPackageItem.isValid(parcel)) return false;
+        boolean gasCargo=CCBPackageCompat.hasGas(parcel);
+        ItemStack gas=gasCargo?CCBPackageCompat.gasOnly(parcel):ItemStack.EMPTY;
+        if(gasCargo&&gas.isEmpty())return false;
         var fluid=FluidPackageItem.contents(parcel);
         var candidate=vessels.copyWithCount(1);
         var handler=candidate.getCapability(Capabilities.FluidHandler.ITEM);
@@ -46,7 +49,7 @@ public final class HandheldPackageOpening {
         ItemStack filled=handler.getContainer();
         if(filled.isEmpty()) return false;
         if(player.level().isClientSide()) return true;
-        player.setItemInHand(parcelHand,ItemStack.EMPTY);
+        player.setItemInHand(parcelHand,gas);
         if(vessels.getCount()==1) player.setItemInHand(vesselHand,filled);
         else {
             vessels.shrink(1);
