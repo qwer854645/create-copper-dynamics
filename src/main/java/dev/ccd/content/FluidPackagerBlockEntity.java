@@ -272,10 +272,25 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
     }
 
     @Override public boolean unwrapBox(ItemStack box, boolean simulate) {
-        if(dev.ccd.compat.CCBPackageCompat.hasGas(box))return false;
         if(!dev.ccd.CCDFeatures.enabled(getBlockState()) || !dev.ccd.CCDFeatures.enabled(box.getItem()))return false;
         if (level == null || level.isClientSide() || animationTicks != 0 || !heldBox.isEmpty()
             || hasRecovery()) return false;
+        if(dev.ccd.compat.CCBPackageCompat.hasGas(box)){
+            if(!dev.ccd.compat.CCBPackageCompat.active())return false;
+            var gas=dev.ccd.compat.CCBPackageCompat.gasOnly(box);
+            var delivery=dev.ccd.compat.CCBPackageCompat.fluidAndItems(box);
+            if(gas.isEmpty()||delivery.isEmpty())return false;
+            // Reuse the exact CCD simulation/recovery contract. A gas-only carrier is
+            // forwarded only after this machine has taken ownership of the input.
+            if(!unwrapBox(delivery,simulate))return false;
+            if(!simulate){
+                queuedExitingPackages.add(new BigItemStack(gas,1));
+                previouslyUnwrapped=box.copyWithCount(1);
+                computerBehaviour.prepareComputerEvent(new PackageEvent(gas,"package_created"));
+                notifyUpdate();
+            }
+            return true;
+        }
         if (CompositePackageItem.isComposite(box)) {
             if (!CompositePackageItem.isValid(box)) return false;
             if(!dev.ccd.CCDFeatures.enabled("fluid_package") && !CompositePackageItem.fluids(box).isEmpty())return false;

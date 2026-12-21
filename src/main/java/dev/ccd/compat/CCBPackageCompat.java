@@ -32,6 +32,31 @@ public final class CCBPackageCompat {
         return mixed==null?List.of():mixed.entries().stream().map(FluidCargo::fluid).toList();
     }
     public static void removeFluid(ItemStack box){box.remove(CopperDynamics.FLUID_CARGO.get());box.remove(CopperDynamics.COMPOSITE_FLUIDS.get());}
+    /** Ask CCB to create its native gas carrier before any fluid/item transfer starts. */
+    public static ItemStack gasOnly(ItemStack box){
+        if(!active()||!hasGas(box))return ItemStack.EMPTY;
+        try{
+            var cargo=Class.forName("net.ty.createcraftedbeginning.content.airtights.balloon.GasPackageCargo");
+            var result=(ItemStack)cargo.getMethod("createGasOnlyBalloon",ItemStack.class).invoke(null,box.copy());
+            if(result.isEmpty()||!hasGas(result))return ItemStack.EMPTY;
+            // CCB's standalone extraction deliberately removes order data. Preserve it
+            // for this machine's forwarded remainder, not for manually recovered cargo.
+            if(box.has(AllDataComponents.PACKAGE_ORDER_DATA))result.set(AllDataComponents.PACKAGE_ORDER_DATA,box.get(AllDataComponents.PACKAGE_ORDER_DATA));
+            return result;
+        }catch(ReflectiveOperationException error){
+            return ItemStack.EMPTY; // Unsupported versions must refuse before consuming anything.
+        }
+    }
+    /** Normalize a CCB carrier to CCD's existing validated item/fluid delivery path. */
+    public static ItemStack fluidAndItems(ItemStack box){
+        var fluids=fluids(box);if(fluids.isEmpty())return ItemStack.EMPTY;
+        try{
+            var result=CompositePackageItem.containing(PackageItem.getContents(box),fluids);
+            PackageItem.addAddress(result,PackageItem.getAddress(box));
+            if(box.has(AllDataComponents.PACKAGE_ORDER_DATA))result.set(AllDataComponents.PACKAGE_ORDER_DATA,box.get(AllDataComponents.PACKAGE_ORDER_DATA));
+            return result;
+        }catch(IllegalArgumentException error){return ItemStack.EMPTY;}
+    }
     public static ItemStack fluidOnly(ItemStack box){
         var fluids=fluids(box);if(fluids.isEmpty())return ItemStack.EMPTY;
         var result=fluids.size()==1?FluidPackageItem.containingFluid(fluids.getFirst())
