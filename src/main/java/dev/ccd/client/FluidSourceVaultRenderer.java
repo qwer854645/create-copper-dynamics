@@ -39,7 +39,9 @@ public final class FluidSourceVaultRenderer implements BlockEntityRenderer<Fluid
         float bottom=-11.99f/16,top=bottom+(39.98f/16)*fill;
         NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fluid,
             -11.99f/16,bottom,-11.99f/16,27.99f/16,top,27.99f/16,
-            buffers,pose,light,false,true);
+            // The revised shell has a bottom window: include the fluid's downward
+            // face as well as its sides/top. Keep native lighter-than-air handling.
+            buffers,pose,light,true,true);
         pose.popPose();
     }
 
