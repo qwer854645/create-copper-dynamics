@@ -14,6 +14,7 @@ import net.minecraft.core.Direction;
 public final class FlowMeterRenderer extends SafeBlockEntityRenderer<FlowMeterBlockEntity> {
     public FlowMeterRenderer(BlockEntityRendererProvider.Context context){}
     @Override protected void renderSafe(FlowMeterBlockEntity be,float pt,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
+        FluidContainerAttachmentRenderer.render(be,pose,buffers,light,overlay);
         var state=be.getBlockState();var face=state.getValue(FlowMeterBlock.FACING);
         float rotation=(float)((-face.toYRot()-90)/180*Math.PI);
         float progress=net.minecraft.util.Mth.lerp(pt,be.previousDial,be.dial),pivot=5.75f/16;

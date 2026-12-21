@@ -12,6 +12,7 @@ public final class CopperCollectionGrateRenderer extends SmartBlockEntityRendere
     @Override protected void renderSafe(CopperCollectionGrateBlockEntity grate, float partialTicks, PoseStack pose,
         MultiBufferSource buffer, int light, int overlay) {
         super.renderSafe(grate, partialTicks, pose, buffer, light, overlay);
+        FluidContainerAttachmentRenderer.render(grate,pose,buffer,light,overlay);
         var segment = grate.tankBehaviour().getPrimaryTank();
         if (segment.isEmpty(partialTicks)) return;
         // Keep the surface below the recessed bars, inside the ten-pixel-wide bowl.

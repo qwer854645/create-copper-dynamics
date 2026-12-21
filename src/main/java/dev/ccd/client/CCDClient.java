@@ -84,7 +84,7 @@ public final class CCDClient {
         event.registerBlockEntityRenderer(CopperDynamics.BIDIRECTIONAL_FLUID_PUMP_BE.get(), BidirectionalFluidPumpRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.TURNING_BOOSTER_PUMP_BE.get(), BoosterPumpRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.REDSTONE_FLUID_PUMP_BE.get(), RedstoneFluidPumpRenderer::new);
-        event.registerBlockEntityRenderer(CopperDynamics.FLUID_TRANSMITTER_BE.get(), SmartBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(CopperDynamics.FLUID_TRANSMITTER_BE.get(), FluidConnectorBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.FLUID_ACCESS_PORT_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.FLUID_BRIDGE_BE.get(), FluidBridgeRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.REDSTONE_FLUID_VALVE_BE.get(), RedstoneFluidValveRenderer::new);
@@ -92,7 +92,7 @@ public final class CCDClient {
         event.registerBlockEntityRenderer(CopperDynamics.SMART_FAUCET_BE.get(), FaucetRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.FLUID_ARM_BE.get(), FluidArmRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.SMART_FLUID_HATCH_BE.get(), SmartBlockEntityRenderer::new);
-        event.registerBlockEntityRenderer(CopperDynamics.TURNING_SMART_PIPE_BE.get(), SmartBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(CopperDynamics.TURNING_SMART_PIPE_BE.get(), FluidConnectorBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.SMART_ITEM_DRAIN_BE.get(), SmartItemDrainRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.ATOMIZER_DIFFUSER_BE.get(), SmartBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(CopperDynamics.SMART_FLUID_TANK_BE.get(), SmartFluidTankRenderer::new);

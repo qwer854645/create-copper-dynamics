@@ -13,6 +13,7 @@ public final class FaucetRenderer extends SmartBlockEntityRenderer<FaucetBlockEn
     @Override protected void renderSafe(FaucetBlockEntity entity,float partialTicks,PoseStack pose,
         MultiBufferSource buffer,int light,int overlay) {
         super.renderSafe(entity,partialTicks,pose,buffer,light,overlay);
+        FluidContainerAttachmentRenderer.render(entity,pose,buffer,light,overlay);
         var fluid=entity.flowingFluid();
         if(fluid.isEmpty()) return;
         NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fluid,.455f,.1f-entity.flowDistance(),.455f,
