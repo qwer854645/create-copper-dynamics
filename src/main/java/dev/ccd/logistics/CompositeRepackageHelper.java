@@ -38,6 +38,9 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
         if(!dev.ccd.CCDFeatures.enabled("fluid_repackager")||!dev.ccd.CCDFeatures.enabled("composite_package"))return -1;
         int order = PackageItem.getOrderId(box);
         if (order == -1 || blocked.contains(order)) return -1;
+        // Until gas-aware output planning is available, never consume fragments whose
+        // gas would be lost by native item/fluid reconstruction.
+        if(dev.ccd.compat.CCBPackageCompat.hasGas(box)){problem="invalid";blocked.add(order);return -1;}
         int completed = super.addPackageFragment(box);
         List<ItemStack> fragments = collectedPackages.get(order);
         boolean hasFluids = fragments != null && fragments.stream().anyMatch(CompositePackageItem::isSealed);

@@ -272,6 +272,7 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
     }
 
     @Override public boolean unwrapBox(ItemStack box, boolean simulate) {
+        if(dev.ccd.compat.CCBPackageCompat.hasGas(box))return false;
         if(!dev.ccd.CCDFeatures.enabled(getBlockState()) || !dev.ccd.CCDFeatures.enabled(box.getItem()))return false;
         if (level == null || level.isClientSide() || animationTicks != 0 || !heldBox.isEmpty()
             || hasRecovery()) return false;

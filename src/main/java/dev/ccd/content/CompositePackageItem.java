@@ -74,6 +74,7 @@ public final class CompositePackageItem extends PackageItem {
     @Override public InteractionResultHolder<ItemStack> open(Level level, Player player, InteractionHand hand) {
         if(!dev.ccd.CCDFeatures.enabled("composite_package"))return InteractionResultHolder.fail(player.getItemInHand(hand));
         ItemStack box = player.getItemInHand(hand);
+        if(dev.ccd.compat.CCBPackageCompat.hasGas(box))return InteractionResultHolder.fail(box);
         if (!isValid(box)) return InteractionResultHolder.fail(box);
         if (level.isClientSide()) return InteractionResultHolder.success(box);
         // This is an explicit manual opening, like Create's own package opening.
