@@ -13,6 +13,7 @@ public final class CCDConfig {
     public static final ModConfigSpec.IntValue SMART_TANK_MAX_FLUIDS;
     public static final ModConfigSpec.BooleanValue VAULT_KEEP_CONTENTS_ON_BREAK;
     public static final ModConfigSpec.IntValue WATER_SUPPLY_RATE;
+    public static final ModConfigSpec.IntValue TRANSMITTER_TRANSFER_AMOUNT;
     public static final ModConfigSpec.IntValue ATOMIZER_NORMAL_COST, ATOMIZER_POTION_COST;
     public static final ModConfigSpec.DoubleValue ATOMIZER_CONSUMPTION_MULTIPLIER;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> ATOMIZER_FLUID_MULTIPLIERS;
@@ -63,6 +64,12 @@ public final class CCDConfig {
             "Manual filling remains available. Water is supplied periodically rather than every tick.")
             .translation("ccd.configuration.waterSupply.rate")
             .worldRestart().defineInRange("rate", 1000, -1, Integer.MAX_VALUE);
+        builder.pop();
+        builder.translation("ccd.configuration.fluidTransmitter").push("fluidTransmitter");
+        TRANSMITTER_TRANSFER_AMOUNT = builder.comment("Maximum fluid transferred per operation, in mB, for an entire transmitter chain.",
+            "The interval follows Create's defaultExtractionTimer; adding transmitters does not multiply throughput.")
+            .translation("ccd.configuration.fluidTransmitter.transferAmount")
+            .defineInRange("transferAmount", 1000, 1, Integer.MAX_VALUE);
         builder.pop();
         builder.translation("ccd.configuration.atomizer").push("atomizer");
         ATOMIZER_CONSUMPTION_MULTIPLIER = builder.comment(

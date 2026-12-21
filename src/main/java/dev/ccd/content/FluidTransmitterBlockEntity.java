@@ -25,7 +25,6 @@ import org.jetbrains.annotations.Nullable;
 
 /** Direct endpoint transfer with no fluid inventory, exposed tank or serialized fluid payload. */
 public final class FluidTransmitterBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
-    public static final int BATCH = 250;
     public static final int MAX_CHAIN = 64;
     private FilteringBehaviour filtering;
     private long nextTransferTick;
@@ -117,7 +116,7 @@ public final class FluidTransmitterBlockEntity extends SmartBlockEntity implemen
         for (int tank = 0; tank < route.source().getTanks(); tank++) {
             FluidStack sample = route.source().getFluidInTank(tank).copy();
             if (sample.isEmpty() || !route.nodes().stream().allMatch(node -> node.filtering.test(sample))) continue;
-            FluidStack planned = FluidTransfers.planDrain(route.source(), sample, BATCH, false);
+            FluidStack planned = FluidTransfers.planDrain(route.source(), sample, dev.ccd.CCDConfig.TRANSMITTER_TRANSFER_AMOUNT.get(), false);
             if (planned.isEmpty()) continue;
             int fits = Math.clamp(route.target().fill(planned.copy(), FluidAction.SIMULATE), 0, planned.getAmount());
             if (fits == 0) continue;

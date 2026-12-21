@@ -1,4 +1,7 @@
 {
+  "ccd.configuration.fluidTransmitter": "Fluid Transmitter",
+  "ccd.configuration.fluidTransmitter.transferAmount": "Transfer Amount",
+  "ccd.configuration.fluidTransmitter.transferAmount.tooltip": "Maximum fluid transferred per operation for an entire transmitter chain, in mB. Uses Create's default extraction interval.",
   "block.ccd.smart_item_drain": "Smart Item Drain",
   "block.ccd.smart_item_drain.tooltip.summary": "An Item Drain that can store multiple fluids at once. Use an item on its fluid filter slot to restrict its behavior so that it only drains matching fluids.",
   "ccd.configuration.content.smart_item_drain": "Smart Item Drain",

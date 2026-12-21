@@ -1,4 +1,7 @@
 {
+  "ccd.configuration.fluidTransmitter": "流体传输器",
+  "ccd.configuration.fluidTransmitter.transferAmount": "单次传输量",
+  "ccd.configuration.fluidTransmitter.transferAmount.tooltip": "整条传输器链每次最多传输的流体量，单位 mB。间隔沿用机械动力的默认抽取间隔。",
   "block.ccd.smart_item_drain": "智能分液池",
   "block.ccd.smart_item_drain.tooltip.summary": "可以同时存放多种流体的分液池，对着流体过滤槽使用某个物品，可以限制分液池的行为，使其只排出匹配的流体",
   "ccd.configuration.content.smart_item_drain": "智能分液池",
