@@ -25,6 +25,8 @@ public final class OmniPumpBlock extends KineticBlock implements IBE<OmniPumpBlo
     @Override protected com.mojang.serialization.MapCodec<? extends KineticBlock> codec(){return simpleCodec(OmniPumpBlock::new);}
     @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,net.minecraft.world.level.BlockGetter level,
         BlockPos pos,net.minecraft.world.phys.shapes.CollisionContext context) { return MachineShapes.get(state); }
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getInteractionShape(BlockState state,
+        net.minecraft.world.level.BlockGetter level,BlockPos pos) { return MachineShapes.get(state); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(PORTS.values().toArray(IntegerProperty[]::new));}
     public static int mode(BlockState state,Direction side){return state.getValue(PORTS.get(side));}
     @Override public void neighborChanged(BlockState state,net.minecraft.world.level.Level level,BlockPos pos,Block other,BlockPos neighbor,boolean moving){
