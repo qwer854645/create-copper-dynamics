@@ -10,7 +10,11 @@
     "particle": "ccd:block/copper_water_basin/bottom",
     "inner": "ccd:block/copper_water_basin/inner",
     "floor": "ccd:block/copper_water_basin/floor",
-    "rim": "create:block/shadow_steel_casing"
+    "rim": "create:block/shadow_steel_casing",
+    "grate_vertical_3": "ccd:block/lava_grate_vertical_3",
+    "grate_vertical_6": "ccd:block/lava_grate_vertical_6",
+    "grate_vertical_9": "ccd:block/lava_grate_vertical_9",
+    "grate_vertical_12": "ccd:block/lava_grate_vertical_12"
   },
   "elements": [
     {
@@ -632,7 +636,291 @@
       }
     },
     {
-      "name": "grate_bar_0",
+      "name": "grate_bar_x_3",
+      "from": [
+        2,
+        14,
+        3
+      ],
+      "to": [
+        14,
+        15,
+        4
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#5"
+        },
+        "down": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#5"
+        },
+        "north": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#5"
+        },
+        "south": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#5"
+        },
+        "east": {
+          "uv": [
+            13,
+            3,
+            14,
+            4
+          ],
+          "texture": "#5",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            2,
+            3,
+            3,
+            4
+          ],
+          "texture": "#5",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "grate_bar_x_6",
+      "from": [
+        2,
+        14,
+        6
+      ],
+      "to": [
+        14,
+        15,
+        7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            6,
+            14,
+            7
+          ],
+          "texture": "#5"
+        },
+        "down": {
+          "uv": [
+            2,
+            6,
+            14,
+            7
+          ],
+          "texture": "#5"
+        },
+        "north": {
+          "uv": [
+            2,
+            6,
+            14,
+            7
+          ],
+          "texture": "#5"
+        },
+        "south": {
+          "uv": [
+            2,
+            6,
+            14,
+            7
+          ],
+          "texture": "#5"
+        },
+        "east": {
+          "uv": [
+            13,
+            6,
+            14,
+            7
+          ],
+          "texture": "#5",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            3,
+            7
+          ],
+          "texture": "#5",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "grate_bar_x_9",
+      "from": [
+        2,
+        14,
+        9
+      ],
+      "to": [
+        14,
+        15,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            9,
+            14,
+            10
+          ],
+          "texture": "#5"
+        },
+        "down": {
+          "uv": [
+            2,
+            9,
+            14,
+            10
+          ],
+          "texture": "#5"
+        },
+        "north": {
+          "uv": [
+            2,
+            9,
+            14,
+            10
+          ],
+          "texture": "#5"
+        },
+        "south": {
+          "uv": [
+            2,
+            9,
+            14,
+            10
+          ],
+          "texture": "#5"
+        },
+        "east": {
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ],
+          "texture": "#5",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            2,
+            9,
+            3,
+            10
+          ],
+          "texture": "#5",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "grate_bar_x_12",
+      "from": [
+        2,
+        14,
+        12
+      ],
+      "to": [
+        14,
+        15,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            12,
+            14,
+            13
+          ],
+          "texture": "#5"
+        },
+        "down": {
+          "uv": [
+            2,
+            12,
+            14,
+            13
+          ],
+          "texture": "#5"
+        },
+        "north": {
+          "uv": [
+            2,
+            12,
+            14,
+            13
+          ],
+          "texture": "#5"
+        },
+        "south": {
+          "uv": [
+            2,
+            12,
+            14,
+            13
+          ],
+          "texture": "#5"
+        },
+        "east": {
+          "uv": [
+            13,
+            12,
+            14,
+            13
+          ],
+          "texture": "#5",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            2,
+            12,
+            3,
+            13
+          ],
+          "texture": "#5",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "grate_bar_z_3",
       "from": [
         3,
         14,
@@ -646,21 +934,21 @@
       "faces": {
         "up": {
           "uv": [
-            3,
+            0,
             2,
-            4,
+            1,
             14
           ],
-          "texture": "#5"
+          "texture": "#grate_vertical_3"
         },
         "down": {
           "uv": [
-            3,
+            0,
             2,
-            4,
+            1,
             14
           ],
-          "texture": "#5"
+          "texture": "#grate_vertical_3"
         },
         "north": {
           "uv": [
@@ -680,16 +968,6 @@
           ],
           "texture": "#5"
         },
-        "west": {
-          "uv": [
-            3,
-            2,
-            4,
-            14
-          ],
-          "rotation": 270,
-          "texture": "#5"
-        },
         "east": {
           "uv": [
             3,
@@ -697,13 +975,23 @@
             4,
             14
           ],
-          "rotation": 90,
-          "texture": "#5"
+          "texture": "#5",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            3,
+            2,
+            4,
+            14
+          ],
+          "texture": "#5",
+          "rotation": 270
         }
       }
     },
     {
-      "name": "grate_bar_1",
+      "name": "grate_bar_z_6",
       "from": [
         6,
         14,
@@ -717,21 +1005,21 @@
       "faces": {
         "up": {
           "uv": [
-            6,
+            0,
             2,
-            7,
+            1,
             14
           ],
-          "texture": "#5"
+          "texture": "#grate_vertical_6"
         },
         "down": {
           "uv": [
-            6,
+            0,
             2,
-            7,
+            1,
             14
           ],
-          "texture": "#5"
+          "texture": "#grate_vertical_6"
         },
         "north": {
           "uv": [
@@ -751,16 +1039,6 @@
           ],
           "texture": "#5"
         },
-        "west": {
-          "uv": [
-            6,
-            2,
-            7,
-            14
-          ],
-          "rotation": 270,
-          "texture": "#5"
-        },
         "east": {
           "uv": [
             6,
@@ -768,13 +1046,23 @@
             7,
             14
           ],
-          "rotation": 90,
-          "texture": "#5"
+          "texture": "#5",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            6,
+            2,
+            7,
+            14
+          ],
+          "texture": "#5",
+          "rotation": 270
         }
       }
     },
     {
-      "name": "grate_bar_2",
+      "name": "grate_bar_z_9",
       "from": [
         9,
         14,
@@ -788,21 +1076,21 @@
       "faces": {
         "up": {
           "uv": [
-            9,
+            0,
             2,
-            10,
+            1,
             14
           ],
-          "texture": "#5"
+          "texture": "#grate_vertical_9"
         },
         "down": {
           "uv": [
-            9,
+            0,
             2,
-            10,
+            1,
             14
           ],
-          "texture": "#5"
+          "texture": "#grate_vertical_9"
         },
         "north": {
           "uv": [
@@ -822,16 +1110,6 @@
           ],
           "texture": "#5"
         },
-        "west": {
-          "uv": [
-            9,
-            2,
-            10,
-            14
-          ],
-          "rotation": 270,
-          "texture": "#5"
-        },
         "east": {
           "uv": [
             9,
@@ -839,13 +1117,23 @@
             10,
             14
           ],
-          "rotation": 90,
-          "texture": "#5"
+          "texture": "#5",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            9,
+            2,
+            10,
+            14
+          ],
+          "texture": "#5",
+          "rotation": 270
         }
       }
     },
     {
-      "name": "grate_bar_3",
+      "name": "grate_bar_z_12",
       "from": [
         12,
         14,
@@ -859,21 +1147,21 @@
       "faces": {
         "up": {
           "uv": [
-            12,
+            0,
             2,
-            13,
+            1,
             14
           ],
-          "texture": "#5"
+          "texture": "#grate_vertical_12"
         },
         "down": {
           "uv": [
-            12,
+            0,
             2,
-            13,
+            1,
             14
           ],
-          "texture": "#5"
+          "texture": "#grate_vertical_12"
         },
         "north": {
           "uv": [
@@ -893,16 +1181,6 @@
           ],
           "texture": "#5"
         },
-        "west": {
-          "uv": [
-            12,
-            2,
-            13,
-            14
-          ],
-          "rotation": 270,
-          "texture": "#5"
-        },
         "east": {
           "uv": [
             12,
@@ -910,1108 +1188,18 @@
             13,
             14
           ],
-          "rotation": 90,
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_4",
-      "from": [
-        2,
-        14,
-        3
-      ],
-      "to": [
-        3,
-        15,
-        4
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            2,
-            3,
-            3,
-            4
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            2,
-            3,
-            3,
-            4
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            2,
-            3,
-            3,
-            4
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            2,
-            3,
-            3,
-            4
-          ],
-          "texture": "#5"
+          "texture": "#5",
+          "rotation": 90
         },
         "west": {
           "uv": [
+            12,
             2,
-            3,
-            3,
-            4
-          ],
-          "rotation": 270,
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_5",
-      "from": [
-        4,
-        14,
-        3
-      ],
-      "to": [
-        6,
-        15,
-        4
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            4,
-            3,
-            6,
-            4
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            4,
-            3,
-            6,
-            4
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            4,
-            3,
-            6,
-            4
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            4,
-            3,
-            6,
-            4
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_6",
-      "from": [
-        7,
-        14,
-        3
-      ],
-      "to": [
-        9,
-        15,
-        4
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            7,
-            3,
-            9,
-            4
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            7,
-            3,
-            9,
-            4
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            7,
-            3,
-            9,
-            4
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            7,
-            3,
-            9,
-            4
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_7",
-      "from": [
-        10,
-        14,
-        3
-      ],
-      "to": [
-        12,
-        15,
-        4
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            10,
-            3,
-            12,
-            4
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            10,
-            3,
-            12,
-            4
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            10,
-            3,
-            12,
-            4
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            10,
-            3,
-            12,
-            4
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_8",
-      "from": [
-        13,
-        14,
-        3
-      ],
-      "to": [
-        14,
-        15,
-        4
-      ],
-      "faces": {
-        "up": {
-          "uv": [
             13,
-            3,
-            14,
-            4
+            14
           ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            13,
-            3,
-            14,
-            4
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            13,
-            3,
-            14,
-            4
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            13,
-            3,
-            14,
-            4
-          ],
-          "texture": "#5"
-        },
-        "east": {
-          "uv": [
-            13,
-            3,
-            14,
-            4
-          ],
-          "rotation": 90,
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_9",
-      "from": [
-        2,
-        14,
-        6
-      ],
-      "to": [
-        3,
-        15,
-        7
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            2,
-            6,
-            3,
-            7
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            2,
-            6,
-            3,
-            7
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            2,
-            6,
-            3,
-            7
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            2,
-            6,
-            3,
-            7
-          ],
-          "texture": "#5"
-        },
-        "west": {
-          "uv": [
-            2,
-            6,
-            3,
-            7
-          ],
-          "rotation": 270,
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_10",
-      "from": [
-        4,
-        14,
-        6
-      ],
-      "to": [
-        6,
-        15,
-        7
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            4,
-            6,
-            6,
-            7
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            4,
-            6,
-            6,
-            7
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            4,
-            6,
-            6,
-            7
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            4,
-            6,
-            6,
-            7
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_11",
-      "from": [
-        7,
-        14,
-        6
-      ],
-      "to": [
-        9,
-        15,
-        7
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            7,
-            6,
-            9,
-            7
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            7,
-            6,
-            9,
-            7
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            7,
-            6,
-            9,
-            7
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            7,
-            6,
-            9,
-            7
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_12",
-      "from": [
-        10,
-        14,
-        6
-      ],
-      "to": [
-        12,
-        15,
-        7
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            10,
-            6,
-            12,
-            7
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            10,
-            6,
-            12,
-            7
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            10,
-            6,
-            12,
-            7
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            10,
-            6,
-            12,
-            7
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_13",
-      "from": [
-        13,
-        14,
-        6
-      ],
-      "to": [
-        14,
-        15,
-        7
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            13,
-            6,
-            14,
-            7
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            13,
-            6,
-            14,
-            7
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            13,
-            6,
-            14,
-            7
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            13,
-            6,
-            14,
-            7
-          ],
-          "texture": "#5"
-        },
-        "east": {
-          "uv": [
-            13,
-            6,
-            14,
-            7
-          ],
-          "rotation": 90,
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_14",
-      "from": [
-        2,
-        14,
-        9
-      ],
-      "to": [
-        3,
-        15,
-        10
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            2,
-            9,
-            3,
-            10
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            2,
-            9,
-            3,
-            10
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            2,
-            9,
-            3,
-            10
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            2,
-            9,
-            3,
-            10
-          ],
-          "texture": "#5"
-        },
-        "west": {
-          "uv": [
-            2,
-            9,
-            3,
-            10
-          ],
-          "rotation": 270,
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_15",
-      "from": [
-        4,
-        14,
-        9
-      ],
-      "to": [
-        6,
-        15,
-        10
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            4,
-            9,
-            6,
-            10
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            4,
-            9,
-            6,
-            10
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            4,
-            9,
-            6,
-            10
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            4,
-            9,
-            6,
-            10
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_16",
-      "from": [
-        7,
-        14,
-        9
-      ],
-      "to": [
-        9,
-        15,
-        10
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            7,
-            9,
-            9,
-            10
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            7,
-            9,
-            9,
-            10
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            7,
-            9,
-            9,
-            10
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            7,
-            9,
-            9,
-            10
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_17",
-      "from": [
-        10,
-        14,
-        9
-      ],
-      "to": [
-        12,
-        15,
-        10
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            10,
-            9,
-            12,
-            10
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            10,
-            9,
-            12,
-            10
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            10,
-            9,
-            12,
-            10
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            10,
-            9,
-            12,
-            10
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_18",
-      "from": [
-        13,
-        14,
-        9
-      ],
-      "to": [
-        14,
-        15,
-        10
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            13,
-            9,
-            14,
-            10
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            13,
-            9,
-            14,
-            10
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            13,
-            9,
-            14,
-            10
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            13,
-            9,
-            14,
-            10
-          ],
-          "texture": "#5"
-        },
-        "east": {
-          "uv": [
-            13,
-            9,
-            14,
-            10
-          ],
-          "rotation": 90,
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_19",
-      "from": [
-        2,
-        14,
-        12
-      ],
-      "to": [
-        3,
-        15,
-        13
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            2,
-            12,
-            3,
-            13
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            2,
-            12,
-            3,
-            13
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            2,
-            12,
-            3,
-            13
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            2,
-            12,
-            3,
-            13
-          ],
-          "texture": "#5"
-        },
-        "west": {
-          "uv": [
-            2,
-            12,
-            3,
-            13
-          ],
-          "rotation": 270,
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_20",
-      "from": [
-        4,
-        14,
-        12
-      ],
-      "to": [
-        6,
-        15,
-        13
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            4,
-            12,
-            6,
-            13
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            4,
-            12,
-            6,
-            13
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            4,
-            12,
-            6,
-            13
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            4,
-            12,
-            6,
-            13
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_21",
-      "from": [
-        7,
-        14,
-        12
-      ],
-      "to": [
-        9,
-        15,
-        13
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            7,
-            12,
-            9,
-            13
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            7,
-            12,
-            9,
-            13
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            7,
-            12,
-            9,
-            13
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            7,
-            12,
-            9,
-            13
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_22",
-      "from": [
-        10,
-        14,
-        12
-      ],
-      "to": [
-        12,
-        15,
-        13
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            10,
-            12,
-            12,
-            13
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            10,
-            12,
-            12,
-            13
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            10,
-            12,
-            12,
-            13
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            10,
-            12,
-            12,
-            13
-          ],
-          "texture": "#5"
-        }
-      }
-    },
-    {
-      "name": "grate_bar_23",
-      "from": [
-        13,
-        14,
-        12
-      ],
-      "to": [
-        14,
-        15,
-        13
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            13,
-            12,
-            14,
-            13
-          ],
-          "texture": "#5"
-        },
-        "down": {
-          "uv": [
-            13,
-            12,
-            14,
-            13
-          ],
-          "texture": "#5"
-        },
-        "north": {
-          "uv": [
-            13,
-            12,
-            14,
-            13
-          ],
-          "texture": "#5"
-        },
-        "south": {
-          "uv": [
-            13,
-            12,
-            14,
-            13
-          ],
-          "texture": "#5"
-        },
-        "east": {
-          "uv": [
-            13,
-            12,
-            14,
-            13
-          ],
-          "rotation": 90,
-          "texture": "#5"
+          "texture": "#5",
+          "rotation": 270
         }
       }
     }
