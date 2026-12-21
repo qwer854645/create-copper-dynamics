@@ -72,6 +72,7 @@ public final class SmartFaucetBlockEntity extends FaucetBlockEntity {
         behaviours.add(new BeltProcessingBehaviour(this).whenItemEnters(this::receive).whileItemHeld(this::hold));
     }
     @Override protected boolean acceptsFluid(FluidStack fluid) { return outputMode || filtering.test(fluid); }
+    @Override protected int transferInterval() { return SpoutBlockEntity.FILLING_TIME; }
     @Override protected boolean allowContainerTransfer() { return !outputMode && processing.get() == null; }
     @Override public void tick() {
         if (!dev.ccd.CCDFeatures.enabled(getBlockState())) return;

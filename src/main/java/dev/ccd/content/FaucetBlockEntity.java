@@ -45,6 +45,7 @@ public class FaucetBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
     }
     protected boolean acceptsFluid(FluidStack fluid) { return true; }
     protected boolean allowContainerTransfer() { return true; }
+    protected int transferInterval() { return 25; }
     /** Arm access is an outlet only, and obeys the handle, Redstone and fluid filter. */
     @Nullable public IFluidHandler armOutlet() {
         if(!enabled() || !allowContainerTransfer())return null;
@@ -96,7 +97,7 @@ public class FaucetBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         if (!enabled()) { cooldown = 0; return; }
         if (!allowContainerTransfer()) return;
         if (cooldown > 0) { cooldown--; return; }
-        cooldown = SpoutBlockEntity.FILLING_TIME - 1;
+        cooldown = transferInterval() - 1;
         BlockPos output = worldPosition.below();
         if (!level.hasChunkAt(output)) return;
         var source = inputHandler();
