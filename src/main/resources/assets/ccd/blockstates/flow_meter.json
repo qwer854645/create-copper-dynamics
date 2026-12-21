@@ -24,20 +24,21 @@
       },
       "apply": {
         "model": "ccd:block/flow_meter/body",
-        "x": 90
+        "x": 90,
+        "y": 90
       }
     },
     {
       "when": {"up": "true", "facing": "south"},
-      "apply": {"model": "ccd:block/flow_meter/body", "x": 90, "y": 90}
-    },
-    {
-      "when": {"up": "true", "facing": "west"},
       "apply": {"model": "ccd:block/flow_meter/body", "x": 90, "y": 180}
     },
     {
-      "when": {"up": "true", "facing": "north"},
+      "when": {"up": "true", "facing": "west"},
       "apply": {"model": "ccd:block/flow_meter/body", "x": 90, "y": 270}
+    },
+    {
+      "when": {"up": "true", "facing": "north"},
+      "apply": {"model": "ccd:block/flow_meter/body", "x": 90}
     },
     {
       "when": {

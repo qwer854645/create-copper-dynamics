@@ -77,7 +77,7 @@ final class MachineShapes {
             int y = switch (state.getValue(FlowMeterBlock.FACING)) {
                 case SOUTH -> 1; case WEST -> 2; case NORTH -> 3; default -> 0;
             };
-            var body = axis == Direction.Axis.Y ? rotate(METER_BODY,1,y)
+            var body = axis == Direction.Axis.Y ? rotate(METER_BODY,1,(y+1)%4)
                 : rotate(METER_BODY,0,axis == Direction.Axis.X ? 1 : 0);
             return Shapes.or(body,rotate(METER_HEAD,0,y)).optimize();
         }
