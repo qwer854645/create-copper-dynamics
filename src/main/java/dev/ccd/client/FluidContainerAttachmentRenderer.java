@@ -21,7 +21,7 @@ public final class FluidContainerAttachmentRenderer {
             boolean open;
             if(owner instanceof CopperCollectionGrateBlockEntity grate)open=side==grate.openFluidFace().getOpposite();
             else if(owner instanceof FaucetBlockEntity)open=side==state.getValue(FaucetBlock.FACING).getOpposite();
-            else if(owner instanceof FluidTransmitterBlockEntity)open=side==state.getValue(FluidTransmitterBlock.FACING).getOpposite();
+            else if(owner instanceof FluidTransmitterBlockEntity)open=side.getAxis()==state.getValue(FluidTransmitterBlock.FACING).getAxis();
             else if(owner instanceof TurningSmartPipeBlockEntity)open=TurningSmartPipeBlock.open(state,side);
             else if(owner instanceof FlowMeterBlockEntity){
                 var transport=owner.getBehaviour(FluidTransportBehaviour.TYPE);
