@@ -35,7 +35,7 @@ public class FaucetBlock extends HorizontalDirectionalBlock
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private static final VoxelShape BODY = Shapes.or(
-        Block.box(4, 4, 0, 12, 12, 4), Block.box(3, 3, 0, 13, 13, 2),
+        Block.box(4, 4, 0, 12, 12, 4), Block.box(3, 3, 0, 13, 13, 3),
         Block.box(5, 5, 3, 11, 11, 5), Block.box(6, 6, 5, 10, 10, 11),
         Block.box(5, 4, 6, 11, 6, 12), Block.box(6, 1, 7, 10, 4, 11),
         Block.box(7, 10, 8, 9, 11, 10)).optimize();
