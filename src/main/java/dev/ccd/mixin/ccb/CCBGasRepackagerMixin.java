@@ -1,4 +1,4 @@
-package dev.ccd.mixin;
+package dev.ccd.mixin.ccb;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -17,10 +17,10 @@ import net.minecraft.world.item.ItemStack;
 /** Keep CCB's gas planner; its gas-free item fragments use CCD's fluid-aware helper. */
 @Pseudo
 @Mixin(targets="net.ty.createcraftedbeginning.content.airtights.gaspackager.gasrepackager.GasRepackagerOutputs",remap=false)
-abstract class CCBGasRepackagerSafetyMixin {
+abstract class CCBGasRepackagerMixin {
     @WrapOperation(method={"createMixedOrderOutput","createNonGasOrderOutput"},at=@At(value="NEW",target="com/simibubi/create/content/logistics/packager/repackager/PackageRepackageHelper"),require=0)
     private static PackageRepackageHelper ccd$fluidAware(Operation<PackageRepackageHelper> original){
-        return CCBPackageCompat.active()?new dev.ccd.logistics.CCBFluidRepackageHelper():original.call();
+        return CCBPackageCompat.active()?new dev.ccd.compat.ccb.CCBFluidRepackageHelper():original.call();
     }
     @Inject(method="createMixedOrderOutput",at=@At("HEAD"),cancellable=true,require=0)
     private static void ccd$recipeContext(int order,List<?> candidates,long pressure,RandomSource random,CallbackInfoReturnable<Object> cir){

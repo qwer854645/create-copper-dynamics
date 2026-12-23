@@ -5,8 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "FlowMeterPipeConnectionMixin",
-    "CCBFluidPackageCargoMixin",
-    "CCBGasRepackagerSafetyMixin",
+    "ccb.CCBFluidPackageCargoMixin",
+    "ccb.CCBGasRepackagerMixin",
     "DrainTankSegmentAccessor",
     "SmartDrainTankRoutingMixin",
     "ItemDrainAccessor",

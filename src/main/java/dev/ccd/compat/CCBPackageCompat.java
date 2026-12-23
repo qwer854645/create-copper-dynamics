@@ -14,7 +14,9 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** Optional CCB cargo bridge. No CCB classes are resolved when the addon is absent. */
+/** Public entry point for optional CCB cargo compatibility. Implementation helpers
+ * live in compat.ccb; callers do not need to depend on those internal classes.
+ * No CCB classes are resolved when the addon is absent. */
 public final class CCBPackageCompat {
     private CCBPackageCompat() {}
     public static boolean active(){return ModList.get().isLoaded("createcraftedbeginning")&&!ModList.get().isLoaded("fluidlogistics");}

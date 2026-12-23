@@ -1,8 +1,9 @@
-package dev.ccd.logistics;
+package dev.ccd.compat.ccb;
 
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.logistics.packager.repackager.PackageRepackageHelper;
+import dev.ccd.logistics.CompositeRepackageHelper;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

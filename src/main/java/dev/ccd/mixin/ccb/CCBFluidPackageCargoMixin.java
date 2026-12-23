@@ -1,4 +1,4 @@
-package dev.ccd.mixin;
+package dev.ccd.mixin.ccb;
 
 import dev.ccd.compat.CCBPackageCompat;
 import net.minecraft.core.component.DataComponentType;
