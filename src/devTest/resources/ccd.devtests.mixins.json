@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.ccd.devtest.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PerformanceGameTestPacingMixin",
+    "DeviceMeasurementMixin",
+    "DeviceSyncMeasurementMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

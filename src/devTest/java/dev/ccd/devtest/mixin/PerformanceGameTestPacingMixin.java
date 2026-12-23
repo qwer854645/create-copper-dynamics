@@ -1,4 +1,4 @@
-package dev.ccd.mixin;
+package dev.ccd.devtest.mixin;
 
 import java.util.concurrent.locks.LockSupport;
 import net.minecraft.gametest.framework.GameTestServer;

@@ -1,4 +1,4 @@
-package dev.ccd.client;
+package dev.ccd.devtest.client;
 
 /** Opt-in release class-loading smoke check, never active during ordinary play. */
 @net.neoforged.fml.common.EventBusSubscriber(modid="ccd",value=net.neoforged.api.distmarker.Dist.CLIENT)

@@ -1,4 +1,4 @@
-package dev.ccd.logistics;
+package dev.ccd.devtest.logistics;
 
 /** Opt-in server instrumentation; sync requests are NOT actual network packets. */
 public final class DeviceMeasurements {

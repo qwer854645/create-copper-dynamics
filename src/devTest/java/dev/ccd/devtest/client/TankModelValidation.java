@@ -1,4 +1,4 @@
-package dev.ccd.client;
+package dev.ccd.devtest.client;
 
 import dev.ccd.CopperDynamics;
 import dev.ccd.content.HorizontalSmartTankBlock;
@@ -62,10 +62,13 @@ public final class TankModelValidation {
             world.setBlock(neighbour,Blocks.AIR.defaultBlockState(),3);
             int separated=model.getQuads(state,null,RandomSource.create(0),model.getModelData(world,pos,state,ModelData.EMPTY),null).size();
             if(connected>=separated)throw new IllegalStateException("Internal faces were not culled");
-            var levels=new TankFluidLevels();
+            var levelsType=Class.forName("dev.ccd.client.TankFluidLevels");
+            var constructor=levelsType.getDeclaredConstructor();constructor.setAccessible(true);
+            var levels=constructor.newInstance();
+            var update=levelsType.getDeclaredMethod("update",java.util.List.class,double.class,long.class,float.class);update.setAccessible(true);
             var water=new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER,100);
-            levels.update(java.util.List.of(water),1000,0,1);
-            float next=levels.update(java.util.List.of(water.copyWithAmount(900)),1000,1,1)[0];
+            update.invoke(levels,java.util.List.of(water),1000d,0L,1f);
+            float next=((float[])update.invoke(levels,java.util.List.of(water.copyWithAmount(900)),1000d,1L,1f))[0];
             if(next<=.1f || next>=.9f)throw new IllegalStateException("Fluid interpolation did not smooth change");
             logger.info("PASS variants={} culling={} -> {} interpolation={}",checked,connected,separated,next);
         }catch(Throwable error){logger.error("FAIL tank model validation",error);}

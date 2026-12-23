@@ -1,8 +1,8 @@
-package dev.ccd.mixin;
+package dev.ccd.devtest.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import dev.ccd.logistics.DeviceMeasurements;
+import dev.ccd.devtest.logistics.DeviceMeasurements;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin({dev.ccd.content.OmniPumpBlockEntity.class,dev.ccd.content.FaucetBlockEntity.class,

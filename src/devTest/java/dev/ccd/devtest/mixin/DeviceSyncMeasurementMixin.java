@@ -1,6 +1,6 @@
-package dev.ccd.mixin;
+package dev.ccd.devtest.mixin;
 
-import dev.ccd.logistics.DeviceMeasurements;
+import dev.ccd.devtest.logistics.DeviceMeasurements;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

@@ -2,7 +2,7 @@ package dev.ccd.gametest;
 
 import dev.ccd.CopperDynamics;
 import dev.ccd.content.*;
-import dev.ccd.logistics.DeviceMeasurements;
+import dev.ccd.devtest.logistics.DeviceMeasurements;
 import com.simibubi.create.AllBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

@@ -108,7 +108,7 @@ CCD 使用 NeoForge 流体能力，并复用 Create 的设备、物流及加工�
 
 也可使用 `build.ps1`；其他系统使用 `./gradlew`。输出位于 `build/libs/`，版本读取 `gradle.properties`。`build` 不会自动运行 GameTest 服务端。
 
-回归源码随项目维护，发布 JAR 排除开发测试、验证与性能测量类。开发报告、美术脚本、预览和临时输出只保存在本地，不纳入 Git。
+回归测试、客户端验证与性能测量代码位于独立的 `src/devTest/java`，测试模板及开发专用 Mixin 位于 `src/devTest/resources`。开发启动通过 `ccd_tests` 加载这些内容；正式 `build` 仅编译和打包 `src/main`，并通过 `verifyReleaseIsolation` 检查 JAR 不含测试、探针与夹具。`build` 不运行 GameTest。开发报告、美术脚本、预览和临时输出只保存在本地，不纳入 Git。
 
 ## 资源与许可
 

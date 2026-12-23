@@ -6,6 +6,17 @@ group = 'dev.ccd'
 version = mod_version
 base { archivesName = '[CCD] Create Copper Dynamics-1.21.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+sourceSets {
+    devTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+configurations {
+    devTestImplementation.extendsFrom implementation
+    devTestCompileOnly.extendsFrom compileOnly
+    devTestRuntimeOnly.extendsFrom runtimeOnly
+}
 repositories {
     maven { url = 'https://api.modrinth.com/maven' }
     maven { url = 'https://maven.terraformersmc.com/releases' }
@@ -45,7 +56,10 @@ neoForge {
             loggingConfigFile = project.layout.projectDirectory.file('tools/performance-log4j2.xml')
         }
     }
-    mods { ccd { sourceSet sourceSets.main } }
+    mods {
+        ccd { sourceSet sourceSets.main }
+        ccd_tests { sourceSet sourceSets.devTest }
+    }
 }
 dependencies {
     if (project.hasProperty('factoryControllerJar')) {
@@ -84,7 +98,8 @@ tasks.named('processResources') {
     inputs.property 'version', project.version
     filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
 }
-// Keep development tests available to runClient/GameTest, but never ship them.
+// Only main output is packaged. These exclusions remain as a defense against
+// accidentally reintroducing development sources/resources into main.
 tasks.named('jar', Jar) {
     exclude 'dev/ccd/gametest/**'
     exclude 'dev/ccd/client/ImproveClientValidation*.class'
@@ -103,3 +118,22 @@ tasks.named('jar', Jar) {
         }
     }
 }
+
+tasks.register('verifyReleaseIsolation') {
+    group = 'verification'
+    description = 'Reject development tests, instrumentation and fixtures in the release JAR.'
+    dependsOn tasks.named('jar')
+    doLast {
+        def archive = tasks.named('jar', Jar).get().archiveFile.get().asFile
+        def forbidden = zipTree(archive).matching {
+            include 'dev/ccd/gametest/**', 'dev/ccd/devtest/**'
+            include '**/*LocalValidation*', '**/*ClientValidation*', '**/*ModelValidation*'
+            include '**/DeviceMeasurements*', '**/DeviceMeasurementMixin*', '**/DeviceSyncMeasurementMixin*'
+            include '**/PerformanceGameTestPacingMixin*', '**/MissingModelLocalAudit*'
+            include 'ccd.devtests.mixins.json', 'data/ccd_opt/**', 'data/ccd_perf/**'
+            include 'data/ccd/structure/empty.nbt', '**/local_probe.json'
+        }.files
+        if (!forbidden.isEmpty()) throw new GradleException("Development files found in release JAR: ${forbidden}")
+    }
+}
+tasks.named('check') { dependsOn tasks.named('verifyReleaseIsolation') }
