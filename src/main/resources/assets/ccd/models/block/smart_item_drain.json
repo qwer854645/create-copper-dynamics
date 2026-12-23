@@ -4,12 +4,12 @@
 	"parent": "block/block",
 	"render_type": "minecraft:cutout_mipped",
 	"textures": {
-		"0": "ccd:block/aaa/item_drain_side",
-		"1": "ccd:block/aaa/item_drain_top",
+		"0": "ccd:block/smart_item_drain/item_drain_side",
+		"1": "ccd:block/smart_item_drain/item_drain_top",
 		"4": "ccd:block/smart_fluid_tank/fluid_tank_inner",
 		"5": "ccd:block/smart_fluid_tank/fluid_tank_top",
 		"6": "ccd:block/smart_fluid_tank/fluid_tank",
-		"particle": "ccd:block/aaa/item_drain_side"
+		"particle": "ccd:block/smart_item_drain/item_drain_side"
 	},
 	"elements": [
 		{
