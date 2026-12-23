@@ -1,6 +1,95 @@
 {
-  "parent": "create:block/mechanical_arm/block",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
-    "3": "ccd:block/fluid_arm/mechanical_arm_base"
-  }
+    "4": "create:block/spout_nozzle",
+    "5": "ccd:block/fluid_arm/mechanical_arm",
+    "6": "create:block/pump",
+    "7": "create:block/millstone",
+    "9": "create:block/elevator_pulley",
+    "particle": "create:block/spout_nozzle",
+    "copper": "create:block/copper_underside",
+    "metal": "create:block/industrial_iron_block",
+    "glass": "ccd:block/fluid_arm/glass"
+  },
+  "elements": [
+    {
+      "name": "Base",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        6,
+        16
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            11
+          ],
+          "texture": "#5"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            11
+          ],
+          "texture": "#5"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            11
+          ],
+          "texture": "#5"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            8,
+            11
+          ],
+          "texture": "#5"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#copper"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#copper"
+        }
+      }
+    }
+  ]
 }

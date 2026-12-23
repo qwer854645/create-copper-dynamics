@@ -1,0 +1,425 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "4": "create:block/spout_nozzle",
+    "5": "ccd:block/fluid_arm/mechanical_arm",
+    "6": "create:block/pump",
+    "7": "create:block/millstone",
+    "9": "create:block/elevator_pulley",
+    "particle": "create:block/spout_nozzle",
+    "copper": "create:block/copper_underside",
+    "metal": "create:block/industrial_iron_block",
+    "glass": "ccd:block/fluid_arm/glass"
+  },
+  "elements": [
+    {
+      "name": "Gear5",
+      "from": [
+        6.5,
+        6,
+        -1
+      ],
+      "to": [
+        9.5,
+        10,
+        17
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6.5,
+            12,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "east": {
+          "uv": [
+            0,
+            8.5,
+            9,
+            10.5
+          ],
+          "texture": "#7"
+        },
+        "south": {
+          "uv": [
+            10,
+            6.5,
+            12,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "west": {
+          "uv": [
+            0,
+            8.5,
+            9,
+            10.5
+          ],
+          "texture": "#7"
+        },
+        "up": {
+          "uv": [
+            0,
+            6.5,
+            9,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "down": {
+          "uv": [
+            0,
+            6.5,
+            9,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        }
+      }
+    },
+    {
+      "name": "Gear6",
+      "from": [
+        6.5,
+        6,
+        -1
+      ],
+      "to": [
+        9.5,
+        10,
+        17
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6.5,
+            12,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "east": {
+          "uv": [
+            0,
+            8.5,
+            9,
+            10.5
+          ],
+          "texture": "#7"
+        },
+        "south": {
+          "uv": [
+            10,
+            6.5,
+            12,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "west": {
+          "uv": [
+            0,
+            8.5,
+            9,
+            10.5
+          ],
+          "texture": "#7"
+        },
+        "up": {
+          "uv": [
+            0,
+            6.5,
+            9,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "down": {
+          "uv": [
+            0,
+            6.5,
+            9,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        }
+      }
+    },
+    {
+      "name": "Gear7",
+      "from": [
+        -1,
+        6,
+        6.5
+      ],
+      "to": [
+        17,
+        10,
+        9.5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8.5,
+            9,
+            10.5
+          ],
+          "texture": "#7"
+        },
+        "east": {
+          "uv": [
+            10,
+            6.5,
+            12,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "south": {
+          "uv": [
+            0,
+            8.5,
+            9,
+            10.5
+          ],
+          "texture": "#7"
+        },
+        "west": {
+          "uv": [
+            10,
+            6.5,
+            12,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "up": {
+          "uv": [
+            0,
+            6.5,
+            9,
+            8
+          ],
+          "texture": "#6"
+        },
+        "down": {
+          "uv": [
+            0,
+            6.5,
+            9,
+            8
+          ],
+          "texture": "#6"
+        }
+      }
+    },
+    {
+      "name": "Gear8",
+      "from": [
+        -1,
+        6,
+        6.5
+      ],
+      "to": [
+        17,
+        10,
+        9.5
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8.5,
+            9,
+            10.5
+          ],
+          "texture": "#7"
+        },
+        "east": {
+          "uv": [
+            10,
+            6.5,
+            12,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "south": {
+          "uv": [
+            0,
+            8.5,
+            9,
+            10.5
+          ],
+          "texture": "#7"
+        },
+        "west": {
+          "uv": [
+            10,
+            6.5,
+            12,
+            8
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "up": {
+          "uv": [
+            0,
+            6.5,
+            9,
+            8
+          ],
+          "texture": "#6"
+        },
+        "down": {
+          "uv": [
+            0,
+            6.5,
+            9,
+            8
+          ],
+          "texture": "#6"
+        }
+      }
+    },
+    {
+      "name": "GearCaseInner",
+      "from": [
+        2,
+        6.5,
+        2
+      ],
+      "to": [
+        14,
+        9.5,
+        14
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          6.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6.5,
+            6,
+            8
+          ],
+          "rotation": 180,
+          "texture": "#7"
+        },
+        "east": {
+          "uv": [
+            0,
+            6.5,
+            6,
+            8
+          ],
+          "rotation": 180,
+          "texture": "#7"
+        },
+        "south": {
+          "uv": [
+            0,
+            6.5,
+            6,
+            8
+          ],
+          "rotation": 180,
+          "texture": "#7"
+        },
+        "west": {
+          "uv": [
+            0,
+            6.5,
+            6,
+            8
+          ],
+          "rotation": 180,
+          "texture": "#7"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "rotation": 180,
+          "texture": "#7"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "rotation": 180,
+          "texture": "#7"
+        }
+      }
+    }
+  ]
+}

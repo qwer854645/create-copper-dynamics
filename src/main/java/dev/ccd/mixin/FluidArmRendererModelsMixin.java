@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 @Mixin(ArmRenderer.class)
 abstract class FluidArmRendererModelsMixin {
     @ModifyExpressionValue(method = "renderArm", at = {
+        @At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_BASE:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"),
         @At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_LOWER_BODY:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"),
         @At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_UPPER_BODY:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"),
         @At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_CLAW_BASE:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"),
@@ -23,4 +24,7 @@ abstract class FluidArmRendererModelsMixin {
     private PartialModel ccd$copperModels(PartialModel original, @Local(argsOnly = true) BlockState state) {
         return FluidArmModels.select(original, state);
     }
+    @ModifyExpressionValue(method = "getRotatedModel(Lcom/simibubi/create/content/kinetics/mechanicalArm/ArmBlockEntity;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/createmod/catnip/render/SuperByteBuffer;",
+        at = @At(value="FIELD",target="Lcom/simibubi/create/AllPartialModels;ARM_COG:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"))
+    private PartialModel ccd$gear(PartialModel original,@Local(argsOnly=true) BlockState state){return FluidArmModels.select(original,state);}
 }

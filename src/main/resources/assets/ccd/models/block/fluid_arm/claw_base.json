@@ -8,7 +8,10 @@
     "copper": "create:block/copper_underside",
     "metal": "create:block/industrial_iron_block",
     "glass": "ccd:block/fluid_arm/glass",
-    "particle": "create:block/spout_nozzle"
+    "particle": "create:block/spout_nozzle",
+    "6": "create:block/pump",
+    "7": "create:block/millstone",
+    "9": "create:block/elevator_pulley"
   },
   "elements": [
     {

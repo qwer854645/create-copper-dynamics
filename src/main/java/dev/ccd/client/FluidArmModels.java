@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class FluidArmModels {
     private static final Map<PartialModel, PartialModel> MODELS = new IdentityHashMap<>();
     static {
+        add(AllPartialModels.ARM_BASE, "base");
+        add(AllPartialModels.ARM_COG, "cog");
         add(AllPartialModels.ARM_LOWER_BODY, "lower_body");
         add(AllPartialModels.ARM_UPPER_BODY, "upper_body");
         add(AllPartialModels.ARM_CLAW_BASE, "claw_base");

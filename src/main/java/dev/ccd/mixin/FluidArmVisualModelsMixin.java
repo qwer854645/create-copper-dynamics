@@ -18,6 +18,7 @@ abstract class FluidArmVisualModelsMixin extends SingleAxisRotatingVisual<ArmBlo
         super(context, entity, pt, model);
     }
     @ModifyExpressionValue(method = {"<init>", "update"}, at = {
+        @At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_BASE:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"),
         @At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_LOWER_BODY:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"),
         @At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_UPPER_BODY:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"),
         @At(value = "FIELD", target = "Lcom/simibubi/create/AllPartialModels;ARM_CLAW_BASE:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"),
@@ -27,5 +28,11 @@ abstract class FluidArmVisualModelsMixin extends SingleAxisRotatingVisual<ArmBlo
     })
     private PartialModel ccd$copperModels(PartialModel original) {
         return FluidArmModels.select(original, blockState);
+    }
+    // ARM_COG is evaluated before the superclass constructor initializes blockState.
+    @ModifyExpressionValue(method="<init>",at=@At(value="FIELD",target="Lcom/simibubi/create/AllPartialModels;ARM_COG:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;"))
+    private static PartialModel ccd$gear(PartialModel original,
+        @com.llamalad7.mixinextras.sugar.Local(argsOnly=true) ArmBlockEntity entity){
+        return FluidArmModels.select(original,entity.getBlockState());
     }
 }
