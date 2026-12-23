@@ -82,7 +82,7 @@ public final class CCDPonderPlugin implements PonderPlugin {
         scene(helper,"tanks",CCDPonderScenes::bufferBasinOutput,"buffer_pump");
         scene(helper,"tanks",CCDPonderScenes::creativeSupply,"creative_delivery_fluid_tank");
         scene(helper,"pumping",CCDPonderScenes::omniPumping,"omni_pump");
-        scene(helper,"imported/aaa",(b,u)->ImportedPonderScenes.play(b,u,"flow_meter_1"),"flow_meter");
+        scene(helper,"imported/flow_meter",(b,u)->ImportedPonderScenes.play(b,u,"flow_meter_1"),"flow_meter");
         scene(helper,"valves",CCDPonderScenes::redstoneValve,"redstone_fluid_valve");
         scene(helper,"packaging",CCDPonderScenes::ordering,"fluid_gauge");
     }

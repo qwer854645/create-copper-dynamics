@@ -8,7 +8,7 @@
     {
       "id": "legacy_0",
       "type": "show_structure",
-      "structure": "ponderer:aaa"
+      "structure": "ccd:imported/flow_meter"
     },
     {
       "id": "legacy_2_",

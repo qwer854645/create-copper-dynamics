@@ -43,7 +43,7 @@ Changes since 0.6.1. For Minecraft 1.21.1 / NeoForge / Create 6.0.10.
 - Matched faucet shapes to their handles, spouts, and smart filter panel. Added model-fitting outline, collision, and interaction shapes for the Three-Way Valve.
 - Adjusted the Buffer Pump's shape and corrected unintended redstone conduction through several hollow devices.
 - Updated equipment material sounds, fixed particle textures and filter highlights, and shortened selected tooltips.
-- Removed unused legacy textures, study models, and standalone sprinkler remnants. The Atomizing Irrigator is the retained irrigation device.
+- Removed verified unused legacy textures, study models, and standalone sprinkler remnants. A follow-up reference audit removed another 12 obsolete model files and 23 unreferenced textures, and standardized the Smart Item Drain texture directory and Flow Meter Ponder template name. Dynamically referenced resources and active state variants remain; this is not a claim of an exhaustive audit of every asset. The Atomizing Irrigator is the retained irrigation device.
 
 ## Mod Compatibility
 

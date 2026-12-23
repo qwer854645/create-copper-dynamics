@@ -130,7 +130,7 @@ public final class ImportedPonderScenes {
                     // Bind only the base layout. An everywhere selection would also
                     // reveal every subsequently inserted structure before its entrance.
                     var selection=u.select().fromTo(0,0,0,4,0,4);
-                    if(str(step,"structure","").equals("ponderer:aaa"))selection=selection.add(u.select().position(2,1,2));
+                    if(str(step,"structure","").equals("ccd:imported/flow_meter"))selection=selection.add(u.select().position(2,1,2));
                     s.addInstruction(new net.createmod.ponder.foundation.instruction.DisplayWorldSectionInstruction(15,Direction.UP,selection,null));
                 }
                 case "idle"->s.idle(num(step,"duration",20));
