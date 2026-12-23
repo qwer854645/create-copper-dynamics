@@ -21,6 +21,50 @@ public final class CCBPackageCompat {
     public static boolean fluidComponent(DataComponentType<?> type){
         return type==CopperDynamics.FLUID_CARGO.get()||type==CopperDynamics.COMPOSITE_FLUIDS.get();
     }
+    public static boolean hasFluidComponent(ItemStack box){
+        return box.has(CopperDynamics.FLUID_CARGO.get())||box.has(CopperDynamics.COMPOSITE_FLUIDS.get());
+    }
+    /** Refuse ambiguous/oversized fluid representations before any output is planned. */
+    public static boolean validFluidCargo(ItemStack box){
+        if(!hasFluidComponent(box))return true;
+        if(box.getCount()!=1||!PackageItem.isPackage(box))return false;
+        var single=box.get(CopperDynamics.FLUID_CARGO.get());
+        var mixed=box.get(CopperDynamics.COMPOSITE_FLUIDS.get());
+        if(single!=null&&mixed!=null)return false;
+        return single!=null||mixed.entries().stream().mapToLong(e->e.fluid().getAmount()).sum()<=CompositePackageItem.FLUID_CAPACITY;
+    }
+    public static boolean hasCrafts(ItemStack box){
+        var context=PackageItem.getOrderContext(box);
+        return context!=null&&!context.orderedCrafts().isEmpty();
+    }
+    public static boolean validRepackInputs(int order,List<ItemStack> boxes){
+        if(order==-1||boxes.isEmpty()||boxes.size()>1000)return false;
+        var positions=new java.util.HashSet<Long>();String address=null;
+        com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts context=null;
+        for(var box:boxes){
+            if(box.getCount()!=1||!PackageItem.isPackage(box)||!validFluidCargo(box))return false;
+            var data=box.get(AllDataComponents.PACKAGE_ORDER_DATA);
+            if(data==null||data.orderId()!=order||data.linkIndex()<0||data.fragmentIndex()<0||data.fragmentIndex()>=1000)return false;
+            if(!positions.add(((long)data.linkIndex()<<32)|Integer.toUnsignedLong(data.fragmentIndex())))return false;
+            var current=PackageItem.getAddress(box);
+            if(address!=null&&!address.equals(current))return false;address=current;
+            var next=data.orderContext();
+            if(next!=null&&(!next.isEmpty()||!next.orderedCrafts().isEmpty())){
+                if(context!=null&&!context.equals(next))return false;context=next;
+            }
+            var items=PackageItem.getContents(box);
+            for(int i=0;i<items.getSlots();i++){
+                var item=items.getStackInSlot(i);
+                if(PackageItem.isPackage(item)||item.getItem() instanceof FluidStockItem)return false;
+            }
+        }
+        return true;
+    }
+    /** Exact forwarding is intentional for recipe orders: neither addon may reinterpret
+     * the other's virtual ingredients or split its per-craft delivery context. */
+    public static List<com.simibubi.create.content.logistics.BigItemStack> preserveRecipeOrder(List<ItemStack> boxes){
+        return boxes.stream().map(box->new com.simibubi.create.content.logistics.BigItemStack(box.copy(),1)).toList();
+    }
     /** CCB balloons may carry CCD components without being a CCD item subclass. */
     public static List<FluidStack> fluids(ItemStack box){
         if(!PackageItem.isPackage(box)||box.getCount()!=1)return List.of();
@@ -43,6 +87,8 @@ public final class CCBPackageCompat {
     /** CCB owns gas packing limits and distribution; CCD owns only fluid packing. */
     public static List<com.simibubi.create.content.logistics.BigItemStack> repack(int order,List<ItemStack> boxes,long limit,net.minecraft.util.RandomSource random){
         if(!active())return List.of();
+        if(!validRepackInputs(order,boxes))return List.of();
+        if(boxes.stream().anyMatch(CCBPackageCompat::hasCrafts))return preserveRecipeOrder(boxes);
         try{
             String base="net.ty.createcraftedbeginning.content.airtights.";
             var cargo=Class.forName(base+"balloon.GasPackageCargo");

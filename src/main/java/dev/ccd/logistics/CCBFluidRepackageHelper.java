@@ -19,6 +19,10 @@ public final class CCBFluidRepackageHelper extends PackageRepackageHelper {
     @Override public void clear(){super.clear();inputs.clear();}
     @Override public List<BigItemStack> repack(int order,RandomSource random){
         var boxes=inputs.get(order);if(boxes==null)return List.of();
+        if(boxes.stream().anyMatch(box->!dev.ccd.compat.CCBPackageCompat.validFluidCargo(box)))return List.of();
+        if(!dev.ccd.compat.CCBPackageCompat.validRepackInputs(order,boxes))return List.of();
+        if(boxes.stream().anyMatch(dev.ccd.compat.CCBPackageCompat::hasCrafts))
+            return dev.ccd.compat.CCBPackageCompat.preserveRecipeOrder(boxes);
         var helper=new CompositeRepackageHelper(null);int completed=-1;
         for(int i=0;i<boxes.size();i++){
             var copy=boxes.get(i).copy();

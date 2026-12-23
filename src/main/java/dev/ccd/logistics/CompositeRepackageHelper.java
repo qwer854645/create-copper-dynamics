@@ -35,13 +35,27 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
     public CompositeRepackageHelper(@Nullable RepackagerBlockEntity owner) { this.owner = owner; }
     @Override public void clear() { super.clear(); prepared.clear(); blocked.clear();gasFragments.clear();problem="ready"; }
 
+    @Override public boolean isFragmented(ItemStack box){
+        // CCB's global helper treats gas as pass-through. Only this dedicated
+        // machine must collect its ordered gas fragments before producing output.
+        if(dev.ccd.compat.CCBPackageCompat.active()&&dev.ccd.compat.CCBPackageCompat.hasGas(box))
+            return PackageItem.getOrderId(box)!=-1;
+        return super.isFragmented(box);
+    }
+
     @Override public int addPackageFragment(ItemStack box) {
         if(!dev.ccd.CCDFeatures.enabled("fluid_repackager")||!dev.ccd.CCDFeatures.enabled("composite_package"))return -1;
         int order = PackageItem.getOrderId(box);
         if (order == -1 || blocked.contains(order)) return -1;
         boolean gas=dev.ccd.compat.CCBPackageCompat.hasGas(box);
+        if(!dev.ccd.compat.CCBPackageCompat.validFluidCargo(box)){problem="invalid";blocked.add(order);return -1;}
         if(gas&&!dev.ccd.compat.CCBPackageCompat.active()){problem="invalid";blocked.add(order);return -1;}
         gasFragments.computeIfAbsent(order,ignored->new ArrayList<>()).add(box.copy());
+        if(!gas&&dev.ccd.compat.CCBPackageCompat.active()&&dev.ccd.compat.CCBPackageCompat.hasFluidComponent(box)
+            &&!CompositePackageItem.isSealed(box)){
+            box=dev.ccd.compat.CCBPackageCompat.fluidAndItems(box);
+            if(box.isEmpty()){problem="invalid";blocked.add(order);return -1;}
+        }
         if(gas){
             var copy=dev.ccd.compat.CCBPackageCompat.withoutGas(box);
             var fluids=dev.ccd.compat.CCBPackageCompat.fluids(copy);
@@ -105,7 +119,7 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
         if (inventory == null) return false;
         for (int i = 0; i < inventory.getSlots(); i++) {
             ItemStack parcel = inventory.extractItem(i, 1, true);
-            if ((CompositePackageItem.isSealed(parcel)||dev.ccd.compat.CCBPackageCompat.hasGas(parcel))
+            if ((CompositePackageItem.isSealed(parcel)||dev.ccd.compat.CCBPackageCompat.hasGas(parcel)||dev.ccd.compat.CCBPackageCompat.hasFluidComponent(parcel))
                 && PackageItem.getOrderId(parcel) == order) return true;
         }
         return false;
