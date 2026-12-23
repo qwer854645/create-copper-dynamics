@@ -28,21 +28,46 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
     @Nullable private final RepackagerBlockEntity owner;
     private final Map<Integer, List<BigItemStack>> prepared = new HashMap<>();
     private final Set<Integer> blocked = new HashSet<>();
+    private final Map<Integer,List<ItemStack>> gasFragments=new HashMap<>();
     private String problem = "ready";
     public String problem() { return problem; }
     private List<BigItemStack> fail(String reason) { problem=reason;return List.of(); }
     public CompositeRepackageHelper(@Nullable RepackagerBlockEntity owner) { this.owner = owner; }
-    @Override public void clear() { super.clear(); prepared.clear(); blocked.clear();problem="ready"; }
+    @Override public void clear() { super.clear(); prepared.clear(); blocked.clear();gasFragments.clear();problem="ready"; }
 
     @Override public int addPackageFragment(ItemStack box) {
         if(!dev.ccd.CCDFeatures.enabled("fluid_repackager")||!dev.ccd.CCDFeatures.enabled("composite_package"))return -1;
         int order = PackageItem.getOrderId(box);
         if (order == -1 || blocked.contains(order)) return -1;
-        // Until gas-aware output planning is available, never consume fragments whose
-        // gas would be lost by native item/fluid reconstruction.
-        if(dev.ccd.compat.CCBPackageCompat.hasGas(box)){problem="invalid";blocked.add(order);return -1;}
+        boolean gas=dev.ccd.compat.CCBPackageCompat.hasGas(box);
+        if(gas&&!dev.ccd.compat.CCBPackageCompat.active()){problem="invalid";blocked.add(order);return -1;}
+        gasFragments.computeIfAbsent(order,ignored->new ArrayList<>()).add(box.copy());
+        if(gas){
+            var copy=dev.ccd.compat.CCBPackageCompat.withoutGas(box);
+            var fluids=dev.ccd.compat.CCBPackageCompat.fluids(copy);
+            if(!fluids.isEmpty())copy=dev.ccd.compat.CCBPackageCompat.fluidAndItems(copy);
+            else{
+                var normalized=PackageItem.containing(PackageItem.getContents(copy));
+                normalized.applyComponents(copy.getComponentsPatch());copy=normalized;
+            }
+            if(copy.isEmpty()){problem="invalid";blocked.add(order);return -1;}
+            box=copy;
+        }
         int completed = super.addPackageFragment(box);
         List<ItemStack> fragments = collectedPackages.get(order);
+        var originals=gasFragments.get(order);
+        if(originals.stream().anyMatch(dev.ccd.compat.CCBPackageCompat::hasGas)){
+            if(completed==-1)return -1;
+            if(!readable(fragments)||owner!=null&&!inventoryMatches(order,originals.size())){blocked.add(order);problem="invalid";return -1;}
+            var output=dev.ccd.compat.CCBPackageCompat.repack(order,originals,dev.ccd.compat.CCBPackageCompat.gasPackingPressure(owner==null?null:owner.getLevel(),owner==null?net.minecraft.core.BlockPos.ZERO:owner.getBlockPos()),owner==null?RandomSource.create(0):owner.getLevel().random);
+            if(output.isEmpty()){blocked.add(order);problem="capacity";return -1;}
+            if(owner!=null){
+                owner.updateSignAddress();
+                if(!owner.signBasedAddress.isBlank())for(var entry:output)PackageItem.addAddress(entry.stack,owner.signBasedAddress);
+            }
+            problem="ready";
+            prepared.put(order,output);return completed;
+        }
         boolean hasFluids = fragments != null && fragments.stream().anyMatch(CompositePackageItem::isSealed);
         if (!hasFluids) {
             if (completed != -1 && owner != null && hasUnscannedFluid(order)) { problem="unscanned";blocked.add(order); return -1; }
@@ -112,6 +137,7 @@ public final class CompositeRepackageHelper extends PackageRepackageHelper {
     }
 
     @Override public List<BigItemStack> repack(int order, RandomSource random) {
+        if(blocked.contains(order))throw new IllegalStateException("Blocked mixed order cannot be consumed");
         List<BigItemStack> result = prepared.get(order);
         if (result != null) return result;
         // Ordinary orders retain Create's exact recipe-aware packing implementation.

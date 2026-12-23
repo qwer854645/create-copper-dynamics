@@ -32,6 +32,39 @@ public final class CCBPackageCompat {
         return mixed==null?List.of():mixed.entries().stream().map(FluidCargo::fluid).toList();
     }
     public static void removeFluid(ItemStack box){box.remove(CopperDynamics.FLUID_CARGO.get());box.remove(CopperDynamics.COMPOSITE_FLUIDS.get());}
+    public static ItemStack withoutGas(ItemStack box){
+        var copy=box.copy();
+        for(String name:List.of("balloon_gas","balloon_mixture")){
+            var type=BuiltInRegistries.DATA_COMPONENT_TYPE.get(ResourceLocation.fromNamespaceAndPath("createcraftedbeginning",name));
+            if(type!=null)copy.remove(type);
+        }
+        return copy;
+    }
+    /** CCB owns gas packing limits and distribution; CCD owns only fluid packing. */
+    public static List<com.simibubi.create.content.logistics.BigItemStack> repack(int order,List<ItemStack> boxes,long limit,net.minecraft.util.RandomSource random){
+        if(!active())return List.of();
+        try{
+            String base="net.ty.createcraftedbeginning.content.airtights.";
+            var cargo=Class.forName(base+"balloon.GasPackageCargo");
+            var contents=Class.forName(base+"balloon.BalloonContents");
+            var candidate=Class.forName(base+"gaspackager.gasrepackager.GasRepackagerScan$Candidate");
+            var candidates=new ArrayList<Object>();
+            var constructor=candidate.getConstructor(int.class,ItemStack.class,contents);
+            for(int i=0;i<boxes.size();i++)candidates.add(constructor.newInstance(i,boxes.get(i).copy(),cargo.getMethod("read",ItemStack.class).invoke(null,boxes.get(i))));
+            var outputs=Class.forName(base+"gaspackager.gasrepackager.GasRepackagerOutputs");
+            Object result=outputs.getMethod("createMixedOrderOutput",int.class,List.class,long.class,net.minecraft.util.RandomSource.class).invoke(null,order,candidates,limit,random);
+            @SuppressWarnings("unchecked") var packages=(List<com.simibubi.create.content.logistics.BigItemStack>)result.getClass().getMethod("packages").invoke(result);
+            return packages;
+        }catch(ReflectiveOperationException error){throw new IllegalStateException("CCB mixed repacking contract changed",error);}
+    }
+    public static long gasPackingPressure(net.minecraft.world.level.Level level,net.minecraft.core.BlockPos pos){
+        try{
+            if(level!=null)return (long)Class.forName("net.ty.createcraftedbeginning.content.airtights.balloon.BalloonPressureSemantics")
+                .getMethod("ambientPressurePa",net.minecraft.world.level.Level.class,net.minecraft.core.BlockPos.class).invoke(null,level,pos);
+            return 101325L; // Standard atmosphere for detached planning/tests, not a gas quantity.
+        }
+        catch(ReflectiveOperationException error){return 0;}
+    }
     /** Ask CCB to create its native gas carrier before any fluid/item transfer starts. */
     public static ItemStack gasOnly(ItemStack box){
         if(!active()||!hasGas(box))return ItemStack.EMPTY;
