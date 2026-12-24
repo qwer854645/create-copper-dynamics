@@ -4,6 +4,7 @@
 	"parent": "create:block/repackager/block_vertical",
 	"render_type": "minecraft:cutout_mipped",
 	"textures": {
+		"particle": "ccd:block/fluid_repackager/packager_details",
 		"0": "ccd:block/fluid_repackager/repackager_frame",
 		"1": "ccd:block/fluid_repackager/packager_details",
 		"5": "ccd:block/fluid_repackager/packager_vertical_unpowered"
