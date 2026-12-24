@@ -1,21 +1,14 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "pattern": [
-    "PBP",
-    " C "
-  ],
-  "key": {
-    "P": {
-      "item": "create:fluid_pipe"
+  "ingredients": [
+    {
+      "item": "create:fluid_tank"
     },
-    "B": {
+    {
       "item": "create:basin"
-    },
-    "C": {
-      "item": "create:copper_sheet"
     }
-  },
+  ],
   "result": {
     "id": "ccd:fluid_basin",
     "count": 1
