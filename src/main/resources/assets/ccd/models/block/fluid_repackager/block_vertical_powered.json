@@ -1,6 +1,6 @@
 {
   "parent": "ccd:block/fluid_repackager/block_vertical",
   "textures": {
-    "5": "ccd:block/fluid_packager/packager_vertical_powered"
+    "5": "ccd:block/fluid_repackager/packager_vertical_powered"
   }
 }

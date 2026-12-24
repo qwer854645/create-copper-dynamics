@@ -1,13 +1,11 @@
 {
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
-	"ambientocclusion": true,
 	"render_type": "minecraft:cutout_mipped",
 	"textures": {
-		"particle": "ccd:block/fluid_packager/packager_particle",
-		"0": "ccd:block/fluid_packager/packager_frame",
-		"1": "ccd:block/fluid_packager/packager_details",
-		"2": "ccd:block/fluid_packager/packager_horizontal_unpowered"
+		"0": "ccd:block/fluid_repackager/repackager_frame",
+		"1": "ccd:block/fluid_repackager/packager_details",
+		"2": "ccd:block/fluid_repackager/packager_horizontal_unpowered"
 	},
 	"elements": [
 		{
