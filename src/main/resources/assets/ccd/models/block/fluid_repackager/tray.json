@@ -4,7 +4,7 @@
 	"parent": "minecraft:block/block",
 	"render_type": "minecraft:cutout_mipped",
 	"textures": {
-		"details": "ccd:block/fluid_packager/packager_details"
+		"details": "ccd:block/fluid_repackager/packager_details"
 	},
 	"elements": [
 		{
