@@ -6,7 +6,6 @@ import com.simibubi.create.content.logistics.packager.PackagerBlockEntity;
 import dev.ccd.CopperDynamics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
 
 public final class FluidPackagerBlock extends PackagerBlock {
     public FluidPackagerBlock(Properties properties) { super(properties.isRedstoneConductor((state,level,pos)->false)); }
@@ -49,14 +47,6 @@ public final class FluidPackagerBlock extends PackagerBlock {
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
         BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.is(CopperDynamics.FLUID_GAUGE_ITEM.get())) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        FluidStack sample = FluidStockItem.sample(stack, level);
-        if (!sample.isEmpty()) {
-                if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FluidPackagerBlockEntity be) {
-                    be.setFilter(sample);
-                    player.displayClientMessage(Component.translatable("ccd.packager.filter_set", sample.getHoverName()), true);
-                }
-                return ItemInteractionResult.SUCCESS;
-        }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 
@@ -64,13 +54,6 @@ public final class FluidPackagerBlock extends PackagerBlock {
         Player player, BlockHitResult hit) {
         // Preserve native item placement after useItemOn passes stock links, gauges and frogports through.
         if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-        if (player.isShiftKeyDown()) {
-            if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FluidPackagerBlockEntity be) {
-                be.setFilter(FluidStack.EMPTY);
-                player.displayClientMessage(Component.translatable("ccd.packager.filter_cleared"), true);
-            }
-            return InteractionResult.SUCCESS;
-        }
         return super.useItemOn(ItemStack.EMPTY, state, level, pos, player, InteractionHand.MAIN_HAND, hit).consumesAction()
             ? InteractionResult.SUCCESS : InteractionResult.PASS;
     }

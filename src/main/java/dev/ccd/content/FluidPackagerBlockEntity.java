@@ -36,7 +36,6 @@ import org.jetbrains.annotations.Nullable;
 public final class FluidPackagerBlockEntity extends PackagerBlockEntity implements IHaveGoggleInformation {
     private final net.neoforged.neoforge.items.IItemHandler externalItems=new dev.ccd.logistics.LiveItemPort(this,()->inventory);
     public net.neoforged.neoforge.items.IItemHandler externalItems(){return externalItems;}
-    private FluidStack filter = FluidStack.EMPTY;
     private FluidStack recovery = FluidStack.EMPTY;
     private ItemStack compositeRecovery = ItemStack.EMPTY;
     private String status = "ready";
@@ -120,12 +119,6 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
             && !hasRecovery() && status.equals("output")) status("ready");
     }
 
-    public void setFilter(FluidStack sample) {
-        filter = sample.isEmpty() ? FluidStack.EMPTY : sample.copyWithAmount(1);
-        triggerStockCheck();
-        notifyUpdate();
-    }
-    public FluidStack getFilter() { return filter.copy(); }
     public FluidStack getRecovery() { return recovery.copy(); }
     public ItemStack getCompositeRecovery() { return compositeRecovery.copy(); }
     private boolean hasRecovery() { return !recovery.isEmpty() || !compositeRecovery.isEmpty(); }
@@ -177,7 +170,7 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
         if (hasRecovery()) { status("recovery"); return; }
         IFluidHandler source = targetFluidHandler();
         if (source == null) { status("no_container"); return; }
-        FluidStack planned = FluidTransfers.planDrain(source, filter, FluidPackageItem.CAPACITY, false);
+        FluidStack planned = FluidTransfers.planDrain(source, FluidStack.EMPTY, FluidPackageItem.CAPACITY, false);
         if (planned.isEmpty()) { status("no_fluid"); return; }
         FluidStack actual = source.drain(planned.copy(), FluidAction.EXECUTE);
         if (actual.isEmpty()) { status("no_fluid"); return; }
@@ -403,7 +396,6 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
 
     @Override protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
-        filter = FluidStack.parseOptional(registries, tag.getCompound("FluidFilter"));
         recovery = FluidStack.parseOptional(registries, tag.getCompound("RecoveryFluid"));
         compositeRecovery = ItemStack.parseOptional(registries, tag.getCompound("CompositeRecovery"));
         status = tag.contains("FluidStatus") ? tag.getString("FluidStatus") : "ready";
@@ -414,7 +406,6 @@ public final class FluidPackagerBlockEntity extends PackagerBlockEntity implemen
     }
     @Override protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
-        tag.put("FluidFilter", filter.saveOptional(registries));
         tag.put("RecoveryFluid", recovery.saveOptional(registries));
         tag.put("CompositeRecovery", compositeRecovery.saveOptional(registries));
         tag.putString("FluidStatus", status);
