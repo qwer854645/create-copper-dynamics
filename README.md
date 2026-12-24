@@ -4,7 +4,7 @@
 
 **机械动力：铜管动力学 · CCD**
 
-围绕 Create 的管网、储存、加工与物流系统扩展的附属模组。当前版本 **0.7.1**，版本号以 `gradle.properties` 为准。查看 [中文更新日志](CHANGELOG-0.7.1-zh_cn.md) / [English changelog](CHANGELOG-0.7.1-en_us.md)。
+围绕 Create 的管网、储存、加工与物流系统扩展的附属模组。当前版本 **0.7.2**，版本号以 `gradle.properties` 为准。查看 [中文更新日志](CHANGELOG-0.7.2-zh_cn.md) / [English changelog](CHANGELOG-0.7.2-en_us.md)。
 
 ## 安装
 
